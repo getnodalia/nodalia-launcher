@@ -3,7 +3,7 @@ resolver = "3"
 members = ["crates/*", "apps/*", "xtask"]
 
 [workspace.package]
-version = "0.3.6"
+version = "0.3.7"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 rust-version = "1.95"
@@ -35,7 +35,7 @@ log = "0.4"
 jiff = "0.2"
 # The Nodalia Design Language for egui, and the update flow the apps share (the launcher updates itself with it).
 nodalia-theme = { git = "https://github.com/getnodalia/nodalia-design", rev = "a384b5cb520c81ac2157c93c5a263c35a5c80ed9", features = ["creator"] }
-nodalia-update = { git = "https://github.com/getnodalia/nodalia-design", rev = "a384b5cb520c81ac2157c93c5a263c35a5c80ed9", features = ["egui"] }
+nodalia-update = { git = "https://github.com/getnodalia/nodalia-design", rev = "ab812bf438e0b089d6bf0ef39e7925a4dc9f7b00", features = ["egui"] }
 nodalia-quit = { version = "0.1.0", git = "https://github.com/getnodalia/foundation", rev = "7e52986747f361f86799feaaacc5af8281bdcaa5", features = ["egui"] }
 
 [profile.dev.package."*"]
