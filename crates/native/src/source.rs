@@ -1,17 +1,17 @@
 //! Where release information comes from.
 //!
-//! [`GitHubSource`] asks the GitHub REST API (one request per app, revalidated with ETags) and,
-//! whenever that produces no answer, falls back to github.com's release pages: the
-//! `releases/latest` redirect names the tag and `SHA256SUMS.txt` lists every file with its
-//! checksum, which costs no API quota at all. A later [`ReleaseSource`] may ask a Nodalia
-//! catalog API for every app in one request.
+//! [`GitHubSource`] reads github.com's release pages first: the `releases/latest` redirect names
+//! the tag and the release's `SHA256SUMS` lists every file with its checksum, which costs no API
+//! quota at all (the REST API allows an anonymous network 60 requests an hour, and a catalog of
+//! twenty apps spends that on one check). The REST API (one request per app, revalidated with
+//! ETags) is only asked for what the pages cannot say: pre-releases, and a release whose
+//! checksum lists are missing. A later [`ReleaseSource`] may ask a Nodalia catalog API for every
+//! app in one request.
 //!
-//! The fallback is not only for the API's quota. `api.github.com` is a different host from
-//! `github.com`, and on a managed machine it is often the one that doesn't answer: a firewall, a
-//! filtering DNS resolver or an HTTPS-inspecting proxy blocks the API (no connection at all, or a
-//! 403/407 with none of GitHub's rate-limit headers) while the release pages load normally. Taking
-//! that route only when GitHub itself said "out of quota" left every app the user hadn't installed
-//! showing "Offline" on such a machine, which is what `resolve` now avoids.
+//! The two routes also cover for each other. `api.github.com` is a different host from
+//! `github.com`, and on a managed machine either can be the one that doesn't answer: a firewall,
+//! a filtering DNS resolver or an HTTPS-inspecting proxy blocks one (no connection at all, or a
+//! 403/407 with none of GitHub's rate-limit headers) while the other loads normally.
 
 use std::collections::BTreeMap;
 use std::sync::{Mutex, PoisonError};
@@ -271,13 +271,12 @@ fn is_release_list(location: &str, repo: &str) -> bool {
 /// Which route one lookup takes, with the three ways of asking handed in so the policy can be
 /// tested without a network.
 ///
-/// The REST API goes first: it is the only route that knows pre-releases, and an ETag makes a
-/// repeat check nearly free. When it produces no answer — out of quota, unreachable, refused, or
-/// an answer that couldn't be read — github.com's release pages are asked instead, because they
-/// cost no quota and sit on a host that may well be reachable when the API's isn't (see the module
-/// docs). Pre-releases aren't published there, so with pre-releases turned on that route is
-/// skipped. Only when neither answered does the lookup settle for the last saved answer, and
-/// report the failure when there isn't one.
+/// github.com's release pages go first for the latest stable release: they cost no quota. The
+/// REST API follows when they produced no answer (github.com unreachable, a redirect that was not
+/// github.com's, a release without checksum lists), and is the only route that knows
+/// pre-releases, so with those turned on it is the only one asked. Only when neither answered
+/// does the lookup settle for what the pages did say, then the last saved answer, and report the
+/// failure when there is none.
 fn resolve(
     repo: &str,
     prereleases: bool,
@@ -286,6 +285,18 @@ fn resolve(
     ask_pages: impl FnOnce() -> Result<Answer, String>,
     cached: impl FnOnce() -> Option<LatestRelease>,
 ) -> Answer {
+    let mut from_pages = None;
+    let mut pages_error = None;
+    if !prereleases {
+        match ask_pages() {
+            Ok(answer) if names_files(&answer) => return answer,
+            Ok(answer) => from_pages = Some(answer),
+            Err(e) => {
+                log::info!("{repo}: release pages: {e}; trying the GitHub API");
+                pages_error = Some(e);
+            }
+        }
+    }
     let api_error = if limited {
         None
     } else {
@@ -295,19 +306,26 @@ fn resolve(
             Err(e) => Some(e),
         }
     };
-    if !prereleases {
-        if let Some(e) = &api_error {
-            log::info!("{repo}: the GitHub API didn't answer ({e}); trying the release pages");
-        }
-        match ask_pages() {
-            Ok(answer) => return answer,
-            Err(e) => log::warn!("{repo}: release pages: {e}"),
-        }
+    if let Some(answer) = from_pages {
+        return answer;
     }
-    let why = api_error.unwrap_or_else(|| "GitHub's request limit was reached".into());
+    if let Some(e) = &pages_error {
+        log::warn!("{repo}: release pages: {e}");
+    }
+    let why = api_error.or(pages_error).unwrap_or_else(|| "GitHub's request limit was reached".into());
     match cached() {
         Some(latest) => Answer { latest, source: Source::Cache },
         None => Answer { latest: LatestRelease::Failed(why), source: Source::Cache },
+    }
+}
+
+/// Whether a pages answer is complete: no release at all, or one whose files are listed with
+/// checksums. A release found by its tag alone is worth keeping only if the API cannot say more.
+fn names_files(answer: &Answer) -> bool {
+    match &answer.latest {
+        LatestRelease::Found(r) => r.assets.iter().any(|a| a.sha256.is_some()),
+        LatestRelease::None => true,
+        _ => false,
     }
 }
 
@@ -388,6 +406,17 @@ mod tests {
         Answer { latest: LatestRelease::Found(Release { tag: tag.to_string(), ..Release::default() }), source }
     }
 
+    /// An answer that names a file with its checksum, as one made from `SHA256SUMS` does.
+    fn complete(tag: &str, source: Source) -> Answer {
+        let asset = nodalia_launcher_core::release::Asset {
+            name: "lienzo.AppImage".into(),
+            size: 0,
+            url: "https://github.com/getnodalia/lienzo/releases/download/x/lienzo.AppImage".into(),
+            sha256: Some("0".repeat(64)),
+        };
+        Answer { latest: LatestRelease::Found(Release { tag: tag.to_string(), assets: vec![asset], ..Release::default() }), source }
+    }
+
     fn tag_of(a: &Answer) -> Option<&str> {
         match &a.latest {
             LatestRelease::Found(r) => Some(r.tag.as_str()),
@@ -395,8 +424,8 @@ mod tests {
         }
     }
 
-    /// Records whether the release-pages route was taken, and answers `reply` when it was.
-    fn pages(asked: &Cell<bool>, reply: Result<Answer, String>) -> impl FnOnce() -> Result<Answer, String> {
+    /// Records whether the API was asked, and answers `reply` when it was.
+    fn api(asked: &Cell<bool>, reply: Result<Option<Answer>, String>) -> impl FnOnce() -> Result<Option<Answer>, String> {
         move || {
             asked.set(true);
             reply
@@ -414,77 +443,88 @@ mod tests {
     }
 
     #[test]
-    fn an_api_answer_ends_the_lookup() {
+    fn a_complete_pages_answer_ends_the_lookup_without_the_api() {
+        // The point of the order: asking the REST API for twenty apps spends an anonymous
+        // network's whole hourly quota, so it is left alone when the pages said everything.
         let asked = Cell::new(false);
-        let a = resolve(REPO, false, false, || Ok(Some(answer("v0.6.0", Source::GitHubApi))), pages(&asked, Err("unused".into())), || None);
-        assert_eq!((tag_of(&a), a.source), (Some("v0.6.0"), Source::GitHubApi));
-        assert!(!asked.get(), "github.com is left alone when the API answered");
+        let a = resolve(
+            REPO,
+            false,
+            false,
+            api(&asked, Ok(Some(answer("v0.5.0", Source::GitHubApi)))),
+            || Ok(complete("v0.6.0", Source::GitHubPages)),
+            || None,
+        );
+        assert_eq!((tag_of(&a), a.source), (Some("v0.6.0"), Source::GitHubPages));
+        assert!(!asked.get(), "the API is left alone when the pages answered");
+        // A repository with no release yet is an answer too.
+        let a =
+            resolve(REPO, false, false, api(&asked, Ok(None)), || Ok(Answer { latest: LatestRelease::None, source: Source::GitHubPages }), || None);
+        assert_eq!((a.latest, a.source), (LatestRelease::None, Source::GitHubPages));
+        assert!(!asked.get());
     }
 
     #[test]
-    fn an_api_that_cannot_be_reached_still_reaches_the_release_pages() {
-        // The bug this guards (#875): a machine where api.github.com is blocked but github.com is
-        // not showed every app the user hadn't installed as "Offline", because the quota-free
-        // route was taken only when GitHub itself said "out of quota".
-        for api_error in [
-            NO_API,
-            "GitHub refused the request (HTTP 403)",
-            "GitHub answered HTTP 407",
-            "GitHub answered HTTP 503",
-            "GitHub said nothing changed, but there's no saved answer",
-        ] {
+    fn pages_that_cannot_be_reached_still_reach_the_api() {
+        // A machine where github.com is blocked but api.github.com is not.
+        for pages_error in [NO_PAGES, "github.com answered HTTP 429", "the latest-release redirect went somewhere that isn't github.com's"] {
             let asked = Cell::new(false);
-            let a = resolve(REPO, false, false, || Err(api_error.into()), pages(&asked, Ok(answer("v0.6.0", Source::GitHubPages))), || None);
-            assert!(asked.get(), "{api_error}");
-            assert_eq!((tag_of(&a), a.source), (Some("v0.6.0"), Source::GitHubPages), "{api_error}");
+            let a = resolve(REPO, false, false, api(&asked, Ok(Some(answer("v0.6.0", Source::GitHubApi)))), || Err(pages_error.into()), || None);
+            assert!(asked.get(), "{pages_error}");
+            assert_eq!((tag_of(&a), a.source), (Some("v0.6.0"), Source::GitHubApi), "{pages_error}");
         }
     }
 
     #[test]
-    fn an_exhausted_quota_takes_the_same_route() {
-        // Already known to be out of quota, so the API isn't asked at all.
-        let (asked, api_asked) = (Cell::new(false), Cell::new(false));
-        let api = || {
-            api_asked.set(true);
-            Ok(None)
-        };
-        let a = resolve(REPO, false, true, api, pages(&asked, Ok(answer("v0.6.0", Source::GitHubPages))), || None);
-        assert_eq!(a.source, Source::GitHubPages);
-        assert!(asked.get() && !api_asked.get(), "an API known to be out of quota is left alone");
-        // Told so by this very request.
+    fn a_release_the_pages_only_know_by_tag_is_completed_by_the_api() {
         let asked = Cell::new(false);
-        let a = resolve(REPO, false, false, || Ok(None), pages(&asked, Ok(answer("v0.6.0", Source::GitHubPages))), || None);
-        assert_eq!(a.source, Source::GitHubPages);
+        let a = resolve(
+            REPO,
+            false,
+            false,
+            api(&asked, Ok(Some(complete("v0.6.0", Source::GitHubApi)))),
+            || Ok(answer("v0.6.0", Source::GitHubPages)),
+            || None,
+        );
         assert!(asked.get());
+        assert_eq!(a.source, Source::GitHubApi);
+        // The API refused or is out of quota: what the pages did say still beats nothing.
+        for limited in [false, true] {
+            let asked = Cell::new(false);
+            let a = resolve(REPO, false, limited, api(&asked, Err(NO_API.into())), || Ok(answer("v0.6.0", Source::GitHubPages)), || None);
+            assert_eq!((tag_of(&a), a.source), (Some("v0.6.0"), Source::GitHubPages), "limited={limited}");
+            assert_eq!(asked.get(), !limited);
+        }
     }
 
     #[test]
-    fn with_prereleases_on_the_release_pages_cannot_answer() {
+    fn with_prereleases_on_the_release_pages_are_not_asked() {
         // They only ever name the latest stable release, so there is nothing to ask them for.
         let asked = Cell::new(false);
+        let a = resolve(REPO, true, false, api(&asked, Ok(Some(answer("v0.6.0-rc.1", Source::GitHubApi)))), || panic!("pages asked"), || None);
+        assert!(asked.get());
+        assert_eq!((tag_of(&a), a.source), (Some("v0.6.0-rc.1"), Source::GitHubApi));
         let saved = || Some(LatestRelease::Found(Release { tag: "v0.6.0-rc.1".into(), ..Release::default() }));
-        let a = resolve(REPO, true, false, || Err(NO_API.into()), pages(&asked, Err("unused".into())), saved);
-        assert!(!asked.get());
+        let a = resolve(REPO, true, false, || Err(NO_API.into()), || panic!("pages asked"), saved);
         assert_eq!((tag_of(&a), a.source), (Some("v0.6.0-rc.1"), Source::Cache));
     }
 
     #[test]
     fn when_neither_route_answers_the_saved_answer_stands_in() {
-        let asked = Cell::new(false);
         let saved = || Some(LatestRelease::Found(Release { tag: "v0.5.0".into(), ..Release::default() }));
-        let a = resolve(REPO, false, false, || Err(NO_API.into()), pages(&asked, Err(NO_PAGES.into())), saved);
-        assert!(asked.get());
+        let a = resolve(REPO, false, false, || Err(NO_API.into()), || Err(NO_PAGES.into()), saved);
         assert_eq!((tag_of(&a), a.source), (Some("v0.5.0"), Source::Cache));
     }
 
     #[test]
-    fn with_nothing_saved_the_api_reason_is_what_the_user_is_told() {
-        let asked = Cell::new(false);
-        let a = resolve(REPO, false, false, || Err(NO_API.into()), pages(&asked, Err(NO_PAGES.into())), || None);
-        assert!(asked.get());
+    fn with_nothing_saved_the_reason_is_what_the_user_is_told() {
+        let a = resolve(REPO, false, false, || Err(NO_API.into()), || Err(NO_PAGES.into()), || None);
         assert_eq!(a.latest, LatestRelease::Failed(NO_API.into()));
-        // Out of quota, with github.com no help either: say that instead.
+        // The API known to be out of quota and the pages no help either: say what the pages said.
         let a = resolve(REPO, false, true, || Ok(None), || Err(NO_PAGES.into()), || None);
+        assert_eq!(a.latest, LatestRelease::Failed(NO_PAGES.into()));
+        // Out of quota and the pages said nothing at all: say that.
+        let a = resolve(REPO, true, true, || Ok(None), || Err(NO_PAGES.into()), || None);
         assert_eq!(a.latest, LatestRelease::Failed("GitHub's request limit was reached".into()));
     }
 
