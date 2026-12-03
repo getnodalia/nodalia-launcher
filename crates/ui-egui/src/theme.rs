@@ -163,8 +163,6 @@ pub fn apply(ctx: &egui::Context, choice: ThemeChoice) {
         style.spacing.window_margin = egui::Margin::same(4);
         // Keep egui's default delay so scanning many controls does not flash tips.
         style.interaction.tooltip_delay = 0.5;
-        // Lists and side bars stop at their ends: no stretching past the top or bottom on a trackpad.
-        style.spacing.scroll.kinetic.rubber_band = false;
         style.text_styles = [
             (TextStyle::Heading, FontId::new(24.0, display())),
             (TextStyle::Body, FontId::new(14.0, FontFamily::Proportional)),
