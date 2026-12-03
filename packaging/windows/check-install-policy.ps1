@@ -96,7 +96,7 @@ try {
     throw 'Use Windows Installer native folder redirection, not a hard-coded profile path.'
   }
   $guards = @(Read-Rows $database 'SELECT `Condition`, `Description` FROM `LaunchCondition`' 2 |
-    Where-Object { $_[0] -match 'CRAFT_(USER|MACHINE)_DIR' })
+    Where-Object { $_[0] -match 'NODALIA_(USER|MACHINE)_DIR' })
   if ($guards.Count -ne 2) { throw 'Expected both duplicate-installation guards.' }
   $cases = 0
   foreach ($scope in @('', '2', '1')) {
@@ -105,8 +105,8 @@ try {
         foreach ($installed in @('', '1')) {
           Set-SessionProperty $session 'ALLUSERS' $scope
           Set-SessionProperty $session 'Installed' $installed
-          Set-SessionProperty $session 'CRAFT_USER_DIR' $user
-          Set-SessionProperty $session 'CRAFT_MACHINE_DIR' $machine
+          Set-SessionProperty $session 'NODALIA_USER_DIR' $user
+          Set-SessionProperty $session 'NODALIA_MACHINE_DIR' $machine
           $allowed = $true
           foreach ($guard in $guards) {
             $value = $session.EvaluateCondition($guard[0])
@@ -126,8 +126,8 @@ try {
     foreach ($explicit in @('', 'F:\Chosen exact app')) {
       Set-SessionProperty $session 'ALLUSERS' $scope
       Set-SessionProperty $session 'INSTALLFOLDER' $explicit
-      Set-SessionProperty $session 'CRAFT_USER_DIR' 'D:\Existing user app'
-      Set-SessionProperty $session 'CRAFT_MACHINE_DIR' 'E:\Existing machine app'
+      Set-SessionProperty $session 'NODALIA_USER_DIR' 'D:\Existing user app'
+      Set-SessionProperty $session 'NODALIA_MACHINE_DIR' 'E:\Existing machine app'
       $action = if ($scope -eq '1') { 'NodaliaRestoreMachineFolder' } else { 'NodaliaRestoreUserFolder' }
       # Evaluate the compiled condition, so the test exercises it instead of calling the action directly.
       $restore = @(Read-Rows $database ('SELECT `Condition` FROM `InstallExecuteSequence` WHERE `Action` = ''{0}''' -f $action) 1)[0]
@@ -154,7 +154,7 @@ try {
   # Switching the first-page choice must reset BOTH properties, including a back-and-forth change.
   $events = @(Read-Rows $database 'SELECT `Event`, `Argument`, `Condition`, `Ordering` FROM `ControlEvent` WHERE `Dialog_` = ''NodaliaScopeDlg'' AND `Control_` = ''Next'' ORDER BY `Ordering`' 4)
   foreach ($choice in @('user','machine','user')) {
-    Set-SessionProperty $session 'CRAFT_SCOPE' $choice
+    Set-SessionProperty $session 'NODALIA_SCOPE' $choice
     foreach ($event in $events) {
       if ($event[0] -notmatch '^\[([^\]]+)\]$') { continue }
       $property = $Matches[1]
@@ -176,8 +176,8 @@ try {
     $number = [regex]::Match($option[0], '[0-9]+').Value
     foreach ($scope in @('2','1')) {
       Set-SessionProperty $session 'ALLUSERS' $scope
-      Set-SessionProperty $session "CRAFT_OPTION_${number}_M" 'saved-machine-choice'
-      Set-SessionProperty $session "CRAFT_OPTION_${number}_U" 'saved-user-choice'
+      Set-SessionProperty $session "NODALIA_OPTION_${number}_M" 'saved-machine-choice'
+      Set-SessionProperty $session "NODALIA_OPTION_${number}_U" 'saved-user-choice'
       Set-SessionProperty $session $option[1] ''
       $action = "NodaliaLoadOption$number" + $(if ($scope -eq '1') { 'M' } else { 'U' })
       if ($session.DoAction($action) -ne 1) { throw 'Saved-option property action failed.' }
