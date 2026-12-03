@@ -34,6 +34,8 @@ nodalia-quit = { workspace = true }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 zbus = "5"
+# The global menu in the desktop's top bar (src/linux_menu.rs): the shared exporter from nodalia-design.
+nodalia-global-menu = { git = "https://github.com/getnodalia/nodalia-design", rev = "fa9f561bd22930a4f75dad023234125e4f8192ae" }
 
 # The tray (menu bar) icon. On Linux and the BSDs the StatusNotifierItem backend talks D-Bus
 # directly, so no GTK or libappindicator is needed.

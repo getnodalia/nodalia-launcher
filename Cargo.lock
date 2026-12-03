@@ -2799,6 +2799,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "nodalia-global-menu"
+version = "0.1.0-alpha.1"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=fa9f561bd22930a4f75dad023234125e4f8192ae#fa9f561bd22930a4f75dad023234125e4f8192ae"
+dependencies = [
+ "serde",
+ "zbus 5.19.0",
+]
+
+[[package]]
 name = "nodalia-launcher"
 version = "0.3.8"
 dependencies = [
@@ -2807,6 +2816,7 @@ dependencies = [
  "env_logger",
  "image",
  "log",
+ "nodalia-global-menu",
  "nodalia-launcher-core",
  "nodalia-launcher-native",
  "nodalia-launcher-ui-egui",
