@@ -4,8 +4,9 @@
 //! the tag and the release's `SHA256SUMS` lists every file with its checksum, which costs no API
 //! quota at all (the REST API allows an anonymous network 60 requests an hour, and a catalog of
 //! twenty apps spends that on one check). The REST API (one request per app, revalidated with
-//! ETags) is only asked for what the pages cannot say: pre-releases, and a release whose
-//! checksum lists are missing. A later [`ReleaseSource`] may ask a Nodalia catalog API for every
+//! ETags) is only asked for what the pages cannot say: a release whose checksum lists are
+//! missing, or an answer when github.com does not respond. Pre-releases come from `releases.atom`
+//! and the list of versions from it and the release pages too. A later [`ReleaseSource`] may ask a Nodalia catalog API for every
 //! app in one request.
 //!
 //! The two routes also cover for each other. `api.github.com` is a different host from
@@ -173,26 +174,46 @@ impl GitHubSource {
         why
     }
 
-    /// The quota-free route through github.com (stable releases only).
-    fn ask_pages(&self, repo: &str) -> Result<Answer, String> {
+    /// The quota-free route through github.com: the `releases/latest` redirect for the newest
+    /// stable release, or the first entry of `releases.atom` for the newest of any kind.
+    fn ask_pages(&self, repo: &str, prereleases: bool) -> Result<Answer, String> {
         if self.pages_quiet() {
             return Err("github.com couldn't be reached a moment ago".into());
         }
-        let location = self.http.redirect_target(&format!("https://github.com/{repo}/releases/latest")).map_err(|e| self.note_pages_error(e))?;
         let no_release = || Ok(Answer { latest: LatestRelease::None, source: Source::GitHubPages });
-        // A repo that isn't there answers 404, which `redirect_target` reports as no target at all.
-        let Some(target) = location.as_deref() else { return no_release() };
-        // Nothing published yet: github.com sends us to the repo's own release list instead.
-        if is_release_list(target, repo) {
-            return no_release();
-        }
-        let Some(tag) = release::tag_from_redirect(target, repo) else {
-            // Somewhere that isn't github.com's: a captive portal's sign-in page, a filtering
-            // proxy's notice. Reading that as "no release yet" would turn a blocked network into a
-            // confident "Coming soon" on every card, so let the saved answer stand in instead.
-            return Err("the latest-release redirect went somewhere that isn't github.com's".into());
+        let tag = if prereleases {
+            let feed = self.http.get_text(&format!("https://github.com/{repo}/releases.atom")).map_err(|e| self.note_pages_error(e))?;
+            // A repo that isn't there answers 404.
+            let Some(feed) = feed else { return no_release() };
+            match release::parse_release_feed(&feed, repo).into_iter().next() {
+                Some(newest) => newest.tag,
+                // No entry: nothing published yet, or not the feed this reads. Only the API can tell.
+                None if feed.contains("<feed") && !feed.contains("<entry") => return no_release(),
+                None => return Err("the release feed could not be read".into()),
+            }
+        } else {
+            let location = self.http.redirect_target(&format!("https://github.com/{repo}/releases/latest")).map_err(|e| self.note_pages_error(e))?;
+            // A repo that isn't there answers 404, which `redirect_target` reports as no target at all.
+            let Some(target) = location.as_deref() else { return no_release() };
+            // Nothing published yet: github.com sends us to the repo's own release list instead.
+            if is_release_list(target, repo) {
+                return no_release();
+            }
+            let Some(tag) = release::tag_from_redirect(target, repo) else {
+                // Somewhere that isn't github.com's: a captive portal's sign-in page, a filtering
+                // proxy's notice. Reading that as "no release yet" would turn a blocked network into a
+                // confident "Coming soon" on every card, so let the saved answer stand in instead.
+                return Err("the latest-release redirect went somewhere that isn't github.com's".into());
+            };
+            tag
         };
-        if let Some(e) = self.entry(repo, false)
+        self.release_by_tag(repo, &tag, prereleases)
+    }
+
+    /// The release `tag` from its checksum lists and notes, remembered as the answer for `repo`.
+    fn release_by_tag(&self, repo: &str, tag: &str, prereleases: bool) -> Result<Answer, String> {
+        let tag = tag.to_string();
+        if let Some(e) = self.entry(repo, prereleases)
             && let Some(r) = e.release.as_ref().filter(|r| r.tag == tag)
         {
             let mut known = r.clone();
@@ -226,8 +247,59 @@ impl GitHubSource {
         }
         let mut r = release::release_from_sums(repo, &tag, &sums);
         r.notes = self.pages_notes(repo, &tag);
-        self.store(repo, Entry { etag: None, release: Some(r.clone()), prereleases: false, fetched_at: crate::now() });
+        self.store(repo, Entry { etag: None, release: Some(r.clone()), prereleases, fetched_at: crate::now() });
         Ok(Answer { latest: LatestRelease::Found(r), source: Source::GitHubPages })
+    }
+
+    /// The versions to choose from without the API: the releases `releases.atom` lists (GitHub
+    /// keeps the ten most recent, pre-releases included), each with its files from the page a
+    /// browser loads to show them. An entry whose page cannot be read is left out.
+    fn versions_from_pages(&self, repo: &str) -> Result<Vec<Release>, String> {
+        if self.pages_quiet() {
+            return Err("github.com couldn't be reached a moment ago".into());
+        }
+        let feed = self.http.get_text(&format!("https://github.com/{repo}/releases.atom")).map_err(|e| self.note_pages_error(e))?;
+        let Some(feed) = feed else { return Ok(Vec::new()) };
+        let entries = release::parse_release_feed(&feed, repo);
+        if entries.is_empty() {
+            return if feed.contains("<feed") && !feed.contains("<entry") {
+                Ok(Vec::new())
+            } else {
+                Err("the release feed could not be read".into())
+            };
+        }
+        let mut list = Vec::new();
+        let mut failure = None;
+        for entry in entries {
+            match self.http.get_text(&format!("https://github.com/{repo}/releases/expanded_assets/{}", entry.tag)) {
+                Ok(Some(html)) => {
+                    if let Some(mut r) = release::release_from_assets_page(&html, repo, &entry.tag).filter(|r| r.version.is_some()) {
+                        r.published_at = entry.updated;
+                        list.push(r);
+                    }
+                }
+                Ok(None) => {}
+                Err(e) => failure = Some(e),
+            }
+        }
+        match (list.is_empty(), failure) {
+            (true, Some(e)) => Err(e),
+            (true, None) => Err("the release pages listed no files".into()),
+            _ => Ok(list),
+        }
+    }
+
+    fn versions_from_api(&self, repo: &str) -> Result<Vec<Release>, String> {
+        let url = format!("https://api.github.com/repos/{repo}/releases?per_page=100");
+        match self.http.get_api(&url, None)? {
+            Fetched::Body { text, .. } => release::parse_github_versions(&text, repo),
+            Fetched::NotFound => Ok(Vec::new()),
+            Fetched::RateLimited { reset } => {
+                *self.limited_until.lock().unwrap_or_else(PoisonError::into_inner) = Some(retry_at(reset, crate::now()));
+                Err("GitHub's request limit was reached. Try again later.".into())
+            }
+            Fetched::NotModified => Err("GitHub returned no version list. Try again.".into()),
+        }
     }
 
     /// The release's notes without the API: every app keeps them in `docs/release-notes/<tag>.md`
@@ -271,15 +343,14 @@ fn is_release_list(location: &str, repo: &str) -> bool {
 /// Which route one lookup takes, with the three ways of asking handed in so the policy can be
 /// tested without a network.
 ///
-/// github.com's release pages go first for the latest stable release: they cost no quota. The
-/// REST API follows when they produced no answer (github.com unreachable, a redirect that was not
-/// github.com's, a release without checksum lists), and is the only route that knows
-/// pre-releases, so with those turned on it is the only one asked. Only when neither answered
-/// does the lookup settle for what the pages did say, then the last saved answer, and report the
+/// github.com's release pages go first: the `releases/latest` redirect for the newest stable
+/// release, `releases.atom` for the newest of any kind when pre-releases are on. They cost no
+/// quota. The REST API follows when they produced no answer (github.com unreachable, a redirect
+/// that was not github.com's, a release without checksum lists). Only when neither answered does
+/// the lookup settle for what the pages did say, then the last saved answer, and report the
 /// failure when there is none.
 fn resolve(
     repo: &str,
-    prereleases: bool,
     limited: bool,
     ask_api: impl FnOnce() -> Result<Option<Answer>, String>,
     ask_pages: impl FnOnce() -> Result<Answer, String>,
@@ -287,14 +358,12 @@ fn resolve(
 ) -> Answer {
     let mut from_pages = None;
     let mut pages_error = None;
-    if !prereleases {
-        match ask_pages() {
-            Ok(answer) if names_files(&answer) => return answer,
-            Ok(answer) => from_pages = Some(answer),
-            Err(e) => {
-                log::info!("{repo}: release pages: {e}; trying the GitHub API");
-                pages_error = Some(e);
-            }
+    match ask_pages() {
+        Ok(answer) if names_files(&answer) => return answer,
+        Ok(answer) => from_pages = Some(answer),
+        Err(e) => {
+            log::info!("{repo}: release pages: {e}; trying the GitHub API");
+            pages_error = Some(e);
         }
     }
     let api_error = if limited {
@@ -336,25 +405,22 @@ impl ReleaseSource for GitHubSource {
         {
             return Ok(list.clone());
         }
-        if self.limited() {
-            return Err("GitHub's request limit was reached. Try again later.".into());
-        }
-        let url = format!("https://api.github.com/repos/{repo}/releases?per_page=100");
-        let list = match self.http.get_api(&url, None)? {
-            Fetched::Body { text, .. } => release::parse_github_versions(&text, repo)?,
-            Fetched::NotFound => Vec::new(),
-            Fetched::RateLimited { reset } => {
-                *self.limited_until.lock().unwrap_or_else(PoisonError::into_inner) = Some(retry_at(reset, crate::now()));
-                return Err("GitHub's request limit was reached. Try again later.".into());
+        let list = match self.versions_from_pages(repo) {
+            Ok(list) => list,
+            Err(why) => {
+                log::info!("{repo}: release pages: {why}; trying the GitHub API");
+                if self.limited() {
+                    return Err("GitHub's request limit was reached. Try again later.".into());
+                }
+                self.versions_from_api(repo)?
             }
-            Fetched::NotModified => return Err("GitHub returned no version list. Try again.".into()),
         };
         self.versions_cache.lock().unwrap_or_else(PoisonError::into_inner).insert(repo.to_string(), (crate::now(), list.clone()));
         Ok(list)
     }
 
     fn latest(&self, repo: &str, prereleases: bool) -> Answer {
-        resolve(repo, prereleases, self.limited(), || self.ask_api(repo, prereleases), || self.ask_pages(repo), || self.cached(repo, prereleases))
+        resolve(repo, self.limited(), || self.ask_api(repo, prereleases), || self.ask_pages(repo, prereleases), || self.cached(repo, prereleases))
     }
 
     fn cached(&self, repo: &str, prereleases: bool) -> Option<LatestRelease> {
@@ -447,19 +513,12 @@ mod tests {
         // The point of the order: asking the REST API for twenty apps spends an anonymous
         // network's whole hourly quota, so it is left alone when the pages said everything.
         let asked = Cell::new(false);
-        let a = resolve(
-            REPO,
-            false,
-            false,
-            api(&asked, Ok(Some(answer("v0.5.0", Source::GitHubApi)))),
-            || Ok(complete("v0.6.0", Source::GitHubPages)),
-            || None,
-        );
+        let a =
+            resolve(REPO, false, api(&asked, Ok(Some(answer("v0.5.0", Source::GitHubApi)))), || Ok(complete("v0.6.0", Source::GitHubPages)), || None);
         assert_eq!((tag_of(&a), a.source), (Some("v0.6.0"), Source::GitHubPages));
         assert!(!asked.get(), "the API is left alone when the pages answered");
         // A repository with no release yet is an answer too.
-        let a =
-            resolve(REPO, false, false, api(&asked, Ok(None)), || Ok(Answer { latest: LatestRelease::None, source: Source::GitHubPages }), || None);
+        let a = resolve(REPO, false, api(&asked, Ok(None)), || Ok(Answer { latest: LatestRelease::None, source: Source::GitHubPages }), || None);
         assert_eq!((a.latest, a.source), (LatestRelease::None, Source::GitHubPages));
         assert!(!asked.get());
     }
@@ -469,7 +528,7 @@ mod tests {
         // A machine where github.com is blocked but api.github.com is not.
         for pages_error in [NO_PAGES, "github.com answered HTTP 429", "the latest-release redirect went somewhere that isn't github.com's"] {
             let asked = Cell::new(false);
-            let a = resolve(REPO, false, false, api(&asked, Ok(Some(answer("v0.6.0", Source::GitHubApi)))), || Err(pages_error.into()), || None);
+            let a = resolve(REPO, false, api(&asked, Ok(Some(answer("v0.6.0", Source::GitHubApi)))), || Err(pages_error.into()), || None);
             assert!(asked.get(), "{pages_error}");
             assert_eq!((tag_of(&a), a.source), (Some("v0.6.0"), Source::GitHubApi), "{pages_error}");
         }
@@ -478,54 +537,59 @@ mod tests {
     #[test]
     fn a_release_the_pages_only_know_by_tag_is_completed_by_the_api() {
         let asked = Cell::new(false);
-        let a = resolve(
-            REPO,
-            false,
-            false,
-            api(&asked, Ok(Some(complete("v0.6.0", Source::GitHubApi)))),
-            || Ok(answer("v0.6.0", Source::GitHubPages)),
-            || None,
-        );
+        let a =
+            resolve(REPO, false, api(&asked, Ok(Some(complete("v0.6.0", Source::GitHubApi)))), || Ok(answer("v0.6.0", Source::GitHubPages)), || None);
         assert!(asked.get());
         assert_eq!(a.source, Source::GitHubApi);
         // The API refused or is out of quota: what the pages did say still beats nothing.
         for limited in [false, true] {
             let asked = Cell::new(false);
-            let a = resolve(REPO, false, limited, api(&asked, Err(NO_API.into())), || Ok(answer("v0.6.0", Source::GitHubPages)), || None);
+            let a = resolve(REPO, limited, api(&asked, Err(NO_API.into())), || Ok(answer("v0.6.0", Source::GitHubPages)), || None);
             assert_eq!((tag_of(&a), a.source), (Some("v0.6.0"), Source::GitHubPages), "limited={limited}");
             assert_eq!(asked.get(), !limited);
         }
     }
 
     #[test]
-    fn with_prereleases_on_the_release_pages_are_not_asked() {
-        // They only ever name the latest stable release, so there is nothing to ask them for.
+    fn with_prereleases_on_the_release_feed_answers_without_the_api() {
+        // The feed names pre-releases too, so the pages are asked first and the API left alone.
         let asked = Cell::new(false);
-        let a = resolve(REPO, true, false, api(&asked, Ok(Some(answer("v0.6.0-rc.1", Source::GitHubApi)))), || panic!("pages asked"), || None);
+        let a = resolve(
+            REPO,
+            false,
+            api(&asked, Ok(Some(answer("v0.5.0", Source::GitHubApi)))),
+            || Ok(complete("v0.6.0-rc.1", Source::GitHubPages)),
+            || None,
+        );
+        assert_eq!((tag_of(&a), a.source), (Some("v0.6.0-rc.1"), Source::GitHubPages));
+        assert!(!asked.get(), "the API is left alone when the feed answered");
+        // And the API still covers for a feed that could not be read.
+        let a = resolve(
+            REPO,
+            false,
+            api(&asked, Ok(Some(answer("v0.6.0-rc.1", Source::GitHubApi)))),
+            || Err("the release feed could not be read".into()),
+            || None,
+        );
         assert!(asked.get());
         assert_eq!((tag_of(&a), a.source), (Some("v0.6.0-rc.1"), Source::GitHubApi));
-        let saved = || Some(LatestRelease::Found(Release { tag: "v0.6.0-rc.1".into(), ..Release::default() }));
-        let a = resolve(REPO, true, false, || Err(NO_API.into()), || panic!("pages asked"), saved);
-        assert_eq!((tag_of(&a), a.source), (Some("v0.6.0-rc.1"), Source::Cache));
     }
 
     #[test]
     fn when_neither_route_answers_the_saved_answer_stands_in() {
         let saved = || Some(LatestRelease::Found(Release { tag: "v0.5.0".into(), ..Release::default() }));
-        let a = resolve(REPO, false, false, || Err(NO_API.into()), || Err(NO_PAGES.into()), saved);
+        let a = resolve(REPO, false, || Err(NO_API.into()), || Err(NO_PAGES.into()), saved);
         assert_eq!((tag_of(&a), a.source), (Some("v0.5.0"), Source::Cache));
     }
 
     #[test]
     fn with_nothing_saved_the_reason_is_what_the_user_is_told() {
-        let a = resolve(REPO, false, false, || Err(NO_API.into()), || Err(NO_PAGES.into()), || None);
+        let a = resolve(REPO, false, || Err(NO_API.into()), || Err(NO_PAGES.into()), || None);
         assert_eq!(a.latest, LatestRelease::Failed(NO_API.into()));
         // The API known to be out of quota and the pages no help either: say what the pages said.
-        let a = resolve(REPO, false, true, || Ok(None), || Err(NO_PAGES.into()), || None);
+        let a = resolve(REPO, true, || Ok(None), || Err(NO_PAGES.into()), || None);
         assert_eq!(a.latest, LatestRelease::Failed(NO_PAGES.into()));
-        // Out of quota and the pages said nothing at all: say that.
-        let a = resolve(REPO, true, true, || Ok(None), || Err(NO_PAGES.into()), || None);
-        assert_eq!(a.latest, LatestRelease::Failed("GitHub's request limit was reached".into()));
+        // Pre-releases ask the pages too now (the feed), so they always have something to say.
     }
 
     #[test]
@@ -556,7 +620,7 @@ mod tests {
         assert!(!source.pages_quiet());
         assert_eq!(source.note_pages_error(NO_PAGES.into()), NO_PAGES);
         assert!(source.pages_quiet());
-        let err = source.ask_pages(REPO).unwrap_err();
+        let err = source.ask_pages(REPO, false).unwrap_err();
         assert!(err.contains("couldn't be reached a moment ago"), "{err}");
     }
 
