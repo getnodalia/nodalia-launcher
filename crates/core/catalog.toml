@@ -17,6 +17,22 @@ mac_bundle_name = "Letra"
 [apps.details]
 headline = "The word processor that stays out of your way."
 about = "Letters, reports and books in a fast native editor. It opens and saves DOCX and keeps your layout intact."
+[[apps.details.features]]
+title = "Real pages"
+text = "Headers, footnotes, tables of contents and a faithful print layout."
+[[apps.details.features]]
+title = "Tables and equations"
+text = "Insert tables, images, charts and equations beside the text."
+[[apps.details.features]]
+title = "Citations and review"
+text = "Spelling, track changes and a source manager for citations."
+[[apps.details.shots]]
+key = "main"
+caption = "Main window"
+dark = true
+[[apps.details.shots]]
+key = "settings"
+caption = "Settings"
 
 [[apps]]
 id = "celdas"
@@ -32,6 +48,22 @@ mac_bundle_name = "Celdas"
 [apps.details]
 headline = "Spreadsheets that open instantly."
 about = "Formulas, charts and large tables in a native app, with XLSX files that round-trip."
+[[apps.details.features]]
+title = "Formulas"
+text = "Hundreds of functions, dynamic arrays, LET and LAMBDA."
+[[apps.details.features]]
+title = "Charts and tables"
+text = "Pivot tables, conditional formatting and seventeen chart types."
+[[apps.details.features]]
+title = "Visual Basic macros"
+text = "Record macros and edit them in a modern editor with a debugger."
+[[apps.details.shots]]
+key = "dashboard"
+caption = "Dashboard"
+dark = true
+[[apps.details.shots]]
+key = "start"
+caption = "Start screen"
 
 [[apps]]
 id = "lamina"
@@ -47,6 +79,25 @@ mac_bundle_name = "Lamina"
 [apps.details]
 headline = "Slides without the weight."
 about = "Build and present decks in a fast native app, and open and save PPTX files."
+[[apps.details.features]]
+title = "Slides and layouts"
+text = "Masters, themes, shapes, tables and charts at hand."
+[[apps.details.features]]
+title = "Charts from your sheet"
+text = "Build a chart from a spreadsheet and refresh it when data changes."
+[[apps.details.features]]
+title = "Present and print"
+text = "Transitions, animations, presenter mode and printing."
+[[apps.details.shots]]
+key = "main"
+caption = "Main window"
+dark = true
+[[apps.details.shots]]
+key = "chart"
+caption = "Chart from a sheet"
+[[apps.details.shots]]
+key = "print"
+caption = "Printing"
 
 [[apps]]
 id = "papel"
@@ -62,6 +113,19 @@ mac_bundle_name = "Papel"
 [apps.details]
 headline = "Read, organize and protect your PDFs."
 about = "View, annotate, fill, merge and sign PDF files, all on your own computer."
+[[apps.details.features]]
+title = "View and annotate"
+text = "Read PDFs, highlight, add notes and draw on any page."
+[[apps.details.features]]
+title = "Fill, merge and sign"
+text = "Complete forms, combine documents and sign them."
+[[apps.details.shots]]
+key = "main"
+caption = "Main window"
+dark = true
+[[apps.details.shots]]
+key = "start"
+caption = "Start screen"
 
 [[apps]]
 id = "buzon"
@@ -77,6 +141,22 @@ mac_bundle_name = "Buzon"
 [apps.details]
 headline = "Your mail, calendar and contacts in one place."
 about = "A native client for IMAP, POP3 and JMAP accounts, with mail rendered safely and your passwords kept in the system keyring."
+[[apps.details.features]]
+title = "All your accounts"
+text = "IMAP, POP3 and JMAP in one unified inbox."
+[[apps.details.features]]
+title = "Private by default"
+text = "Trackers are blocked and passwords stay in the system keyring."
+[[apps.details.features]]
+title = "Organize without effort"
+text = "Filters, tags, search, snoozing and built-in translation."
+[[apps.details.shots]]
+key = "main"
+caption = "Main window"
+dark = true
+[[apps.details.shots]]
+key = "settings"
+caption = "Settings"
 
 [[apps]]
 id = "lienzo"
@@ -92,6 +172,25 @@ mac_bundle_name = "Lienzo"
 [apps.details]
 headline = "The image editor you already know how to use."
 about = "Layers, masks, adjustment layers, layer styles, type and brushes in a native app, with PSD files that open and save."
+[[apps.details.features]]
+title = "Layers and masks"
+text = "Blend modes, adjustment layers, smart objects and layer styles."
+[[apps.details.features]]
+title = "Works with PSD"
+text = "Opens and saves PSD files with their layers."
+[[apps.details.features]]
+title = "Templates to start from"
+text = "A gallery of calm starting points on the start screen."
+[[apps.details.shots]]
+key = "main"
+caption = "Main window"
+dark = true
+[[apps.details.shots]]
+key = "templates"
+caption = "Templates"
+[[apps.details.shots]]
+key = "start"
+caption = "Start screen"
 
 [[apps]]
 id = "pluma"
@@ -107,6 +206,22 @@ mac_bundle_name = "Pluma"
 [apps.details]
 headline = "Vector illustration, drawn natively."
 about = "Paths, shapes, type and effects for logos and illustrations, with SVG and PDF in and out."
+[[apps.details.features]]
+title = "Paths and shapes"
+text = "Draw with the pen and shapes, and edit every anchor point."
+[[apps.details.features]]
+title = "SVG and PDF"
+text = "Opens and saves SVG and PDF files."
+[[apps.details.shots]]
+key = "main"
+caption = "Main window"
+dark = true
+[[apps.details.shots]]
+key = "start"
+caption = "Start screen"
+[[apps.details.shots]]
+key = "templates"
+caption = "Templates"
 
 [[apps]]
 id = "pliego"
@@ -122,6 +237,19 @@ mac_bundle_name = "Pliego"
 [apps.details]
 headline = "Page layout and publishing."
 about = "Lay out magazines, books and posters with precise typography and print-ready PDF export."
+[[apps.details.features]]
+title = "Precise typography"
+text = "Text frames, paragraph styles and fine control over type."
+[[apps.details.features]]
+title = "Print-ready PDF"
+text = "Export PDFs with bleeds and marks for the printer."
+[[apps.details.shots]]
+key = "main"
+caption = "Main window"
+dark = true
+[[apps.details.shots]]
+key = "start"
+caption = "Start screen"
 
 [[apps]]
 id = "luz"
@@ -137,6 +265,19 @@ mac_bundle_name = "Luz"
 [apps.details]
 headline = "Your photo library and raw developer."
 about = "Organize photos and develop raw files without ever touching the originals."
+[[apps.details.features]]
+title = "Non-destructive editing"
+text = "Light, color, curves and local masks; the original is never changed."
+[[apps.details.features]]
+title = "No account, no cloud"
+text = "Everything stays on your computer."
+[[apps.details.shots]]
+key = "main"
+caption = "Main window"
+dark = true
+[[apps.details.shots]]
+key = "library"
+caption = "Library"
 
 [[apps]]
 id = "toma"
@@ -152,6 +293,19 @@ mac_bundle_name = "Toma"
 [apps.details]
 headline = "Video editing, color and sound."
 about = "Cut, grade and mix video on a fast native timeline."
+[[apps.details.features]]
+title = "A native timeline"
+text = "Cut, trim and arrange clips on a fast timeline."
+[[apps.details.features]]
+title = "Color and sound"
+text = "Grade footage and mix audio without leaving the app."
+[[apps.details.shots]]
+key = "main"
+caption = "Main window"
+dark = true
+[[apps.details.shots]]
+key = "start"
+caption = "Start screen"
 
 [[apps]]
 id = "pulso"
@@ -167,6 +321,19 @@ mac_bundle_name = "Pulso"
 [apps.details]
 headline = "Motion graphics and visual effects."
 about = "Animate layers, shapes and text with keyframes, expressions and effects."
+[[apps.details.features]]
+title = "Keyframes and expressions"
+text = "Animate any property with keyframes, easing and expressions."
+[[apps.details.features]]
+title = "Layers and effects"
+text = "Compose layers, shapes and text with a library of effects."
+[[apps.details.shots]]
+key = "main"
+caption = "Main window"
+dark = true
+[[apps.details.shots]]
+key = "start"
+caption = "Start screen"
 
 [[apps]]
 id = "anima"
@@ -182,6 +349,22 @@ mac_bundle_name = "Anima"
 [apps.details]
 headline = "2D animation, frame by frame."
 about = "Draw, tween and animate on a timeline, then export to video, GIF or image sequences."
+[[apps.details.features]]
+title = "Vector drawing"
+text = "Pen, pencil, brush and shapes with Bézier anchors."
+[[apps.details.features]]
+title = "Timeline and tweens"
+text = "Layers, onion skin, keyframes and easing curves."
+[[apps.details.features]]
+title = "Symbols and bones"
+text = "Symbols with their own timeline, motion paths and bones."
+[[apps.details.shots]]
+key = "main"
+caption = "Main window"
+dark = true
+[[apps.details.shots]]
+key = "start"
+caption = "Start screen"
 
 [[apps]]
 id = "trama"
@@ -197,6 +380,22 @@ mac_bundle_name = "Trama"
 [apps.details]
 headline = "Interface design and prototyping."
 about = "Frames with auto layout, components, styles and clickable prototypes, with live collaboration."
+[[apps.details.features]]
+title = "Frames and auto layout"
+text = "Design frames that rearrange themselves as content changes."
+[[apps.details.features]]
+title = "Components and styles"
+text = "Reusable components, variants, styles and variables."
+[[apps.details.features]]
+title = "Prototypes together"
+text = "Link frames into clickable prototypes and design live with others."
+[[apps.details.shots]]
+key = "main"
+caption = "Main window"
+dark = true
+[[apps.details.shots]]
+key = "start"
+caption = "Start screen"
 
 [[apps]]
 id = "orbe"
@@ -212,6 +411,22 @@ mac_bundle_name = "Orbe"
 [apps.details]
 headline = "Make 2D and 3D games."
 about = "Build games from scenes and nodes, script them and export them, from one editor with physics, rendering and audio built in."
+[[apps.details.features]]
+title = "A scene editor"
+text = "A node tree, inspector, 2D and 3D viewports and a debugger."
+[[apps.details.features]]
+title = "Rendering and physics"
+text = "A Vulkan renderer, a physics engine, audio and scripting."
+[[apps.details.features]]
+title = "Your projects keep opening"
+text = "Existing projects and scenes open as they are."
+[[apps.details.shots]]
+key = "main"
+caption = "Main window"
+dark = true
+[[apps.details.shots]]
+key = "scene"
+caption = "Scene"
 
 [[apps]]
 id = "forja"
@@ -227,6 +442,22 @@ mac_bundle_name = "Forja"
 [apps.details]
 headline = "Computer-aided design and drafting."
 about = "Precise 2D drafting and parametric drawing, with DXF and DWG files."
+[[apps.details.features]]
+title = "The command line you know"
+text = "Prompts, aliases, coordinates, object snaps and grips."
+[[apps.details.features]]
+title = "DWG and DXF"
+text = "Opens and saves DWG, reads and writes DXF."
+[[apps.details.features]]
+title = "Annotation and plotting"
+text = "Dimensions, hatches, blocks, layouts and PDF plotting."
+[[apps.details.shots]]
+key = "main"
+caption = "Main window"
+dark = true
+[[apps.details.shots]]
+key = "start"
+caption = "Start screen"
 
 [[apps]]
 id = "torno"
@@ -242,6 +473,19 @@ mac_bundle_name = "Torno"
 [apps.details]
 headline = "Parametric 3D CAD."
 about = "Sketch, constrain and extrude solid parts with a feature timeline and a kernel written in Rust."
+[[apps.details.features]]
+title = "From sketch to solid"
+text = "Draw constrained sketches and extrude them into solid parts."
+[[apps.details.features]]
+title = "Feature timeline"
+text = "Every operation stays editable in the history of the part."
+[[apps.details.shots]]
+key = "main"
+caption = "Main window"
+dark = true
+[[apps.details.shots]]
+key = "start"
+caption = "Start screen"
 
 [[apps]]
 id = "vortia"
@@ -258,6 +502,27 @@ systems = ["linux", "macos"]
 [apps.details]
 headline = "Fluid simulation, from geometry to results."
 about = "Set up, run and inspect CFD simulations in one desktop app with its own solver engine."
+[[apps.details.features]]
+title = "Set up a case"
+text = "Define the geometry, the mesh and the boundary conditions in one place."
+[[apps.details.features]]
+title = "Its own solver"
+text = "Solves with its own engine, written in Rust."
+[[apps.details.features]]
+title = "Play the results"
+text = "Fields and streamlines you can play over time."
+[[apps.details.shots]]
+key = "flow"
+caption = "Flow around a body"
+dark = true
+[[apps.details.shots]]
+key = "start"
+caption = "Start screen"
+dark = true
+[[apps.details.shots]]
+key = "sketch"
+caption = "Sketch editor"
+dark = true
 
 [[apps]]
 id = "circuito"
@@ -273,6 +538,19 @@ mac_bundle_name = "Circuito"
 [apps.details]
 headline = "Electronics, from schematic to simulation."
 about = "Design electronic circuits and see how they behave, in a native app that is part of Nodalia Engineering."
+[[apps.details.features]]
+title = "Schematic editor"
+text = "Drag parts onto the sheet and draw wires that snap to pins."
+[[apps.details.features]]
+title = "The circuit as code"
+text = "A short text form of the schematic, in sync with the drawing."
+[[apps.details.features]]
+title = "A simulator of its own"
+text = "Operating point, AC and transient analysis."
+[[apps.details.shots]]
+key = "editor"
+caption = "Schematic editor"
+dark = true
 
 [[apps]]
 id = "abaco"
@@ -288,6 +566,26 @@ mac_bundle_name = "Abaco"
 [apps.details]
 headline = "Engineering calculation, done natively."
 about = "Work out the numbers behind an engineering project in a fast native app that is part of Nodalia Engineering."
+[[apps.details.features]]
+title = "Units on every number"
+text = "Adding metres to seconds is an error that names both dimensions."
+[[apps.details.features]]
+title = "A matrix language"
+text = "Scripts, functions and more than 350 built-in functions and plots."
+[[apps.details.features]]
+title = "Block diagrams"
+text = "About 60 blocks, stiff solvers and linearization."
+[[apps.details.shots]]
+key = "document"
+caption = "Calculation document"
+dark = true
+[[apps.details.shots]]
+key = "blocks"
+caption = "Block diagram"
+dark = true
+[[apps.details.shots]]
+key = "script"
+caption = "Script"
 
 [[apps]]
 id = "agora"
@@ -303,6 +601,22 @@ mac_bundle_name = "Agora"
 [apps.details]
 headline = "Team chat on a server you run yourself."
 about = "Workspaces, channels, threads and direct messages with end-to-end encryption, in a native desktop app."
+[[apps.details.features]]
+title = "Channels and messages"
+text = "Workspaces, threads, reactions and direct messages."
+[[apps.details.features]]
+title = "End-to-end encryption"
+text = "The server stores only ciphertext."
+[[apps.details.features]]
+title = "Voice and video calls"
+text = "Talk with up to twelve people in a channel."
+[[apps.details.shots]]
+key = "main"
+caption = "Main window"
+dark = true
+[[apps.details.shots]]
+key = "encryption"
+caption = "Encryption"
 
 [[apps]]
 id = "hito"
@@ -318,6 +632,22 @@ mac_bundle_name = "Hito"
 [apps.details]
 headline = "Tasks, milestones and progress for your team."
 about = "Plan projects, track tasks and see progress on a server you run yourself, with end-to-end encryption."
+[[apps.details.features]]
+title = "Projects and tasks"
+text = "Boards, lists and milestones with assignees, due dates and checklists."
+[[apps.details.features]]
+title = "Progress at a glance"
+text = "See what is left in every project and milestone."
+[[apps.details.features]]
+title = "Your own server"
+text = "End-to-end encrypted, on a server you run yourself."
+[[apps.details.shots]]
+key = "main"
+caption = "Main window"
+dark = true
+[[apps.details.shots]]
+key = "start"
+caption = "Start screen"
 
 [[apps]]
 id = "vinilo"
@@ -334,6 +664,21 @@ systems = ["linux", "macos"]
 [apps.details]
 headline = "Apple Music, drawn natively."
 about = "A fast native interface for Apple Music with gapless playback and controls in your system's media panel."
+[[apps.details.features]]
+title = "A native interface"
+text = "Your library, playlists and search in a native interface."
+[[apps.details.features]]
+title = "Gapless playback"
+text = "Albums play through with no gap between tracks."
+[[apps.details.shots]]
+key = "player"
+caption = "Player"
+[[apps.details.shots]]
+key = "queue"
+caption = "Queue"
+[[apps.details.shots]]
+key = "settings"
+caption = "Settings"
 
 [[apps]]
 id = "brujula"
@@ -350,6 +695,21 @@ systems = ["linux"]
 [apps.details]
 headline = "The browser of Nodalix."
 about = "A fast, private web browser that comes with Nodalix."
+[[apps.details.features]]
+title = "Fast and private"
+text = "A quick browser that keeps your browsing to itself."
+[[apps.details.features]]
+title = "Essentials and extensions"
+text = "Your favourite sites on the new tab page, and the extensions you add."
+[[apps.details.shots]]
+key = "main"
+caption = "Main window"
+[[apps.details.shots]]
+key = "settings"
+caption = "Settings"
+[[apps.details.shots]]
+key = "extensions"
+caption = "Extensions"
 
 [[apps]]
 id = "codigo"
@@ -365,3 +725,21 @@ mac_bundle_name = "Codigo"
 [apps.details]
 headline = "A fast, native code editor."
 about = "Edit code in any language with syntax highlighting, language-server diagnostics, projects and search, all in a native app written in Rust."
+[[apps.details.features]]
+title = "Built for speed"
+text = "A file of a million lines opens and scrolls without trouble."
+[[apps.details.features]]
+title = "Quality and security"
+text = "A local analysis that finds secrets and unsafe patterns."
+[[apps.details.features]]
+title = "Terminal and servers"
+text = "A real terminal, F5 to run, and language servers."
+[[apps.details.shots]]
+key = "main"
+caption = "Main window"
+[[apps.details.shots]]
+key = "quality"
+caption = "Quality report"
+[[apps.details.shots]]
+key = "terminal"
+caption = "Terminal"

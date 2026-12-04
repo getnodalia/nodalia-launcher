@@ -52,36 +52,38 @@ impl Picture {
 }
 
 impl LauncherUi {
-    /// Asks the backend for the pictures of `app`'s page that we don't have. Pictures that failed
-    /// earlier are asked for again: opening the page is the "try again".
-    fn request_pictures(&mut self, app: &str) {
+    /// Asks the backend for the pictures of `app`'s page, in the theme `dark`, that we don't have.
+    /// Pictures that failed earlier are asked for again: opening the page (or changing the theme
+    /// under it) is the "try again".
+    fn request_pictures(&mut self, app: &str, dark: bool) {
         let Some(details) = AppDetails::by_id(app) else { return };
+        self.detail_dark = dark;
         let mut missing = false;
-        for shot in details.shots {
-            let key = (details.id.to_string(), shot.key.to_string());
+        for stem in details.stems(dark) {
+            let key = (details.id.to_string(), stem);
             if !matches!(self.pictures.get(&key), Some(Picture::Ready(_) | Picture::Loading)) {
                 self.pictures.insert(key, Picture::Loading);
                 missing = true;
             }
         }
         if missing {
-            self.act_command(Command::FetchScreenshots { app: details.id.to_string() });
+            self.act_command(Command::FetchScreenshots { app: details.id.to_string(), dark });
         }
     }
 
     /// Why the picture couldn't be had, if that is what happened to it.
-    fn failure(&self, app: &str, key: &str) -> Option<String> {
-        match self.pictures.get(&(app.to_string(), key.to_string())) {
+    fn failure(&self, app: &str, stem: &str) -> Option<String> {
+        match self.pictures.get(&(app.to_string(), stem.to_string())) {
             Some(Picture::Failed(why)) => Some(why.clone()),
             _ => None,
         }
     }
 
     /// The picture to draw, once it has arrived.
-    fn picture_source(&self, app: &str, key: &str) -> Option<egui::ImageSource<'static>> {
-        match self.pictures.get(&(app.to_string(), key.to_string())) {
+    fn picture_source(&self, app: &str, stem: &str) -> Option<egui::ImageSource<'static>> {
+        match self.pictures.get(&(app.to_string(), stem.to_string())) {
             Some(Picture::Ready(bytes)) => Some(egui::ImageSource::Bytes {
-                uri: format!("bytes://screenshots/{app}/{key}.jpg").into(),
+                uri: format!("bytes://screenshots/{app}/{stem}.jpg").into(),
                 bytes: egui::load::Bytes::Shared(bytes.clone()),
             }),
             _ => None,
@@ -98,7 +100,12 @@ impl LauncherUi {
             self.detail_shot = 0;
             self.detail_zoom = false;
             let app = id.clone();
-            self.request_pictures(&app);
+            self.request_pictures(&app, Tokens::get(ctx).dark);
+        } else if self.detail.is_some() && self.detail_dark != Tokens::get(ctx).dark {
+            // The theme changed under an open page: the pictures of the other theme are needed now.
+            if let Some(app) = self.detail_shown.clone() {
+                self.request_pictures(&app, Tokens::get(ctx).dark);
+            }
         }
         // Asked every frame, even while closed, so the first opening starts from 0 and slides.
         let open = self.detail.is_some();
@@ -412,7 +419,7 @@ impl LauncherUi {
         };
         let size = self.platform.and_then(|p| {
             let stems: Vec<&str> = entry.app.stems().collect();
-            pick_asset(r, &stems, p, p.default_kinds()).map(|(a, _)| widgets::human_bytes(a.size))
+            pick_asset(r, &stems, p, p.default_kinds()).filter(|(a, _)| a.size > 0).map(|(a, _)| widgets::human_bytes(a.size))
         });
         let facts: Vec<(&str, String)> = [
             (tl!("Version"), Some(r.version.as_ref().map_or_else(|| r.tag.clone(), |v| v.to_string()))),
@@ -447,8 +454,9 @@ impl LauncherUi {
             self.detail_zoom = false;
             return;
         };
-        let src = self.picture_source(details.id, shot.key);
-        let failed = self.failure(details.id, shot.key);
+        let stem = shot.stem(self.detail_dark);
+        let src = self.picture_source(details.id, &stem);
+        let failed = self.failure(details.id, &stem);
         let full = ctx.content_rect();
         egui::Area::new(Id::unique("details-lightbox"))
             .order(Order::Tooltip)
@@ -468,7 +476,8 @@ impl LauncherUi {
                     None => placeholder(ui, pic, Id::unique("lightbox-placeholder"), failed.as_deref(), t, true),
                 }
                 ui.painter().rect_stroke(pic, CornerRadius::ZERO, Stroke::new(1.0, theme::backdrop_ink(40)), egui::StrokeKind::Outside);
-                let caption = if count > 1 { format!("{} · {}/{count}", shot.caption, at + 1) } else { shot.caption.to_string() };
+                let what = crate::i18n::t(shot.caption);
+                let caption = if count > 1 { format!("{what} · {}/{count}", at + 1) } else { what.to_string() };
                 let ink = theme::backdrop_ink(190);
                 let galley = widgets::caption_galley(ui, &caption, ink);
                 let caption_at = pos2(rect.center().x - galley.size().x / 2.0, pic.bottom() + 14.0);
@@ -502,7 +511,8 @@ impl LauncherUi {
     fn gallery(&mut self, ui: &mut Ui, details: &AppDetails, t: &Tokens, app_color: Color32) {
         let Some(&current) = details.shots.get(self.detail_shot).or(details.shots.first()) else { return };
         let w = ui.available_width();
-        let pic = match self.picture_source(details.id, current.key) {
+        let current_stem = current.stem(self.detail_dark);
+        let pic = match self.picture_source(details.id, &current_stem) {
             Some(lead) => {
                 let image = ui.add(egui::Image::new(lead).fit_to_exact_size(vec2(w, w * SHOT_ASPECT)).sense(Sense::click()));
                 image.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, tl!("Enlarge picture")));
@@ -515,15 +525,16 @@ impl LauncherUi {
             }
             None => {
                 let (rect, _) = ui.allocate_exact_size(vec2(w, w * SHOT_ASPECT), Sense::hover());
-                let failed = self.failure(details.id, current.key);
+                let failed = self.failure(details.id, &current_stem);
                 placeholder(ui, rect, Id::unique("lead-placeholder"), failed.as_deref(), t, false);
                 rect
             }
         };
         ui.painter().rect_stroke(pic, CornerRadius::ZERO, t.hairline(), egui::StrokeKind::Inside);
         let count = details.shots.len();
+        let what = crate::i18n::t(current.caption);
         if count < 2 {
-            widgets::caption(ui, current.caption, t.faint);
+            widgets::caption(ui, what, t.faint);
             return;
         }
         // Previous and next, over the sides of the picture.
@@ -536,7 +547,7 @@ impl LauncherUi {
         if arrow_button(ui, next, Id::unique("shot-next"), false, tl!("Next picture (→)"), t) {
             self.flip_shot(count, true);
         }
-        widgets::caption(ui, &format!("{} · {}/{count}", current.caption, self.detail_shot.min(count - 1) + 1), t.faint);
+        widgets::caption(ui, &format!("{what} · {}/{count}", self.detail_shot.min(count - 1) + 1), t.faint);
         let gap = 8.0;
         let thumb_w = ((w - gap * (count as f32 - 1.0)) / count as f32).floor().max(1.0);
         ui.horizontal(|ui| {
@@ -544,7 +555,7 @@ impl LauncherUi {
             for (i, shot) in details.shots.iter().enumerate() {
                 let selected = i == self.detail_shot;
                 let size = vec2(thumb_w, thumb_w * SHOT_ASPECT);
-                let resp = match self.picture_source(details.id, shot.key) {
+                let resp = match self.picture_source(details.id, &shot.stem(self.detail_dark)) {
                     Some(src) => ui.add(egui::Image::new(src).fit_to_exact_size(size).sense(Sense::click())),
                     // Too small for words: a blank frame, still there to pick.
                     None => {
@@ -561,8 +572,9 @@ impl LauncherUi {
                 }
                 let stroke = if selected { Stroke::new(2.0, app_color) } else { t.hairline() };
                 ui.painter().rect_stroke(resp.rect, CornerRadius::ZERO, stroke, egui::StrokeKind::Inside);
-                resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, shot.caption));
-                if resp.on_hover_cursor(egui::CursorIcon::PointingHand).on_hover_text(shot.caption).clicked() {
+                let what = crate::i18n::t(shot.caption);
+                resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, what));
+                if resp.on_hover_cursor(egui::CursorIcon::PointingHand).on_hover_text(what).clicked() {
                     self.detail_shot = i;
                 }
             }

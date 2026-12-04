@@ -47,10 +47,10 @@ impl Paths {
         self.cache.join("feed-throttle.json")
     }
 
-    /// A picture of an app's details page, saved after its first download: under the revision of the
-    /// pictures repository it was fetched from, so a new revision never reads an old picture.
-    pub fn screenshot(&self, app: &str, key: &str) -> PathBuf {
-        self.cache.join("screenshots").join(nodalia_launcher_core::details::SCREENSHOTS_REV).join(app).join(format!("{key}.jpg"))
+    /// A picture of an app's details page (file stem `stem`), saved after its first download: under
+    /// the git ref it was fetched from, so a new version never reads an old picture.
+    pub fn screenshot(&self, app: &str, stem: &str) -> PathBuf {
+        self.cache.join("screenshots").join(nodalia_launcher_core::details::screenshots_rev()).join(app).join(format!("{stem}.jpg"))
     }
 
     pub fn manifest(&self) -> PathBuf {

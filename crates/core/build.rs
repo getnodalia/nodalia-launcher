@@ -41,6 +41,8 @@ struct Feature {
 struct Shot {
     key: String,
     caption: String,
+    #[serde(default)]
+    dark: bool,
 }
 fn system(name: &str) -> Result<&'static str, String> {
     Ok(match name {
@@ -98,7 +100,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             }
             write!(details, "], shots: &[")?;
             for s in &d.shots {
-                write!(details, "shot({:?}, {:?}),", s.key, s.caption)?;
+                write!(details, "shot({:?}, {:?}, {}),", s.key, s.caption, s.dark)?;
             }
             writeln!(details, "] }},")?;
         }

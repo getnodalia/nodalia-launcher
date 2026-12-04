@@ -146,7 +146,7 @@ pub(crate) const HEADER_H: f32 = 48.0;
 pub(crate) const FOOTER_H: f32 = 34.0;
 
 const CARD_MIN_W: f32 = 320.0;
-const CARD_H: f32 = 314.0;
+const CARD_H: f32 = 336.0;
 /// The space between cards.
 const CARD_GAP: f32 = 16.0;
 /// The app column's name and tagline sizes, to centre them on the icon.
@@ -645,10 +645,17 @@ impl LauncherUi {
                     .on_hover_text(Self::sizes_text(&sizes));
             }
         }
+        let updated = crate::card_parts::last_updated(&entry);
         if let Some(details) = AppDetails::by_id(id) {
-            crate::card_parts::blurb(ui, details.headline, t.muted, 4);
+            // However much the lines above took (a badge, a wrapped tagline), the sentence stops
+            // where the "last updated" line and the buttons begin instead of running into them.
+            let (row_h, small_h) =
+                ui.ctx().fonts_mut(|f| (f.row_height(&egui::FontId::proportional(13.0)), f.row_height(&egui::FontId::proportional(12.5))));
+            let below = theme::CONTROL_H + ui.spacing().item_spacing.y * 2.0 + if updated.is_some() { small_h + 6.0 } else { 0.0 };
+            let rows = (((ui.available_height() - below) / row_h).floor() as i64).clamp(1, 4) as usize;
+            crate::card_parts::blurb(ui, details.headline, t.muted, rows);
         }
-        if let Some(line) = crate::card_parts::last_updated(&entry) {
+        if let Some(line) = updated {
             ui.add_space(6.0);
             ui.add(egui::Label::new(RichText::new(line).size(12.5).color(t.faint)).selectable(false));
         }

@@ -3144,19 +3144,20 @@ fn details_drawer_in_the_light_theme() {
 }
 
 #[test]
-fn a_page_that_lists_no_pictures_has_no_gallery() {
+fn a_page_with_pictures_has_a_gallery_and_its_features() {
     let (mut h, _sent) = harness(ViewMode::Grid, egui::Theme::Dark, true);
     h.run_steps(8);
-    // No Nodalia app lists pictures yet, so no page has a gallery.
     h.get_by_label("Papel details").scroll_to_me();
     h.run_steps(3);
     h.get_by_label("Papel details").click();
     h.run_steps(10);
-    snapshot(&mut h, "details-no-pictures-dark");
+    snapshot(&mut h, "details-pictures-dark");
     h.get_all_by_label_contains("Read, organize and protect your PDFs.").last().unwrap();
     h.get_by_label_contains("View, annotate, fill, merge and sign PDF files");
-    assert!(h.query_by_label("Enlarge picture").is_none());
-    assert!(h.query_by_label("Next picture (→)").is_none());
+    h.get_by_label("View and annotate");
+    h.get_by_label("Fill, merge and sign");
+    // Papel lists two pictures (not fetched in this harness), so the gallery can step between them.
+    h.get_by_label("Next picture (→)");
 }
 
 /// The drawer at sizes far below what the desktop window allows (its minimum is

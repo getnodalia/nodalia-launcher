@@ -172,7 +172,10 @@ pub struct LauncherUi {
     pub(crate) detail_shot: usize,
     /// The screenshot is enlarged over the whole window.
     pub(crate) detail_zoom: bool,
-    /// The details pictures the backend has sent (or been asked for), by app and picture key.
+    /// The theme the drawer's pictures were asked for (dark or light): when the theme changes under an
+    /// open drawer, the other versions are asked for.
+    pub(crate) detail_dark: bool,
+    /// The details pictures the backend has sent (or been asked for), by app and picture file stem.
     pub(crate) pictures: std::collections::HashMap<(String, String), crate::details::Picture>,
     started: bool,
     applied_theme: Option<theme::ThemeChoice>,
@@ -303,6 +306,7 @@ impl LauncherUi {
             detail_shown: None,
             detail_shot: 0,
             detail_zoom: false,
+            detail_dark: false,
             pictures: std::collections::HashMap::new(),
             started: false,
             applied_theme: None,

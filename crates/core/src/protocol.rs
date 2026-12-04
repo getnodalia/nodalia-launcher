@@ -68,11 +68,13 @@ pub enum Command {
     },
     /// Download the newer Nodalia Launcher, put it in place and restart into it.
     UpdateLauncher,
-    /// Fetch the pictures of an app's details page (`core::details`), one [`Event::Screenshot`]
-    /// each, the lead picture first. Pictures already saved on this machine arrive without
-    /// touching the network. Asking again while they are on their way does nothing.
+    /// Fetch the pictures of an app's details page (`core::details`) in the dark or the light
+    /// theme, one [`Event::Screenshot`] each, the lead picture first. Pictures already saved on this
+    /// machine arrive without touching the network. Asking again while they are on their way does
+    /// nothing.
     FetchScreenshots {
         app: String,
+        dark: bool,
     },
     /// Change how the backend behaves.
     Configure(BackendOptions),
@@ -259,7 +261,7 @@ pub enum Event {
         result: Result<String, String>,
     },
     /// One picture of an app's details page, or why it couldn't be had (offline, not published,
-    /// not a JPEG). `key` is the [`crate::details::Shot::key`].
+    /// not a JPEG). `key` is the picture's file stem ([`crate::details::Shot::stem`]).
     Screenshot {
         app: String,
         key: String,

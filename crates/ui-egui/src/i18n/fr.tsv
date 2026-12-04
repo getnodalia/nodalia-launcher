@@ -550,3 +550,149 @@ codigo	Edit code in any language with syntax highlighting, language-server diagn
 @msg	Couldn't show it: {e}	Impossible de l'afficher : {e}
 @msg	couldn't start {program} ({e})	impossible de démarrer {program} ({e})
 @msg	{program} didn't finish within {seconds} seconds	{program} ne s'est pas terminé en {seconds} secondes
+letra	Real pages	De vraies pages
+letra	Headers, footnotes, tables of contents and a faithful print layout.	En-têtes, notes de bas de page, tables des matières et une mise en page fidèle à l’impression.
+letra	Tables and equations	Tableaux et équations
+letra	Insert tables, images, charts and equations beside the text.	Insérez tableaux, images, graphiques et équations à côté du texte.
+letra	Citations and review	Citations et relecture
+letra	Spelling, track changes and a source manager for citations.	Orthographe, suivi des modifications et un gestionnaire de sources pour les citations.
+	Main window	Fenêtre principale
+celdas	Formulas	Formules
+celdas	Hundreds of functions, dynamic arrays, LET and LAMBDA.	Des centaines de fonctions, matrices dynamiques, LET et LAMBDA.
+celdas	Charts and tables	Graphiques et tableaux
+celdas	Pivot tables, conditional formatting and seventeen chart types.	Tableaux croisés dynamiques, mise en forme conditionnelle et dix-sept types de graphiques.
+celdas	Visual Basic macros	Macros Visual Basic
+celdas	Record macros and edit them in a modern editor with a debugger.	Enregistrez des macros et modifiez-les dans un éditeur moderne avec débogueur.
+	Dashboard	Tableau de bord
+	Start screen	Écran d’accueil
+lamina	Slides and layouts	Diapositives et mises en page
+lamina	Masters, themes, shapes, tables and charts at hand.	Masques, thèmes, formes, tableaux et graphiques à portée de main.
+lamina	Charts from your sheet	Graphiques depuis votre feuille
+lamina	Build a chart from a spreadsheet and refresh it when data changes.	Créez un graphique depuis un tableur et actualisez-le quand les données changent.
+lamina	Present and print	Présenter et imprimer
+lamina	Transitions, animations, presenter mode and printing.	Transitions, animations, mode présentateur et impression.
+	Chart from a sheet	Graphique depuis une feuille
+	Printing	Impression
+papel	View and annotate	Lire et annoter
+papel	Read PDFs, highlight, add notes and draw on any page.	Lisez des PDF, surlignez, ajoutez des notes et dessinez sur n’importe quelle page.
+papel	Fill, merge and sign	Remplir, fusionner et signer
+papel	Complete forms, combine documents and sign them.	Remplissez des formulaires, fusionnez des documents et signez-les.
+buzon	All your accounts	Tous vos comptes
+buzon	IMAP, POP3 and JMAP in one unified inbox.	IMAP, POP3 et JMAP dans une boîte de réception unifiée.
+buzon	Private by default	Privé par défaut
+buzon	Trackers are blocked and passwords stay in the system keyring.	Les traqueurs sont bloqués et les mots de passe restent dans le trousseau du système.
+buzon	Organize without effort	Organisez sans effort
+buzon	Filters, tags, search, snoozing and built-in translation.	Filtres, étiquettes, recherche, report de messages et traduction intégrée.
+lienzo	Layers and masks	Calques et masques
+lienzo	Blend modes, adjustment layers, smart objects and layer styles.	Modes de fusion, calques de réglage, objets dynamiques et styles de calque.
+lienzo	Works with PSD	Compatible PSD
+lienzo	Opens and saves PSD files with their layers.	Ouvre et enregistre les fichiers PSD avec leurs calques.
+lienzo	Templates to start from	Des modèles pour démarrer
+lienzo	A gallery of calm starting points on the start screen.	Une galerie de points de départ sobres sur l’écran d’accueil.
+	Templates	Modèles
+pluma	Paths and shapes	Tracés et formes
+pluma	Draw with the pen and shapes, and edit every anchor point.	Dessinez avec la plume et les formes, et modifiez chaque point d’ancrage.
+pluma	SVG and PDF	SVG et PDF
+pluma	Opens and saves SVG and PDF files.	Ouvre et enregistre les fichiers SVG et PDF.
+pliego	Precise typography	Typographie précise
+pliego	Text frames, paragraph styles and fine control over type.	Blocs de texte, styles de paragraphe et contrôle fin de la typographie.
+pliego	Print-ready PDF	PDF prêt à imprimer
+pliego	Export PDFs with bleeds and marks for the printer.	Exportez des PDF avec fonds perdus et repères pour l’imprimeur.
+luz	Non-destructive editing	Retouche non destructive
+luz	Light, color, curves and local masks; the original is never changed.	Lumière, couleur, courbes et masques locaux ; l’original n’est jamais modifié.
+luz	No account, no cloud	Sans compte, sans cloud
+luz	Everything stays on your computer.	Tout reste sur votre ordinateur.
+	Library	Bibliothèque
+toma	A native timeline	Une timeline native
+toma	Cut, trim and arrange clips on a fast timeline.	Coupez, ajustez et organisez vos clips sur une timeline rapide.
+toma	Color and sound	Couleur et son
+toma	Grade footage and mix audio without leaving the app.	Étalonnez vos images et mixez le son sans quitter l’application.
+pulso	Keyframes and expressions	Images clés et expressions
+pulso	Animate any property with keyframes, easing and expressions.	Animez n’importe quelle propriété avec des images clés, de l’interpolation et des expressions.
+pulso	Layers and effects	Calques et effets
+pulso	Compose layers, shapes and text with a library of effects.	Composez calques, formes et texte avec une bibliothèque d’effets.
+anima	Vector drawing	Dessin vectoriel
+anima	Pen, pencil, brush and shapes with Bézier anchors.	Plume, crayon, pinceau et formes avec ancres de Bézier.
+anima	Timeline and tweens	Scénario et interpolations
+anima	Layers, onion skin, keyframes and easing curves.	Calques, pelure d’oignon, images clés et courbes d’accélération.
+anima	Symbols and bones	Symboles et os
+anima	Symbols with their own timeline, motion paths and bones.	Symboles avec leur propre scénario, trajectoires de mouvement et os.
+trama	Frames and auto layout	Cadres et mise en page automatique
+trama	Design frames that rearrange themselves as content changes.	Concevez des cadres qui se réorganisent seuls quand le contenu change.
+trama	Components and styles	Composants et styles
+trama	Reusable components, variants, styles and variables.	Composants réutilisables, variantes, styles et variables.
+trama	Prototypes together	Prototypes à plusieurs
+trama	Link frames into clickable prototypes and design live with others.	Reliez des cadres en prototypes cliquables et concevez en direct avec d’autres.
+orbe	A scene editor	Un éditeur de scènes
+orbe	A node tree, inspector, 2D and 3D viewports and a debugger.	Arbre de nœuds, inspecteur, vues 2D et 3D et un débogueur.
+orbe	Rendering and physics	Rendu et physique
+orbe	A Vulkan renderer, a physics engine, audio and scripting.	Un moteur de rendu Vulkan, un moteur physique, de l’audio et du script.
+orbe	Your projects keep opening	Vos projets continuent de s’ouvrir
+orbe	Existing projects and scenes open as they are.	Les projets et scènes existants s’ouvrent tels quels.
+	Scene	Scène
+forja	The command line you know	La ligne de commande que vous connaissez
+forja	Prompts, aliases, coordinates, object snaps and grips.	Invites, alias, coordonnées, accrochages et poignées.
+forja	DWG and DXF	DWG et DXF
+forja	Opens and saves DWG, reads and writes DXF.	Ouvre et enregistre le DWG, lit et écrit le DXF.
+forja	Annotation and plotting	Annotation et traçage
+forja	Dimensions, hatches, blocks, layouts and PDF plotting.	Cotes, hachures, blocs, présentations et traçage PDF.
+torno	From sketch to solid	De l’esquisse au solide
+torno	Draw constrained sketches and extrude them into solid parts.	Dessinez des esquisses contraintes et extrudez-les en pièces solides.
+torno	Feature timeline	Chronologie des opérations
+torno	Every operation stays editable in the history of the part.	Chaque opération reste modifiable dans l’historique de la pièce.
+vortia	Set up a case	Préparer un cas
+vortia	Define the geometry, the mesh and the boundary conditions in one place.	Définissez la géométrie, le maillage et les conditions aux limites au même endroit.
+vortia	Its own solver	Son propre solveur
+vortia	Solves with its own engine, written in Rust.	Calcule avec son propre moteur, écrit en Rust.
+vortia	Play the results	Rejouer les résultats
+vortia	Fields and streamlines you can play over time.	Champs et lignes de courant que vous pouvez rejouer dans le temps.
+	Flow around a body	Écoulement autour d’un corps
+	Sketch editor	Éditeur d’esquisses
+circuito	Schematic editor	Éditeur de schémas
+circuito	Drag parts onto the sheet and draw wires that snap to pins.	Glissez des composants sur la feuille et tracez des fils qui s’accrochent aux broches.
+circuito	The circuit as code	Le circuit en code
+circuito	A short text form of the schematic, in sync with the drawing.	Une forme texte courte du schéma, synchronisée avec le dessin.
+circuito	A simulator of its own	Un simulateur maison
+circuito	Operating point, AC and transient analysis.	Point de fonctionnement, analyse AC et transitoire.
+	Schematic editor	Éditeur de schémas
+abaco	Units on every number	Des unités sur chaque nombre
+abaco	Adding metres to seconds is an error that names both dimensions.	Ajouter des mètres à des secondes est une erreur qui nomme les deux dimensions.
+abaco	A matrix language	Un langage de matrices
+abaco	Scripts, functions and more than 350 built-in functions and plots.	Scripts, fonctions et plus de 350 fonctions et tracés intégrés.
+abaco	Block diagrams	Schémas-blocs
+abaco	About 60 blocks, stiff solvers and linearization.	Environ 60 blocs, solveurs pour systèmes raides et linéarisation.
+	Calculation document	Document de calcul
+	Block diagram	Schéma-blocs
+	Script	Script
+agora	Channels and messages	Canaux et messages
+agora	Workspaces, threads, reactions and direct messages.	Espaces de travail, fils, réactions et messages directs.
+agora	End-to-end encryption	Chiffrement de bout en bout
+agora	The server stores only ciphertext.	Le serveur ne stocke que du texte chiffré.
+agora	Voice and video calls	Appels vocaux et vidéo
+agora	Talk with up to twelve people in a channel.	Parlez jusqu’à douze dans un canal.
+	Encryption	Chiffrement
+hito	Projects and tasks	Projets et tâches
+hito	Boards, lists and milestones with assignees, due dates and checklists.	Tableaux, listes et jalons avec responsables, échéances et listes de contrôle.
+hito	Progress at a glance	La progression d’un coup d’œil
+hito	See what is left in every project and milestone.	Voyez ce qu’il reste dans chaque projet et chaque jalon.
+hito	Your own server	Votre propre serveur
+hito	End-to-end encrypted, on a server you run yourself.	Chiffré de bout en bout, sur un serveur que vous gérez vous-même.
+vinilo	A native interface	Une interface native
+vinilo	Your library, playlists and search in a native interface.	Votre bibliothèque, vos playlists et la recherche dans une interface native.
+vinilo	Gapless playback	Lecture sans interruption
+vinilo	Albums play through with no gap between tracks.	Les albums s’enchaînent sans coupure entre les titres.
+	Player	Lecteur
+	Queue	File d’attente
+brujula	Fast and private	Rapide et privé
+brujula	A quick browser that keeps your browsing to itself.	Un navigateur rapide qui garde votre navigation pour lui.
+brujula	Essentials and extensions	Essentiels et extensions
+brujula	Your favourite sites on the new tab page, and the extensions you add.	Vos sites favoris sur la page de nouvel onglet et les extensions que vous ajoutez.
+	Extensions	Extensions
+codigo	Built for speed	Conçu pour la vitesse
+codigo	A file of a million lines opens and scrolls without trouble.	Un fichier d’un million de lignes s’ouvre et défile sans souci.
+codigo	Quality and security	Qualité et sécurité
+codigo	A local analysis that finds secrets and unsafe patterns.	Une analyse locale qui repère secrets et motifs dangereux.
+codigo	Terminal and servers	Terminal et serveurs
+codigo	A real terminal, F5 to run, and language servers.	Un vrai terminal, F5 pour exécuter et des serveurs de langage.
+	Quality report	Rapport de qualité
+	Terminal	Terminal

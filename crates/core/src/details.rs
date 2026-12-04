@@ -4,7 +4,8 @@
 //! from the GitHub release instead. An app without an entry here simply has no details page.
 //!
 //! The pictures are not compiled in: they are fetched when a page is opened (see
-//! [`AppDetails::screenshot_url`]), so the repository and the binary stay small.
+//! [`AppDetails::screenshot_url`]) from this repository's own `assets/screens`, at the tag of the
+//! running version, so the binary stays small and what a launcher fetches never changes under it.
 
 /// One feature: a short name and a sentence.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -13,17 +14,28 @@ pub struct Feature {
     pub text: &'static str,
 }
 
-/// A screenshot: `key` names the file to fetch (`<app>/<key>.jpg` in the pictures repository).
+/// A screenshot. `key` names the file to fetch (`assets/screens/<app>/<key>.jpg`). When the picture
+/// also exists in the dark theme (`dark`), `<key>-dark.jpg` is its dark version and the page shows
+/// the one that matches the launcher's theme; otherwise one picture serves both themes.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Shot {
     pub key: &'static str,
+    /// What the picture shows, in a word or two (English; the UI translates it).
     pub caption: &'static str,
+    pub dark: bool,
+}
+
+impl Shot {
+    /// The file stem to show in the given theme: `key`, or `key-dark` for the dark version.
+    pub fn stem(&self, dark: bool) -> String {
+        if dark && self.dark { format!("{}-dark", self.key) } else { self.key.to_string() }
+    }
 }
 
 // Used by the generated pages once an app has pictures.
 #[allow(dead_code)]
-const fn shot(key: &'static str, caption: &'static str) -> Shot {
-    Shot { key, caption }
+const fn shot(key: &'static str, caption: &'static str, dark: bool) -> Shot {
+    Shot { key, caption, dark }
 }
 
 /// The editorial half of an app's page.
@@ -46,15 +58,22 @@ const fn feature(title: &'static str, text: &'static str) -> Feature {
     Feature { title, text }
 }
 
-/// Where the pictures live: one 1200 px wide, 8:5 JPEG per [`Shot`], at `<app>/<key>.jpg`.
-///
-/// Pinned to a tag (`SCREENSHOTS_REV`) so that what a launcher fetches never changes under it, and
-/// so that a saved copy never goes stale. To change a picture, publish a new tag and bump the
-/// revision: older launchers keep working from the tag they know.
-pub const SCREENSHOTS_BASE: &str = "https://raw.githubusercontent.com/getnodalia/nodalia-launcher-assets";
+/// Where the pictures live: this repository's `assets/screens`, one 1200 px wide, 8:5 JPEG per
+/// [`Shot`] and theme, at `<app>/<stem>.jpg`. Plain files on GitHub's raw host, not its API, so
+/// opening a page never counts against a rate limit.
+pub const SCREENSHOTS_BASE: &str = "https://raw.githubusercontent.com/getnodalia/nodalia-launcher";
 
-/// The tag of the pictures repository the launcher reads. Also part of the saved copies' path.
-pub const SCREENSHOTS_REV: &str = "v1";
+/// The git ref the launcher reads its pictures from: the tag of its own version, so that a release
+/// always shows the pictures it shipped with, and a saved copy never goes stale. A build from the
+/// development branch (a `-dev` version) reads `main`. To change a picture, change the file and
+/// release: older launchers keep working from the tag they know.
+pub fn screenshots_rev() -> String {
+    rev_of(env!("CARGO_PKG_VERSION"))
+}
+
+fn rev_of(version: &str) -> String {
+    if version.contains('-') || version.is_empty() { "main".to_string() } else { format!("v{version}") }
+}
 
 /// The largest picture the launcher accepts. The real ones are 60 to 150 KB.
 pub const MAX_SCREENSHOT_BYTES: usize = 2 << 20;
@@ -140,10 +159,17 @@ pub fn screenshot_within_budget(bytes: &[u8]) -> bool {
 include!(concat!(env!("OUT_DIR"), "/details.rs"));
 
 impl AppDetails {
-    /// Where the picture `key` of this app is published, or `None` if the page has no such picture.
-    /// The only way to turn a request into an address: callers never build one from their own text.
-    pub fn screenshot_url(&self, key: &str) -> Option<String> {
-        self.shots.iter().find(|s| s.key == key).map(|s| format!("{SCREENSHOTS_BASE}/{SCREENSHOTS_REV}/{}/{}.jpg", self.id, s.key))
+    /// Where the picture with file stem `stem` of this app is published, or `None` if the page has
+    /// no such picture. The only way to turn a request into an address: callers never build one
+    /// from their own text.
+    pub fn screenshot_url(&self, stem: &str) -> Option<String> {
+        let known = self.shots.iter().any(|s| s.stem(false) == stem || s.stem(true) == stem);
+        known.then(|| format!("{SCREENSHOTS_BASE}/{}/assets/screens/{}/{stem}.jpg", screenshots_rev(), self.id))
+    }
+
+    /// The file stems to show in the given theme, lead first.
+    pub fn stems(&self, dark: bool) -> impl Iterator<Item = String> + '_ {
+        self.shots.iter().map(move |s| s.stem(dark))
     }
 
     pub fn by_id(id: &str) -> Option<&'static AppDetails> {
@@ -180,23 +206,44 @@ mod tests {
 
     #[test]
     fn picture_addresses_come_only_from_the_pages_own_pictures() {
-        let page = AppDetails { id: "lienzo", headline: "", about: "", features: &[], shots: &[Shot { key: "demo", caption: "A picture" }] };
-        assert_eq!(
-            page.screenshot_url("demo").as_deref(),
-            Some("https://raw.githubusercontent.com/getnodalia/nodalia-launcher-assets/v1/lienzo/demo.jpg")
-        );
-        for key in ["", "nope", "../pluma/neon", "demo/../masks", "demo.jpg", "/etc/passwd", "demo?x=1", "demo#"] {
-            assert_eq!(page.screenshot_url(key), None, "{key:?}");
+        let page = AppDetails {
+            id: "lienzo",
+            headline: "",
+            about: "",
+            features: &[],
+            shots: &[Shot { key: "demo", caption: "A picture", dark: true }, Shot { key: "solo", caption: "Another", dark: false }],
+        };
+        let base = format!("{SCREENSHOTS_BASE}/{}/assets/screens/lienzo", screenshots_rev());
+        assert_eq!(page.screenshot_url("demo"), Some(format!("{base}/demo.jpg")));
+        assert_eq!(page.screenshot_url("demo-dark"), Some(format!("{base}/demo-dark.jpg")));
+        assert_eq!(page.screenshot_url("solo"), Some(format!("{base}/solo.jpg")));
+        // A picture with no dark version has no dark address either.
+        assert_eq!(page.screenshot_url("solo-dark"), None);
+        for stem in ["", "nope", "../pluma/neon", "demo/../masks", "demo.jpg", "/etc/passwd", "demo?x=1", "demo#"] {
+            assert_eq!(page.screenshot_url(stem), None, "{stem:?}");
         }
-        // Every picture of every page has an address of the one shape, with nothing to escape.
+        // Every picture of every page, in both themes, has an address of the one shape, with nothing to escape.
+        let prefix = format!("{SCREENSHOTS_BASE}/{}/assets/screens/", screenshots_rev());
         for d in &DETAILS {
-            for s in d.shots {
-                let url = d.screenshot_url(s.key).unwrap();
-                let path = url.strip_prefix(&format!("{SCREENSHOTS_BASE}/{SCREENSHOTS_REV}/")).unwrap();
-                assert_eq!(path, format!("{}/{}.jpg", d.id, s.key));
-                assert!(path.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || matches!(c, '/' | '-' | '.')), "{path}");
+            for dark in [false, true] {
+                for stem in d.stems(dark) {
+                    let url = d.screenshot_url(&stem).unwrap();
+                    let path = url.strip_prefix(&prefix).unwrap();
+                    assert_eq!(path, format!("{}/{stem}.jpg", d.id));
+                    assert!(path.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || matches!(c, '/' | '-' | '.')), "{path}");
+                }
             }
         }
+    }
+
+    #[test]
+    fn a_picture_is_read_from_the_tag_of_this_version() {
+        assert_eq!(rev_of("0.3.0"), "v0.3.0");
+        assert_eq!(rev_of("0.3.1-dev"), "main");
+        assert_eq!(rev_of(""), "main");
+        let page = AppDetails { id: "lienzo", headline: "", about: "", features: &[], shots: &[Shot { key: "a", caption: "", dark: true }] };
+        assert_eq!(page.stems(false).collect::<Vec<_>>(), ["a"]);
+        assert_eq!(page.stems(true).collect::<Vec<_>>(), ["a-dark"]);
     }
 
     #[test]
