@@ -246,8 +246,22 @@ impl GitHubSource {
             return Err(e);
         }
         let mut r = release::release_from_sums(repo, &tag, &sums);
+        // A release may skip a platform's list (Forja's and Luz's publish none for macOS), so what
+        // the lists leave out comes from the page the release shows its files on. Without that
+        // the Mac had no download for them: "latest 0.8.0", and no Update button.
+        let listed = match self.http.get_text(&format!("https://github.com/{repo}/releases/expanded_assets/{tag}")) {
+            Ok(Some(html)) => release::release_from_assets_page(&html, repo, &tag).map(|page| release::add_listed_files(&mut r, page)).is_some(),
+            Ok(None) => true,
+            Err(e) => {
+                log::debug!("{repo}: the files of {tag}: {e}");
+                false
+            }
+        };
         r.notes = self.pages_notes(repo, &tag);
-        self.store(repo, Entry { etag: None, release: Some(r.clone()), prereleases, fetched_at: crate::now() });
+        // A release whose page couldn't be read isn't remembered, so the next check asks again.
+        if listed {
+            self.store(repo, Entry { etag: None, release: Some(r.clone()), prereleases, fetched_at: crate::now() });
+        }
         Ok(Answer { latest: LatestRelease::Found(r), source: Source::GitHubPages })
     }
 

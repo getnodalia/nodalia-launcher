@@ -286,6 +286,19 @@ fn release_from_value(v: &serde_json::Value, repo: &str) -> Result<Release, Stri
     })
 }
 
+/// Adds to `release` the files `page` (from [`release_from_assets_page`]) lists that the checksum
+/// lists left out, each with the digest GitHub shows beside it. A release can publish a list per
+/// platform and skip one (Forja's and Luz's have none for macOS), and without this a lookup that
+/// cannot use the API would find no download for that platform. A file with no digest stays out:
+/// nothing would vouch for it.
+pub fn add_listed_files(release: &mut Release, page: Release) {
+    for asset in page.assets {
+        if asset.sha256.is_some() && !release.assets.iter().any(|a| a.name == asset.name) {
+            release.assets.push(asset);
+        }
+    }
+}
+
 /// A release known only from its tag and `SHA256SUMS.txt` (the quota-free route: the
 /// `releases/latest` redirect names the tag, and the sums list every file).
 pub fn release_from_sums(repo: &str, tag: &str, sums: &[(String, String)]) -> Release {
@@ -797,6 +810,27 @@ mod tests {
         assert!(!r.prerelease);
         assert!(has_published_checksum(&r));
         assert!(release_from_assets_page(&assets_page(""), REPO, "v0.6.0-rc.1").unwrap().prerelease);
+    }
+
+    #[test]
+    fn files_the_checksum_lists_left_out_come_from_the_release_page() {
+        let hash = "cd".repeat(32);
+        let page = assets_page(&format!(
+            r#"<a href="/getnodalia/lienzo/releases/download/v0.5.0/lienzo-0.5.0-macos-universal.dmg" rel="nofollow">dmg</a><span>sha256:{hash}</span>
+            <a href="/getnodalia/lienzo/releases/download/v0.5.0/no-digest.zip" rel="nofollow">z</a>"#
+        ));
+        let page = release_from_assets_page(&page, REPO, "v0.5.0").unwrap();
+        // The lists name the Linux files only, as Forja's `SHA256SUMS` and `SHA256SUMS-windows` do.
+        let sums = [("11".repeat(32), "lienzo-0.5.0-linux-x86_64.AppImage".to_string())];
+        let mut r = release_from_sums(REPO, "v0.5.0", &sums);
+        add_listed_files(&mut r, page);
+        let dmg = r.assets.iter().find(|a| a.name == "lienzo-0.5.0-macos-universal.dmg").expect("the DMG is added");
+        assert_eq!(dmg.sha256.as_deref(), Some(hash.as_str()));
+        assert_eq!(dmg.url, "https://github.com/getnodalia/lienzo/releases/download/v0.5.0/lienzo-0.5.0-macos-universal.dmg");
+        assert!(r.assets.iter().all(|a| a.name != "no-digest.zip"), "a file nothing vouches for stays out");
+        let appimage: Vec<_> = r.assets.iter().filter(|a| a.name.ends_with(".AppImage")).collect();
+        assert_eq!(appimage.len(), 1, "a file the lists name is not added twice");
+        assert_eq!(appimage[0].sha256.as_deref(), Some("11".repeat(32).as_str()), "and the list's digest stands");
     }
 
     #[test]

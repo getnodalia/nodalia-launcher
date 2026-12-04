@@ -26,8 +26,13 @@ command -v resvg >/dev/null || { echo "error: resvg not found (cargo install res
 # 824/1024 icon grid) by widening the view box around it; everything else uses the file as is.
 BOX='viewBox="0 0 64 64"'
 grep -q "$BOX" "$SVG" || { echo "error: expected $BOX in $SVG" >&2; exit 1; }
+# The glyph is drawn larger inside the tile there too: on the macOS Applications grid the neighbours'
+# portraits fill their tiles, while the mark covers half of this one, so a near-black tile on a dark
+# Finder reads as a small white "h". The tile keeps Apple's grid; only the glyph grows (0.72 to 0.95).
+GLYPH='translate(8.96 8.9) scale(.72)'
+grep -q "$GLYPH" "$SVG" || { echo "error: expected $GLYPH in $SVG" >&2; exit 1; }
 MAC="$TMP/mac.svg"
-sed "s/$BOX/viewBox=\"-7.75 -7.75 79.5 79.5\"/" "$SVG" >"$MAC"
+sed -e "s/$BOX/viewBox=\"-7.75 -7.75 79.5 79.5\"/" -e "s/translate(8.96 8.9) scale(.72)/translate(1.6 1.31) scale(.95)/" "$SVG" >"$MAC"
 FLAT="$SVG"
 
 render() {
