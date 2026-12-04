@@ -1172,7 +1172,7 @@ fn latest_for(
         due
     };
     if due {
-        let answer = source.latest(app.repo, pre);
+        let answer = if force { source.latest_fresh(app.repo, pre) } else { source.latest(app.repo, pre) };
         (Some(answer.latest), Some(answer.source))
     } else {
         (source.cached(app.repo, pre), None)
@@ -2562,5 +2562,38 @@ mod tests {
                 assert!(backend.shared.jobs.lock().unwrap().is_empty());
             }
         }
+    }
+
+    #[test]
+    fn a_forced_check_asks_for_fresh_release_files() {
+        struct Recording {
+            fresh: AtomicBool,
+            plain: AtomicBool,
+        }
+        impl ReleaseSource for Recording {
+            fn latest(&self, _repo: &str, _prereleases: bool) -> Answer {
+                self.plain.store(true, Ordering::SeqCst);
+                Answer { latest: LatestRelease::None, source: Source::GitHubPages }
+            }
+            fn latest_fresh(&self, _repo: &str, _prereleases: bool) -> Answer {
+                self.fresh.store(true, Ordering::SeqCst);
+                Answer { latest: LatestRelease::None, source: Source::GitHubPages }
+            }
+            fn cached(&self, _repo: &str, _prereleases: bool) -> Option<LatestRelease> {
+                None
+            }
+            fn rate_limited_until(&self) -> Option<i64> {
+                None
+            }
+            fn save(&self) {}
+        }
+        let app = SuiteApp::by_id("forja").unwrap();
+        let source = Recording { fresh: AtomicBool::new(false), plain: AtomicBool::new(false) };
+        let shared = shared();
+        let _ = latest_for(app, &source, &shared, false, false, 1_000);
+        assert!(source.plain.load(Ordering::SeqCst));
+        assert!(!source.fresh.load(Ordering::SeqCst));
+        let _ = latest_for(app, &source, &shared, false, true, 1_001);
+        assert!(source.fresh.load(Ordering::SeqCst));
     }
 }

@@ -33,6 +33,11 @@ pub struct Answer {
 /// Looks up latest releases. Called from worker threads.
 pub trait ReleaseSource: Send + Sync {
     fn latest(&self, repo: &str, prereleases: bool) -> Answer;
+    /// Like [`latest`](Self::latest), but re-checks the release's file list even when its tag is
+    /// already cached (for a user-triggered check).
+    fn latest_fresh(&self, repo: &str, prereleases: bool) -> Answer {
+        self.latest(repo, prereleases)
+    }
     /// `repo`'s published releases, newest first, for choosing a version.
     fn versions(&self, _repo: &str) -> Result<Vec<Release>, String> {
         Err("version list isn't available here".into())
@@ -71,6 +76,12 @@ struct Entry {
     release: Option<Release>,
     prereleases: bool,
     fetched_at: i64,
+    /// Whether `release`'s files came from a complete listing (the GitHub API or the release
+    /// page's file list), not from checksum lists alone. Caches written by earlier versions omit
+    /// this field and read as `false`, so their entries pick up files without a checksum list on
+    /// the next check.
+    #[serde(default)]
+    files_listed: bool,
 }
 
 #[derive(Default, Serialize, Deserialize)]
@@ -138,18 +149,18 @@ impl GitHubSource {
                 } else {
                     Some(release::parse_github_release(&text, repo)?)
                 };
-                self.store(repo, Entry { etag, release: release.clone(), prereleases, fetched_at: crate::now() });
+                self.store(repo, Entry { etag, release: release.clone(), prereleases, fetched_at: crate::now(), files_listed: true });
                 Ok(Some(found(release)))
             }
             Fetched::NotModified => match saved {
                 Some(e) => {
-                    self.store(repo, Entry { fetched_at: crate::now(), ..e.clone() });
+                    self.store(repo, Entry { fetched_at: crate::now(), files_listed: true, ..e.clone() });
                     Ok(Some(found(e.release)))
                 }
                 None => Err("GitHub said nothing changed, but there's no saved answer".into()),
             },
             Fetched::NotFound => {
-                self.store(repo, Entry { etag: None, release: None, prereleases, fetched_at: crate::now() });
+                self.store(repo, Entry { etag: None, release: None, prereleases, fetched_at: crate::now(), files_listed: true });
                 Ok(Some(found(None)))
             }
             Fetched::RateLimited { reset } => {
@@ -176,7 +187,7 @@ impl GitHubSource {
 
     /// The quota-free route through github.com: the `releases/latest` redirect for the newest
     /// stable release, or the first entry of `releases.atom` for the newest of any kind.
-    fn ask_pages(&self, repo: &str, prereleases: bool) -> Result<Answer, String> {
+    fn ask_pages(&self, repo: &str, prereleases: bool, force: bool) -> Result<Answer, String> {
         if self.pages_quiet() {
             return Err("github.com couldn't be reached a moment ago".into());
         }
@@ -207,22 +218,36 @@ impl GitHubSource {
             };
             tag
         };
-        self.release_by_tag(repo, &tag, prereleases)
+        self.release_by_tag(repo, &tag, prereleases, force)
+    }
+
+    /// The release's files from github.com's `expanded_assets/<tag>` page, or `None` when the
+    /// page could not be fetched or read.
+    fn listed_files(&self, repo: &str, tag: &str) -> Option<Release> {
+        match self.http.get_text(&format!("https://github.com/{repo}/releases/expanded_assets/{tag}")) {
+            Ok(Some(html)) => release::release_from_assets_page(&html, repo, tag),
+            Ok(None) => None,
+            Err(e) => {
+                log::debug!("{repo}: the files of {tag}: {e}");
+                None
+            }
+        }
     }
 
     /// The release `tag` from its checksum lists and notes, remembered as the answer for `repo`.
-    fn release_by_tag(&self, repo: &str, tag: &str, prereleases: bool) -> Result<Answer, String> {
+    fn release_by_tag(&self, repo: &str, tag: &str, prereleases: bool, force: bool) -> Result<Answer, String> {
         let tag = tag.to_string();
         if let Some(e) = self.entry(repo, prereleases)
             && let Some(r) = e.release.as_ref().filter(|r| r.tag == tag)
         {
-            let mut known = r.clone();
+            let (mut known, files_listed) =
+                complete_cached_release(repo, &e, r, nodalia_launcher_core::Platform::current(), force, || self.listed_files(repo, &tag));
             if known.notes.is_empty() {
                 // A release the pages route made earlier has no notes yet: the repo's own file has them.
                 known.notes = self.pages_notes(repo, &tag);
-                if !known.notes.is_empty() {
-                    self.store(repo, Entry { release: Some(known.clone()), ..e });
-                }
+            }
+            if known != *r || files_listed != e.files_listed {
+                self.store(repo, Entry { release: Some(known.clone()), files_listed, fetched_at: crate::now(), ..e });
             }
             return Ok(Answer { latest: LatestRelease::Found(known), source: Source::GitHubPages });
         }
@@ -249,18 +274,16 @@ impl GitHubSource {
         // A release may skip a platform's list (Forja's and Luz's publish none for macOS), so what
         // the lists leave out comes from the page the release shows its files on. Without that
         // the Mac had no download for them: "latest 0.8.0", and no Update button.
-        let listed = match self.http.get_text(&format!("https://github.com/{repo}/releases/expanded_assets/{tag}")) {
-            Ok(Some(html)) => release::release_from_assets_page(&html, repo, &tag).map(|page| release::add_listed_files(&mut r, page)).is_some(),
-            Ok(None) => true,
-            Err(e) => {
-                log::debug!("{repo}: the files of {tag}: {e}");
-                false
-            }
+        let listed = if let Some(page) = self.listed_files(repo, &tag) {
+            release::add_listed_files(&mut r, page);
+            true
+        } else {
+            false
         };
         r.notes = self.pages_notes(repo, &tag);
         // A release whose page couldn't be read isn't remembered, so the next check asks again.
         if listed {
-            self.store(repo, Entry { etag: None, release: Some(r.clone()), prereleases, fetched_at: crate::now() });
+            self.store(repo, Entry { etag: None, release: Some(r.clone()), prereleases, fetched_at: crate::now(), files_listed: true });
         }
         Ok(Answer { latest: LatestRelease::Found(r), source: Source::GitHubPages })
     }
@@ -402,6 +425,53 @@ fn resolve(
     }
 }
 
+/// Whether `release` already has a verified downloadable package for `platform`.
+///
+/// Used when deciding whether a cached release whose tag hasn't changed still needs another look
+/// at `expanded_assets` (a platform's build job may have uploaded its file after the tag was first
+/// seen). Repositories outside the catalog have no stems to match against, so any verified file
+/// counts.
+fn has_platform_asset_on(repo: &str, release: &Release, platform: Option<nodalia_launcher_core::Platform>) -> bool {
+    let Some(platform) = platform else {
+        return release.assets.iter().any(|a| a.sha256.is_some());
+    };
+    let Some(app) =
+        nodalia_launcher_core::catalog::SUITE.iter().chain(std::iter::once(&nodalia_launcher_core::catalog::LAUNCHER)).find(|a| a.repo == repo)
+    else {
+        return release.assets.iter().any(|a| a.sha256.is_some());
+    };
+    let stems: Vec<&str> = app.stems().collect();
+    nodalia_launcher_core::platform::pick_asset(release, &stems, platform, platform.download_kinds()).is_some_and(|(a, _)| a.sha256.is_some())
+}
+
+/// Whether a cached release for `repo` needs a look at `expanded_assets`: it was saved without
+/// reading that page (an older cache or a failed read), the user asked for a fresh check, or the
+/// release still has no downloadable package for this machine.
+fn needs_listed_files(repo: &str, entry: &Entry, release: &Release, platform: Option<nodalia_launcher_core::Platform>, force: bool) -> bool {
+    !entry.files_listed || force || !has_platform_asset_on(repo, release, platform)
+}
+
+/// Refreshes a cached release's file list from `fetch_page` when [`needs_listed_files`] says so,
+/// returning the updated release and whether its files have now been listed cleanly.
+fn complete_cached_release(
+    repo: &str,
+    entry: &Entry,
+    release: &Release,
+    platform: Option<nodalia_launcher_core::Platform>,
+    force: bool,
+    fetch_page: impl FnOnce() -> Option<Release>,
+) -> (Release, bool) {
+    let mut known = release.clone();
+    let mut files_listed = entry.files_listed;
+    if needs_listed_files(repo, entry, &known, platform, force)
+        && let Some(page) = fetch_page()
+    {
+        release::add_listed_files(&mut known, page);
+        files_listed = true;
+    }
+    (known, files_listed)
+}
+
 /// Whether a pages answer is complete: no release at all, or one whose files are listed with
 /// checksums. A release found by its tag alone is worth keeping only if the API cannot say more.
 fn names_files(answer: &Answer) -> bool {
@@ -434,7 +504,23 @@ impl ReleaseSource for GitHubSource {
     }
 
     fn latest(&self, repo: &str, prereleases: bool) -> Answer {
-        resolve(repo, self.limited(), || self.ask_api(repo, prereleases), || self.ask_pages(repo, prereleases), || self.cached(repo, prereleases))
+        resolve(
+            repo,
+            self.limited(),
+            || self.ask_api(repo, prereleases),
+            || self.ask_pages(repo, prereleases, false),
+            || self.cached(repo, prereleases),
+        )
+    }
+
+    fn latest_fresh(&self, repo: &str, prereleases: bool) -> Answer {
+        resolve(
+            repo,
+            self.limited(),
+            || self.ask_api(repo, prereleases),
+            || self.ask_pages(repo, prereleases, true),
+            || self.cached(repo, prereleases),
+        )
     }
 
     fn cached(&self, repo: &str, prereleases: bool) -> Option<LatestRelease> {
@@ -634,7 +720,7 @@ mod tests {
         assert!(!source.pages_quiet());
         assert_eq!(source.note_pages_error(NO_PAGES.into()), NO_PAGES);
         assert!(source.pages_quiet());
-        let err = source.ask_pages(REPO, false).unwrap_err();
+        let err = source.ask_pages(REPO, false, false).unwrap_err();
         assert!(err.contains("couldn't be reached a moment ago"), "{err}");
     }
 
@@ -648,5 +734,76 @@ mod tests {
     fn a_reset_past_the_quota_window_cannot_stop_the_api_for_good() {
         assert_eq!(retry_at(Some(i64::MAX), 1_000), 1_000 + 60 * 60);
         assert_eq!(retry_at(Some(99_999_999_999), 1_000), 1_000 + 60 * 60);
+    }
+
+    /// A cache saved by an earlier launcher (before `expanded_assets` was read alongside the
+    /// checksum lists) omits `files_listed` and has no macOS DMG for apps without a macOS checksum
+    /// list. On the next check, the same tag must still read `expanded_assets` and add the DMG.
+    #[test]
+    fn a_cached_release_without_listed_files_picks_up_missing_platform_assets() {
+        use nodalia_launcher_core::platform::{Arch, Os, Platform};
+
+        const FORJA: &str = "getnodalia/forja";
+        let dmg_hash = "ab".repeat(32);
+        let linux_hash = "11".repeat(32);
+        // Legacy CacheFile JSON from v0.3.7–v0.4.1 (no `files_listed` field, no macOS DMG).
+        let old_json = format!(
+            r#"{{"entries":{{"{FORJA}":{{"etag":null,"prereleases":false,"fetched_at":1796334812,"release":{{
+                "tag":"v0.8.0","version":"0.8.0","name":"v0.8.0","published_at":null,
+                "html_url":"https://github.com/{FORJA}/releases/tag/v0.8.0","notes":"","prerelease":false,
+                "assets":[{{"name":"forja-0.8.0-linux-x86_64.AppImage","size":0,"url":"https://github.com/{FORJA}/releases/download/v0.8.0/forja-0.8.0-linux-x86_64.AppImage","sha256":"{linux_hash}"}}]
+            }}}}}}}}"#
+        );
+        let cache: CacheFile = serde_json::from_str(&old_json).unwrap();
+        let entry = cache.entries.get(FORJA).unwrap();
+        assert!(!entry.files_listed, "older caches deserialize as not yet listed");
+        let cached = entry.release.as_ref().unwrap();
+        let mac = Some(Platform { os: Os::MacOs, arch: Arch::Arm64 });
+        assert!(needs_listed_files(FORJA, entry, cached, mac, false));
+
+        // When the page read fails, `files_listed` stays false so the next check tries again.
+        let (unchanged, listed) = complete_cached_release(FORJA, entry, cached, mac, false, || None);
+        assert!(!listed);
+        assert_eq!(unchanged.assets.len(), 1);
+
+        // When the page lists the macOS DMG, it is merged and the entry becomes listed.
+        let html = format!(
+            r#"<a href="/{FORJA}/releases/download/v0.8.0/forja-0.8.0-macos-universal.dmg" rel="nofollow">dmg</a><span>sha256:{dmg_hash}</span>"#
+        );
+        let page = release::release_from_assets_page(&html, FORJA, "v0.8.0").unwrap();
+        let (updated, listed) = complete_cached_release(FORJA, entry, cached, mac, false, || Some(page));
+        assert!(listed);
+        let dmg = updated.assets.iter().find(|a| a.name == "forja-0.8.0-macos-universal.dmg").expect("macOS DMG was added");
+        assert_eq!(dmg.sha256.as_deref(), Some(dmg_hash.as_str()));
+
+        // Once listed and carrying a package for this platform, automatic checks stop re-reading.
+        let complete_entry = Entry { release: Some(updated.clone()), files_listed: true, ..entry.clone() };
+        assert!(!needs_listed_files(FORJA, &complete_entry, &updated, mac, false));
+        let asked = Cell::new(false);
+        let (_, still_listed) = complete_cached_release(FORJA, &complete_entry, &updated, mac, false, || {
+            asked.set(true);
+            None
+        });
+        assert!(still_listed);
+        assert!(!asked.get(), "complete cache does not re-fetch on automatic checks");
+
+        // A forced check ("Check for updates") still refreshes to pick up newly attached assets.
+        assert!(needs_listed_files(FORJA, &complete_entry, &updated, mac, true));
+    }
+
+    /// Even if a release was already read from `expanded_assets` while another platform's build
+    /// was still running, a cached entry that lacks a package for this machine re-checks so a
+    /// late-arriving DMG/MSI is offered as soon as it lands.
+    #[test]
+    fn a_cached_release_missing_this_platforms_package_rechecks_automatically() {
+        use nodalia_launcher_core::platform::{Arch, Os, Platform};
+
+        const FORJA: &str = "getnodalia/forja";
+        let linux_only = release::release_from_sums(FORJA, "v0.9.0", &[("22".repeat(32), "forja-0.9.0-linux-x86_64.AppImage".into())]);
+        let entry = Entry { etag: None, release: Some(linux_only.clone()), prereleases: false, fetched_at: 1_000, files_listed: true };
+        let linux = Some(Platform { os: Os::Linux, arch: Arch::X64 });
+        let mac = Some(Platform { os: Os::MacOs, arch: Arch::Arm64 });
+        assert!(!needs_listed_files(FORJA, &entry, &linux_only, linux, false));
+        assert!(needs_listed_files(FORJA, &entry, &linux_only, mac, false));
     }
 }

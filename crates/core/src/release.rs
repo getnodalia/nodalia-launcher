@@ -287,13 +287,18 @@ fn release_from_value(v: &serde_json::Value, repo: &str) -> Result<Release, Stri
 }
 
 /// Adds to `release` the files `page` (from [`release_from_assets_page`]) lists that the checksum
-/// lists left out, each with the digest GitHub shows beside it. A release can publish a list per
-/// platform and skip one (Forja's and Luz's have none for macOS), and without this a lookup that
-/// cannot use the API would find no download for that platform. A file with no digest stays out:
-/// nothing would vouch for it.
+/// lists left out, each with the digest GitHub shows beside it (and fills in a missing digest on
+/// an existing asset). A release can publish a list per platform and skip one (Forja's and Luz's
+/// have none for macOS), and without this a lookup that cannot use the API would find no download
+/// for that platform. A file with no digest stays out: nothing would vouch for it.
 pub fn add_listed_files(release: &mut Release, page: Release) {
     for asset in page.assets {
-        if asset.sha256.is_some() && !release.assets.iter().any(|a| a.name == asset.name) {
+        let Some(hash) = asset.sha256.as_ref() else { continue };
+        if let Some(existing) = release.assets.iter_mut().find(|a| a.name == asset.name) {
+            if existing.sha256.is_none() {
+                existing.sha256 = Some(hash.clone());
+            }
+        } else {
             release.assets.push(asset);
         }
     }
@@ -831,6 +836,20 @@ mod tests {
         let appimage: Vec<_> = r.assets.iter().filter(|a| a.name.ends_with(".AppImage")).collect();
         assert_eq!(appimage.len(), 1, "a file the lists name is not added twice");
         assert_eq!(appimage[0].sha256.as_deref(), Some("11".repeat(32).as_str()), "and the list's digest stands");
+        // An existing asset without a digest still picks up the page's digest.
+        let mut without_hash = release_from_sums(REPO, "v0.5.0", &[]);
+        without_hash.assets.push(Asset {
+            name: "lienzo-0.5.0-macos-universal.dmg".into(),
+            size: 0,
+            url: "https://github.com/getnodalia/lienzo/releases/download/v0.5.0/lienzo-0.5.0-macos-universal.dmg".into(),
+            sha256: None,
+        });
+        let page2 = assets_page(&format!(
+            r#"<a href="/getnodalia/lienzo/releases/download/v0.5.0/lienzo-0.5.0-macos-universal.dmg" rel="nofollow">dmg</a><span>sha256:{hash}</span>"#
+        ));
+        add_listed_files(&mut without_hash, release_from_assets_page(&page2, REPO, "v0.5.0").unwrap());
+        let filled = without_hash.assets.iter().find(|a| a.name == "lienzo-0.5.0-macos-universal.dmg").unwrap();
+        assert_eq!(filled.sha256.as_deref(), Some(hash.as_str()));
     }
 
     #[test]
