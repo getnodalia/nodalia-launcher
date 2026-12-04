@@ -304,6 +304,22 @@ fn rich(ui: &mut Ui, text: &str, color: egui::Color32, t: &Tokens) {
     }
 }
 
+/// `pieces` (no links among them) as one block of text, bold in the heavier face and code in
+/// monospace, so it wraps as a whole.
+fn job(ui: &Ui, pieces: &[Span<'_>], color: egui::Color32, t: &Tokens) -> egui::text::LayoutJob {
+    let size = egui::TextStyle::Body.resolve(ui.style()).size;
+    let mut job = egui::text::LayoutJob::default();
+    for piece in pieces {
+        let (text, font, ink) = match piece {
+            Span::Plain(s) | Span::Link(s, _) => (*s, egui::FontId::proportional(size), color),
+            Span::Bold(s) => (*s, egui::FontId::new(size, crate::theme::semibold()), t.ink_strong),
+            Span::Code(s) => (*s, egui::FontId::monospace(size), color),
+        };
+        job.append(text, 0.0, egui::TextFormat { font_id: font, color: ink, ..Default::default() });
+    }
+    job
+}
+
 fn draw(ui: &mut Ui, line: &Line<'_>, t: &Tokens, scale: f32) {
     match line {
         Line::Heading(h) => {
@@ -313,11 +329,25 @@ fn draw(ui: &mut Ui, line: &Line<'_>, t: &Tokens, scale: f32) {
         Line::Bullet(text, link) => {
             // The author's handle is noise in a list of what changed.
             let text = text.rsplit_once(" by @").map_or(*text, |(change, _)| change);
+            let pieces = spans(text);
+            let link = link.filter(|u| nodalia_launcher_core::release::safe_web_link(u));
+            if link.is_none() && !pieces.iter().any(|s| matches!(s, Span::Link(..))) {
+                // One wrapping label: every line sits the same distance from the next, and a
+                // continuation line hangs under the first word rather than under the bullet.
+                ui.horizontal_top(|ui| {
+                    ui.spacing_mut().item_spacing.x = 6.0;
+                    ui.label(RichText::new("•").color(t.faint));
+                    ui.add(egui::Label::new(job(ui, &pieces, t.ink, t)).wrap());
+                });
+                return;
+            }
             ui.horizontal_wrapped(|ui| {
                 ui.spacing_mut().item_spacing.x = 4.0;
+                // The row spacing of a wrapped layout is added where it wraps, so none here.
+                ui.spacing_mut().item_spacing.y = 0.0;
                 ui.label(RichText::new("•").color(t.faint));
                 rich(ui, text, t.ink, t);
-                if let Some(url) = link.filter(|u| nodalia_launcher_core::release::safe_web_link(u)) {
+                if let Some(url) = link {
                     let short = url.rsplit('/').next().map_or_else(|| tl!("link").to_string(), |n| format!("#{n}"));
                     ui.hyperlink_to(RichText::new(short).size(12.0 * scale), url);
                 }
@@ -326,6 +356,7 @@ fn draw(ui: &mut Ui, line: &Line<'_>, t: &Tokens, scale: f32) {
         Line::Text(text) => {
             ui.horizontal_wrapped(|ui| {
                 ui.spacing_mut().item_spacing.x = 0.0;
+                ui.spacing_mut().item_spacing.y = 0.0;
                 rich(ui, text, t.muted, t);
             });
         }
@@ -405,5 +436,32 @@ mod tests {
         let few: Vec<Line> = (0..7).map(|_| Line::Bullet("change", None)).collect();
         assert_eq!(fold_at(&few), None);
         assert_eq!(fold_at(&[]), None);
+    }
+
+    /// The height a change takes when it wraps: every line the same distance from the next, so the
+    /// bullet is as tall as the same words in one plain label.
+    #[test]
+    fn a_wrapped_change_has_even_line_spacing() {
+        let ctx = egui::Context::default();
+        crate::theme::install_fonts(&ctx, None);
+        let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(420.0, 600.0));
+        // Fonts registered with `set_fonts` exist from the next frame on.
+        let mut warm = ctx.run_ui(egui::RawInput { screen_rect: Some(screen), ..Default::default() }, |_| {});
+        warm.textures_delta.clear();
+        let words = "Un SVG cuyos recortes, máscaras, filtros, patrones o degradados se referencian en bucle desbordaba la pila o dejaba la app colgada al colocarlo en una página.";
+        let heights = std::cell::RefCell::new((0.0_f32, 0.0_f32));
+        let mut out = ctx.run_ui(egui::RawInput { screen_rect: Some(screen), ..Default::default() }, |ui| {
+            let t = Tokens::get(ui.ctx());
+            ui.set_width(380.0);
+            let before = ui.cursor().top();
+            draw(ui, &Line::Bullet(&format!("**SVG con referencias circulares.** {words}"), None), &t, 1.0);
+            let bullet = ui.cursor().top() - before;
+            let before = ui.cursor().top();
+            ui.label(format!("• SVG con referencias circulares. {words}"));
+            *heights.borrow_mut() = (bullet, ui.cursor().top() - before);
+        });
+        out.textures_delta.clear();
+        let (bullet, plain) = *heights.borrow();
+        assert!((bullet - plain).abs() <= 1.5, "a wrapped change is {bullet} tall; the same words in one label are {plain}");
     }
 }

@@ -39,6 +39,15 @@ fn row(ui: &mut Ui, label: &str, control_width: f32, add: &mut dyn FnMut(&mut Ui
     }
 }
 
+/// The width a drop-down needs to show its longest entry whole, with room for its arrow: a fixed
+/// width shorter than that makes the box grow past the allotted space and out of its column.
+fn combo_width(ui: &Ui, entries: &[String]) -> f32 {
+    let font = egui::TextStyle::Button.resolve(ui.style());
+    let ink = ui.visuals().text_color();
+    let widest = entries.iter().map(|text| ui.painter().layout_no_wrap(text.clone(), font.clone(), ink).size().x).fold(0.0, f32::max);
+    (widest + 2.0 * ui.spacing().button_padding.x + ui.spacing().icon_width + 12.0).max(160.0)
+}
+
 fn note(ui: &mut Ui, text: &str) {
     let t = Tokens::get(ui.ctx());
     ui.label(RichText::new(text).size(12.0).color(t.muted));
@@ -257,11 +266,14 @@ impl LauncherUi {
                 .copied()
                 .filter(|kind| matches!(kind, PackageKind::Msi | PackageKind::PortableZip))
                 .or(Some(PackageKind::Msi));
-            row(ui, tl!("Install new apps as"), 210.0, &mut |ui, label| {
+            let entries: Vec<String> =
+                [PackageKind::Msi, PackageKind::PortableZip].iter().map(|kind| crate::i18n::t(kind.label()).to_string()).collect();
+            let width = combo_width(ui, &entries);
+            row(ui, tl!("Install new apps as"), width, &mut |ui, label| {
                 let shown = choice.map_or_else(|| crate::i18n::t(PackageKind::Msi.label()), |kind| crate::i18n::t(kind.label()));
                 egui::ComboBox::from_id_salt("windows-kind")
                     .selected_text(shown)
-                    .width(210.0)
+                    .width(width)
                     .show_ui(ui, |ui| {
                         for kind in [PackageKind::Msi, PackageKind::PortableZip] {
                             ui.selectable_value(&mut choice, Some(kind), crate::i18n::t(kind.label()));
@@ -289,7 +301,14 @@ impl LauncherUi {
                 None
             };
             let mut choice = self.settings.preferred_kinds.first().copied().or(default_kind);
-            row(ui, tl!("Install new apps as"), 210.0, &mut |ui, label| {
+            let mut entries: Vec<String> =
+                [PackageKind::Deb, PackageKind::Rpm, PackageKind::ArchPkg, PackageKind::Flatpak, PackageKind::AppImage, PackageKind::TarGz]
+                    .iter()
+                    .map(|kind| crate::i18n::t(kind.label()).to_string())
+                    .collect();
+            entries.push(tl!("System package (recommended)").to_string());
+            let width = combo_width(ui, &entries);
+            row(ui, tl!("Install new apps as"), width, &mut |ui, label| {
                 let default_label = match default_kind {
                     Some(k) => crate::i18n::t(k.label()),
                     None => tl!("System package (recommended)"),
@@ -297,7 +316,7 @@ impl LauncherUi {
                 let shown = choice.map_or(default_label, |k| crate::i18n::t(k.label()));
                 egui::ComboBox::from_id_salt("kind")
                     .selected_text(shown)
-                    .width(210.0)
+                    .width(width)
                     .show_ui(ui, |ui| {
                         if !is_flatpak && !is_appimage {
                             ui.selectable_value(&mut choice, None, tl!("System package (recommended)"));

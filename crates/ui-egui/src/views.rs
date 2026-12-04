@@ -1345,7 +1345,9 @@ impl LauncherUi {
             if manage && status.is_installed() {
                 self.menu_installed(ui, entry, status, reveal);
             }
-            if !manage {
+            // Where the launcher can't install the newer release over the copy it found, the file
+            // is still there to download by hand.
+            if !manage || (status.is_installed() && self.out_of_reach(entry).is_some()) {
                 self.menu_downloads(ui, entry);
             }
             // The drawer shows the links as buttons, so its menu leaves them out (but keeps Hide).
