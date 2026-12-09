@@ -32,6 +32,7 @@ pub mod menu;
 pub mod model;
 mod motion;
 mod notes;
+mod palette;
 pub mod settings;
 mod settings_dialog;
 mod sheet;

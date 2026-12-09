@@ -40,6 +40,7 @@ impl LauncherUi {
             Dialog::LaunchFlags { app, flags } => modal.show(ctx, |ui| close = self.launch_flags_dialog(ui, app, flags)),
             Dialog::About => modal.show(ctx, |ui| close = self.about_dialog(ui)),
             Dialog::Shortcuts => modal.show(ctx, |ui| close = self.shortcuts_dialog(ui)),
+            Dialog::Palette { query, selected } => modal.show(ctx, |ui| close = self.palette_dialog(ui, query, selected)),
         };
         if self.dialog.as_ref().is_some_and(|active| active.key() != dialog.key()) {
             // A control inside a dialog opened a different one; don't restore the old dialog.
@@ -103,6 +104,7 @@ impl LauncherUi {
             (tl!("Settings"), crate::platform_label("Ctrl+,", "⌘,")),
             (tl!("Check for updates"), crate::platform_label("Ctrl+R", "⌘R")),
             (tl!("Keyboard shortcuts"), crate::platform_label("Ctrl+/", "⌘/")),
+            (tl!("Search apps and commands"), crate::platform_label("Ctrl+K", "⌘K")),
             (tl!("Zoom in the release notes"), crate::platform_label("Ctrl++", "⌘+")),
             (tl!("Zoom out the release notes"), crate::platform_label("Ctrl+-", "⌘-")),
             (tl!("Close this window"), "Esc".to_string()),

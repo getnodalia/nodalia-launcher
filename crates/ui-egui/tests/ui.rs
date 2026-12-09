@@ -4123,3 +4123,20 @@ fn sidebar_renders_at_a_large_text_scale() {
     h.run_steps(6);
     snapshot(&mut h, "sidebar-large-text");
 }
+
+#[test]
+fn the_command_palette_opens_with_ctrl_k_and_finds_apps_by_other_products() {
+    for (theme, name) in [(egui::Theme::Dark, "palette-dark"), (egui::Theme::Light, "palette-light")] {
+        let (mut h, _sent) = harness(ViewMode::Grid, theme, false);
+        h.run_steps(6);
+        h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::K);
+        h.run_steps(4);
+        h.get_by_label("Search apps and commands").type_text("photoshop");
+        h.run_steps(4);
+        snapshot(&mut h, name);
+        assert!(h.query_by_label("Lienzo").is_some(), "Photoshop should list Lienzo");
+        h.key_press(egui::Key::Escape);
+        h.run_steps(4);
+        assert!(h.query_by_label("No matches").is_none());
+    }
+}
