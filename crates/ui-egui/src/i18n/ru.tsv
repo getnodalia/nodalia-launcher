@@ -536,3 +536,7 @@ brujula	A fast, private web browser that comes with Nodalix.	Быстрый и �
 @msg	Couldn't show it: {e}	Не удалось показать: {e}
 @msg	couldn't start {program} ({e})	не удалось запустить {program} ({e})
 @msg	{program} didn't finish within {seconds} seconds	{program} не завершился за {seconds} с
+	Inspired by	По мотивам
+	Like {name}	Как {name}
+	Website (coming soon)	Сайт (скоро)
+@id	sort.inspired	По мотивам

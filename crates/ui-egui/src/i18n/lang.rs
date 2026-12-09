@@ -7,39 +7,47 @@ use super::detect::system_lang;
 
 /// The writing system a language is drawn in, and so the system font it needs. Languages that
 /// share one can share a face; Simplified and Traditional Chinese do not (they want different
-/// faces), so each script is its own. The bundled faces have no CJK or Georgian glyphs, so a
-/// language with a script borrows a system font for it (`crate::theme::cjk_font`).
+/// faces), so each script is its own. The bundled faces have no CJK, Georgian, Arabic or Hebrew
+/// glyphs, so a language with a script borrows a system font for it (`crate::theme::cjk_font`).
+/// Arabic and Hebrew are written right to left; egui's text layout runs the bidirectional pass
+/// itself, so their strings are stored in logical order like every other catalog.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Script {
     Chinese,
     TraditionalChinese,
     Japanese,
     Georgian,
+    Arabic,
+    Hebrew,
+    Korean,
 }
 
 impl Script {
     /// Every script a language can be written in.
-    pub const ALL: [Script; 4] = [Script::Chinese, Script::TraditionalChinese, Script::Japanese, Script::Georgian];
+    pub const ALL: [Script; 7] =
+        [Script::Chinese, Script::TraditionalChinese, Script::Japanese, Script::Georgian, Script::Arabic, Script::Hebrew, Script::Korean];
 }
 
 /// One supported UI language.
 pub struct LangInfo {
     /// Canonical BCP 47 code (`en`, `ru`, `zh-CN`, `zh-TW`, `de`, `fr`, `pt-BR`, `es`, `cs`, `pl`,
-    /// `hu`, `ja`, `ka`, `uk`). Also the `interfaceLanguage` value.
+    /// `hu`, `ja`, `ka`, `uk`, `nb`, `sr`, …). Also the `interfaceLanguage` value.
     pub code: &'static str,
     /// The language's name in itself, shown in the Preferences dropdown.
     pub name: &'static str,
     /// The language's name in English, shown instead where its own script can't be drawn.
     pub english_name: &'static str,
     /// The writing system this language is drawn in, or `None` if it needs no system font
-    /// (CJK, Georgian).
+    /// (CJK, Georgian, Arabic, Hebrew).
     pub script: Option<Script>,
     /// Catalog file contents (empty for the built-in English).
     pub source: &'static str,
     /// Plural form index for a count (English, German, Spanish, Hungarian and Georgian: 0 = one,
-    /// 1 = other; Russian and Ukrainian: 0 = one, 1 = few, 2 = many; Czech: 0 = one, 1 = few,
-    /// 2 = other; Polish: 0 = one only for 1, 1 = few, 2 = many; French: 0 = one for 0 and 1;
-    /// a language whose nouns don't inflect for number: always 0).
+    /// 1 = other; Russian and Ukrainian: 0 = one, 1 = few, 2 = many; Bosnian and Serbian share
+    /// that rule with 2 = other; Czech: 0 = one, 1 = few, 2 = other; Polish: 0 = one only for 1,
+    /// 1 = few, 2 = many; French: 0 = one for 0 and 1; Arabic: 0 = zero, 1 = one, 2 = two,
+    /// 3 = few, 4 = many, 5 = other; Hebrew: 0 = one, 1 = two, 2 = other; Romanian: 0 = one,
+    /// 1 = few, 2 = other; a language whose nouns don't inflect for number: always 0).
     pub plural: fn(u64) -> usize,
     /// Number of plural forms the catalog's `@plural` rows carry (checked by tests).
     pub plural_forms: usize,
@@ -96,8 +104,44 @@ pub(super) fn plural_polish(n: u64) -> usize {
     }
 }
 
+/// Arabic integer counts: 0 is `zero`, 1 `one`, 2 `two`, 3–10 (mod 100) `few`, 11–99 (mod 100)
+/// `many`, everything else (100, 101, 102, 200…) `other`.
+pub(super) fn plural_arabic(n: u64) -> usize {
+    match n {
+        0 => 0,
+        1 => 1,
+        2 => 2,
+        _ => match n % 100 {
+            3..=10 => 3,
+            11..=99 => 4,
+            _ => 5,
+        },
+    }
+}
+
+/// Hebrew integer counts: 1 is `one`, 2 is `two`, everything else is `other`.
+pub(super) fn plural_hebrew(n: u64) -> usize {
+    match n {
+        1 => 0,
+        2 => 1,
+        _ => 2,
+    }
+}
+
+/// Romanian integer counts: 1 is `one`; 0 and 2–19 (mod 100) are `few`; everything else is `other`
+/// ("20 de aplicații").
+pub(super) fn plural_romanian(n: u64) -> usize {
+    if n == 1 {
+        0
+    } else if n == 0 || matches!(n % 100, 2..=19) {
+        1
+    } else {
+        2
+    }
+}
+
 /// The registry. English first: it is the fallback and the source language.
-pub static LANGUAGES: [LangInfo; 14] = [
+pub static LANGUAGES: [LangInfo; 30] = [
     LangInfo {
         code: "en",
         name: "English",
@@ -252,6 +296,182 @@ pub static LANGUAGES: [LangInfo; 14] = [
         complete_menus: true,
         catalog: OnceLock::new(),
     },
+    LangInfo {
+        code: "ar",
+        name: "العربية",
+        english_name: "Arabic",
+        script: Some(Script::Arabic),
+        source: include_str!("ar.tsv"),
+        plural: plural_arabic,
+        plural_forms: 6,
+        complete_menus: true,
+        catalog: OnceLock::new(),
+    },
+    LangInfo {
+        code: "bg",
+        name: "Български",
+        english_name: "Bulgarian",
+        script: None,
+        source: include_str!("bg.tsv"),
+        plural: plural_one_other,
+        plural_forms: 2,
+        complete_menus: true,
+        catalog: OnceLock::new(),
+    },
+    LangInfo {
+        code: "bs",
+        name: "Bosanski",
+        english_name: "Bosnian",
+        script: None,
+        source: include_str!("bs.tsv"),
+        plural: plural_east_slavic,
+        plural_forms: 3,
+        complete_menus: true,
+        catalog: OnceLock::new(),
+    },
+    LangInfo {
+        code: "da",
+        name: "Dansk",
+        english_name: "Danish",
+        script: None,
+        source: include_str!("da.tsv"),
+        plural: plural_one_other,
+        plural_forms: 2,
+        complete_menus: true,
+        catalog: OnceLock::new(),
+    },
+    LangInfo {
+        code: "fi",
+        name: "Suomi",
+        english_name: "Finnish",
+        script: None,
+        source: include_str!("fi.tsv"),
+        plural: plural_one_other,
+        plural_forms: 2,
+        complete_menus: true,
+        catalog: OnceLock::new(),
+    },
+    LangInfo {
+        code: "he",
+        name: "עברית",
+        english_name: "Hebrew",
+        script: Some(Script::Hebrew),
+        source: include_str!("he.tsv"),
+        plural: plural_hebrew,
+        plural_forms: 3,
+        complete_menus: true,
+        catalog: OnceLock::new(),
+    },
+    LangInfo {
+        code: "id",
+        name: "Bahasa Indonesia",
+        english_name: "Indonesian",
+        script: None,
+        source: include_str!("id.tsv"),
+        plural: plural_none,
+        plural_forms: 1,
+        complete_menus: true,
+        catalog: OnceLock::new(),
+    },
+    LangInfo {
+        code: "it",
+        name: "Italiano",
+        english_name: "Italian",
+        script: None,
+        source: include_str!("it.tsv"),
+        plural: plural_one_other,
+        plural_forms: 2,
+        complete_menus: true,
+        catalog: OnceLock::new(),
+    },
+    LangInfo {
+        code: "ko",
+        name: "한국어",
+        english_name: "Korean",
+        script: Some(Script::Korean),
+        source: include_str!("ko.tsv"),
+        plural: plural_none,
+        plural_forms: 1,
+        complete_menus: true,
+        catalog: OnceLock::new(),
+    },
+    LangInfo {
+        code: "nb",
+        name: "Norsk bokmål",
+        english_name: "Norwegian Bokmål",
+        script: None,
+        source: include_str!("nb.tsv"),
+        plural: plural_one_other,
+        plural_forms: 2,
+        complete_menus: true,
+        catalog: OnceLock::new(),
+    },
+    LangInfo {
+        code: "nl",
+        name: "Nederlands",
+        english_name: "Dutch",
+        script: None,
+        source: include_str!("nl.tsv"),
+        plural: plural_one_other,
+        plural_forms: 2,
+        complete_menus: true,
+        catalog: OnceLock::new(),
+    },
+    LangInfo {
+        code: "ro",
+        name: "Română",
+        english_name: "Romanian",
+        script: None,
+        source: include_str!("ro.tsv"),
+        plural: plural_romanian,
+        plural_forms: 3,
+        complete_menus: true,
+        catalog: OnceLock::new(),
+    },
+    LangInfo {
+        code: "sr",
+        name: "Српски",
+        english_name: "Serbian",
+        script: None,
+        source: include_str!("sr.tsv"),
+        plural: plural_east_slavic,
+        plural_forms: 3,
+        complete_menus: true,
+        catalog: OnceLock::new(),
+    },
+    LangInfo {
+        code: "sv",
+        name: "Svenska",
+        english_name: "Swedish",
+        script: None,
+        source: include_str!("sv.tsv"),
+        plural: plural_one_other,
+        plural_forms: 2,
+        complete_menus: true,
+        catalog: OnceLock::new(),
+    },
+    LangInfo {
+        code: "tr",
+        name: "Türkçe",
+        english_name: "Turkish",
+        script: None,
+        source: include_str!("tr.tsv"),
+        plural: plural_one_other,
+        plural_forms: 2,
+        complete_menus: true,
+        catalog: OnceLock::new(),
+    },
+    LangInfo {
+        code: "vi",
+        name: "Tiếng Việt",
+        english_name: "Vietnamese",
+        script: None,
+        source: include_str!("vi.tsv"),
+        plural: plural_none,
+        plural_forms: 1,
+        complete_menus: true,
+        catalog: OnceLock::new(),
+    },
 ];
 
 impl LangInfo {
@@ -294,6 +514,22 @@ impl Lang {
     pub const KA: Lang = Lang(&LANGUAGES[12]);
     /// The canonical `uk` code, so call sites can name Ukrainian without a lookup.
     pub const UK: Lang = Lang(&LANGUAGES[13]);
+    pub const AR: Lang = Lang(&LANGUAGES[14]);
+    pub const BG: Lang = Lang(&LANGUAGES[15]);
+    pub const BS: Lang = Lang(&LANGUAGES[16]);
+    pub const DA: Lang = Lang(&LANGUAGES[17]);
+    pub const FI: Lang = Lang(&LANGUAGES[18]);
+    pub const HE: Lang = Lang(&LANGUAGES[19]);
+    pub const ID: Lang = Lang(&LANGUAGES[20]);
+    pub const IT: Lang = Lang(&LANGUAGES[21]);
+    pub const KO: Lang = Lang(&LANGUAGES[22]);
+    pub const NB: Lang = Lang(&LANGUAGES[23]);
+    pub const NL: Lang = Lang(&LANGUAGES[24]);
+    pub const RO: Lang = Lang(&LANGUAGES[25]);
+    pub const SR: Lang = Lang(&LANGUAGES[26]);
+    pub const SV: Lang = Lang(&LANGUAGES[27]);
+    pub const TR: Lang = Lang(&LANGUAGES[28]);
+    pub const VI: Lang = Lang(&LANGUAGES[29]);
 
     pub fn code(self) -> &'static str {
         self.0.code
@@ -318,8 +554,9 @@ impl Lang {
     /// Every registered language in the order the Settings picker lists them: English first
     /// (the source language and the fallback), then the rest by their own name with accents
     /// folded, so Čeština sits under C rather than after Z. Names in other scripts follow the
-    /// Latin ones in code point order: Cyrillic, then the CJK languages. The order follows the
-    /// native name even where the picker shows a CJK language's English name instead.
+    /// Latin ones in code point order: Cyrillic, Hebrew, Arabic, Georgian, then the CJK languages
+    /// (Japanese, Chinese, Korean). The order follows the native name even where the picker shows
+    /// a language's English name instead, because its font isn't installed.
     pub fn for_picker() -> Vec<Lang> {
         let mut rest: Vec<Lang> = Lang::all().filter(|l| l.code() != "en").collect();
         rest.sort_by_cached_key(|l| name_sort_key(l.name()));
@@ -335,7 +572,7 @@ impl Lang {
         self.0.english_name
     }
 
-    /// Does drawing this language need a font from the system (CJK, Georgian)?
+    /// Does drawing this language need a font from the system (CJK, Georgian, Arabic, Hebrew)?
     pub fn needs_cjk_font(self) -> bool {
         self.0.script.is_some()
     }
@@ -389,6 +626,11 @@ pub fn lang_from_tag(tag: &str) -> Option<Lang> {
         Some("c" | "posix") => Some(Lang::EN),
         Some("zh") => chinese(cands.first().map_or("zh", String::as_str)),
         Some("pt") => Some(Lang::PT_BR),
+        // Norwegian: Bokmål is the written standard, and Nynorsk readers get it too; `no` is what
+        // most systems report. `iw` and `in` are the pre-1989 codes Java and Android still emit.
+        Some("no" | "nn" | "nb") => Some(Lang::NB),
+        Some("iw") => Some(Lang::HE),
+        Some("in") => Some(Lang::ID),
         _ => cands.iter().find_map(|c| Lang::from_code(c)),
     }
 }

@@ -1,0 +1,503 @@
+# Indonesian (id) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	Launcher	Launcher
+	Settings	Pengaturan
+	Check for updates	Periksa pembaruan
+	Grid	Kisi
+	Table	Tabel
+	Show apps as cards	Tampilkan aplikasi sebagai kartu
+	Show apps as a table	Tampilkan aplikasi sebagai tabel
+	All	Semua
+	Updates	Pembaruan
+	Not installed	Belum terinstal
+	Search apps	Cari aplikasi
+	Sort	Urutkan
+	Suite order	Urutan suite
+	Name	Nama
+	Inspired by	Terinspirasi dari
+	Status	Status
+	Installed version	Versi terinstal
+	Latest version	Versi terbaru
+	Newest release	Rilis terbaru
+	GitHub	GitHub
+	Website	Situs web
+	Classic apps	Aplikasi klasik
+	New apps	Aplikasi baru
+	NEW	BARU
+	Install	Instal
+	Update to {v}	Perbarui ke {v}
+	Open	Buka
+	Open {version}	Buka {version}
+	Open {installed} without updating. {latest} stays available.	Buka {installed} tanpa memperbarui. {latest} tetap tersedia.
+	{latest} is out, but Nodalia Launcher can't install it over this copy.	{latest} telah dirilis, tetapi Nodalia Launcher tidak dapat menginstalnya di atas salinan ini.
+	Nodalia Launcher can't install version {version} over this copy.	Nodalia Launcher tidak dapat menginstal versi {version} di atas salinan ini.
+	Download for {os}	Unduh untuk {os}
+	Download	Unduh
+	Coming soon	Segera hadir
+	Checking…	Memeriksa…
+	Not available	Tidak tersedia
+	Offline	Offline
+	Downloading {done} of {total}	Mengunduh {done} dari {total}
+	Downloading…	Mengunduh…
+	Reconnecting…	Menyambung kembali…
+	Verifying…	Memverifikasi…
+	Installing, then restarting…	Menginstal, lalu memulai ulang…
+	Installing…	Menginstal…
+	Removing…	Menghapus…
+	Pause download	Jeda unduhan
+	Cancel download	Batalkan unduhan
+	Resume download	Lanjutkan unduhan
+	Discard download	Buang unduhan
+	Release notes	Catatan rilis
+	Show in Finder	Tampilkan di Finder
+	Show in Explorer	Tampilkan di Explorer
+	Show in Files	Tampilkan di Berkas
+	Reinstall	Instal ulang
+	Add desktop shortcut	Tambahkan pintasan desktop
+	Uninstall…	Hapus instalasi…
+	Launch options…	Opsi peluncuran…
+	{name} launch options	Opsi peluncuran {name}
+	Flags added each time the app is opened	Flag yang ditambahkan setiap kali aplikasi dibuka
+	Separate flags with spaces. Quote a value that has spaces in it.	Pisahkan flag dengan spasi. Beri tanda kutip pada nilai yang mengandung spasi.
+	A quote isn't closed.	Tanda kutip belum ditutup.
+	{name} wasn't opened: a quote in its launch options isn't closed.	{name} tidak dibuka: tanda kutip pada opsi peluncurannya belum ditutup.
+	Save	Simpan
+	All releases	Semua rilis
+	Nodalia Launcher {version} is available.	Nodalia Launcher {version} tersedia.
+	Dismiss	Tutup
+	Update and restart	Perbarui dan mulai ulang
+	A new version is available. Would you like to relaunch with the updated version?	Versi baru tersedia. Mulai ulang dengan versi yang diperbarui?
+	A new version is available. Download it to replace this version?	Versi baru tersedia. Unduh untuk menggantikan versi ini?
+	Later	Nanti
+	What's new	Yang baru
+	No notes were published with this release.	Tidak ada catatan yang dipublikasikan bersama rilis ini.
+	Released {date}	Dirilis {date}
+	Open on GitHub	Buka di GitHub
+	Close	Tutup
+	Nodalia Launcher {version}	Nodalia Launcher {version}
+	Only when I ask	Hanya saat saya minta
+	Automatically download and install updates	Unduh dan instal pembaruan secara otomatis
+	Ask for permission once when updating all apps	Minta izin sekali saja saat memperbarui semua aplikasi
+	Notify me when an installed app has an update	Beri tahu saya saat aplikasi terinstal memiliki pembaruan
+	Include pre-releases (betas and release candidates)	Sertakan versi pra-rilis (beta dan release candidate)
+	Installing on Linux	Penginstalan di Linux
+	Installing on Windows	Penginstalan di Windows
+	Install new apps as	Instal aplikasi baru sebagai
+	System package (recommended)	Paket sistem (disarankan)
+	Updates always use the format an app was installed with.	Pembaruan selalu menggunakan format yang dipakai saat aplikasi diinstal.
+	Running in the background	Berjalan di latar belakang
+	Keep running in the tray when the window is closed	Tetap berjalan di baki sistem saat jendela ditutup
+	Hide Nodalia Launcher from the Dock while in the background	Sembunyikan Nodalia Launcher dari Dock saat berjalan di latar belakang
+	Nodalia Launcher is still running	Nodalia Launcher masih berjalan
+	It's in the tray: open it or quit it from the tray icon, or turn this off in the settings.	Aplikasi ada di baki sistem: buka atau tutup lewat ikon baki, atau matikan fitur ini di pengaturan.
+	Show the window on the current desktop	Tampilkan jendela di desktop saat ini
+	Start Nodalia Launcher when I log in	Jalankan Nodalia Launcher saat saya masuk
+	Questions, ideas and news from the Nodalia team	Pertanyaan, ide, dan kabar dari tim Nodalia
+	Appearance	Tampilan
+	Quit Nodalia Launcher	Keluar dari Nodalia Launcher
+	Done	Selesai
+	Uninstall {name}?	Hapus instalasi {name}?
+	The app will be moved to the Trash. Your documents and settings stay.	Aplikasi akan dipindahkan ke Sampah. Dokumen dan pengaturan Anda tetap ada.
+	Windows will remove it like any installed program. Your documents and settings stay.	Windows akan menghapusnya seperti program terinstal lainnya. Dokumen dan pengaturan Anda tetap ada.
+	Your system's package manager will remove it, and may ask for your password. Your documents and settings stay.	Manajer paket sistem Anda akan menghapusnya dan mungkin meminta kata sandi Anda. Dokumen dan pengaturan Anda tetap ada.
+	The app will be removed. Your documents and settings stay.	Aplikasi akan dihapus. Dokumen dan pengaturan Anda tetap ada.
+	Uninstall	Hapus instalasi
+	Cancel	Batal
+	Checked {ago}	Diperiksa {ago}
+	just now	baru saja
+	yesterday	kemarin
+	{month} {day}, {year}	{day} {month} {year}
+	Automatically	Otomatis
+	Apps on this computer	Aplikasi di komputer ini
+	Installed apps with a newer version	Aplikasi terinstal yang memiliki versi lebih baru
+	Apps you can install	Aplikasi yang dapat diinstal
+	Pin to top	Sematkan di atas
+	Unpin	Lepas sematan
+	Pinned	Tersemat
+	Pin {name} to top	Sematkan {name} di atas
+	Unpin {name}	Lepas sematan {name}
+	Reorder {name}	Ubah urutan {name}
+	Move up	Naik
+	Move down	Turun
+	Hide App	Sembunyikan aplikasi
+	Unhide App	Tampilkan aplikasi
+	Hidden Apps	Aplikasi tersembunyi
+	Apps you hid	Aplikasi yang Anda sembunyikan
+	{a} and {b}	{a} dan {b}
+	Learn more	Pelajari lebih lanjut
+	Minimize	Minimalkan
+	Maximize	Maksimalkan
+	Restore	Pulihkan
+	New	Baru
+	OK	OK
+	Open link	Buka tautan
+	Update	Perbarui
+	{name} icon	Ikon {name}
+	Loading Nodalia Launcher…	Memuat Nodalia Launcher…
+	Cancel update	Batalkan pembaruan
+	Stop waiting; the update can be started again later	Berhenti menunggu; pembaruan dapat dimulai lagi nanti
+	Download again	Unduh lagi
+	Install cancelled	Penginstalan dibatalkan
+	Install cancelled. The download is kept for the next try.	Penginstalan dibatalkan. Unduhan disimpan untuk percobaan berikutnya.
+	Update cancelled	Pembaruan dibatalkan
+	Uninstall cancelled	Penghapusan instalasi dibatalkan
+	Retry install	Coba instal lagi
+	Retry update	Coba perbarui lagi
+	Retry update to {version}	Coba perbarui lagi ke {version}
+	The download is still here. It's checked again, then installed.	Unduhan masih ada. Unduhan akan diperiksa lagi, lalu diinstal.
+	Waiting for another app…	Menunggu aplikasi lain…
+	Waiting for another download…	Menunggu unduhan lain…
+	Simultaneous downloads	Unduhan bersamaan
+	No limit	Tanpa batas
+	Downloads running together share your connection, so each one is slower.	Unduhan yang berjalan bersamaan berbagi koneksi Anda, sehingga masing-masing menjadi lebih lambat.
+	Waiting for other installs…	Menunggu penginstalan lain…
+	Installer (.msi)	Penginstal (.msi)
+	Portable (.zip)	Portabel (.zip)
+	Disk image (.dmg)	Citra disk (.dmg)
+	Debian package (.deb)	Paket Debian (.deb)
+	RPM package (.rpm)	Paket RPM (.rpm)
+	Arch package (.pkg.tar.zst)	Paket Arch (.pkg.tar.zst)
+	Flatpak bundle	Bundel Flatpak
+	Tarball (.tar.gz)	Tarball (.tar.gz)
+month	Jan	Jan
+month	Feb	Feb
+month	Mar	Mar
+month	Apr	Apr
+month	May	Mei
+month	Jun	Jun
+month	Jul	Jul
+month	Aug	Agu
+month	Sep	Sep
+month	Oct	Okt
+month	Nov	Nov
+month	Dec	Des
+	Not checked yet	Belum diperiksa
+	GitHub's hourly limit was reached; full details return in {min} min	Batas per jam GitHub tercapai; detail lengkap kembali dalam {min} menit
+	GitHub limit hit; back in {min} min	Batas GitHub tercapai; kembali dalam {min} menit
+	Installing for {platform}	Menginstal untuk {platform}
+	Downloads for {platform}	Unduhan untuk {platform}
+	No downloads for this system	Tidak ada unduhan untuk sistem ini
+	Nodalia on {name}	Nodalia di {name}
+	Couldn't open {name}: {e}	Tidak dapat membuka {name}: {e}
+	Download cancelled	Unduhan dibatalkan
+	Available to install	Tersedia untuk diinstal
+	Available	Tersedia
+	Installed · up to date	Terinstal · terbaru
+	Update available	Pembaruan tersedia
+	Installed	Terinstal
+	installed	terinstal
+	Not available here	Tidak tersedia di sini
+	Updating…	Memperbarui…
+	Update paused	Pembaruan dijeda
+	Download paused	Unduhan dijeda
+	{version} installed → {latest} released	{version} terinstal → {latest} dirilis
+	Version {version}	Versi {version}
+	{installed} installed · latest {latest}	{installed} terinstal · terbaru {latest}
+	Installed · latest {latest}	Terinstal · terbaru {latest}
+	Version {version} installed	Versi {version} terinstal
+	Version {latest}	Versi {latest}
+	No release published yet	Belum ada rilis yang dipublikasikan
+	Nodalia Launcher	Nodalia Launcher
+	App	Aplikasi
+	Latest	Terbaru
+	Released	Dirilis
+	Auto	Otomatis
+	Language	Bahasa
+	Ascending	Menaik
+	Descending	Menurun
+	Click to reverse the order	Klik untuk membalik urutan
+	Click to sort by this column	Klik untuk mengurutkan menurut kolom ini
+	Like {name}	Seperti {name}
+	{done} of {total}	{done} dari {total}
+	Downloading	Mengunduh
+	Verifying checksum…	Memverifikasi checksum…
+	Resume	Lanjutkan
+	{done} of {total} downloaded	{done} dari {total} diunduh
+	{done} downloaded	{done} diunduh
+	Checking for updates…	Memeriksa pembaruan…
+	Downloads the new version, replaces this one and opens it again	Mengunduh versi baru, menggantikan versi ini, lalu membukanya kembali
+	Couldn't check for updates: {f}	Tidak dapat memeriksa pembaruan: {f}
+	Website (coming soon)	Situs web (segera hadir)
+	GitHub repository	Repositori GitHub
+	Nodalia	Nodalia
+	Update 1 app	Perbarui 1 aplikasi
+	Update all ({count})	Perbarui semua ({count})
+	⊞  Grid	⊞  Kisi
+	☰  Table	☰  Tabel
+	🔍  Search apps	🔍  Cari aplikasi
+	{name} {version}	{name} {version}
+	Match system	Ikuti sistem
+	Dark	Gelap
+	Light	Terang
+	Full changelog	Log perubahan lengkap
+	link	tautan
+	No apps match	Tidak ada aplikasi yang cocok
+	Open Nodalia Launcher to update.	Buka Nodalia Launcher untuk memperbarui.
+	{name} {v} is available	{name} {v} tersedia
+	{count} updates are available	{count} pembaruan tersedia
+	These notes weren't fetched (GitHub's request limit was reached). They're on the release page.	Catatan ini tidak diambil (batas permintaan GitHub tercapai). Catatan tersedia di halaman rilis.
+	When on, opening the launcher from the menu bar brings its window to the desktop you're on. When off, macOS switches you to the desktop the window was on.	Jika aktif, membuka launcher dari bilah menu akan membawa jendelanya ke desktop yang sedang Anda gunakan. Jika nonaktif, macOS akan memindahkan Anda ke desktop tempat jendela berada.
+	Couldn't change the login item: {e}	Tidak dapat mengubah item login: {e}
+column	App	Aplikasi
+column	Installed	Terinstal
+column	Latest	Terbaru
+column	Released	Dirilis
+filter	Installed	Terinstal
+	App details	Detail aplikasi
+	More actions for {name}	Tindakan lainnya untuk {name}
+	Close (Esc)	Tutup (Esc)
+	Features	Fitur
+	Latest release	Rilis terbaru
+	Version	Versi
+	Platforms	Platform
+	Releases	Rilis
+	Enlarge picture	Perbesar gambar
+	Click to enlarge	Klik untuk memperbesar
+	Previous picture (←)	Gambar sebelumnya (←)
+	Next picture (→)	Gambar berikutnya (→)
+	Loading pictures…	Memuat gambar…
+	Pictures couldn't be loaded. Reopen this page to try again.	Gambar tidak dapat dimuat. Buka kembali halaman ini untuk mencoba lagi.
+	{name} details	Detail {name}
+@plural	{n} app|{n} apps	{n} aplikasi
+@plural	{n} min ago|{n} min ago	{n} mnt lalu
+@plural	{n} h ago|{n} h ago	{n} jam lalu
+@plural	{n} day ago|{n} days ago	{n} hari lalu
+@msg	Couldn't open {name}: {e}	Tidak dapat membuka {name}: {e}
+@msg	Nodalia Launcher couldn't start its window on {backend}: {e}	Nodalia Launcher tidak dapat memulai jendelanya di {backend}: {e}
+@msg	Download cancelled	Unduhan dibatalkan
+@msg	{name} updated to {version}	{name} diperbarui ke {version}
+@msg	{name} installed: {version}	{name} terinstal: {version}
+@msg	{name} updated to {version} (this release publishes no checksum, so only its size was checked)	{name} diperbarui ke {version} (rilis ini tidak menerbitkan checksum, jadi hanya ukurannya yang diperiksa)
+@msg	{name} installed: {version} (this release publishes no checksum, so only its size was checked)	{name} terinstal: {version} (rilis ini tidak menerbitkan checksum, jadi hanya ukurannya yang diperiksa)
+@msg	{name} was removed	{name} telah dihapus
+@msg	{name} is running. Quit it, then try again.	{name} sedang berjalan. Tutup aplikasinya, lalu coba lagi.
+@msg	{name} was installed from the {repo} repository or the AUR ({pkg}). Update it with {cmd} or sudo pacman -Syu	{name} diinstal dari repositori {repo} atau AUR ({pkg}). Perbarui dengan {cmd} atau sudo pacman -Syu
+@msg	{name} was installed from the {repo} repository or the AUR ({pkg}). Update it with your AUR helper (for example: yay -S {pkg}) or sudo pacman -Syu	{name} diinstal dari repositori {repo} atau AUR ({pkg}). Perbarui dengan AUR helper Anda (misalnya: yay -S {pkg}) atau sudo pacman -Syu
+@msg	{name} was installed from the AUR ({pkg}). Update it with {cmd}	{name} diinstal dari AUR ({pkg}). Perbarui dengan {cmd}
+@msg	{name} was installed from the AUR ({pkg}). Update it with your AUR helper (for example: yay -S {pkg})	{name} diinstal dari AUR ({pkg}). Perbarui dengan AUR helper Anda (misalnya: yay -S {pkg})
+@id	app.install	Instal
+@id	app.update	Perbarui
+@id	app.open	Buka
+@id	app.download	Unduh
+@id	app.reveal	Tampilkan di pengelola berkas
+@id	app.reinstall	Instal ulang
+@id	app.uninstall	Hapus instalasi
+@id	app.notes	Catatan rilis
+@id	app.website	Situs web
+@id	app.github	GitHub
+@id	app.releases	Rilis
+@id	launcher.update	Perbarui launcher
+@id	launcher.download	Unduh launcher
+@id	launcher.notes	Catatan rilis launcher
+@id	launcher.dismiss	Abaikan pembaruan launcher
+@id	settings.open	Pengaturan
+@id	settings.quit	Keluar
+@id	view.grid	Tampilan kisi
+@id	view.table	Tampilan tabel
+@id	filter.all	Semua
+@id	filter.installed	Terinstal
+@id	filter.updates	Pembaruan
+@id	filter.notinstalled	Belum terinstal
+@id	sort.suite	Urutan suite
+@id	sort.name	Nama
+@id	sort.inspired	Terinspirasi dari
+@id	sort.status	Status
+@id	sort.installed	Versi terinstal
+@id	sort.latest	Versi terbaru
+@id	sort.released	Tanggal rilis
+@id	help.github	GitHub
+@id	help.website	Situs web
+@id	update.check	Periksa pembaruan
+@id	update.check_auto	Periksa pembaruan otomatis
+@id	update.notify	Beri tahu tentang pembaruan
+@id	update.prereleases	Sertakan versi pra-rilis
+@id	linux.preferred_kind	Format pilihan di Linux
+@id	tray.close_to_tray	Tutup ke baki sistem
+@id	tray.show_on_current_desktop	Tampilkan di desktop saat ini
+@id	tray.login_item	Jalankan saat login
+@id	appearance.theme	Tampilan
+	Show Nodalia Launcher	Tampilkan Nodalia Launcher
+	Check for Updates	Periksa Pembaruan
+	Visit getnodalia.com	Kunjungi getnodalia.com
+	Nodalia on GitHub	Nodalia di GitHub
+@plural	Nodalia Launcher · {n} update available|Nodalia Launcher · {n} updates available	Nodalia Launcher · {n} pembaruan tersedia
+	Download size: {size}	Ukuran unduhan: {size}
+	Install folder	Folder instalasi
+	Default install folder	Folder instalasi default
+	System default	Bawaan sistem
+	Browse…	Telusuri…
+	Use default	Gunakan default
+	New installs use this folder. Updates stay in their current location.	Instalasi baru menggunakan folder ini. Pembaruan tetap berada di lokasinya saat ini.
+	Custom folders use AppImage on Linux.	Folder kustom menggunakan AppImage di Linux.
+	On Linux, custom folders use AppImage format.	Di Linux, folder kustom menggunakan format AppImage.
+	The system manages install locations here.	Lokasi instalasi dikelola oleh sistem di sini.
+@msg	couldn't use install folder {path}: {reason}	tidak dapat menggunakan folder instalasi {path}: {reason}
+@msg	this release has no AppImage for a custom install folder	rilis ini tidak memiliki AppImage untuk folder instalasi kustom
+@msg	custom install folders aren't supported on this system	folder instalasi kustom tidak didukung di sistem ini
+@msg	{path} already exists and wasn't installed by Nodalia Launcher	{path} sudah ada dan tidak diinstal oleh Nodalia Launcher
+@msg	couldn't move {path} to Trash ({reason}). Remove it in Finder instead.	tidak dapat memindahkan {path} ke Sampah ({reason}). Hapus lewat Finder.
+@msg	Desktop shortcut created for {name}	Pintasan desktop dibuat untuk {name}
+@msg	Couldn't create the desktop shortcut: {e}	Tidak dapat membuat pintasan desktop: {e}
+@msg	A desktop shortcut named {name} already exists	Pintasan desktop bernama {name} sudah ada
+	Apps are placed inside this folder.	Aplikasi ditempatkan di dalam folder ini.
+	Replace what's there?	Ganti yang sudah ada?
+	{path} already exists. Installing {name} will overwrite it.	{path} sudah ada. Menginstal {name} akan menimpanya.
+	Replace	Ganti
+	Recently updated	Baru diperbarui
+	Name (A–Z)	Nama (A–Z)
+	Name (Z–A)	Nama (Z–A)
+	Frequently used	Sering digunakan
+	Next app	Aplikasi berikutnya
+	Previous app	Aplikasi sebelumnya
+	Show {n} more changes	Tampilkan {n} perubahan lainnya
+	Last updated: {date}	Terakhir diperbarui: {date}
+column	Version	Versi
+column	Author	Penulis
+	Choose version	Pilih versi
+	latest {version}	terbaru {version}
+	{version} (latest release)	{version} (rilis terbaru)
+	Launcher version	Versi launcher
+	Nightly	Nightly
+	Nightly (none published yet)	Nightly (belum ada yang dipublikasikan)
+	Install version {version}	Instal versi {version}
+	Download selected version	Unduh versi yang dipilih
+	Older launcher versions require a manual reinstall.	Versi launcher yang lebih lama memerlukan instal ulang manual.
+	Your files may not open in older versions.	File Anda mungkin tidak dapat dibuka di versi yang lebih lama.
+	Enable automatic installs in Settings to follow new nightly builds.	Aktifkan penginstalan otomatis di Pengaturan untuk mengikuti build nightly terbaru.
+	Migrate Flatpak bundles to Nodalia OCI (experimental)	Migrasikan bundel Flatpak ke Nodalia OCI (eksperimental)
+	On update, switch first party apps when the matching package is available. Otherwise, keep using bundles.	Saat pembaruan, alihkan aplikasi first-party jika paket yang sesuai tersedia. Jika tidak, tetap gunakan bundel.
+	Version pinned to {version}. Click to unlock.	Versi dikunci ke {version}. Klik untuk membuka kunci.
+	Unlock version?	Buka kunci versi?
+	{app} is pinned to {version}. Follow the latest release instead?	{app} dikunci ke {version}. Ikuti rilis terbaru?
+	Unlock	Buka kunci
+	Apps agents can reach: {count}	Aplikasi yang dapat dijangkau agen: {count}
+	Added	Ditambahkan
+	Remove	Hapus
+	Add	Tambah
+	About Nodalia Launcher	Tentang Nodalia Launcher
+	Close this window	Tutup jendela ini
+	Community	Komunitas
+	Install, update and open the Nodalia apps from one place.	Instal, perbarui, dan buka aplikasi Nodalia dari satu tempat.
+	Keyboard shortcuts	Pintasan keyboard
+	Main menu	Menu utama
+	Nodalia apps	Nodalia apps
+	Office · Creator · Engineering	Office · Creator · Engineering
+	Report an issue	Laporkan masalah
+	Support	Dukungan
+	Support Nodalia	Dukung Nodalia
+	Use the desktop's own window controls	Gunakan kontrol jendela bawaan desktop
+	Zoom in the release notes	Perbesar catatan rilis
+	Zoom out the release notes	Perkecil catatan rilis
+suite	Everyday	Sehari-hari
+column	Suite	Suite
+letra	Writing and document design	Penulisan dan desain dokumen
+letra	The word processor that stays out of your way.	Pengolah kata yang tidak menghalangi Anda.
+letra	Letters, reports and books in a fast native editor. It opens and saves DOCX and keeps your layout intact.	Surat, laporan, dan buku dalam editor native yang cepat. Membuka dan menyimpan DOCX serta menjaga tata letak Anda tetap utuh.
+celdas	Spreadsheets and data	Spreadsheet dan data
+celdas	Spreadsheets that open instantly.	Spreadsheet yang terbuka seketika.
+celdas	Formulas, charts and large tables in a native app, with XLSX files that round-trip.	Rumus, bagan, dan tabel besar dalam aplikasi native, dengan file XLSX yang dapat dibuka dan disimpan tanpa kehilangan data.
+lamina	Presentations and slide shows	Presentasi dan slide show
+lamina	Slides without the weight.	Slide tanpa beban berat.
+lamina	Build and present decks in a fast native app, and open and save PPTX files.	Susun dan presentasikan deck dalam aplikasi native yang cepat, serta buka dan simpan file PPTX.
+papel	Reading, organizing and protecting PDFs	Membaca, mengatur, dan melindungi PDF
+papel	Read, organize and protect your PDFs.	Baca, atur, dan lindungi PDF Anda.
+papel	View, annotate, fill, merge and sign PDF files, all on your own computer.	Lihat, beri anotasi, isi, gabungkan, dan tanda tangani file PDF, semuanya di komputer Anda sendiri.
+buzon	Mail, calendar and contacts	Email, kalender, dan kontak
+buzon	Your mail, calendar and contacts in one place.	Email, kalender, dan kontak Anda di satu tempat.
+buzon	A native client for IMAP, POP3 and JMAP accounts, with mail rendered safely and your passwords kept in the system keyring.	Klien native untuk akun IMAP, POP3, dan JMAP, dengan email yang ditampilkan secara aman dan kata sandi yang disimpan di keyring sistem.
+hito	Tasks, milestones and progress	Tugas, milestone, dan progres
+hito	Tasks, milestones and progress for your team.	Tugas, milestone, dan progres untuk tim Anda.
+hito	Plan projects, track tasks and see progress on a server you run yourself, with end-to-end encryption.	Rencanakan proyek, lacak tugas, dan lihat progres di server yang Anda kelola sendiri, dengan enkripsi ujung ke ujung.
+agora	Team chat on your own server	Obrolan tim di server Anda sendiri
+agora	Team chat on a server you run yourself.	Obrolan tim di server yang Anda kelola sendiri.
+agora	Workspaces, channels, threads and direct messages with end-to-end encryption, in a native desktop app.	Ruang kerja, kanal, utas, dan pesan langsung dengan enkripsi ujung ke ujung, dalam aplikasi desktop native.
+lienzo	Image editing	Pengeditan gambar
+lienzo	The image editor you already know how to use.	Editor gambar yang sudah Anda kuasai.
+lienzo	Layers, masks, adjustment layers, layer styles, type and brushes in a native app, with PSD files that open and save.	Layer, mask, layer penyesuaian, gaya layer, teks, dan kuas dalam aplikasi native, dengan file PSD yang dapat dibuka dan disimpan.
+pluma	Vector illustration	Ilustrasi vektor
+pluma	Vector illustration, drawn natively.	Ilustrasi vektor, digambar secara native.
+pluma	Paths, shapes, type and effects for logos and illustrations, with SVG and PDF in and out.	Path, bentuk, teks, dan efek untuk logo dan ilustrasi, dengan impor dan ekspor SVG dan PDF.
+pliego	Page layout and publishing	Tata letak halaman dan penerbitan
+pliego	Page layout and publishing.	Tata letak halaman dan penerbitan.
+pliego	Lay out magazines, books and posters with precise typography and print-ready PDF export.	Susun majalah, buku, dan poster dengan tipografi presisi dan ekspor PDF siap cetak.
+luz	Photo library and raw development	Pustaka foto dan pengembangan raw
+luz	Your photo library and raw developer.	Pustaka foto dan pengembang raw Anda.
+luz	Organize photos and develop raw files without ever touching the originals.	Atur foto dan kembangkan file raw tanpa pernah menyentuh file aslinya.
+toma	Video editing, color and sound	Penyuntingan video, warna, dan suara
+toma	Video editing, color and sound.	Penyuntingan video, warna, dan suara.
+toma	Cut, grade and mix video on a fast native timeline.	Potong, atur warna, dan campur suara video pada timeline native yang cepat.
+pulso	Motion graphics and visual effects	Grafis gerak dan efek visual
+pulso	Motion graphics and visual effects.	Grafis gerak dan efek visual.
+pulso	Animate layers, shapes and text with keyframes, expressions and effects.	Animasikan layer, bentuk, dan teks dengan keyframe, ekspresi, dan efek.
+anima	2D animation	Animasi 2D
+anima	2D animation, frame by frame.	Animasi 2D, bingkai demi bingkai.
+anima	Draw, tween and animate on a timeline, then export to video, GIF or image sequences.	Gambar, tween, dan animasikan pada timeline, lalu ekspor ke video, GIF, atau urutan gambar.
+trama	Interface design and prototyping	Desain antarmuka dan pembuatan prototipe
+trama	Interface design and prototyping.	Desain antarmuka dan pembuatan prototipe.
+trama	Frames with auto layout, components, styles and clickable prototypes, with live collaboration.	Frame dengan auto layout, komponen, gaya, dan prototipe interaktif, dengan kolaborasi langsung.
+forja	Computer-aided design and drafting	Desain dan drafting berbantuan komputer
+forja	Computer-aided design and drafting.	Desain dan drafting berbantuan komputer.
+forja	Precise 2D drafting and parametric drawing, with DXF and DWG files.	Drafting 2D presisi dan gambar parametrik, dengan file DXF dan DWG.
+torno	Parametric 3D CAD	CAD 3D parametrik
+torno	Parametric 3D CAD.	CAD 3D parametrik.
+torno	Sketch, constrain and extrude solid parts with a feature timeline and a kernel written in Rust.	Buat sketsa, beri batasan, dan ekstrusi komponen solid dengan timeline fitur dan kernel yang ditulis dalam Rust.
+vortia	Fluid simulation (CFD)	Simulasi fluida (CFD)
+vortia	Fluid simulation, from geometry to results.	Simulasi fluida, dari geometri hingga hasil.
+vortia	Set up, run and inspect CFD simulations in one desktop app with its own solver engine.	Siapkan, jalankan, dan periksa simulasi CFD dalam satu aplikasi desktop dengan mesin solver sendiri.
+vinilo	Apple Music, natively	Apple Music, secara native
+vinilo	Apple Music, drawn natively.	Apple Music, digambar secara native.
+vinilo	A fast native interface for Apple Music with gapless playback and controls in your system's media panel.	Antarmuka native yang cepat untuk Apple Music dengan pemutaran tanpa jeda dan kontrol di panel media sistem Anda.
+brujula	The Nodalix web browser	Peramban web Nodalix
+brujula	The browser of Nodalix.	Peramban milik Nodalix.
+brujula	A fast, private web browser that comes with Nodalix.	Peramban web yang cepat dan privat yang disertakan bersama Nodalix.
+	Something went wrong: {detail}	Terjadi kesalahan: {detail}
+@msg	GitHub's request limit was reached. Try again later.	Batas permintaan GitHub tercapai. Coba lagi nanti.
+@msg	GitHub refused the request (HTTP {status})	GitHub menolak permintaan (HTTP {status})
+@msg	{host} answered HTTP {status}	{host} menjawab HTTP {status}
+@msg	couldn't reach {host} ({e})	tidak dapat menjangkau {host} ({e})
+@msg	unreadable answer from GitHub ({e})	jawaban dari GitHub tidak dapat dibaca ({e})
+@msg	unreadable answer ({e})	jawaban tidak dapat dibaca ({e})
+@msg	the answer is larger than {max} bytes	jawaban lebih besar dari {max} byte
+@msg	the download doesn't match its published checksum, so it wasn't installed	unduhan tidak cocok dengan checksum yang dipublikasikan, jadi tidak dipasang
+@msg	couldn't fetch the release's checksums ({e}). Try again	tidak dapat mengambil checksum rilis ({e}). Coba lagi
+@msg	the release publishes no checksum for {name}, so it can't be verified and wasn't installed. Try again later, or report it on GitHub.	rilis tidak menerbitkan checksum untuk {name}, sehingga tidak dapat diverifikasi dan tidak dipasang. Coba lagi nanti, atau laporkan di GitHub.
+@msg	The download paused because the connection keeps dropping. Press Resume to continue where it stopped.	Unduhan dijeda karena koneksi terus terputus. Tekan Lanjutkan untuk melanjutkan dari titik berhenti.
+@msg	couldn't save the download ({e})	tidak dapat menyimpan unduhan ({e})
+@msg	{name} isn't installed	{name} tidak terpasang
+@msg	{path} already exists	{path} sudah ada
+@msg	{name} wasn't installed by the launcher. Remove it the way it was added.	{name} tidak dipasang oleh launcher. Hapus dengan cara yang sama seperti saat ditambahkan.
+@msg	{name} isn't where it was installed ({path})	{name} tidak berada di lokasi pemasangannya ({path})
+@msg	Cannot update {name} to {version}: installed version {installed} is newer	Tidak dapat memperbarui {name} ke {version}: versi terpasang {installed} lebih baru
+@msg	Going back to an older version of {name} isn't available for this kind of install yet.	Kembali ke versi {name} yang lebih lama belum tersedia untuk jenis pemasangan ini.
+@msg	the selected version isn't available yet. Check for updates before installing.	versi yang dipilih belum tersedia. Periksa pembaruan sebelum memasang.
+@msg	the selected release hasn't been found yet. Check for updates first.	rilis yang dipilih belum ditemukan. Periksa pembaruan terlebih dahulu.
+@msg	the app inside isn't version {version}, so it wasn't installed	aplikasi di dalamnya bukan versi {version}, jadi tidak dipasang
+@msg	the download doesn't contain the app	unduhan tidak berisi aplikasi
+@msg	the disk image doesn't contain the app	image disk tidak berisi aplikasi
+@msg	couldn't open the disk image: {e}	tidak dapat membuka image disk: {e}
+@msg	couldn't copy the app: {e}	tidak dapat menyalin aplikasi: {e}
+@msg	couldn't put the new copy in place ({e})	tidak dapat menempatkan salinan baru ({e})
+@msg	couldn't move the old copy aside ({e})	tidak dapat memindahkan salinan lama ({e})
+@msg	the system installer stopped with error {code}	penginstal sistem berhenti dengan error {code}
+@msg	the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)	penginstal sistem berhenti dengan error 127 (biasanya izin ditolak atau tidak ada agen autentikasi polkit)
+@msg	the system installer was interrupted	penginstal sistem terhenti
+@msg	installing system-wide needs polkit (pkexec), which isn't installed	pemasangan di seluruh sistem memerlukan polkit (pkexec), yang belum terpasang
+@msg	the Windows Installer stopped with error {code}	Windows Installer berhenti dengan error {code}
+@msg	the Windows Installer was interrupted	Windows Installer terhenti
+@msg	Windows didn't allow the install (administrator permission is needed)	Windows tidak mengizinkan pemasangan (diperlukan izin administrator)
+@msg	another installation is in progress. Wait for it to finish, then try again.	pemasangan lain sedang berlangsung. Tunggu hingga selesai, lalu coba lagi.
+@msg	Flatpak couldn't install the bundle: {e}	Flatpak tidak dapat memasang bundle: {e}
+@msg	Flatpak couldn't install the bundle (it needs the Flathub remote for its runtime)	Flatpak tidak dapat memasang bundle (memerlukan remote Flathub untuk runtime-nya)
+@msg	Flatpak couldn't update {name}: {e}	Flatpak tidak dapat memperbarui {name}: {e}
+@msg	Flatpak couldn't update {name}	Flatpak tidak dapat memperbarui {name}
+@msg	{label} isn't supported on this system	{label} tidak didukung di sistem ini
+@msg	this copy of Nodalia Launcher can't update itself; download the new version instead	salinan Nodalia Launcher ini tidak dapat memperbarui dirinya sendiri; unduh versi baru sebagai gantinya
+@msg	Nodalia Launcher is restarting to finish its update. Try again once it's back.	Nodalia Launcher sedang dimulai ulang untuk menyelesaikan pembaruan. Coba lagi setelah aplikasi kembali.
+@msg	couldn't uninstall {id}	tidak dapat mencopot {id}
+@msg	{name} can't be removed from here	{name} tidak dapat dihapus dari sini
+@msg	couldn't create {path} ({e})	tidak dapat membuat {path} ({e})
+@msg	couldn't write {path} ({e})	tidak dapat menulis {path} ({e})
+@msg	Couldn't show it: {e}	Tidak dapat menampilkannya: {e}
+@msg	couldn't start {program} ({e})	tidak dapat memulai {program} ({e})
+@msg	{program} didn't finish within {seconds} seconds	{program} tidak selesai dalam {seconds} detik

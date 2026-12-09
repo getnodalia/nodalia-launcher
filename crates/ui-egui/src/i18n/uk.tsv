@@ -529,3 +529,14 @@ brujula	A fast, private web browser that comes with Nodalix.	Швидкий і �
 @msg	Couldn't show it: {e}	Не вдалося показати: {e}
 @msg	couldn't start {program} ({e})	не вдалося запустити {program} ({e})
 @msg	{program} didn't finish within {seconds} seconds	{program} не завершився за {seconds} с
+	Inspired by	За мотивами
+	Like {name}	Як {name}
+	Website (coming soon)	Вебсайт (незабаром)
+@msg	Nodalia Launcher couldn't start its window on {backend}: {e}	Nodalia Launcher не вдалося запустити своє вікно в {backend}: {e}
+@id	sort.inspired	За мотивами
+	Migrate Flatpak bundles to Nodalia OCI (experimental)	Перенести пакунки Flatpak у Nodalia OCI (експериментально)
+	On update, switch first party apps when the matching package is available. Otherwise, keep using bundles.	Під час оновлення переходити на власні застосунки Nodalia, коли доступний відповідний пакунок. Інакше й надалі використовувати пакунки.
+	Version pinned to {version}. Click to unlock.	Версію закріплено на {version}. Натисніть, щоб розблокувати.
+	Unlock version?	Розблокувати версію?
+	{app} is pinned to {version}. Follow the latest release instead?	Застосунок {app} закріплено на {version}. Натомість стежити за останнім випуском?
+	Unlock	Розблокувати

@@ -530,3 +530,4 @@ brujula	A fast, private web browser that comes with Nodalix.	Um navegador web r�
 @msg	Couldn't show it: {e}	Não foi possível mostrar: {e}
 @msg	couldn't start {program} ({e})	não foi possível iniciar {program} ({e})
 @msg	{program} didn't finish within {seconds} seconds	{program} não terminou em {seconds} segundos
+	Website (coming soon)	Website (em breve)

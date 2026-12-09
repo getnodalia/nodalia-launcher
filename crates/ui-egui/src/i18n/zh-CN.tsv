@@ -509,3 +509,8 @@ brujula	A fast, private web browser that comes with Nodalix.	随 Nodalix 一同�
 @msg	Couldn't show it: {e}	无法显示：{e}
 @msg	couldn't start {program} ({e})	无法启动 {program}（{e}）
 @msg	{program} didn't finish within {seconds} seconds	{program} 未在 {seconds} 秒内完成
+	Inspired by	灵感来源
+	Couldn't open {name}: {e}	无法打开{name}：{e}
+	Like {name}	类似 {name}
+	Website (coming soon)	网站（即将推出）
+@id	sort.inspired	灵感来源

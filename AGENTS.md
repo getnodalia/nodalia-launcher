@@ -94,10 +94,12 @@ No decorative gradients or glows. Animations follow the OS "reduce motion" setti
 
 Every user-facing string goes through `crates/ui-egui/src/i18n` (`tl!("…")` for literals, `fmt` for
 `{placeholders}`, `tn` for counts). English in the code is the lookup key; adding a string means
-adding its row to **every** catalog (`*.tsv` in that folder: cs de es fr hu ja ka pl pt-BR ru uk
-zh-CN zh-TW), which the i18n tests check. Translate from the meaning of the English text. Product
-and app names stay in English. A CJK language is drawn with the system's own CJK font
-(`cjk_font.rs`): never bundle a CJK font.
+adding its row to **every** catalog (`*.tsv` in that folder: ar bg bs cs da de es fi fr he hu id it
+ja ka ko nb nl pl pt-BR ro ru sr sv tr uk vi zh-CN zh-TW), which the i18n tests check. Translate from
+the meaning of the English text. Product and app names stay in English. A CJK, Georgian, Arabic or
+Hebrew language is drawn with the system's own font (`cjk_font.rs`): never bundle one. Arabic and
+Hebrew are right to left: catalogs keep logical order and egui's layout does the bidirectional pass,
+so never pre-reverse a string.
 
 ### Other rules
 

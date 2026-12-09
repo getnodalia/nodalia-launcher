@@ -1,0 +1,503 @@
+# Korean (ko) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	Launcher	Launcher
+	Settings	설정
+	Check for updates	업데이트 확인
+	Grid	격자
+	Table	표
+	Show apps as cards	앱을 카드로 보기
+	Show apps as a table	앱을 표로 보기
+	All	모두
+	Updates	업데이트
+	Not installed	설치되지 않음
+	Search apps	앱 검색
+	Sort	정렬
+	Suite order	제품군 순서
+	Name	이름
+	Inspired by	영감을 준 앱
+	Status	상태
+	Installed version	설치된 버전
+	Latest version	최신 버전
+	Newest release	최신 릴리스
+	GitHub	GitHub
+	Website	웹사이트
+	Classic apps	클래식 앱
+	New apps	새 앱
+	NEW	NEW
+	Install	설치
+	Update to {v}	{v}(으)로 업데이트
+	Open	열기
+	Open {version}	{version} 열기
+	Open {installed} without updating. {latest} stays available.	업데이트하지 않고 {installed}을(를) 엽니다. {latest}은(는) 계속 사용할 수 있습니다.
+	{latest} is out, but Nodalia Launcher can't install it over this copy.	{latest}이(가) 출시되었지만 Nodalia Launcher가 이 사본 위에 설치할 수 없습니다.
+	Nodalia Launcher can't install version {version} over this copy.	Nodalia Launcher가 이 사본 위에 {version} 버전을 설치할 수 없습니다.
+	Download for {os}	{os}용 다운로드
+	Download	다운로드
+	Coming soon	출시 예정
+	Checking…	확인하는 중…
+	Not available	사용할 수 없음
+	Offline	오프라인
+	Downloading {done} of {total}	{total} 중 {done} 다운로드 중
+	Downloading…	다운로드하는 중…
+	Reconnecting…	다시 연결하는 중…
+	Verifying…	검증하는 중…
+	Installing, then restarting…	설치한 후 다시 시작하는 중…
+	Installing…	설치하는 중…
+	Removing…	제거하는 중…
+	Pause download	다운로드 일시 중지
+	Cancel download	다운로드 취소
+	Resume download	다운로드 재개
+	Discard download	다운로드 삭제
+	Release notes	릴리스 노트
+	Show in Finder	Finder에서 보기
+	Show in Explorer	탐색기에서 보기
+	Show in Files	파일에서 보기
+	Reinstall	다시 설치
+	Add desktop shortcut	바탕 화면 바로 가기 추가
+	Uninstall…	제거…
+	Launch options…	실행 옵션…
+	{name} launch options	{name} 실행 옵션
+	Flags added each time the app is opened	앱을 열 때마다 추가되는 플래그
+	Separate flags with spaces. Quote a value that has spaces in it.	플래그는 공백으로 구분하세요. 공백이 포함된 값은 따옴표로 묶으세요.
+	A quote isn't closed.	따옴표가 닫히지 않았습니다.
+	{name} wasn't opened: a quote in its launch options isn't closed.	{name}을(를) 열지 못했습니다. 실행 옵션의 따옴표가 닫히지 않았습니다.
+	Save	저장
+	All releases	모든 릴리스
+	Nodalia Launcher {version} is available.	Nodalia Launcher {version}을(를) 사용할 수 있습니다.
+	Dismiss	닫기
+	Update and restart	업데이트 후 다시 시작
+	A new version is available. Would you like to relaunch with the updated version?	새 버전이 있습니다. 업데이트된 버전으로 다시 시작하시겠습니까?
+	A new version is available. Download it to replace this version?	새 버전이 있습니다. 다운로드하여 현재 버전을 교체하시겠습니까?
+	Later	나중에
+	What's new	새로운 기능
+	No notes were published with this release.	이 릴리스와 함께 게시된 노트가 없습니다.
+	Released {date}	{date} 출시
+	Open on GitHub	GitHub에서 열기
+	Close	닫기
+	Nodalia Launcher {version}	Nodalia Launcher {version}
+	Only when I ask	요청할 때만
+	Automatically download and install updates	업데이트를 자동으로 다운로드하고 설치
+	Ask for permission once when updating all apps	모든 앱을 업데이트할 때 한 번만 권한 요청
+	Notify me when an installed app has an update	설치된 앱에 업데이트가 있으면 알림
+	Include pre-releases (betas and release candidates)	사전 릴리스(베타 및 릴리스 후보) 포함
+	Installing on Linux	Linux에서 설치
+	Installing on Windows	Windows에서 설치
+	Install new apps as	새 앱 설치 형식
+	System package (recommended)	시스템 패키지(권장)
+	Updates always use the format an app was installed with.	업데이트는 항상 앱을 설치할 때 사용한 형식을 따릅니다.
+	Running in the background	백그라운드 실행
+	Keep running in the tray when the window is closed	창을 닫아도 트레이에서 계속 실행
+	Hide Nodalia Launcher from the Dock while in the background	백그라운드에 있을 때 Dock에서 Nodalia Launcher 숨기기
+	Nodalia Launcher is still running	Nodalia Launcher가 계속 실행 중입니다
+	It's in the tray: open it or quit it from the tray icon, or turn this off in the settings.	트레이에 있습니다. 트레이 아이콘에서 열거나 종료할 수 있으며, 설정에서 이 동작을 끌 수도 있습니다.
+	Show the window on the current desktop	현재 데스크톱에 창 표시
+	Start Nodalia Launcher when I log in	로그인할 때 Nodalia Launcher 시작
+	Questions, ideas and news from the Nodalia team	Nodalia 팀의 질문, 아이디어, 소식
+	Appearance	모양
+	Quit Nodalia Launcher	Nodalia Launcher 종료
+	Done	완료
+	Uninstall {name}?	{name}을(를) 제거하시겠습니까?
+	The app will be moved to the Trash. Your documents and settings stay.	앱이 휴지통으로 이동됩니다. 문서와 설정은 그대로 유지됩니다.
+	Windows will remove it like any installed program. Your documents and settings stay.	Windows에서 다른 설치된 프로그램처럼 제거합니다. 문서와 설정은 그대로 유지됩니다.
+	Your system's package manager will remove it, and may ask for your password. Your documents and settings stay.	시스템의 패키지 관리자가 앱을 제거하며, 암호를 요청할 수 있습니다. 문서와 설정은 그대로 유지됩니다.
+	The app will be removed. Your documents and settings stay.	앱이 제거됩니다. 문서와 설정은 그대로 유지됩니다.
+	Uninstall	제거
+	Cancel	취소
+	Checked {ago}	{ago} 확인함
+	just now	방금
+	yesterday	어제
+	{month} {day}, {year}	{year}년 {month} {day}일
+	Automatically	자동으로
+	Apps on this computer	이 컴퓨터의 앱
+	Installed apps with a newer version	새 버전이 있는 설치된 앱
+	Apps you can install	설치할 수 있는 앱
+	Pin to top	맨 위에 고정
+	Unpin	고정 해제
+	Pinned	고정됨
+	Pin {name} to top	{name}을(를) 맨 위에 고정
+	Unpin {name}	{name} 고정 해제
+	Reorder {name}	{name} 순서 변경
+	Move up	위로 이동
+	Move down	아래로 이동
+	Hide App	앱 숨기기
+	Unhide App	앱 숨기기 해제
+	Hidden Apps	숨긴 앱
+	Apps you hid	숨긴 앱 목록
+	{a} and {b}	{a} 및 {b}
+	Learn more	자세히 알아보기
+	Minimize	최소화
+	Maximize	최대화
+	Restore	복원
+	New	새로 만들기
+	OK	확인
+	Open link	링크 열기
+	Update	업데이트
+	{name} icon	{name} 아이콘
+	Loading Nodalia Launcher…	Nodalia Launcher를 불러오는 중…
+	Cancel update	업데이트 취소
+	Stop waiting; the update can be started again later	대기를 중지합니다. 업데이트는 나중에 다시 시작할 수 있습니다
+	Download again	다시 다운로드
+	Install cancelled	설치 취소됨
+	Install cancelled. The download is kept for the next try.	설치가 취소되었습니다. 다운로드한 파일은 다음 시도를 위해 보관됩니다.
+	Update cancelled	업데이트 취소됨
+	Uninstall cancelled	제거 취소됨
+	Retry install	설치 다시 시도
+	Retry update	업데이트 다시 시도
+	Retry update to {version}	{version}(으)로 업데이트 다시 시도
+	The download is still here. It's checked again, then installed.	다운로드한 파일이 그대로 있습니다. 다시 검증한 후 설치합니다.
+	Waiting for another app…	다른 앱을 기다리는 중…
+	Waiting for another download…	다른 다운로드를 기다리는 중…
+	Simultaneous downloads	동시 다운로드
+	No limit	제한 없음
+	Downloads running together share your connection, so each one is slower.	동시에 실행되는 다운로드는 연결을 나눠 쓰므로 각각 더 느려집니다.
+	Waiting for other installs…	다른 설치를 기다리는 중…
+	Installer (.msi)	설치 프로그램(.msi)
+	Portable (.zip)	포터블(.zip)
+	Disk image (.dmg)	디스크 이미지(.dmg)
+	Debian package (.deb)	Debian 패키지(.deb)
+	RPM package (.rpm)	RPM 패키지(.rpm)
+	Arch package (.pkg.tar.zst)	Arch 패키지(.pkg.tar.zst)
+	Flatpak bundle	Flatpak 번들
+	Tarball (.tar.gz)	타르볼(.tar.gz)
+month	Jan	1월
+month	Feb	2월
+month	Mar	3월
+month	Apr	4월
+month	May	5월
+month	Jun	6월
+month	Jul	7월
+month	Aug	8월
+month	Sep	9월
+month	Oct	10월
+month	Nov	11월
+month	Dec	12월
+	Not checked yet	아직 확인 안 함
+	GitHub's hourly limit was reached; full details return in {min} min	GitHub의 시간당 요청 한도에 도달했습니다. {min}분 후에 전체 정보가 다시 표시됩니다
+	GitHub limit hit; back in {min} min	GitHub 한도 도달, {min}분 후 복구
+	Installing for {platform}	{platform}용 설치
+	Downloads for {platform}	{platform}용 다운로드
+	No downloads for this system	이 시스템용 다운로드 없음
+	Nodalia on {name}	{name}의 Nodalia
+	Couldn't open {name}: {e}	{name}을(를) 열지 못했습니다: {e}
+	Download cancelled	다운로드 취소됨
+	Available to install	설치 가능
+	Available	사용 가능
+	Installed · up to date	설치됨 · 최신 상태
+	Update available	업데이트 있음
+	Installed	설치됨
+	installed	설치됨
+	Not available here	여기서는 사용할 수 없음
+	Updating…	업데이트하는 중…
+	Update paused	업데이트 일시 중지됨
+	Download paused	다운로드 일시 중지됨
+	{version} installed → {latest} released	{version} 설치됨 → {latest} 출시됨
+	Version {version}	버전 {version}
+	{installed} installed · latest {latest}	{installed} 설치됨 · 최신 {latest}
+	Installed · latest {latest}	설치됨 · 최신 {latest}
+	Version {version} installed	{version} 버전 설치됨
+	Version {latest}	{latest} 버전
+	No release published yet	아직 게시된 릴리스가 없습니다
+	Nodalia Launcher	Nodalia Launcher
+	App	앱
+	Latest	최신
+	Released	출시일
+	Auto	자동
+	Language	언어
+	Ascending	오름차순
+	Descending	내림차순
+	Click to reverse the order	클릭하여 순서 반대로
+	Click to sort by this column	클릭하여 이 열로 정렬
+	Like {name}	{name}과(와) 비슷한 앱
+	{done} of {total}	{total} 중 {done}
+	Downloading	다운로드 중
+	Verifying checksum…	체크섬을 검증하는 중…
+	Resume	재개
+	{done} of {total} downloaded	{total} 중 {done} 다운로드됨
+	{done} downloaded	{done} 다운로드됨
+	Checking for updates…	업데이트를 확인하는 중…
+	Downloads the new version, replaces this one and opens it again	새 버전을 다운로드해 이 버전을 교체한 다음 다시 엽니다
+	Couldn't check for updates: {f}	업데이트를 확인하지 못했습니다: {f}
+	Website (coming soon)	웹사이트(출시 예정)
+	GitHub repository	GitHub 저장소
+	Nodalia	Nodalia
+	Update 1 app	앱 1개 업데이트
+	Update all ({count})	모두 업데이트({count})
+	⊞  Grid	⊞  격자
+	☰  Table	☰  표
+	🔍  Search apps	🔍  앱 검색
+	{name} {version}	{name} {version}
+	Match system	시스템 설정에 맞춤
+	Dark	어두운 모드
+	Light	밝은 모드
+	Full changelog	전체 변경 내역
+	link	링크
+	No apps match	일치하는 앱이 없습니다
+	Open Nodalia Launcher to update.	업데이트하려면 Nodalia Launcher를 여세요.
+	{name} {v} is available	{name} {v}을(를) 사용할 수 있습니다
+	{count} updates are available	업데이트 {count}개를 사용할 수 있습니다
+	These notes weren't fetched (GitHub's request limit was reached). They're on the release page.	이 노트를 가져오지 못했습니다(GitHub 요청 한도에 도달했습니다). 릴리스 페이지에서 볼 수 있습니다.
+	When on, opening the launcher from the menu bar brings its window to the desktop you're on. When off, macOS switches you to the desktop the window was on.	켜면 메뉴 막대에서 런처를 열 때 창이 현재 있는 데스크톱으로 이동합니다. 끄면 macOS가 창이 있던 데스크톱으로 전환합니다.
+	Couldn't change the login item: {e}	로그인 항목을 변경하지 못했습니다: {e}
+column	App	앱
+column	Installed	설치됨
+column	Latest	최신
+column	Released	출시일
+filter	Installed	설치됨
+	App details	앱 세부 정보
+	More actions for {name}	{name}에 대한 추가 동작
+	Close (Esc)	닫기(Esc)
+	Features	기능
+	Latest release	최신 릴리스
+	Version	버전
+	Platforms	플랫폼
+	Releases	릴리스
+	Enlarge picture	사진 확대
+	Click to enlarge	클릭하여 확대
+	Previous picture (←)	이전 사진(←)
+	Next picture (→)	다음 사진(→)
+	Loading pictures…	사진을 불러오는 중…
+	Pictures couldn't be loaded. Reopen this page to try again.	사진을 불러오지 못했습니다. 이 페이지를 다시 열어 재시도하세요.
+	{name} details	{name} 세부 정보
+@plural	{n} app|{n} apps	앱 {n}개
+@plural	{n} min ago|{n} min ago	{n}분 전
+@plural	{n} h ago|{n} h ago	{n}시간 전
+@plural	{n} day ago|{n} days ago	{n}일 전
+@msg	Couldn't open {name}: {e}	{name}을(를) 열지 못했습니다: {e}
+@msg	Nodalia Launcher couldn't start its window on {backend}: {e}	Nodalia Launcher가 {backend}에서 창을 시작하지 못했습니다: {e}
+@msg	Download cancelled	다운로드 취소됨
+@msg	{name} updated to {version}	{name} 업데이트 완료: {version}
+@msg	{name} installed: {version}	{name} 설치 완료: {version}
+@msg	{name} updated to {version} (this release publishes no checksum, so only its size was checked)	{name} 업데이트 완료: {version} (이 릴리스는 체크섬을 게시하지 않아 크기만 확인했습니다)
+@msg	{name} installed: {version} (this release publishes no checksum, so only its size was checked)	{name} 설치 완료: {version} (이 릴리스는 체크섬을 게시하지 않아 크기만 확인했습니다)
+@msg	{name} was removed	{name} 제거 완료
+@msg	{name} is running. Quit it, then try again.	{name} 앱이 실행 중입니다. 종료한 후 다시 시도하세요.
+@msg	{name} was installed from the {repo} repository or the AUR ({pkg}). Update it with {cmd} or sudo pacman -Syu	{name} 앱은 {repo} 저장소 또는 AUR({pkg})에서 설치되었습니다. {cmd} 명령 또는 sudo pacman -Syu로 업데이트하세요.
+@msg	{name} was installed from the {repo} repository or the AUR ({pkg}). Update it with your AUR helper (for example: yay -S {pkg}) or sudo pacman -Syu	{name} 앱은 {repo} 저장소 또는 AUR({pkg})에서 설치되었습니다. AUR 도우미(예: yay -S {pkg}) 또는 sudo pacman -Syu로 업데이트하세요.
+@msg	{name} was installed from the AUR ({pkg}). Update it with {cmd}	{name} 앱은 AUR({pkg})에서 설치되었습니다. {cmd} 명령으로 업데이트하세요.
+@msg	{name} was installed from the AUR ({pkg}). Update it with your AUR helper (for example: yay -S {pkg})	{name} 앱은 AUR({pkg})에서 설치되었습니다. AUR 도우미(예: yay -S {pkg})로 업데이트하세요.
+@id	app.install	설치
+@id	app.update	업데이트
+@id	app.open	열기
+@id	app.download	다운로드
+@id	app.reveal	파일 관리자에서 보기
+@id	app.reinstall	다시 설치
+@id	app.uninstall	제거
+@id	app.notes	릴리스 노트
+@id	app.website	웹사이트
+@id	app.github	GitHub
+@id	app.releases	릴리스
+@id	launcher.update	런처 업데이트
+@id	launcher.download	런처 다운로드
+@id	launcher.notes	런처 릴리스 노트
+@id	launcher.dismiss	런처 업데이트 닫기
+@id	settings.open	설정
+@id	settings.quit	종료
+@id	view.grid	격자 보기
+@id	view.table	표 보기
+@id	filter.all	모두
+@id	filter.installed	설치됨
+@id	filter.updates	업데이트
+@id	filter.notinstalled	설치 안 됨
+@id	sort.suite	제품군 순서
+@id	sort.name	이름
+@id	sort.inspired	영감을 받은 앱
+@id	sort.status	상태
+@id	sort.installed	설치된 버전
+@id	sort.latest	최신 버전
+@id	sort.released	릴리스 날짜
+@id	help.github	GitHub
+@id	help.website	웹사이트
+@id	update.check	업데이트 확인
+@id	update.check_auto	자동으로 업데이트 확인
+@id	update.notify	업데이트 알림
+@id	update.prereleases	시험판 포함
+@id	linux.preferred_kind	Linux 기본 형식
+@id	tray.close_to_tray	닫으면 트레이로 보내기
+@id	tray.show_on_current_desktop	현재 데스크톱에 표시
+@id	tray.login_item	로그인 시 시작
+@id	appearance.theme	외관
+	Show Nodalia Launcher	Nodalia Launcher 표시
+	Check for Updates	업데이트 확인
+	Visit getnodalia.com	getnodalia.com 방문
+	Nodalia on GitHub	GitHub의 Nodalia
+@plural	Nodalia Launcher · {n} update available|Nodalia Launcher · {n} updates available	Nodalia Launcher · 업데이트 {n}개 사용 가능
+	Download size: {size}	다운로드 크기: {size}
+	Install folder	설치 폴더
+	Default install folder	기본 설치 폴더
+	System default	시스템 기본값
+	Browse…	찾아보기…
+	Use default	기본값 사용
+	New installs use this folder. Updates stay in their current location.	새로 설치하는 앱은 이 폴더를 사용합니다. 업데이트는 현재 위치에 그대로 유지됩니다.
+	Custom folders use AppImage on Linux.	사용자 지정 폴더는 Linux에서 AppImage를 사용합니다.
+	On Linux, custom folders use AppImage format.	Linux에서 사용자 지정 폴더는 AppImage 형식을 사용합니다.
+	The system manages install locations here.	설치 위치는 시스템에서 관리합니다.
+@msg	couldn't use install folder {path}: {reason}	설치 폴더를 사용할 수 없습니다({path}): {reason}
+@msg	this release has no AppImage for a custom install folder	이 릴리스에는 사용자 지정 설치 폴더용 AppImage가 없습니다
+@msg	custom install folders aren't supported on this system	이 시스템에서는 사용자 지정 설치 폴더를 지원하지 않습니다
+@msg	{path} already exists and wasn't installed by Nodalia Launcher	{path} 경로가 이미 있으며 Nodalia Launcher가 설치한 것이 아닙니다
+@msg	couldn't move {path} to Trash ({reason}). Remove it in Finder instead.	{path} 항목을 휴지통으로 이동할 수 없습니다({reason}). 대신 Finder에서 삭제하세요.
+@msg	Desktop shortcut created for {name}	{name}의 바탕 화면 바로 가기를 만들었습니다
+@msg	Couldn't create the desktop shortcut: {e}	바탕 화면 바로 가기를 만들 수 없습니다: {e}
+@msg	A desktop shortcut named {name} already exists	이름이 {name}인 바탕 화면 바로 가기가 이미 있습니다
+	Apps are placed inside this folder.	앱은 이 폴더 안에 배치됩니다.
+	Replace what's there?	기존 항목을 바꾸시겠습니까?
+	{path} already exists. Installing {name} will overwrite it.	{path} 경로가 이미 있습니다. {name} 앱을 설치하면 덮어씁니다.
+	Replace	바꾸기
+	Recently updated	최근 업데이트순
+	Name (A–Z)	이름 (A–Z)
+	Name (Z–A)	이름 (Z–A)
+	Frequently used	자주 사용
+	Next app	다음 앱
+	Previous app	이전 앱
+	Show {n} more changes	변경 사항 {n}개 더 보기
+	Last updated: {date}	마지막 업데이트: {date}
+column	Version	버전
+column	Author	작성자
+	Choose version	버전 선택
+	latest {version}	최신 {version}
+	{version} (latest release)	{version} (최신 릴리스)
+	Launcher version	런처 버전
+	Nightly	나이틀리
+	Nightly (none published yet)	나이틀리 (아직 게시된 빌드 없음)
+	Install version {version}	{version} 버전 설치
+	Download selected version	선택한 버전 다운로드
+	Older launcher versions require a manual reinstall.	이전 런처 버전은 수동으로 다시 설치해야 합니다.
+	Your files may not open in older versions.	이전 버전에서는 파일이 열리지 않을 수 있습니다.
+	Enable automatic installs in Settings to follow new nightly builds.	새 나이틀리 빌드를 따라가려면 설정에서 자동 설치를 켜세요.
+	Migrate Flatpak bundles to Nodalia OCI (experimental)	Flatpak 번들을 Nodalia OCI로 마이그레이션 (실험적)
+	On update, switch first party apps when the matching package is available. Otherwise, keep using bundles.	업데이트할 때 일치하는 패키지가 있으면 자사 앱을 전환합니다. 그렇지 않으면 계속 번들을 사용합니다.
+	Version pinned to {version}. Click to unlock.	버전이 {version}에 고정되어 있습니다. 클릭하여 잠금을 해제하세요.
+	Unlock version?	버전 고정을 해제하시겠습니까?
+	{app} is pinned to {version}. Follow the latest release instead?	{app} 앱이 {version} 버전에 고정되어 있습니다. 대신 최신 릴리스를 따르시겠습니까?
+	Unlock	잠금 해제
+	Apps agents can reach: {count}	에이전트가 접근할 수 있는 앱: {count}개
+	Added	추가됨
+	Remove	제거
+	Add	추가
+	About Nodalia Launcher	Nodalia Launcher 정보
+	Close this window	이 창 닫기
+	Community	커뮤니티
+	Install, update and open the Nodalia apps from one place.	Nodalia 앱을 한곳에서 설치, 업데이트, 실행하세요.
+	Keyboard shortcuts	키보드 단축키
+	Main menu	메인 메뉴
+	Nodalia apps	Nodalia apps
+	Office · Creator · Engineering	Office · Creator · Engineering
+	Report an issue	문제 신고
+	Support	지원
+	Support Nodalia	Nodalia 후원
+	Use the desktop's own window controls	데스크톱 기본 창 컨트롤 사용
+	Zoom in the release notes	릴리스 노트 확대
+	Zoom out the release notes	릴리스 노트 축소
+suite	Everyday	일상
+column	Suite	제품군
+letra	Writing and document design	글쓰기와 문서 디자인
+letra	The word processor that stays out of your way.	방해하지 않는 워드 프로세서.
+letra	Letters, reports and books in a fast native editor. It opens and saves DOCX and keeps your layout intact.	빠른 네이티브 편집기에서 편지, 보고서, 책을 작성하세요. DOCX를 열고 저장하며 레이아웃을 그대로 유지합니다.
+celdas	Spreadsheets and data	스프레드시트와 데이터
+celdas	Spreadsheets that open instantly.	즉시 열리는 스프레드시트.
+celdas	Formulas, charts and large tables in a native app, with XLSX files that round-trip.	네이티브 앱에서 수식, 차트, 대용량 표를 다루고, XLSX 파일을 그대로 주고받습니다.
+lamina	Presentations and slide shows	프레젠테이션과 슬라이드 쇼
+lamina	Slides without the weight.	부담 없는 슬라이드.
+lamina	Build and present decks in a fast native app, and open and save PPTX files.	빠른 네이티브 앱에서 슬라이드를 만들고 발표하며, PPTX 파일을 열고 저장합니다.
+papel	Reading, organizing and protecting PDFs	PDF 읽기, 정리, 보호
+papel	Read, organize and protect your PDFs.	PDF를 읽고, 정리하고, 보호하세요.
+papel	View, annotate, fill, merge and sign PDF files, all on your own computer.	PDF 파일을 보고, 주석을 달고, 양식을 채우고, 병합하고, 서명합니다. 모두 내 컴퓨터에서 처리됩니다.
+buzon	Mail, calendar and contacts	메일, 캘린더, 연락처
+buzon	Your mail, calendar and contacts in one place.	메일, 캘린더, 연락처를 한곳에서.
+buzon	A native client for IMAP, POP3 and JMAP accounts, with mail rendered safely and your passwords kept in the system keyring.	IMAP, POP3, JMAP 계정을 위한 네이티브 클라이언트로, 메일을 안전하게 렌더링하고 비밀번호는 시스템 키링에 보관합니다.
+hito	Tasks, milestones and progress	작업, 마일스톤, 진행 상황
+hito	Tasks, milestones and progress for your team.	팀의 작업, 마일스톤, 진행 상황.
+hito	Plan projects, track tasks and see progress on a server you run yourself, with end-to-end encryption.	직접 운영하는 서버에서 프로젝트를 계획하고 작업을 추적하며 진행 상황을 확인하세요. 종단 간 암호화를 지원합니다.
+agora	Team chat on your own server	내 서버에서 쓰는 팀 채팅
+agora	Team chat on a server you run yourself.	직접 운영하는 서버에서 쓰는 팀 채팅.
+agora	Workspaces, channels, threads and direct messages with end-to-end encryption, in a native desktop app.	종단 간 암호화를 지원하는 워크스페이스, 채널, 스레드, 다이렉트 메시지를 네이티브 데스크톱 앱으로 제공합니다.
+lienzo	Image editing	이미지 편집
+lienzo	The image editor you already know how to use.	이미 익숙한 이미지 편집기.
+lienzo	Layers, masks, adjustment layers, layer styles, type and brushes in a native app, with PSD files that open and save.	레이어, 마스크, 조정 레이어, 레이어 스타일, 문자, 브러시를 네이티브 앱에서 사용하며 PSD 파일을 열고 저장합니다.
+pluma	Vector illustration	벡터 일러스트레이션
+pluma	Vector illustration, drawn natively.	네이티브로 그리는 벡터 일러스트레이션.
+pluma	Paths, shapes, type and effects for logos and illustrations, with SVG and PDF in and out.	로고와 일러스트를 위한 패스, 도형, 문자, 효과를 제공하며 SVG와 PDF를 가져오고 내보냅니다.
+pliego	Page layout and publishing	페이지 레이아웃과 출판
+pliego	Page layout and publishing.	페이지 레이아웃과 출판.
+pliego	Lay out magazines, books and posters with precise typography and print-ready PDF export.	정교한 타이포그래피로 잡지, 책, 포스터를 레이아웃하고 인쇄용 PDF로 내보냅니다.
+luz	Photo library and raw development	사진 라이브러리와 RAW 현상
+luz	Your photo library and raw developer.	내 사진 라이브러리와 RAW 현상 도구.
+luz	Organize photos and develop raw files without ever touching the originals.	원본을 건드리지 않고 사진을 정리하고 RAW 파일을 현상하세요.
+toma	Video editing, color and sound	영상 편집, 색 보정, 사운드
+toma	Video editing, color and sound.	영상 편집, 색 보정, 사운드.
+toma	Cut, grade and mix video on a fast native timeline.	빠른 네이티브 타임라인에서 영상을 컷 편집하고, 색 보정하고, 믹싱하세요.
+pulso	Motion graphics and visual effects	모션 그래픽과 시각 효과
+pulso	Motion graphics and visual effects.	모션 그래픽과 시각 효과.
+pulso	Animate layers, shapes and text with keyframes, expressions and effects.	키프레임, 표현식, 효과로 레이어, 도형, 텍스트를 애니메이션하세요.
+anima	2D animation	2D 애니메이션
+anima	2D animation, frame by frame.	프레임 단위 2D 애니메이션.
+anima	Draw, tween and animate on a timeline, then export to video, GIF or image sequences.	타임라인에서 그리고, 트위닝하고, 애니메이션한 뒤 영상, GIF, 이미지 시퀀스로 내보내세요.
+trama	Interface design and prototyping	인터페이스 디자인과 프로토타이핑
+trama	Interface design and prototyping.	인터페이스 디자인과 프로토타이핑.
+trama	Frames with auto layout, components, styles and clickable prototypes, with live collaboration.	오토 레이아웃 프레임, 컴포넌트, 스타일, 클릭 가능한 프로토타입을 실시간 협업과 함께 제공합니다.
+forja	Computer-aided design and drafting	컴퓨터 지원 설계와 제도
+forja	Computer-aided design and drafting.	컴퓨터 지원 설계와 제도.
+forja	Precise 2D drafting and parametric drawing, with DXF and DWG files.	정밀한 2D 제도와 파라메트릭 드로잉을 DXF 및 DWG 파일과 함께 제공합니다.
+torno	Parametric 3D CAD	파라메트릭 3D CAD
+torno	Parametric 3D CAD.	파라메트릭 3D CAD.
+torno	Sketch, constrain and extrude solid parts with a feature timeline and a kernel written in Rust.	스케치하고, 구속하고, 돌출시켜 솔리드 부품을 만드세요. 피처 타임라인과 Rust로 작성된 커널을 갖췄습니다.
+vortia	Fluid simulation (CFD)	유체 시뮬레이션(CFD)
+vortia	Fluid simulation, from geometry to results.	형상에서 결과까지, 유체 시뮬레이션.
+vortia	Set up, run and inspect CFD simulations in one desktop app with its own solver engine.	자체 솔버 엔진이 있는 하나의 데스크톱 앱에서 CFD 시뮬레이션을 설정하고, 실행하고, 살펴보세요.
+vinilo	Apple Music, natively	네이티브 Apple Music
+vinilo	Apple Music, drawn natively.	네이티브로 그린 Apple Music.
+vinilo	A fast native interface for Apple Music with gapless playback and controls in your system's media panel.	끊김 없는 재생과 시스템 미디어 패널 컨트롤을 갖춘 Apple Music용 빠른 네이티브 인터페이스.
+brujula	The Nodalix web browser	Nodalix 웹 브라우저
+brujula	The browser of Nodalix.	Nodalix의 브라우저.
+brujula	A fast, private web browser that comes with Nodalix.	Nodalix에 포함된 빠르고 프라이빗한 웹 브라우저.
+	Something went wrong: {detail}	문제가 발생했습니다: {detail}
+@msg	GitHub's request limit was reached. Try again later.	GitHub 요청 한도에 도달했습니다. 나중에 다시 시도하세요.
+@msg	GitHub refused the request (HTTP {status})	GitHub에서 요청을 거부했습니다(HTTP {status})
+@msg	{host} answered HTTP {status}	{host}의 응답: HTTP {status}
+@msg	couldn't reach {host} ({e})	{host}에 연결할 수 없습니다({e})
+@msg	unreadable answer from GitHub ({e})	GitHub의 응답을 읽을 수 없습니다({e})
+@msg	unreadable answer ({e})	응답을 읽을 수 없습니다({e})
+@msg	the answer is larger than {max} bytes	응답이 {max}바이트보다 큽니다
+@msg	the download doesn't match its published checksum, so it wasn't installed	다운로드가 게시된 체크섬과 일치하지 않아 설치하지 않았습니다
+@msg	couldn't fetch the release's checksums ({e}). Try again	릴리스 체크섬을 가져올 수 없습니다({e}). 다시 시도하세요
+@msg	the release publishes no checksum for {name}, so it can't be verified and wasn't installed. Try again later, or report it on GitHub.	이 릴리스는 {name}의 체크섬을 게시하지 않아 확인할 수 없으므로 설치하지 않았습니다. 나중에 다시 시도하거나 GitHub에 신고하세요.
+@msg	The download paused because the connection keeps dropping. Press Resume to continue where it stopped.	연결이 계속 끊겨 다운로드가 일시 중지되었습니다. 재개를 눌러 멈춘 지점부터 계속하세요.
+@msg	couldn't save the download ({e})	다운로드를 저장할 수 없습니다({e})
+@msg	{name} isn't installed	{name} 앱이 설치되어 있지 않습니다
+@msg	{path} already exists	{path} 경로가 이미 있습니다
+@msg	{name} wasn't installed by the launcher. Remove it the way it was added.	{name} 앱은 런처가 설치한 것이 아닙니다. 추가한 방법대로 제거하세요.
+@msg	{name} isn't where it was installed ({path})	{name} 앱이 설치된 위치({path})에 없습니다
+@msg	Cannot update {name} to {version}: installed version {installed} is newer	{name} 앱을 {version} 버전으로 업데이트할 수 없습니다. 설치된 버전({installed})이 더 최신입니다
+@msg	Going back to an older version of {name} isn't available for this kind of install yet.	이 설치 방식에서는 {name} 앱을 이전 버전으로 되돌리는 기능이 아직 지원되지 않습니다.
+@msg	the selected version isn't available yet. Check for updates before installing.	선택한 버전을 아직 사용할 수 없습니다. 설치하기 전에 업데이트를 확인하세요.
+@msg	the selected release hasn't been found yet. Check for updates first.	선택한 릴리스를 아직 찾지 못했습니다. 먼저 업데이트를 확인하세요.
+@msg	the app inside isn't version {version}, so it wasn't installed	내부의 앱이 {version} 버전이 아니므로 설치하지 않았습니다
+@msg	the download doesn't contain the app	다운로드에 앱이 들어 있지 않습니다
+@msg	the disk image doesn't contain the app	디스크 이미지에 앱이 들어 있지 않습니다
+@msg	couldn't open the disk image: {e}	디스크 이미지를 열 수 없습니다: {e}
+@msg	couldn't copy the app: {e}	앱을 복사할 수 없습니다: {e}
+@msg	couldn't put the new copy in place ({e})	새 사본을 제자리에 놓을 수 없습니다({e})
+@msg	couldn't move the old copy aside ({e})	이전 사본을 옆으로 옮길 수 없습니다({e})
+@msg	the system installer stopped with error {code}	시스템 설치 프로그램이 중지되었습니다(오류 {code})
+@msg	the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)	시스템 설치 프로그램이 중지되었습니다(오류 127: 대개 권한이 거부되었거나 polkit 인증 에이전트가 없음)
+@msg	the system installer was interrupted	시스템 설치 프로그램이 중단되었습니다
+@msg	installing system-wide needs polkit (pkexec), which isn't installed	시스템 전체에 설치하려면 polkit(pkexec)이 필요하지만 설치되어 있지 않습니다
+@msg	the Windows Installer stopped with error {code}	Windows Installer가 중지되었습니다(오류 {code})
+@msg	the Windows Installer was interrupted	Windows Installer가 중단되었습니다
+@msg	Windows didn't allow the install (administrator permission is needed)	Windows에서 설치를 허용하지 않았습니다(관리자 권한 필요)
+@msg	another installation is in progress. Wait for it to finish, then try again.	다른 설치가 진행 중입니다. 완료될 때까지 기다린 후 다시 시도하세요.
+@msg	Flatpak couldn't install the bundle: {e}	Flatpak에서 번들을 설치할 수 없습니다: {e}
+@msg	Flatpak couldn't install the bundle (it needs the Flathub remote for its runtime)	Flatpak에서 번들을 설치할 수 없습니다(런타임을 위해 Flathub 리모트가 필요합니다)
+@msg	Flatpak couldn't update {name}: {e}	Flatpak에서 {name} 앱을 업데이트할 수 없습니다: {e}
+@msg	Flatpak couldn't update {name}	Flatpak에서 {name} 앱을 업데이트할 수 없습니다
+@msg	{label} isn't supported on this system	이 시스템에서는 지원되지 않습니다: {label}
+@msg	this copy of Nodalia Launcher can't update itself; download the new version instead	이 Nodalia Launcher 사본은 스스로 업데이트할 수 없습니다. 대신 새 버전을 다운로드하세요
+@msg	Nodalia Launcher is restarting to finish its update. Try again once it's back.	Nodalia Launcher가 업데이트를 마치기 위해 다시 시작하는 중입니다. 다시 실행되면 다시 시도하세요.
+@msg	couldn't uninstall {id}	제거할 수 없습니다: {id}
+@msg	{name} can't be removed from here	여기에서는 {name} 앱을 제거할 수 없습니다
+@msg	couldn't create {path} ({e})	{path} 경로를 만들 수 없습니다({e})
+@msg	couldn't write {path} ({e})	{path} 경로에 쓸 수 없습니다({e})
+@msg	Couldn't show it: {e}	표시할 수 없습니다: {e}
+@msg	couldn't start {program} ({e})	{program} 실행을 시작할 수 없습니다({e})
+@msg	{program} didn't finish within {seconds} seconds	{program} 프로그램이 {seconds}초 안에 끝나지 않았습니다

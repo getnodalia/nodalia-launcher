@@ -1,0 +1,503 @@
+# Italian (it) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	Launcher	Launcher
+	Settings	Impostazioni
+	Check for updates	Verifica aggiornamenti
+	Grid	Griglia
+	Table	Tabella
+	Show apps as cards	Mostra le app come schede
+	Show apps as a table	Mostra le app come tabella
+	All	Tutte
+	Updates	Aggiornamenti
+	Not installed	Non installate
+	Search apps	Cerca app
+	Sort	Ordina
+	Suite order	Ordine della suite
+	Name	Nome
+	Inspired by	Ispirata a
+	Status	Stato
+	Installed version	Versione installata
+	Latest version	Ultima versione
+	Newest release	Release più recente
+	GitHub	GitHub
+	Website	Sito web
+	Classic apps	App classiche
+	New apps	Nuove app
+	NEW	NUOVA
+	Install	Installa
+	Update to {v}	Aggiorna a {v}
+	Open	Apri
+	Open {version}	Apri {version}
+	Open {installed} without updating. {latest} stays available.	Apri {installed} senza aggiornare. {latest} resta disponibile.
+	{latest} is out, but Nodalia Launcher can't install it over this copy.	La versione {latest} è disponibile, ma Nodalia Launcher non può installarla su questa copia.
+	Nodalia Launcher can't install version {version} over this copy.	Nodalia Launcher non può installare la versione {version} su questa copia.
+	Download for {os}	Scarica per {os}
+	Download	Scarica
+	Coming soon	Prossimamente
+	Checking…	Controllo in corso…
+	Not available	Non disponibile
+	Offline	Offline
+	Downloading {done} of {total}	Download di {done} su {total}
+	Downloading…	Download in corso…
+	Reconnecting…	Riconnessione in corso…
+	Verifying…	Verifica in corso…
+	Installing, then restarting…	Installazione e riavvio in corso…
+	Installing…	Installazione in corso…
+	Removing…	Rimozione in corso…
+	Pause download	Sospendi download
+	Cancel download	Annulla download
+	Resume download	Riprendi download
+	Discard download	Elimina download
+	Release notes	Note di rilascio
+	Show in Finder	Mostra nel Finder
+	Show in Explorer	Mostra in Esplora risorse
+	Show in Files	Mostra in File
+	Reinstall	Reinstalla
+	Add desktop shortcut	Aggiungi collegamento sul desktop
+	Uninstall…	Disinstalla…
+	Launch options…	Opzioni di avvio…
+	{name} launch options	Opzioni di avvio di {name}
+	Flags added each time the app is opened	Flag aggiunti ogni volta che l'app viene aperta
+	Separate flags with spaces. Quote a value that has spaces in it.	Separa i flag con degli spazi. Racchiudi tra virgolette un valore che contiene spazi.
+	A quote isn't closed.	Virgolette non chiuse.
+	{name} wasn't opened: a quote in its launch options isn't closed.	Impossibile aprire {name}: le virgolette nelle opzioni di avvio non sono chiuse.
+	Save	Salva
+	All releases	Tutte le versioni
+	Nodalia Launcher {version} is available.	Nodalia Launcher {version} è disponibile.
+	Dismiss	Chiudi
+	Update and restart	Aggiorna e riavvia
+	A new version is available. Would you like to relaunch with the updated version?	È disponibile una nuova versione. Vuoi riavviare con la versione aggiornata?
+	A new version is available. Download it to replace this version?	È disponibile una nuova versione. Vuoi scaricarla per sostituire questa versione?
+	Later	Più tardi
+	What's new	Novità
+	No notes were published with this release.	Per questa versione non sono state pubblicate note.
+	Released {date}	Rilasciata il {date}
+	Open on GitHub	Apri su GitHub
+	Close	Chiudi
+	Nodalia Launcher {version}	Nodalia Launcher {version}
+	Only when I ask	Solo su richiesta
+	Automatically download and install updates	Scarica e installa gli aggiornamenti automaticamente
+	Ask for permission once when updating all apps	Chiedi il permesso una sola volta quando si aggiornano tutte le app
+	Notify me when an installed app has an update	Avvisami quando un'app installata ha un aggiornamento
+	Include pre-releases (betas and release candidates)	Includi le versioni preliminari (beta e release candidate)
+	Installing on Linux	Installazione su Linux
+	Installing on Windows	Installazione su Windows
+	Install new apps as	Installa le nuove app come
+	System package (recommended)	Pacchetto di sistema (consigliato)
+	Updates always use the format an app was installed with.	Gli aggiornamenti usano sempre il formato con cui è stata installata un'app.
+	Running in the background	Esecuzione in background
+	Keep running in the tray when the window is closed	Mantieni in esecuzione nell'area di notifica quando la finestra viene chiusa
+	Hide Nodalia Launcher from the Dock while in the background	Nascondi Nodalia Launcher dal Dock mentre è in background
+	Nodalia Launcher is still running	Nodalia Launcher è ancora in esecuzione
+	It's in the tray: open it or quit it from the tray icon, or turn this off in the settings.	Si trova nell'area di notifica: aprilo o chiudilo dall'icona, oppure disattiva questa opzione nelle impostazioni.
+	Show the window on the current desktop	Mostra la finestra sulla scrivania corrente
+	Start Nodalia Launcher when I log in	Avvia Nodalia Launcher all'accesso
+	Questions, ideas and news from the Nodalia team	Domande, idee e novità dal team di Nodalia
+	Appearance	Aspetto
+	Quit Nodalia Launcher	Esci da Nodalia Launcher
+	Done	Fine
+	Uninstall {name}?	Disinstallare {name}?
+	The app will be moved to the Trash. Your documents and settings stay.	L'app verrà spostata nel Cestino. I tuoi documenti e le impostazioni resteranno.
+	Windows will remove it like any installed program. Your documents and settings stay.	Windows la rimuoverà come qualsiasi programma installato. I tuoi documenti e le impostazioni resteranno.
+	Your system's package manager will remove it, and may ask for your password. Your documents and settings stay.	Il gestore di pacchetti del sistema la rimuoverà e potrebbe chiedere la password. I tuoi documenti e le impostazioni resteranno.
+	The app will be removed. Your documents and settings stay.	L'app verrà rimossa. I tuoi documenti e le impostazioni resteranno.
+	Uninstall	Disinstalla
+	Cancel	Annulla
+	Checked {ago}	Controllato {ago}
+	just now	adesso
+	yesterday	ieri
+	{month} {day}, {year}	{day} {month} {year}
+	Automatically	Automaticamente
+	Apps on this computer	App su questo computer
+	Installed apps with a newer version	App installate con una versione più recente
+	Apps you can install	App che puoi installare
+	Pin to top	Fissa in alto
+	Unpin	Rimuovi dai fissati
+	Pinned	Fissata
+	Pin {name} to top	Fissa {name} in alto
+	Unpin {name}	Rimuovi {name} dai fissati
+	Reorder {name}	Riordina {name}
+	Move up	Sposta su
+	Move down	Sposta giù
+	Hide App	Nascondi app
+	Unhide App	Mostra app
+	Hidden Apps	App nascoste
+	Apps you hid	App che hai nascosto
+	{a} and {b}	{a} e {b}
+	Learn more	Scopri di più
+	Minimize	Riduci a icona
+	Maximize	Ingrandisci
+	Restore	Ripristina
+	New	Nuovo
+	OK	OK
+	Open link	Apri collegamento
+	Update	Aggiorna
+	{name} icon	Icona di {name}
+	Loading Nodalia Launcher…	Caricamento di Nodalia Launcher…
+	Cancel update	Annulla aggiornamento
+	Stop waiting; the update can be started again later	Smetti di attendere; l'aggiornamento potrà essere riavviato più tardi
+	Download again	Scarica di nuovo
+	Install cancelled	Installazione annullata
+	Install cancelled. The download is kept for the next try.	Installazione annullata. Il download viene conservato per il prossimo tentativo.
+	Update cancelled	Aggiornamento annullato
+	Uninstall cancelled	Disinstallazione annullata
+	Retry install	Riprova l'installazione
+	Retry update	Riprova l'aggiornamento
+	Retry update to {version}	Riprova l'aggiornamento a {version}
+	The download is still here. It's checked again, then installed.	Il download è ancora presente. Verrà ricontrollato e poi installato.
+	Waiting for another app…	In attesa di un'altra app…
+	Waiting for another download…	In attesa di un altro download…
+	Simultaneous downloads	Download simultanei
+	No limit	Nessun limite
+	Downloads running together share your connection, so each one is slower.	I download eseguiti insieme condividono la tua connessione, quindi ognuno è più lento.
+	Waiting for other installs…	In attesa di altre installazioni…
+	Installer (.msi)	Programma di installazione (.msi)
+	Portable (.zip)	Portatile (.zip)
+	Disk image (.dmg)	Immagine disco (.dmg)
+	Debian package (.deb)	Pacchetto Debian (.deb)
+	RPM package (.rpm)	Pacchetto RPM (.rpm)
+	Arch package (.pkg.tar.zst)	Pacchetto Arch (.pkg.tar.zst)
+	Flatpak bundle	Bundle Flatpak
+	Tarball (.tar.gz)	Tarball (.tar.gz)
+month	Jan	Gen
+month	Feb	Feb
+month	Mar	Mar
+month	Apr	Apr
+month	May	Mag
+month	Jun	Giu
+month	Jul	Lug
+month	Aug	Ago
+month	Sep	Set
+month	Oct	Ott
+month	Nov	Nov
+month	Dec	Dic
+	Not checked yet	Non ancora verificata
+	GitHub's hourly limit was reached; full details return in {min} min	Il limite orario di GitHub è stato raggiunto; i dettagli completi torneranno tra {min} min
+	GitHub limit hit; back in {min} min	Limite di GitHub raggiunto; di nuovo disponibile tra {min} min
+	Installing for {platform}	Installazione per {platform}
+	Downloads for {platform}	Download per {platform}
+	No downloads for this system	Nessun download per questo sistema
+	Nodalia on {name}	Nodalia su {name}
+	Couldn't open {name}: {e}	Impossibile aprire {name}: {e}
+	Download cancelled	Download annullato
+	Available to install	Disponibile per l'installazione
+	Available	Disponibile
+	Installed · up to date	Installata · aggiornata
+	Update available	Aggiornamento disponibile
+	Installed	Installata
+	installed	installata
+	Not available here	Non disponibile qui
+	Updating…	Aggiornamento in corso…
+	Update paused	Aggiornamento in pausa
+	Download paused	Download in pausa
+	{version} installed → {latest} released	Installata {version} → rilasciata {latest}
+	Version {version}	Versione {version}
+	{installed} installed · latest {latest}	Installata {installed} · ultima {latest}
+	Installed · latest {latest}	Installata · ultima {latest}
+	Version {version} installed	Versione {version} installata
+	Version {latest}	Versione {latest}
+	No release published yet	Nessuna release pubblicata
+	Nodalia Launcher	Nodalia Launcher
+	App	App
+	Latest	Ultima
+	Released	Rilasciata
+	Auto	Auto
+	Language	Lingua
+	Ascending	Crescente
+	Descending	Decrescente
+	Click to reverse the order	Fai clic per invertire l'ordine
+	Click to sort by this column	Fai clic per ordinare in base a questa colonna
+	Like {name}	Come {name}
+	{done} of {total}	{done} di {total}
+	Downloading	Download in corso
+	Verifying checksum…	Verifica del checksum…
+	Resume	Riprendi
+	{done} of {total} downloaded	{done} di {total} scaricati
+	{done} downloaded	{done} scaricati
+	Checking for updates…	Verifica degli aggiornamenti in corso…
+	Downloads the new version, replaces this one and opens it again	Scarica la nuova versione, sostituisce questa e la riapre
+	Couldn't check for updates: {f}	Impossibile controllare gli aggiornamenti: {f}
+	Website (coming soon)	Sito web (prossimamente)
+	GitHub repository	Repository GitHub
+	Nodalia	Nodalia
+	Update 1 app	Aggiorna 1 app
+	Update all ({count})	Aggiorna tutte ({count})
+	⊞  Grid	⊞  Griglia
+	☰  Table	☰  Tabella
+	🔍  Search apps	🔍  Cerca app
+	{name} {version}	{name} {version}
+	Match system	Come il sistema
+	Dark	Scuro
+	Light	Chiaro
+	Full changelog	Changelog completo
+	link	collegamento
+	No apps match	Nessuna app corrisponde
+	Open Nodalia Launcher to update.	Apri Nodalia Launcher per aggiornare.
+	{name} {v} is available	{name} {v} è disponibile
+	{count} updates are available	Sono disponibili {count} aggiornamenti
+	These notes weren't fetched (GitHub's request limit was reached). They're on the release page.	Queste note non sono state recuperate (è stato raggiunto il limite di richieste di GitHub). Si trovano nella pagina della release.
+	When on, opening the launcher from the menu bar brings its window to the desktop you're on. When off, macOS switches you to the desktop the window was on.	Se attivo, aprendo il launcher dalla barra dei menu la sua finestra viene portata sulla scrivania in uso. Se disattivo, macOS ti porta sulla scrivania in cui si trovava la finestra.
+	Couldn't change the login item: {e}	Impossibile modificare l'elemento di login: {e}
+column	App	App
+column	Installed	Installata
+column	Latest	Ultima
+column	Released	Rilasciata
+filter	Installed	Installate
+	App details	Dettagli dell'app
+	More actions for {name}	Altre azioni per {name}
+	Close (Esc)	Chiudi (Esc)
+	Features	Funzionalità
+	Latest release	Ultima release
+	Version	Versione
+	Platforms	Piattaforme
+	Releases	Release
+	Enlarge picture	Ingrandisci immagine
+	Click to enlarge	Fai clic per ingrandire
+	Previous picture (←)	Immagine precedente (←)
+	Next picture (→)	Immagine successiva (→)
+	Loading pictures…	Caricamento delle immagini…
+	Pictures couldn't be loaded. Reopen this page to try again.	Impossibile caricare le immagini. Riapri questa pagina per riprovare.
+	{name} details	Dettagli di {name}
+@plural	{n} app|{n} apps	{n} app|{n} app
+@plural	{n} min ago|{n} min ago	{n} min fa|{n} min fa
+@plural	{n} h ago|{n} h ago	{n} h fa|{n} h fa
+@plural	{n} day ago|{n} days ago	{n} giorno fa|{n} giorni fa
+@msg	Couldn't open {name}: {e}	Impossibile aprire {name}: {e}
+@msg	Nodalia Launcher couldn't start its window on {backend}: {e}	Nodalia Launcher non è riuscito ad avviare la propria finestra su {backend}: {e}
+@msg	Download cancelled	Download annullato
+@msg	{name} updated to {version}	{name} aggiornato a {version}
+@msg	{name} installed: {version}	{name} installato: {version}
+@msg	{name} updated to {version} (this release publishes no checksum, so only its size was checked)	{name} aggiornato a {version} (questa release non pubblica un checksum, quindi è stata controllata solo la dimensione)
+@msg	{name} installed: {version} (this release publishes no checksum, so only its size was checked)	{name} installato: {version} (questa release non pubblica un checksum, quindi è stata controllata solo la dimensione)
+@msg	{name} was removed	{name} è stato rimosso
+@msg	{name} is running. Quit it, then try again.	{name} è in esecuzione. Chiudilo e riprova.
+@msg	{name} was installed from the {repo} repository or the AUR ({pkg}). Update it with {cmd} or sudo pacman -Syu	{name} è stato installato dal repository {repo} o dall'AUR ({pkg}). Aggiornalo con {cmd} o sudo pacman -Syu
+@msg	{name} was installed from the {repo} repository or the AUR ({pkg}). Update it with your AUR helper (for example: yay -S {pkg}) or sudo pacman -Syu	{name} è stato installato dal repository {repo} o dall'AUR ({pkg}). Aggiornalo con il tuo AUR helper (ad esempio: yay -S {pkg}) o sudo pacman -Syu
+@msg	{name} was installed from the AUR ({pkg}). Update it with {cmd}	{name} è stato installato dall'AUR ({pkg}). Aggiornalo con {cmd}
+@msg	{name} was installed from the AUR ({pkg}). Update it with your AUR helper (for example: yay -S {pkg})	{name} è stato installato dall'AUR ({pkg}). Aggiornalo con il tuo AUR helper (ad esempio: yay -S {pkg})
+@id	app.install	Installa
+@id	app.update	Aggiorna
+@id	app.open	Apri
+@id	app.download	Scarica
+@id	app.reveal	Mostra nel file manager
+@id	app.reinstall	Reinstalla
+@id	app.uninstall	Disinstalla
+@id	app.notes	Note di rilascio
+@id	app.website	Sito web
+@id	app.github	GitHub
+@id	app.releases	Release
+@id	launcher.update	Aggiorna il launcher
+@id	launcher.download	Scarica il launcher
+@id	launcher.notes	Note di rilascio del launcher
+@id	launcher.dismiss	Ignora l'aggiornamento del launcher
+@id	settings.open	Impostazioni
+@id	settings.quit	Esci
+@id	view.grid	Vista a griglia
+@id	view.table	Vista a tabella
+@id	filter.all	Tutte
+@id	filter.installed	Installate
+@id	filter.updates	Aggiornamenti
+@id	filter.notinstalled	Non installate
+@id	sort.suite	Ordine della suite
+@id	sort.name	Nome
+@id	sort.inspired	Ispirata a
+@id	sort.status	Stato
+@id	sort.installed	Versione installata
+@id	sort.latest	Ultima versione
+@id	sort.released	Data di rilascio
+@id	help.github	GitHub
+@id	help.website	Sito web
+@id	update.check	Controlla aggiornamenti
+@id	update.check_auto	Controlla automaticamente gli aggiornamenti
+@id	update.notify	Notifica gli aggiornamenti
+@id	update.prereleases	Includi le versioni preliminari
+@id	linux.preferred_kind	Formato preferito su Linux
+@id	tray.close_to_tray	Chiudi nell'area di notifica
+@id	tray.show_on_current_desktop	Mostra sulla scrivania corrente
+@id	tray.login_item	Avvia all'accesso
+@id	appearance.theme	Aspetto
+	Show Nodalia Launcher	Mostra Nodalia Launcher
+	Check for Updates	Verifica aggiornamenti
+	Visit getnodalia.com	Visita getnodalia.com
+	Nodalia on GitHub	Nodalia su GitHub
+@plural	Nodalia Launcher · {n} update available|Nodalia Launcher · {n} updates available	Nodalia Launcher · {n} aggiornamento disponibile|Nodalia Launcher · {n} aggiornamenti disponibili
+	Download size: {size}	Dimensione del download: {size}
+	Install folder	Cartella di installazione
+	Default install folder	Cartella di installazione predefinita
+	System default	Predefinito di sistema
+	Browse…	Sfoglia…
+	Use default	Usa predefinita
+	New installs use this folder. Updates stay in their current location.	Le nuove installazioni usano questa cartella. Gli aggiornamenti restano nella posizione attuale.
+	Custom folders use AppImage on Linux.	Le cartelle personalizzate usano AppImage su Linux.
+	On Linux, custom folders use AppImage format.	Su Linux, le cartelle personalizzate usano il formato AppImage.
+	The system manages install locations here.	Qui le posizioni di installazione sono gestite dal sistema.
+@msg	couldn't use install folder {path}: {reason}	impossibile usare la cartella di installazione {path}: {reason}
+@msg	this release has no AppImage for a custom install folder	questa release non ha un AppImage per una cartella di installazione personalizzata
+@msg	custom install folders aren't supported on this system	le cartelle di installazione personalizzate non sono supportate su questo sistema
+@msg	{path} already exists and wasn't installed by Nodalia Launcher	{path} esiste già e non è stato installato da Nodalia Launcher
+@msg	couldn't move {path} to Trash ({reason}). Remove it in Finder instead.	impossibile spostare {path} nel Cestino ({reason}). Rimuovilo da Finder.
+@msg	Desktop shortcut created for {name}	Collegamento sul desktop creato per {name}
+@msg	Couldn't create the desktop shortcut: {e}	Impossibile creare il collegamento sul desktop: {e}
+@msg	A desktop shortcut named {name} already exists	Esiste già un collegamento sul desktop chiamato {name}
+	Apps are placed inside this folder.	Le app vengono collocate in questa cartella.
+	Replace what's there?	Sostituire il contenuto?
+	{path} already exists. Installing {name} will overwrite it.	{path} esiste già. L'installazione di {name} lo sovrascriverà.
+	Replace	Sostituisci
+	Recently updated	Aggiornate di recente
+	Name (A–Z)	Nome (A–Z)
+	Name (Z–A)	Nome (Z–A)
+	Frequently used	Usate di frequente
+	Next app	App successiva
+	Previous app	App precedente
+	Show {n} more changes	Mostra altre {n} modifiche
+	Last updated: {date}	Ultimo aggiornamento: {date}
+column	Version	Versione
+column	Author	Autore
+	Choose version	Scegli la versione
+	latest {version}	ultima {version}
+	{version} (latest release)	{version} (ultima versione)
+	Launcher version	Versione del launcher
+	Nightly	Nightly
+	Nightly (none published yet)	Nightly (nessuna ancora pubblicata)
+	Install version {version}	Installa la versione {version}
+	Download selected version	Scarica la versione selezionata
+	Older launcher versions require a manual reinstall.	Le versioni precedenti del launcher richiedono una reinstallazione manuale.
+	Your files may not open in older versions.	I tuoi file potrebbero non aprirsi nelle versioni precedenti.
+	Enable automatic installs in Settings to follow new nightly builds.	Attiva le installazioni automatiche nelle Impostazioni per seguire le nuove build nightly.
+	Migrate Flatpak bundles to Nodalia OCI (experimental)	Migra i bundle Flatpak a Nodalia OCI (sperimentale)
+	On update, switch first party apps when the matching package is available. Otherwise, keep using bundles.	Durante l'aggiornamento, passa alle app di prima parte quando è disponibile il pacchetto corrispondente. In caso contrario, continua a usare i bundle.
+	Version pinned to {version}. Click to unlock.	Versione bloccata su {version}. Fai clic per sbloccare.
+	Unlock version?	Sbloccare la versione?
+	{app} is pinned to {version}. Follow the latest release instead?	{app} è bloccata su {version}. Seguire invece l'ultima versione?
+	Unlock	Sblocca
+	Apps agents can reach: {count}	App raggiungibili dagli agenti: {count}
+	Added	Aggiunta
+	Remove	Rimuovi
+	Add	Aggiungi
+	About Nodalia Launcher	Informazioni su Nodalia Launcher
+	Close this window	Chiudi questa finestra
+	Community	Community
+	Install, update and open the Nodalia apps from one place.	Installa, aggiorna e apri le app Nodalia da un unico posto.
+	Keyboard shortcuts	Scorciatoie da tastiera
+	Main menu	Menu principale
+	Nodalia apps	Nodalia apps
+	Office · Creator · Engineering	Office · Creator · Engineering
+	Report an issue	Segnala un problema
+	Support	Supporto
+	Support Nodalia	Sostieni Nodalia
+	Use the desktop's own window controls	Usa i controlli finestra del desktop
+	Zoom in the release notes	Ingrandisci le note di rilascio
+	Zoom out the release notes	Riduci le note di rilascio
+suite	Everyday	Uso quotidiano
+column	Suite	Suite
+letra	Writing and document design	Scrittura e progettazione di documenti
+letra	The word processor that stays out of your way.	Il programma di videoscrittura che non ti intralcia.
+letra	Letters, reports and books in a fast native editor. It opens and saves DOCX and keeps your layout intact.	Lettere, relazioni e libri in un editor nativo e veloce. Apre e salva file DOCX e mantiene intatta l'impaginazione.
+celdas	Spreadsheets and data	Fogli di calcolo e dati
+celdas	Spreadsheets that open instantly.	Fogli di calcolo che si aprono all'istante.
+celdas	Formulas, charts and large tables in a native app, with XLSX files that round-trip.	Formule, grafici e tabelle di grandi dimensioni in un'app nativa, con file XLSX che si salvano e si riaprono senza perdite.
+lamina	Presentations and slide shows	Presentazioni e slide show
+lamina	Slides without the weight.	Slide senza appesantimenti.
+lamina	Build and present decks in a fast native app, and open and save PPTX files.	Crea e proietta presentazioni in un'app nativa e veloce, e apri e salva file PPTX.
+papel	Reading, organizing and protecting PDFs	Lettura, organizzazione e protezione dei PDF
+papel	Read, organize and protect your PDFs.	Leggi, organizza e proteggi i tuoi PDF.
+papel	View, annotate, fill, merge and sign PDF files, all on your own computer.	Visualizza, annota, compila, unisci e firma file PDF, tutto sul tuo computer.
+buzon	Mail, calendar and contacts	Posta, calendario e contatti
+buzon	Your mail, calendar and contacts in one place.	La tua posta, il calendario e i contatti in un unico posto.
+buzon	A native client for IMAP, POP3 and JMAP accounts, with mail rendered safely and your passwords kept in the system keyring.	Un client nativo per account IMAP, POP3 e JMAP, con messaggi visualizzati in modo sicuro e password custodite nel portachiavi di sistema.
+hito	Tasks, milestones and progress	Attività, traguardi e avanzamento
+hito	Tasks, milestones and progress for your team.	Attività, traguardi e avanzamento per il tuo team.
+hito	Plan projects, track tasks and see progress on a server you run yourself, with end-to-end encryption.	Pianifica i progetti, monitora le attività e controlla l'avanzamento su un server gestito da te, con crittografia end-to-end.
+agora	Team chat on your own server	Chat di team sul tuo server
+agora	Team chat on a server you run yourself.	Chat di team su un server gestito da te.
+agora	Workspaces, channels, threads and direct messages with end-to-end encryption, in a native desktop app.	Spazi di lavoro, canali, thread e messaggi diretti con crittografia end-to-end, in un'app desktop nativa.
+lienzo	Image editing	Fotoritocco
+lienzo	The image editor you already know how to use.	L'editor di immagini che sai già usare.
+lienzo	Layers, masks, adjustment layers, layer styles, type and brushes in a native app, with PSD files that open and save.	Livelli, maschere, livelli di regolazione, stili di livello, testo e pennelli in un'app nativa, con file PSD che si aprono e si salvano.
+pluma	Vector illustration	Illustrazione vettoriale
+pluma	Vector illustration, drawn natively.	Illustrazione vettoriale, disegnata in modo nativo.
+pluma	Paths, shapes, type and effects for logos and illustrations, with SVG and PDF in and out.	Tracciati, forme, testo ed effetti per loghi e illustrazioni, con importazione ed esportazione di SVG e PDF.
+pliego	Page layout and publishing	Impaginazione e publishing
+pliego	Page layout and publishing.	Impaginazione e publishing.
+pliego	Lay out magazines, books and posters with precise typography and print-ready PDF export.	Impagina riviste, libri e manifesti con una tipografia precisa e un'esportazione PDF pronta per la stampa.
+luz	Photo library and raw development	Libreria fotografica e sviluppo RAW
+luz	Your photo library and raw developer.	La tua libreria fotografica e il tuo sviluppo RAW.
+luz	Organize photos and develop raw files without ever touching the originals.	Organizza le foto e sviluppa i file RAW senza mai toccare gli originali.
+toma	Video editing, color and sound	Montaggio video, colore e audio
+toma	Video editing, color and sound.	Montaggio video, colore e audio.
+toma	Cut, grade and mix video on a fast native timeline.	Taglia, correggi il colore e mixa i video su una timeline nativa e veloce.
+pulso	Motion graphics and visual effects	Motion graphics ed effetti visivi
+pulso	Motion graphics and visual effects.	Motion graphics ed effetti visivi.
+pulso	Animate layers, shapes and text with keyframes, expressions and effects.	Anima livelli, forme e testo con fotogrammi chiave, espressioni ed effetti.
+anima	2D animation	Animazione 2D
+anima	2D animation, frame by frame.	Animazione 2D, fotogramma per fotogramma.
+anima	Draw, tween and animate on a timeline, then export to video, GIF or image sequences.	Disegna, interpola e anima su una timeline, poi esporta in video, GIF o sequenze di immagini.
+trama	Interface design and prototyping	Progettazione di interfacce e prototipazione
+trama	Interface design and prototyping.	Progettazione di interfacce e prototipazione.
+trama	Frames with auto layout, components, styles and clickable prototypes, with live collaboration.	Frame con layout automatico, componenti, stili e prototipi cliccabili, con collaborazione in tempo reale.
+forja	Computer-aided design and drafting	Progettazione e disegno assistiti da computer
+forja	Computer-aided design and drafting.	Progettazione e disegno assistiti da computer.
+forja	Precise 2D drafting and parametric drawing, with DXF and DWG files.	Disegno 2D di precisione e disegno parametrico, con file DXF e DWG.
+torno	Parametric 3D CAD	CAD 3D parametrico
+torno	Parametric 3D CAD.	CAD 3D parametrico.
+torno	Sketch, constrain and extrude solid parts with a feature timeline and a kernel written in Rust.	Disegna schizzi, applica vincoli ed estrudi parti solide con una timeline delle operazioni e un kernel scritto in Rust.
+vortia	Fluid simulation (CFD)	Simulazione fluidodinamica (CFD)
+vortia	Fluid simulation, from geometry to results.	Simulazione fluidodinamica, dalla geometria ai risultati.
+vortia	Set up, run and inspect CFD simulations in one desktop app with its own solver engine.	Imposta, esegui e analizza simulazioni CFD in un'unica app desktop con un proprio motore di calcolo.
+vinilo	Apple Music, natively	Apple Music, in modo nativo
+vinilo	Apple Music, drawn natively.	Apple Music, disegnato in modo nativo.
+vinilo	A fast native interface for Apple Music with gapless playback and controls in your system's media panel.	Un'interfaccia nativa e veloce per Apple Music con riproduzione senza interruzioni e controlli nel pannello multimediale del sistema.
+brujula	The Nodalix web browser	Il browser web di Nodalix
+brujula	The browser of Nodalix.	Il browser di Nodalix.
+brujula	A fast, private web browser that comes with Nodalix.	Un browser web veloce e rispettoso della privacy, incluso in Nodalix.
+	Something went wrong: {detail}	Qualcosa è andato storto: {detail}
+@msg	GitHub's request limit was reached. Try again later.	È stato raggiunto il limite di richieste di GitHub. Riprova più tardi.
+@msg	GitHub refused the request (HTTP {status})	GitHub ha rifiutato la richiesta (HTTP {status})
+@msg	{host} answered HTTP {status}	{host} ha risposto con HTTP {status}
+@msg	couldn't reach {host} ({e})	impossibile raggiungere {host} ({e})
+@msg	unreadable answer from GitHub ({e})	risposta di GitHub illeggibile ({e})
+@msg	unreadable answer ({e})	risposta illeggibile ({e})
+@msg	the answer is larger than {max} bytes	la risposta supera {max} byte
+@msg	the download doesn't match its published checksum, so it wasn't installed	il download non corrisponde al checksum pubblicato, quindi non è stato installato
+@msg	couldn't fetch the release's checksums ({e}). Try again	impossibile recuperare i checksum della release ({e}). Riprova
+@msg	the release publishes no checksum for {name}, so it can't be verified and wasn't installed. Try again later, or report it on GitHub.	la release non pubblica alcun checksum per {name}, quindi non è possibile verificarlo e non è stato installato. Riprova più tardi o segnalalo su GitHub.
+@msg	The download paused because the connection keeps dropping. Press Resume to continue where it stopped.	Il download è in pausa perché la connessione continua a interrompersi. Premi Riprendi per continuare da dove si era fermato.
+@msg	couldn't save the download ({e})	impossibile salvare il download ({e})
+@msg	{name} isn't installed	{name} non è installato
+@msg	{path} already exists	{path} esiste già
+@msg	{name} wasn't installed by the launcher. Remove it the way it was added.	{name} non è stato installato dal launcher. Rimuovilo nello stesso modo in cui è stato aggiunto.
+@msg	{name} isn't where it was installed ({path})	{name} non si trova dove era stato installato ({path})
+@msg	Cannot update {name} to {version}: installed version {installed} is newer	Impossibile aggiornare {name} alla versione {version}: la versione installata {installed} è più recente
+@msg	Going back to an older version of {name} isn't available for this kind of install yet.	Il ritorno a una versione precedente di {name} non è ancora disponibile per questo tipo di installazione.
+@msg	the selected version isn't available yet. Check for updates before installing.	la versione selezionata non è ancora disponibile. Cerca gli aggiornamenti prima di installare.
+@msg	the selected release hasn't been found yet. Check for updates first.	la release selezionata non è ancora stata trovata. Cerca prima gli aggiornamenti.
+@msg	the app inside isn't version {version}, so it wasn't installed	l'app contenuta non è la versione {version}, quindi non è stata installata
+@msg	the download doesn't contain the app	il download non contiene l'app
+@msg	the disk image doesn't contain the app	l'immagine disco non contiene l'app
+@msg	couldn't open the disk image: {e}	impossibile aprire l'immagine disco: {e}
+@msg	couldn't copy the app: {e}	impossibile copiare l'app: {e}
+@msg	couldn't put the new copy in place ({e})	impossibile mettere a posto la nuova copia ({e})
+@msg	couldn't move the old copy aside ({e})	impossibile spostare da parte la vecchia copia ({e})
+@msg	the system installer stopped with error {code}	il programma di installazione di sistema si è arrestato con l'errore {code}
+@msg	the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)	il programma di installazione di sistema si è arrestato con l'errore 127 (di solito autorizzazione negata o nessun agente di autenticazione polkit)
+@msg	the system installer was interrupted	il programma di installazione di sistema è stato interrotto
+@msg	installing system-wide needs polkit (pkexec), which isn't installed	l'installazione a livello di sistema richiede polkit (pkexec), che non è installato
+@msg	the Windows Installer stopped with error {code}	Windows Installer si è arrestato con l'errore {code}
+@msg	the Windows Installer was interrupted	Windows Installer è stato interrotto
+@msg	Windows didn't allow the install (administrator permission is needed)	Windows non ha consentito l'installazione (sono necessari i permessi di amministratore)
+@msg	another installation is in progress. Wait for it to finish, then try again.	è in corso un'altra installazione. Attendi che termini, poi riprova.
+@msg	Flatpak couldn't install the bundle: {e}	Flatpak non è riuscito a installare il bundle: {e}
+@msg	Flatpak couldn't install the bundle (it needs the Flathub remote for its runtime)	Flatpak non è riuscito a installare il bundle (per il suo runtime serve il remote Flathub)
+@msg	Flatpak couldn't update {name}: {e}	Flatpak non è riuscito ad aggiornare {name}: {e}
+@msg	Flatpak couldn't update {name}	Flatpak non è riuscito ad aggiornare {name}
+@msg	{label} isn't supported on this system	{label} non è supportato su questo sistema
+@msg	this copy of Nodalia Launcher can't update itself; download the new version instead	questa copia di Nodalia Launcher non può aggiornarsi da sola; scarica invece la nuova versione
+@msg	Nodalia Launcher is restarting to finish its update. Try again once it's back.	Nodalia Launcher si sta riavviando per completare l'aggiornamento. Riprova quando sarà tornato.
+@msg	couldn't uninstall {id}	impossibile disinstallare {id}
+@msg	{name} can't be removed from here	{name} non può essere rimosso da qui
+@msg	couldn't create {path} ({e})	impossibile creare {path} ({e})
+@msg	couldn't write {path} ({e})	impossibile scrivere {path} ({e})
+@msg	Couldn't show it: {e}	Impossibile mostrarlo: {e}
+@msg	couldn't start {program} ({e})	impossibile avviare {program} ({e})
+@msg	{program} didn't finish within {seconds} seconds	{program} non ha terminato entro {seconds} secondi

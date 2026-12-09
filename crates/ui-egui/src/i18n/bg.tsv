@@ -1,0 +1,503 @@
+# Bulgarian (bg) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	Launcher	Launcher
+	Settings	Настройки
+	Check for updates	Провери за актуализации
+	Grid	Мрежа
+	Table	Таблица
+	Show apps as cards	Показване на приложенията като карти
+	Show apps as a table	Показване на приложенията в таблица
+	All	Всички
+	Updates	Актуализации
+	Not installed	Неинсталирани
+	Search apps	Търсене на приложения
+	Sort	Сортиране
+	Suite order	Ред в комплекта
+	Name	Име
+	Inspired by	Вдъхновено от
+	Status	Състояние
+	Installed version	Инсталирана версия
+	Latest version	Последна версия
+	Newest release	Най-ново издание
+	GitHub	GitHub
+	Website	Уебсайт
+	Classic apps	Класически приложения
+	New apps	Нови приложения
+	NEW	НОВО
+	Install	Инсталиране
+	Update to {v}	Актуализиране до {v}
+	Open	Отваряне
+	Open {version}	Отваряне на {version}
+	Open {installed} without updating. {latest} stays available.	Отваряне на {installed} без актуализиране. {latest} остава налична.
+	{latest} is out, but Nodalia Launcher can't install it over this copy.	Излезе {latest}, но Nodalia Launcher не може да я инсталира върху това копие.
+	Nodalia Launcher can't install version {version} over this copy.	Nodalia Launcher не може да инсталира версия {version} върху това копие.
+	Download for {os}	Изтегляне за {os}
+	Download	Изтегляне
+	Coming soon	Очаквайте скоро
+	Checking…	Проверяване…
+	Not available	Недостъпно
+	Offline	Офлайн
+	Downloading {done} of {total}	Изтегляне: {done} от {total}
+	Downloading…	Изтегляне…
+	Reconnecting…	Повторно свързване…
+	Verifying…	Потвърждаване…
+	Installing, then restarting…	Инсталиране и рестартиране…
+	Installing…	Инсталиране…
+	Removing…	Премахване…
+	Pause download	Пауза на изтеглянето
+	Cancel download	Отказ от изтеглянето
+	Resume download	Възобновяване на изтеглянето
+	Discard download	Изтриване на изтеглянето
+	Release notes	Бележки към изданието
+	Show in Finder	Показване във Finder
+	Show in Explorer	Показване в Explorer
+	Show in Files	Показване във Files
+	Reinstall	Преинсталиране
+	Add desktop shortcut	Добавяне на пряк път на работния плот
+	Uninstall…	Деинсталиране…
+	Launch options…	Опции за стартиране…
+	{name} launch options	Опции за стартиране на {name}
+	Flags added each time the app is opened	Параметри, добавяни при всяко отваряне на приложението
+	Separate flags with spaces. Quote a value that has spaces in it.	Разделяйте параметрите с интервали. Поставете в кавички стойност, която съдържа интервали.
+	A quote isn't closed.	Кавичка не е затворена.
+	{name} wasn't opened: a quote in its launch options isn't closed.	{name} не беше отворено: кавичка в опциите му за стартиране не е затворена.
+	Save	Запазване
+	All releases	Всички издания
+	Nodalia Launcher {version} is available.	Налична е версия {version} на Nodalia Launcher.
+	Dismiss	Отхвърляне
+	Update and restart	Актуализиране и рестартиране
+	A new version is available. Would you like to relaunch with the updated version?	Налична е нова версия. Искате ли да стартирате отново с актуализираната версия?
+	A new version is available. Download it to replace this version?	Налична е нова версия. Да се изтегли ли, за да замени тази версия?
+	Later	По-късно
+	What's new	Какво е новото
+	No notes were published with this release.	Към това издание не са публикувани бележки.
+	Released {date}	Публикувано на {date}
+	Open on GitHub	Отваряне в GitHub
+	Close	Затваряне
+	Nodalia Launcher {version}	Nodalia Launcher {version}
+	Only when I ask	Само при поискване
+	Automatically download and install updates	Автоматично изтегляне и инсталиране на актуализации
+	Ask for permission once when updating all apps	Искане на разрешение само веднъж при актуализиране на всички приложения
+	Notify me when an installed app has an update	Известяване, когато за инсталирано приложение има актуализация
+	Include pre-releases (betas and release candidates)	Включване на предварителни издания (бета и кандидат-издания)
+	Installing on Linux	Инсталиране в Linux
+	Installing on Windows	Инсталиране в Windows
+	Install new apps as	Инсталиране на новите приложения като
+	System package (recommended)	Системен пакет (препоръчително)
+	Updates always use the format an app was installed with.	Актуализациите винаги използват формата, с който е инсталирано приложението.
+	Running in the background	Работа във фонов режим
+	Keep running in the tray when the window is closed	Продължаване на работата в областта за уведомяване при затваряне на прозореца
+	Hide Nodalia Launcher from the Dock while in the background	Скриване на Nodalia Launcher от Dock, докато работи във фонов режим
+	Nodalia Launcher is still running	Nodalia Launcher все още работи
+	It's in the tray: open it or quit it from the tray icon, or turn this off in the settings.	Намира се в областта за уведомяване: отворете го или го затворете от иконата там, или изключете това в настройките.
+	Show the window on the current desktop	Показване на прозореца на текущия работен плот
+	Start Nodalia Launcher when I log in	Стартиране на Nodalia Launcher при влизане в системата
+	Questions, ideas and news from the Nodalia team	Въпроси, идеи и новини от екипа на Nodalia
+	Appearance	Външен вид
+	Quit Nodalia Launcher	Изход от Nodalia Launcher
+	Done	Готово
+	Uninstall {name}?	Деинсталиране на {name}?
+	The app will be moved to the Trash. Your documents and settings stay.	Приложението ще бъде преместено в кошчето. Документите и настройките ви остават.
+	Windows will remove it like any installed program. Your documents and settings stay.	Windows ще го премахне като всяка инсталирана програма. Документите и настройките ви остават.
+	Your system's package manager will remove it, and may ask for your password. Your documents and settings stay.	Мениджърът на пакети на системата ви ще го премахне и може да поиска паролата ви. Документите и настройките ви остават.
+	The app will be removed. Your documents and settings stay.	Приложението ще бъде премахнато. Документите и настройките ви остават.
+	Uninstall	Деинсталиране
+	Cancel	Отказ
+	Checked {ago}	Проверено {ago}
+	just now	току-що
+	yesterday	вчера
+	{month} {day}, {year}	{day} {month} {year} г.
+	Automatically	Автоматично
+	Apps on this computer	Приложения на този компютър
+	Installed apps with a newer version	Инсталирани приложения с по-нова версия
+	Apps you can install	Приложения, които можете да инсталирате
+	Pin to top	Закачане най-горе
+	Unpin	Откачане
+	Pinned	Закачени
+	Pin {name} to top	Закачане на {name} най-горе
+	Unpin {name}	Откачане на {name}
+	Reorder {name}	Преподреждане на {name}
+	Move up	Нагоре
+	Move down	Надолу
+	Hide App	Скриване на приложението
+	Unhide App	Показване на приложението
+	Hidden Apps	Скрити приложения
+	Apps you hid	Приложения, които сте скрили
+	{a} and {b}	{a} и {b}
+	Learn more	Научете повече
+	Minimize	Минимизиране
+	Maximize	Максимизиране
+	Restore	Възстановяване
+	New	Нов
+	OK	OK
+	Open link	Отваряне на връзката
+	Update	Актуализиране
+	{name} icon	Икона на {name}
+	Loading Nodalia Launcher…	Зареждане на Nodalia Launcher…
+	Cancel update	Отмяна на актуализацията
+	Stop waiting; the update can be started again later	Спиране на чакането; актуализацията може да бъде стартирана отново по-късно
+	Download again	Повторно изтегляне
+	Install cancelled	Инсталирането е отменено
+	Install cancelled. The download is kept for the next try.	Инсталирането е отменено. Изтегленото се запазва за следващия опит.
+	Update cancelled	Актуализацията е отменена
+	Uninstall cancelled	Деинсталирането е отменено
+	Retry install	Нов опит за инсталиране
+	Retry update	Нов опит за актуализиране
+	Retry update to {version}	Нов опит за актуализиране до {version}
+	The download is still here. It's checked again, then installed.	Изтегленият файл още е тук. Ще бъде проверен отново и след това инсталиран.
+	Waiting for another app…	Изчакване на друго приложение…
+	Waiting for another download…	Изчакване на друго изтегляне…
+	Simultaneous downloads	Едновременни изтегляния
+	No limit	Без ограничение
+	Downloads running together share your connection, so each one is slower.	Изтеглянията, които се изпълняват едновременно, споделят връзката ви, затова всяко е по-бавно.
+	Waiting for other installs…	Изчакване на други инсталации…
+	Installer (.msi)	Инсталатор (.msi)
+	Portable (.zip)	Преносима версия (.zip)
+	Disk image (.dmg)	Дисков образ (.dmg)
+	Debian package (.deb)	Пакет Debian (.deb)
+	RPM package (.rpm)	RPM пакет (.rpm)
+	Arch package (.pkg.tar.zst)	Пакет за Arch (.pkg.tar.zst)
+	Flatpak bundle	Пакет Flatpak
+	Tarball (.tar.gz)	Архив tar (.tar.gz)
+month	Jan	яну
+month	Feb	фев
+month	Mar	мар
+month	Apr	апр
+month	May	май
+month	Jun	юни
+month	Jul	юли
+month	Aug	авг
+month	Sep	сеп
+month	Oct	окт
+month	Nov	ное
+month	Dec	дек
+	Not checked yet	Още не е проверявано
+	GitHub's hourly limit was reached; full details return in {min} min	Часовата граница на GitHub е достигната; пълните данни се връщат след {min} мин
+	GitHub limit hit; back in {min} min	Достигнат лимит на GitHub; връща се след {min} мин
+	Installing for {platform}	Инсталиране за {platform}
+	Downloads for {platform}	Изтегляния за {platform}
+	No downloads for this system	Няма изтегляния за тази система
+	Nodalia on {name}	Nodalia в {name}
+	Couldn't open {name}: {e}	{name} не можа да бъде отворен: {e}
+	Download cancelled	Изтеглянето е отменено
+	Available to install	Налично за инсталиране
+	Available	Налично
+	Installed · up to date	Инсталирано · актуално
+	Update available	Налична актуализация
+	Installed	Инсталирано
+	installed	инсталирано
+	Not available here	Не е налично тук
+	Updating…	Актуализиране…
+	Update paused	Актуализацията е на пауза
+	Download paused	Изтеглянето е на пауза
+	{version} installed → {latest} released	Инсталирана {version} → излязла {latest}
+	Version {version}	Версия {version}
+	{installed} installed · latest {latest}	Инсталирана {installed} · последна {latest}
+	Installed · latest {latest}	Инсталирано · последна {latest}
+	Version {version} installed	Инсталирана е версия {version}
+	Version {latest}	Версия {latest}
+	No release published yet	Още няма публикувано издание
+	Nodalia Launcher	Nodalia Launcher
+	App	Приложение
+	Latest	Последна
+	Released	Издадена
+	Auto	Автоматично
+	Language	Език
+	Ascending	Възходящо
+	Descending	Низходящо
+	Click to reverse the order	Щракнете, за да обърнете реда
+	Click to sort by this column	Щракнете, за да сортирате по тази колона
+	Like {name}	Като {name}
+	{done} of {total}	{done} от {total}
+	Downloading	Изтегляне
+	Verifying checksum…	Проверка на контролната сума…
+	Resume	Възобновяване
+	{done} of {total} downloaded	Изтеглени {done} от {total}
+	{done} downloaded	Изтеглени {done}
+	Checking for updates…	Проверка за актуализации…
+	Downloads the new version, replaces this one and opens it again	Изтегля новата версия, замества тази и я отваря отново
+	Couldn't check for updates: {f}	Проверката за актуализации не успя: {f}
+	Website (coming soon)	Уебсайт (очаквайте скоро)
+	GitHub repository	Хранилище в GitHub
+	Nodalia	Nodalia
+	Update 1 app	Актуализиране на 1 приложение
+	Update all ({count})	Актуализиране на всички ({count})
+	⊞  Grid	⊞  Мрежа
+	☰  Table	☰  Таблица
+	🔍  Search apps	🔍  Търсене на приложения
+	{name} {version}	{name} {version}
+	Match system	Като системата
+	Dark	Тъмна
+	Light	Светла
+	Full changelog	Пълен списък с промени
+	link	връзка
+	No apps match	Няма съвпадащи приложения
+	Open Nodalia Launcher to update.	Отворете Nodalia Launcher за актуализиране.
+	{name} {v} is available	Налична е {name} {v}
+	{count} updates are available	Налични са {count} актуализации
+	These notes weren't fetched (GitHub's request limit was reached). They're on the release page.	Тези бележки не бяха изтеглени (достигнат е лимитът на заявките на GitHub). Те са на страницата на изданието.
+	When on, opening the launcher from the menu bar brings its window to the desktop you're on. When off, macOS switches you to the desktop the window was on.	Когато е включено, отварянето на стартера от лентата с менюта довежда прозореца му на работния плот, на който се намирате. Когато е изключено, macOS ви превключва на работния плот, на който е бил прозорецът.
+	Couldn't change the login item: {e}	Елементът за вход не можа да бъде променен: {e}
+column	App	Приложение
+column	Installed	Инсталирана
+column	Latest	Последна
+column	Released	Издадена
+filter	Installed	Инсталирани
+	App details	Подробности за приложението
+	More actions for {name}	Още действия за {name}
+	Close (Esc)	Затваряне (Esc)
+	Features	Функции
+	Latest release	Последно издание
+	Version	Версия
+	Platforms	Платформи
+	Releases	Издания
+	Enlarge picture	Увеличаване на картината
+	Click to enlarge	Щракнете за увеличаване
+	Previous picture (←)	Предишна картина (←)
+	Next picture (→)	Следваща картина (→)
+	Loading pictures…	Зареждане на картините…
+	Pictures couldn't be loaded. Reopen this page to try again.	Картините не можаха да се заредят. Отворете тази страница отново, за да опитате пак.
+	{name} details	Подробности за {name}
+@plural	{n} app|{n} apps	{n} приложение|{n} приложения
+@plural	{n} min ago|{n} min ago	преди {n} мин|преди {n} мин
+@plural	{n} h ago|{n} h ago	преди {n} ч|преди {n} ч
+@plural	{n} day ago|{n} days ago	преди {n} ден|преди {n} дни
+@msg	Couldn't open {name}: {e}	Не можа да се отвори {name}: {e}
+@msg	Nodalia Launcher couldn't start its window on {backend}: {e}	Nodalia Launcher не можа да стартира прозореца си в {backend}: {e}
+@msg	Download cancelled	Изтеглянето е отменено
+@msg	{name} updated to {version}	{name} е актуализирано до {version}
+@msg	{name} installed: {version}	{name} е инсталирано: {version}
+@msg	{name} updated to {version} (this release publishes no checksum, so only its size was checked)	{name} е актуализирано до {version} (това издание не публикува контролна сума, затова е проверен само размерът му)
+@msg	{name} installed: {version} (this release publishes no checksum, so only its size was checked)	{name} е инсталирано: {version} (това издание не публикува контролна сума, затова е проверен само размерът му)
+@msg	{name} was removed	{name} беше премахнато
+@msg	{name} is running. Quit it, then try again.	{name} работи. Затворете го и опитайте отново.
+@msg	{name} was installed from the {repo} repository or the AUR ({pkg}). Update it with {cmd} or sudo pacman -Syu	{name} е инсталирано от хранилището {repo} или от AUR ({pkg}). Актуализирайте го с {cmd} или sudo pacman -Syu
+@msg	{name} was installed from the {repo} repository or the AUR ({pkg}). Update it with your AUR helper (for example: yay -S {pkg}) or sudo pacman -Syu	{name} е инсталирано от хранилището {repo} или от AUR ({pkg}). Актуализирайте го с помощника си за AUR (например: yay -S {pkg}) или sudo pacman -Syu
+@msg	{name} was installed from the AUR ({pkg}). Update it with {cmd}	{name} е инсталирано от AUR ({pkg}). Актуализирайте го с {cmd}
+@msg	{name} was installed from the AUR ({pkg}). Update it with your AUR helper (for example: yay -S {pkg})	{name} е инсталирано от AUR ({pkg}). Актуализирайте го с помощника си за AUR (например: yay -S {pkg})
+@id	app.install	Инсталиране
+@id	app.update	Актуализиране
+@id	app.open	Отваряне
+@id	app.download	Изтегляне
+@id	app.reveal	Показване във файловия мениджър
+@id	app.reinstall	Преинсталиране
+@id	app.uninstall	Деинсталиране
+@id	app.notes	Бележки към изданието
+@id	app.website	Уебсайт
+@id	app.github	GitHub
+@id	app.releases	Издания
+@id	launcher.update	Актуализиране на стартера
+@id	launcher.download	Изтегляне на стартера
+@id	launcher.notes	Бележки към изданието на стартера
+@id	launcher.dismiss	Отхвърляне на актуализацията на стартера
+@id	settings.open	Настройки
+@id	settings.quit	Изход
+@id	view.grid	Изглед „мрежа“
+@id	view.table	Изглед „таблица“
+@id	filter.all	Всички
+@id	filter.installed	Инсталирани
+@id	filter.updates	Актуализации
+@id	filter.notinstalled	Неинсталирани
+@id	sort.suite	Ред в комплекта
+@id	sort.name	Име
+@id	sort.inspired	Вдъхновено от
+@id	sort.status	Състояние
+@id	sort.installed	Инсталирана версия
+@id	sort.latest	Последна версия
+@id	sort.released	Дата на издаване
+@id	help.github	GitHub
+@id	help.website	Уебсайт
+@id	update.check	Проверка за актуализации
+@id	update.check_auto	Автоматична проверка за актуализации
+@id	update.notify	Известия за актуализации
+@id	update.prereleases	Включване на предварителни издания
+@id	linux.preferred_kind	Предпочитан формат в Linux
+@id	tray.close_to_tray	Затваряне в областта за уведомяване
+@id	tray.show_on_current_desktop	Показване на текущия работен плот
+@id	tray.login_item	Стартиране при влизане
+@id	appearance.theme	Облик
+	Show Nodalia Launcher	Показване на Nodalia Launcher
+	Check for Updates	Проверка за актуализации
+	Visit getnodalia.com	Посещаване на getnodalia.com
+	Nodalia on GitHub	Nodalia в GitHub
+@plural	Nodalia Launcher · {n} update available|Nodalia Launcher · {n} updates available	Nodalia Launcher · {n} налична актуализация|Nodalia Launcher · {n} налични актуализации
+	Download size: {size}	Размер на изтеглянето: {size}
+	Install folder	Папка за инсталиране
+	Default install folder	Папка за инсталиране по подразбиране
+	System default	По подразбиране на системата
+	Browse…	Преглед…
+	Use default	Използване на подразбиращата се
+	New installs use this folder. Updates stay in their current location.	Новите инсталации използват тази папка. Актуализациите остават на сегашното си място.
+	Custom folders use AppImage on Linux.	Папките по избор използват AppImage в Linux.
+	On Linux, custom folders use AppImage format.	В Linux папките по избор използват формат AppImage.
+	The system manages install locations here.	Системата управлява местата за инсталиране тук.
+@msg	couldn't use install folder {path}: {reason}	не можа да се използва папката за инсталиране {path}: {reason}
+@msg	this release has no AppImage for a custom install folder	това издание няма AppImage за папка за инсталиране по избор
+@msg	custom install folders aren't supported on this system	папките за инсталиране по избор не се поддържат в тази система
+@msg	{path} already exists and wasn't installed by Nodalia Launcher	{path} вече съществува и не е инсталирано от Nodalia Launcher
+@msg	couldn't move {path} to Trash ({reason}). Remove it in Finder instead.	{path} не можа да се премести в кошчето ({reason}). Вместо това го премахнете във Finder.
+@msg	Desktop shortcut created for {name}	Създаден е пряк път на работния плот за {name}
+@msg	Couldn't create the desktop shortcut: {e}	Прякът на работния плот не можа да бъде създаден: {e}
+@msg	A desktop shortcut named {name} already exists	Вече съществува пряк път на работния плот с име {name}
+	Apps are placed inside this folder.	Приложенията се поставят в тази папка.
+	Replace what's there?	Да се замени ли наличното?
+	{path} already exists. Installing {name} will overwrite it.	{path} вече съществува. Инсталирането на {name} ще го презапише.
+	Replace	Замяна
+	Recently updated	Наскоро актуализирани
+	Name (A–Z)	Име (А–Я)
+	Name (Z–A)	Име (Я–А)
+	Frequently used	Често използвани
+	Next app	Следващо приложение
+	Previous app	Предишно приложение
+	Show {n} more changes	Показване на още {n} промени
+	Last updated: {date}	Последно актуализирано: {date}
+column	Version	Версия
+column	Author	Автор
+	Choose version	Избор на версия
+	latest {version}	последна {version}
+	{version} (latest release)	{version} (последно издание)
+	Launcher version	Версия на Launcher
+	Nightly	Нощна
+	Nightly (none published yet)	Нощна (още няма публикувана)
+	Install version {version}	Инсталиране на версия {version}
+	Download selected version	Изтегляне на избраната версия
+	Older launcher versions require a manual reinstall.	По-старите версии на Launcher изискват ръчно преинсталиране.
+	Your files may not open in older versions.	Файловете ви може да не се отварят в по-старите версии.
+	Enable automatic installs in Settings to follow new nightly builds.	Включете автоматичните инсталации в Настройки, за да следвате новите нощни компилации.
+	Migrate Flatpak bundles to Nodalia OCI (experimental)	Мигриране на Flatpak пакетите към Nodalia OCI (експериментално)
+	On update, switch first party apps when the matching package is available. Otherwise, keep using bundles.	При актуализация преминавай към собствените приложения, когато има съответен пакет. В противен случай продължавай да ползваш пакетите.
+	Version pinned to {version}. Click to unlock.	Версията е фиксирана на {version}. Щракнете, за да я отключите.
+	Unlock version?	Отключване на версията?
+	{app} is pinned to {version}. Follow the latest release instead?	Версията на {app} е фиксирана на {version}. Да се следва ли вместо това последното издание?
+	Unlock	Отключване
+	Apps agents can reach: {count}	Приложения, достъпни за агентите: {count}
+	Added	Добавено
+	Remove	Премахване
+	Add	Добавяне
+	About Nodalia Launcher	Относно Nodalia Launcher
+	Close this window	Затваряне на този прозорец
+	Community	Общност
+	Install, update and open the Nodalia apps from one place.	Инсталирайте, актуализирайте и отваряйте приложенията на Nodalia от едно място.
+	Keyboard shortcuts	Клавишни комбинации
+	Main menu	Главно меню
+	Nodalia apps	Nodalia apps
+	Office · Creator · Engineering	Office · Creator · Engineering
+	Report an issue	Подаване на сигнал за проблем
+	Support	Поддръжка
+	Support Nodalia	Подкрепете Nodalia
+	Use the desktop's own window controls	Използване на собствените контроли за прозореца на работния плот
+	Zoom in the release notes	Увеличаване на бележките към изданието
+	Zoom out the release notes	Намаляване на бележките към изданието
+suite	Everyday	Ежедневни
+column	Suite	Комплект
+letra	Writing and document design	Писане и дизайн на документи
+letra	The word processor that stays out of your way.	Текстообработващата програма, която не ви пречи.
+letra	Letters, reports and books in a fast native editor. It opens and saves DOCX and keeps your layout intact.	Писма, доклади и книги в бърз нативен редактор. Отваря и запазва DOCX и пази оформлението ви непокътнато.
+celdas	Spreadsheets and data	Електронни таблици и данни
+celdas	Spreadsheets that open instantly.	Електронни таблици, които се отварят мигновено.
+celdas	Formulas, charts and large tables in a native app, with XLSX files that round-trip.	Формули, диаграми и големи таблици в нативно приложение, с XLSX файлове, които се запазват без загуби.
+lamina	Presentations and slide shows	Презентации и слайдшоута
+lamina	Slides without the weight.	Слайдове без излишна тежест.
+lamina	Build and present decks in a fast native app, and open and save PPTX files.	Създавайте и представяйте презентации в бързо нативно приложение, отваряйте и запазвайте PPTX файлове.
+papel	Reading, organizing and protecting PDFs	Четене, организиране и защита на PDF
+papel	Read, organize and protect your PDFs.	Четете, организирайте и защитавайте своите PDF файлове.
+papel	View, annotate, fill, merge and sign PDF files, all on your own computer.	Преглеждайте, анотирайте, попълвайте, обединявайте и подписвайте PDF файлове, изцяло на собствения си компютър.
+buzon	Mail, calendar and contacts	Поща, календар и контакти
+buzon	Your mail, calendar and contacts in one place.	Пощата, календарът и контактите ви на едно място.
+buzon	A native client for IMAP, POP3 and JMAP accounts, with mail rendered safely and your passwords kept in the system keyring.	Нативен клиент за IMAP, POP3 и JMAP акаунти, с безопасно показвана поща и пароли, съхранявани в системния ключодържател.
+hito	Tasks, milestones and progress	Задачи, етапи и напредък
+hito	Tasks, milestones and progress for your team.	Задачи, етапи и напредък за вашия екип.
+hito	Plan projects, track tasks and see progress on a server you run yourself, with end-to-end encryption.	Планирайте проекти, следете задачите и виждайте напредъка на сървър, който управлявате сами, с криптиране от край до край.
+agora	Team chat on your own server	Екипен чат на собствен сървър
+agora	Team chat on a server you run yourself.	Екипен чат на сървър, който управлявате сами.
+agora	Workspaces, channels, threads and direct messages with end-to-end encryption, in a native desktop app.	Работни пространства, канали, нишки и лични съобщения с криптиране от край до край, в нативно настолно приложение.
+lienzo	Image editing	Редактиране на изображения
+lienzo	The image editor you already know how to use.	Редакторът на изображения, който вече умеете да ползвате.
+lienzo	Layers, masks, adjustment layers, layer styles, type and brushes in a native app, with PSD files that open and save.	Слоеве, маски, корекционни слоеве, стилове на слоеве, текст и четки в нативно приложение, с PSD файлове, които се отварят и запазват.
+pluma	Vector illustration	Векторна илюстрация
+pluma	Vector illustration, drawn natively.	Векторна илюстрация, рисувана нативно.
+pluma	Paths, shapes, type and effects for logos and illustrations, with SVG and PDF in and out.	Контури, форми, текст и ефекти за лога и илюстрации, с внос и износ на SVG и PDF.
+pliego	Page layout and publishing	Оформление на страници и издаване
+pliego	Page layout and publishing.	Оформление на страници и издаване.
+pliego	Lay out magazines, books and posters with precise typography and print-ready PDF export.	Оформяйте списания, книги и плакати с прецизна типографика и износ в PDF, готов за печат.
+luz	Photo library and raw development	Фотобиблиотека и обработка на RAW
+luz	Your photo library and raw developer.	Вашата фотобиблиотека и RAW проявител.
+luz	Organize photos and develop raw files without ever touching the originals.	Организирайте снимки и обработвайте RAW файлове, без изобщо да докосвате оригиналите.
+toma	Video editing, color and sound	Видеомонтаж, цвят и звук
+toma	Video editing, color and sound.	Видеомонтаж, цвят и звук.
+toma	Cut, grade and mix video on a fast native timeline.	Монтирайте, цветово коригирайте и миксирайте видео на бърза нативна времева линия.
+pulso	Motion graphics and visual effects	Движеща се графика и визуални ефекти
+pulso	Motion graphics and visual effects.	Движеща се графика и визуални ефекти.
+pulso	Animate layers, shapes and text with keyframes, expressions and effects.	Анимирайте слоеве, форми и текст с ключови кадри, изрази и ефекти.
+anima	2D animation	2D анимация
+anima	2D animation, frame by frame.	2D анимация, кадър по кадър.
+anima	Draw, tween and animate on a timeline, then export to video, GIF or image sequences.	Рисувайте, създавайте междинни кадри и анимирайте на времева линия, после експортирайте като видео, GIF или поредици от изображения.
+trama	Interface design and prototyping	Дизайн на интерфейси и прототипиране
+trama	Interface design and prototyping.	Дизайн на интерфейси и прототипиране.
+trama	Frames with auto layout, components, styles and clickable prototypes, with live collaboration.	Рамки с автоматично оформление, компоненти, стилове и кликаеми прототипи, със съвместна работа на живо.
+forja	Computer-aided design and drafting	Компютърно проектиране и чертане
+forja	Computer-aided design and drafting.	Компютърно проектиране и чертане.
+forja	Precise 2D drafting and parametric drawing, with DXF and DWG files.	Прецизно 2D чертане и параметрично рисуване, с DXF и DWG файлове.
+torno	Parametric 3D CAD	Параметричен 3D CAD
+torno	Parametric 3D CAD.	Параметричен 3D CAD.
+torno	Sketch, constrain and extrude solid parts with a feature timeline and a kernel written in Rust.	Скицирайте, задавайте ограничения и екструдирайте плътни детайли с времева линия на операциите и ядро, написано на Rust.
+vortia	Fluid simulation (CFD)	Симулация на флуиди (CFD)
+vortia	Fluid simulation, from geometry to results.	Симулация на флуиди, от геометрията до резултатите.
+vortia	Set up, run and inspect CFD simulations in one desktop app with its own solver engine.	Настройвайте, изпълнявайте и разглеждайте CFD симулации в едно настолно приложение със собствено ядро за решаване.
+vinilo	Apple Music, natively	Apple Music, нативно
+vinilo	Apple Music, drawn natively.	Apple Music, рисувана нативно.
+vinilo	A fast native interface for Apple Music with gapless playback and controls in your system's media panel.	Бърз нативен интерфейс за Apple Music с безпаузово възпроизвеждане и управление в медийния панел на системата ви.
+brujula	The Nodalix web browser	Уеб браузърът на Nodalix
+brujula	The browser of Nodalix.	Браузърът на Nodalix.
+brujula	A fast, private web browser that comes with Nodalix.	Бърз и поверителен уеб браузър, който идва с Nodalix.
+	Something went wrong: {detail}	Нещо се обърка: {detail}
+@msg	GitHub's request limit was reached. Try again later.	Достигнат е лимитът на заявките към GitHub. Опитайте отново по-късно.
+@msg	GitHub refused the request (HTTP {status})	GitHub отхвърли заявката (HTTP {status})
+@msg	{host} answered HTTP {status}	{host} отговори с HTTP {status}
+@msg	couldn't reach {host} ({e})	няма връзка с {host} ({e})
+@msg	unreadable answer from GitHub ({e})	нечетим отговор от GitHub ({e})
+@msg	unreadable answer ({e})	нечетим отговор ({e})
+@msg	the answer is larger than {max} bytes	отговорът е по-голям от {max} байта
+@msg	the download doesn't match its published checksum, so it wasn't installed	изтегленият файл не съвпада с публикуваната си контролна сума, затова не е инсталиран
+@msg	couldn't fetch the release's checksums ({e}). Try again	контролните суми на изданието не можаха да бъдат взети ({e}). Опитайте отново
+@msg	the release publishes no checksum for {name}, so it can't be verified and wasn't installed. Try again later, or report it on GitHub.	изданието не публикува контролна сума за {name}, затова не може да бъде проверено и не е инсталирано. Опитайте отново по-късно или подайте сигнал в GitHub.
+@msg	The download paused because the connection keeps dropping. Press Resume to continue where it stopped.	Изтеглянето е на пауза, защото връзката непрекъснато се губи. Натиснете „Продължи“, за да продължи оттам, където е спряло.
+@msg	couldn't save the download ({e})	изтеглянето не можа да бъде запазено ({e})
+@msg	{name} isn't installed	приложението {name} не е инсталирано
+@msg	{path} already exists	{path} вече съществува
+@msg	{name} wasn't installed by the launcher. Remove it the way it was added.	Приложението {name} не е инсталирано от Launcher. Премахнете го по начина, по който е било добавено.
+@msg	{name} isn't where it was installed ({path})	приложението {name} не е на мястото, където е инсталирано ({path})
+@msg	Cannot update {name} to {version}: installed version {installed} is newer	{name} не може да се актуализира до {version}: инсталираната версия {installed} е по-нова
+@msg	Going back to an older version of {name} isn't available for this kind of install yet.	Връщането към по-стара версия на {name} още не е налично за този вид инсталация.
+@msg	the selected version isn't available yet. Check for updates before installing.	избраната версия още не е налична. Проверете за актуализации преди инсталиране.
+@msg	the selected release hasn't been found yet. Check for updates first.	избраното издание още не е намерено. Първо проверете за актуализации.
+@msg	the app inside isn't version {version}, so it wasn't installed	приложението вътре не е версия {version}, затова не е инсталирано
+@msg	the download doesn't contain the app	изтегленият файл не съдържа приложението
+@msg	the disk image doesn't contain the app	дисковият образ не съдържа приложението
+@msg	couldn't open the disk image: {e}	дисковият образ не можа да бъде отворен: {e}
+@msg	couldn't copy the app: {e}	приложението не можа да бъде копирано: {e}
+@msg	couldn't put the new copy in place ({e})	новото копие не можа да бъде поставено на мястото му ({e})
+@msg	couldn't move the old copy aside ({e})	старото копие не можа да бъде преместено встрани ({e})
+@msg	the system installer stopped with error {code}	системният инсталатор спря с грешка {code}
+@msg	the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)	системният инсталатор спря с грешка 127 (обикновено е отказано разрешение или няма агент за удостоверяване на polkit)
+@msg	the system installer was interrupted	системният инсталатор беше прекъснат
+@msg	installing system-wide needs polkit (pkexec), which isn't installed	системното инсталиране изисква polkit (pkexec), който не е инсталиран
+@msg	the Windows Installer stopped with error {code}	Windows Installer спря с грешка {code}
+@msg	the Windows Installer was interrupted	Windows Installer беше прекъснат
+@msg	Windows didn't allow the install (administrator permission is needed)	Windows не позволи инсталирането (необходими са администраторски права)
+@msg	another installation is in progress. Wait for it to finish, then try again.	в момента тече друга инсталация. Изчакайте я да приключи и опитайте отново.
+@msg	Flatpak couldn't install the bundle: {e}	Flatpak не можа да инсталира пакета: {e}
+@msg	Flatpak couldn't install the bundle (it needs the Flathub remote for its runtime)	Flatpak не можа да инсталира пакета (за средата му за изпълнение е нужно хранилището Flathub)
+@msg	Flatpak couldn't update {name}: {e}	Flatpak не можа да актуализира {name}: {e}
+@msg	Flatpak couldn't update {name}	Flatpak не можа да актуализира {name}
+@msg	{label} isn't supported on this system	{label} не се поддържа на тази система
+@msg	this copy of Nodalia Launcher can't update itself; download the new version instead	това копие на Nodalia Launcher не може да се актуализира само; изтеглете новата версия
+@msg	Nodalia Launcher is restarting to finish its update. Try again once it's back.	Nodalia Launcher се рестартира, за да завърши актуализацията си. Опитайте отново, когато се върне.
+@msg	couldn't uninstall {id}	{id} не можа да бъде деинсталирано
+@msg	{name} can't be removed from here	{name} не може да бъде премахнато оттук
+@msg	couldn't create {path} ({e})	{path} не можа да бъде създаден ({e})
+@msg	couldn't write {path} ({e})	в {path} не можа да бъде записано ({e})
+@msg	Couldn't show it: {e}	Не можа да бъде показано: {e}
+@msg	couldn't start {program} ({e})	{program} не можа да бъде стартиран ({e})
+@msg	{program} didn't finish within {seconds} seconds	{program} не завърши в рамките на {seconds} секунди

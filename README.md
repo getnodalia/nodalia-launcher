@@ -45,15 +45,20 @@ published SHA-256 before it is installed. A running app is never replaced.
 
 ## Interface languages
 
-English, Spanish (Español), German (Deutsch), French (Français), Brazilian Portuguese (Português
-(Brasil)), Polish (Polski), Czech (Čeština), Hungarian (Magyar), Russian (Русский), Ukrainian
-(Українська), Georgian (ქართული), Japanese (日本語), Simplified Chinese (简体中文) and Traditional
-Chinese (繁體中文). **Auto**, the default, follows the system language; **Settings → Language**
-picks one and switches at once. To try a language without changing the setting, start the app with
-`NODALIA_LAUNCHER_LOCALE=es`. App names stay as published.
+English plus 29 languages: Arabic (العربية), Bosnian (Bosanski), Brazilian Portuguese (Português
+(Brasil)), Bulgarian (Български), Czech (Čeština), Danish (Dansk), Dutch (Nederlands), Finnish
+(Suomi), French (Français), Georgian (ქართული), German (Deutsch), Hebrew (עברית), Hungarian
+(Magyar), Indonesian (Bahasa Indonesia), Italian (Italiano), Japanese (日本語), Korean (한국어),
+Norwegian Bokmål (Norsk bokmål), Polish (Polski), Romanian (Română), Russian (Русский), Serbian
+(Српски, Cyrillic), Simplified Chinese (简体中文), Spanish (Español), Swedish (Svenska),
+Traditional Chinese (繁體中文), Turkish (Türkçe), Ukrainian (Українська) and Vietnamese (Tiếng
+Việt). **Auto**, the default, follows the system language; **Settings → Language** picks one and
+switches at once. To try a language without changing the setting, start the app with
+`NODALIA_LAUNCHER_LOCALE=es`. App names stay as published. Arabic and Hebrew are laid out right
+to left.
 
-The CJK languages and Georgian are drawn with the system's own font; where the system has none,
-the interface stays in English and Settings says why. See
+The CJK languages (Chinese, Japanese, Korean), Georgian, Arabic and Hebrew are drawn with the
+system's own font; where the system has none, the interface stays in English and Settings says why. See
 [`docs/localization-zh-hant.md`](docs/localization-zh-hant.md) for the Traditional Chinese details.
 
 ## Where apps are installed
