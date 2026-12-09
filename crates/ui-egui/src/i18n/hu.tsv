@@ -422,7 +422,7 @@ column	Author	Szerző
 	Keyboard shortcuts	Billentyűparancsok
 	Main menu	Főmenü
 	Nodalia apps	Nodalia apps
-	Office · Creator · Engineering	Office · Creator · Engineering
+	Office · Creator · Engineering · Enterprise	Office · Creator · Engineering · Enterprise
 	Report an issue	Hiba bejelentése
 	Support	Támogatás
 	Support Nodalia	A Nodalia támogatása
@@ -476,6 +476,9 @@ anima	Draw, tween and animate on a timeline, then export to video, GIF or image 
 trama	Interface design and prototyping	Felülettervezés és prototípus-készítés
 trama	Interface design and prototyping.	Felülettervezés és prototípus-készítés.
 trama	Frames with auto layout, components, styles and clickable prototypes, with live collaboration.	Automatikus elrendezésű keretek, komponensek, stílusok és kattintható prototípusok, élő együttműködéssel.
+orbe	Game engine and editor	Játékmotor és szerkesztő
+orbe	Make 2D and 3D games.	Készíts 2D-s és 3D-s játékokat.
+orbe	Build games from scenes and nodes, script them and export them, from one editor with physics, rendering and audio built in.	Építs játékokat jelenetekből és csomópontokból, szkriptelj hozzájuk és exportáld őket egyetlen szerkesztőből, beépített fizikával, rendereléssel és hanggal.
 forja	Computer-aided design and drafting	Számítógépes tervezés és műszaki rajz
 forja	Computer-aided design and drafting.	Számítógéppel segített tervezés és rajzolás.
 forja	Precise 2D drafting and parametric drawing, with DXF and DWG files.	Pontos 2D rajzolás és parametrikus rajzolás DXF és DWG fájlokkal.
@@ -485,12 +488,21 @@ torno	Sketch, constrain and extrude solid parts with a feature timeline and a ke
 vortia	Fluid simulation (CFD)	Áramlásszimuláció (CFD)
 vortia	Fluid simulation, from geometry to results.	Áramlásszimuláció a geometriától az eredményekig.
 vortia	Set up, run and inspect CFD simulations in one desktop app with its own solver engine.	Állíts be, futtass és vizsgálj CFD-szimulációkat egyetlen asztali alkalmazásban, saját megoldómotorral.
+circuito	Electronics design and simulation	Elektronikai tervezés és szimuláció
+circuito	Electronics, from schematic to simulation.	Elektronika a kapcsolási rajztól a szimulációig.
+circuito	Design electronic circuits and see how they behave, in a native app that is part of Nodalia Engineering.	Tervezz elektronikus áramköröket, és nézd meg, hogyan viselkednek, egy natív alkalmazásban, amely a Nodalia Engineering része.
+abaco	Engineering calculation	Mérnöki számítások
+abaco	Engineering calculation, done natively.	Mérnöki számítások natívan.
+abaco	Work out the numbers behind an engineering project in a fast native app that is part of Nodalia Engineering.	Számold ki egy mérnöki projekt számait egy gyors, natív alkalmazásban, amely a Nodalia Engineering része.
 vinilo	Apple Music, natively	Apple Music, natívan
 vinilo	Apple Music, drawn natively.	Apple Music, natívan megrajzolva.
 vinilo	A fast native interface for Apple Music with gapless playback and controls in your system's media panel.	Gyors natív felület az Apple Musichoz szünetmentes lejátszással és vezérlőkkel a rendszer médiapaneljén.
 brujula	The Nodalix web browser	A Nodalix webböngészője
 brujula	The browser of Nodalix.	A Nodalix böngészője.
 brujula	A fast, private web browser that comes with Nodalix.	Gyors és privát webböngésző, amely a Nodalix részeként érkezik.
+codigo	Code editor	Kódszerkesztő
+codigo	A fast, native code editor.	Gyors, natív kódszerkesztő.
+codigo	Edit code in any language with syntax highlighting, language-server diagnostics, projects and search, all in a native app written in Rust.	Szerkessz kódot bármilyen nyelven szintaxiskiemeléssel, nyelvi kiszolgáló diagnosztikával, projektekkel és kereséssel, mindezt egy Rustban írt natív alkalmazásban.
 	Something went wrong: {detail}	Valami hiba történt: {detail}
 @msg	GitHub's request limit was reached. Try again later.	Elérted a GitHub kérési korlátját. Próbáld újra később.
 @msg	GitHub refused the request (HTTP {status})	A GitHub elutasította a kérést (HTTP {status})
@@ -541,3 +553,149 @@ brujula	A fast, private web browser that comes with Nodalix.	Gyors és privát w
 @msg	Couldn't show it: {e}	Nem sikerült megjeleníteni: {e}
 @msg	couldn't start {program} ({e})	nem sikerült elindítani: {program} ({e})
 @msg	{program} didn't finish within {seconds} seconds	A(z) {program} nem végzett {seconds} másodpercen belül
+letra	Real pages	Valódi oldalak
+letra	Headers, footnotes, tables of contents and a faithful print layout.	Élőfejek, lábjegyzetek, tartalomjegyzékek és hű nyomtatási elrendezés.
+letra	Tables and equations	Táblázatok és egyenletek
+letra	Insert tables, images, charts and equations beside the text.	Szúrjon be táblázatokat, képeket, diagramokat és egyenleteket a szöveg mellé.
+letra	Citations and review	Hivatkozások és lektorálás
+letra	Spelling, track changes and a source manager for citations.	Helyesírás, változások követése és forráskezelő a hivatkozásokhoz.
+	Main window	Főablak
+celdas	Formulas	Képletek
+celdas	Hundreds of functions, dynamic arrays, LET and LAMBDA.	Több száz függvény, dinamikus tömbök, LET és LAMBDA.
+celdas	Charts and tables	Diagramok és táblázatok
+celdas	Pivot tables, conditional formatting and seventeen chart types.	Kimutatások, feltételes formázás és tizenhét diagramtípus.
+celdas	Visual Basic macros	Visual Basic makrók
+celdas	Record macros and edit them in a modern editor with a debugger.	Rögzítsen makrókat, és szerkessze őket modern szerkesztőben, hibakeresővel.
+	Dashboard	Irányítópult
+	Start screen	Kezdőképernyő
+lamina	Slides and layouts	Diák és elrendezések
+lamina	Masters, themes, shapes, tables and charts at hand.	Minták, témák, alakzatok, táblázatok és diagramok kéznél.
+lamina	Charts from your sheet	Diagramok a táblázatából
+lamina	Build a chart from a spreadsheet and refresh it when data changes.	Készítsen diagramot táblázatból, és frissítse, ha az adatok változnak.
+lamina	Present and print	Vetítés és nyomtatás
+lamina	Transitions, animations, presenter mode and printing.	Átmenetek, animációk, előadói nézet és nyomtatás.
+	Chart from a sheet	Diagram táblázatból
+	Printing	Nyomtatás
+papel	View and annotate	Megtekintés és jegyzetelés
+papel	Read PDFs, highlight, add notes and draw on any page.	Olvasson PDF-eket, jelöljön, fűzzön jegyzeteket és rajzoljon bármelyik oldalra.
+papel	Fill, merge and sign	Kitöltés, egyesítés és aláírás
+papel	Complete forms, combine documents and sign them.	Töltsön ki űrlapokat, egyesítsen dokumentumokat, és írja alá őket.
+buzon	All your accounts	Minden fiókja
+buzon	IMAP, POP3 and JMAP in one unified inbox.	IMAP, POP3 és JMAP egyetlen közös postafiókban.
+buzon	Private by default	Alapból privát
+buzon	Trackers are blocked and passwords stay in the system keyring.	A követők le vannak tiltva, a jelszavak a rendszer kulcstartójában maradnak.
+buzon	Organize without effort	Rendszerezés fáradság nélkül
+buzon	Filters, tags, search, snoozing and built-in translation.	Szűrők, címkék, keresés, szundi és beépített fordítás.
+lienzo	Layers and masks	Rétegek és maszkok
+lienzo	Blend modes, adjustment layers, smart objects and layer styles.	Keverési módok, korrekciós rétegek, intelligens objektumok és rétegstílusok.
+lienzo	Works with PSD	PSD-kompatibilis
+lienzo	Opens and saves PSD files with their layers.	Megnyitja és menti a PSD-fájlokat a rétegeikkel együtt.
+lienzo	Templates to start from	Sablonok az induláshoz
+lienzo	A gallery of calm starting points on the start screen.	Nyugodt kiindulópontok galériája a kezdőképernyőn.
+	Templates	Sablonok
+pluma	Paths and shapes	Útvonalak és alakzatok
+pluma	Draw with the pen and shapes, and edit every anchor point.	Rajzoljon tollal és alakzatokkal, és szerkessze minden horgonypontot.
+pluma	SVG and PDF	SVG és PDF
+pluma	Opens and saves SVG and PDF files.	Megnyitja és menti az SVG- és PDF-fájlokat.
+pliego	Precise typography	Precíz tipográfia
+pliego	Text frames, paragraph styles and fine control over type.	Szövegkeretek, bekezdésstílusok és finom tipográfiai vezérlés.
+pliego	Print-ready PDF	Nyomdakész PDF
+pliego	Export PDFs with bleeds and marks for the printer.	Exportáljon PDF-eket kifutóval és vágójelekkel a nyomda számára.
+luz	Non-destructive editing	Roncsolásmentes szerkesztés
+luz	Light, color, curves and local masks; the original is never changed.	Fény, szín, görbék és helyi maszkok; az eredeti sosem változik.
+luz	No account, no cloud	Fiók és felhő nélkül
+luz	Everything stays on your computer.	Minden a saját számítógépén marad.
+	Library	Könyvtár
+toma	A native timeline	Natív idővonal
+toma	Cut, trim and arrange clips on a fast timeline.	Vágjon, vágjon le és rendezzen klipeket egy gyors idővonalon.
+toma	Color and sound	Szín és hang
+toma	Grade footage and mix audio without leaving the app.	Színkorrigálja a felvételeket és keverje a hangot anélkül, hogy elhagyná az alkalmazást.
+pulso	Keyframes and expressions	Kulcskockák és kifejezések
+pulso	Animate any property with keyframes, easing and expressions.	Animáljon bármilyen tulajdonságot kulcskockákkal, finomítással és kifejezésekkel.
+pulso	Layers and effects	Rétegek és effektek
+pulso	Compose layers, shapes and text with a library of effects.	Komponáljon rétegeket, alakzatokat és szöveget effektkönyvtárral.
+anima	Vector drawing	Vektoros rajzolás
+anima	Pen, pencil, brush and shapes with Bézier anchors.	Toll, ceruza, ecset és alakzatok Bézier-horgonyokkal.
+anima	Timeline and tweens	Idővonal és átmenetek
+anima	Layers, onion skin, keyframes and easing curves.	Rétegek, hagymahéj, kulcskockák és lassítási görbék.
+anima	Symbols and bones	Szimbólumok és csontok
+anima	Symbols with their own timeline, motion paths and bones.	Saját idővonallal rendelkező szimbólumok, mozgáspályák és csontok.
+trama	Frames and auto layout	Keretek és automatikus elrendezés
+trama	Design frames that rearrange themselves as content changes.	Tervezzen olyan kereteket, amelyek maguktól átrendeződnek, amikor a tartalom változik.
+trama	Components and styles	Komponensek és stílusok
+trama	Reusable components, variants, styles and variables.	Újrafelhasználható komponensek, variánsok, stílusok és változók.
+trama	Prototypes together	Prototípusok közösen
+trama	Link frames into clickable prototypes and design live with others.	Kapcsoljon kereteket kattintható prototípusokká, és tervezzen élőben másokkal.
+orbe	A scene editor	Jelenetszerkesztő
+orbe	A node tree, inspector, 2D and 3D viewports and a debugger.	Csomópontfa, vizsgáló, 2D és 3D nézetek és hibakereső.
+orbe	Rendering and physics	Megjelenítés és fizika
+orbe	A Vulkan renderer, a physics engine, audio and scripting.	Vulkan renderelő, fizikai motor, hang és szkriptelés.
+orbe	Your projects keep opening	A projektjei továbbra is megnyílnak
+orbe	Existing projects and scenes open as they are.	A meglévő projektek és jelenetek változtatás nélkül megnyílnak.
+	Scene	Jelenet
+forja	The command line you know	A megszokott parancssor
+forja	Prompts, aliases, coordinates, object snaps and grips.	Kérdések, rövidítések, koordináták, objektumfogás és fogópontok.
+forja	DWG and DXF	DWG és DXF
+forja	Opens and saves DWG, reads and writes DXF.	Megnyitja és menti a DWG-t, olvassa és írja a DXF-et.
+forja	Annotation and plotting	Jegyzetelés és plottolás
+forja	Dimensions, hatches, blocks, layouts and PDF plotting.	Méretezés, sraffozás, blokkok, elrendezések és PDF-plottolás.
+torno	From sketch to solid	A vázlattól a testig
+torno	Draw constrained sketches and extrude them into solid parts.	Rajzoljon kényszerezett vázlatokat, és extrudálja őket tömör alkatrészekké.
+torno	Feature timeline	Műveleti idővonal
+torno	Every operation stays editable in the history of the part.	Minden művelet szerkeszthető marad az alkatrész előzményeiben.
+vortia	Set up a case	Eset beállítása
+vortia	Define the geometry, the mesh and the boundary conditions in one place.	A geometriát, a hálót és a peremfeltételeket egy helyen adhatja meg.
+vortia	Its own solver	Saját megoldó
+vortia	Solves with its own engine, written in Rust.	Saját, Rustban írt motorral számol.
+vortia	Play the results	Az eredmények lejátszása
+vortia	Fields and streamlines you can play over time.	Mezők és áramvonalak, amelyeket az idő mentén lejátszhat.
+	Flow around a body	Test körüli áramlás
+	Sketch editor	Vázlatszerkesztő
+circuito	Schematic editor	Kapcsolási rajz szerkesztő
+circuito	Drag parts onto the sheet and draw wires that snap to pins.	Húzza az alkatrészeket a lapra, és rajzoljon a lábakhoz illeszkedő vezetékeket.
+circuito	The circuit as code	Az áramkör kódként
+circuito	A short text form of the schematic, in sync with the drawing.	A kapcsolási rajz rövid szöveges alakja, a rajzzal szinkronban.
+circuito	A simulator of its own	Saját szimulátor
+circuito	Operating point, AC and transient analysis.	Munkaponti, váltakozó áramú és tranziens analízis.
+	Schematic editor	Kapcsolási rajz szerkesztő
+abaco	Units on every number	Mértékegység minden számon
+abaco	Adding metres to seconds is an error that names both dimensions.	Méterek és másodpercek összeadása hiba, amely mindkét dimenziót megnevezi.
+abaco	A matrix language	Mátrixnyelv
+abaco	Scripts, functions and more than 350 built-in functions and plots.	Szkriptek, függvények, valamint több mint 350 beépített függvény és ábra.
+abaco	Block diagrams	Blokkdiagramok
+abaco	About 60 blocks, stiff solvers and linearization.	Körülbelül 60 blokk, merev rendszerek megoldói és linearizálás.
+	Calculation document	Számítási dokumentum
+	Block diagram	Blokkdiagram
+	Script	Szkript
+agora	Channels and messages	Csatornák és üzenetek
+agora	Workspaces, threads, reactions and direct messages.	Munkaterületek, szálak, reakciók és közvetlen üzenetek.
+agora	End-to-end encryption	Végpontok közötti titkosítás
+agora	The server stores only ciphertext.	A szerver csak titkosított szöveget tárol.
+agora	Voice and video calls	Hang- és videóhívások
+agora	Talk with up to twelve people in a channel.	Beszélgessen akár tizenkét emberrel egy csatornában.
+	Encryption	Titkosítás
+hito	Projects and tasks	Projektek és feladatok
+hito	Boards, lists and milestones with assignees, due dates and checklists.	Táblák, listák és mérföldkövek felelősökkel, határidőkkel és ellenőrzőlistákkel.
+hito	Progress at a glance	A haladás egy pillantással
+hito	See what is left in every project and milestone.	Lássa, mi maradt hátra minden projektben és mérföldkőben.
+hito	Your own server	Saját szerver
+hito	End-to-end encrypted, on a server you run yourself.	Végpontok közötti titkosítással, a saját üzemeltetésű szerverén.
+vinilo	A native interface	Natív felület
+vinilo	Your library, playlists and search in a native interface.	A könyvtára, a lejátszási listái és a keresés natív felületen.
+vinilo	Gapless playback	Szünetmentes lejátszás
+vinilo	Albums play through with no gap between tracks.	Az albumok szünet nélkül játszódnak le a számok között.
+	Player	Lejátszó
+	Queue	Várólista
+brujula	Fast and private	Gyors és privát
+brujula	A quick browser that keeps your browsing to itself.	Gyors böngésző, amely megtartja magának a böngészését.
+brujula	Essentials and extensions	Kedvencek és bővítmények
+brujula	Your favourite sites on the new tab page, and the extensions you add.	Kedvenc oldalai az új lap oldalán, és a hozzáadott bővítmények.
+	Extensions	Bővítmények
+codigo	Built for speed	Gyorsaságra tervezve
+codigo	A file of a million lines opens and scrolls without trouble.	Az egymillió soros fájl gond nélkül megnyílik és görgethető.
+codigo	Quality and security	Minőség és biztonság
+codigo	A local analysis that finds secrets and unsafe patterns.	Helyi elemzés, amely megtalálja a titkokat és a nem biztonságos mintákat.
+codigo	Terminal and servers	Terminál és szerverek
+codigo	A real terminal, F5 to run, and language servers.	Valódi terminál, F5 a futtatáshoz és nyelvi szerverek.
+	Quality report	Minőségi jelentés
+	Terminal	Terminál

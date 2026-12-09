@@ -501,3 +501,162 @@ brujula	A fast, private web browser that comes with Nodalix.	Nopea, yksityinen v
 @msg	Couldn't show it: {e}	Sen näyttäminen epäonnistui: {e}
 @msg	couldn't start {program} ({e})	ohjelmaa {program} ei voitu käynnistää ({e})
 @msg	{program} didn't finish within {seconds} seconds	{program} ei valmistunut {seconds} sekunnin kuluessa
+	Office · Creator · Engineering · Enterprise	Office · Creator · Engineering · Enterprise
+orbe	Game engine and editor	Pelimoottori ja editori
+orbe	Make 2D and 3D games.	Tee 2D- ja 3D-pelejä.
+orbe	Build games from scenes and nodes, script them and export them, from one editor with physics, rendering and audio built in.	Rakenna pelit kohtauksista ja solmuista, skriptaa ne ja vie ne yhdestä editorista, jossa fysiikka, renderöinti ja ääni ovat valmiina.
+circuito	Electronics design and simulation	Elektroniikan suunnittelu ja simulointi
+circuito	Electronics, from schematic to simulation.	Elektroniikkaa kytkentäkaaviosta simulointiin.
+circuito	Design electronic circuits and see how they behave, in a native app that is part of Nodalia Engineering.	Suunnittele elektroniikkapiirejä ja katso, miten ne toimivat, natiivisovelluksessa, joka kuuluu Nodalia Engineeringiin.
+abaco	Engineering calculation	Insinöörilaskenta
+abaco	Engineering calculation, done natively.	Insinöörilaskentaa natiivisti.
+abaco	Work out the numbers behind an engineering project in a fast native app that is part of Nodalia Engineering.	Laske insinöörihankkeen luvut nopealla natiivisovelluksella, joka kuuluu Nodalia Engineeringiin.
+codigo	Code editor	Koodieditori
+codigo	A fast, native code editor.	Nopea, natiivi koodieditori.
+codigo	Edit code in any language with syntax highlighting, language-server diagnostics, projects and search, all in a native app written in Rust.	Muokkaa koodia millä tahansa kielellä: syntaksikorostus, kielipalvelimen diagnostiikka, projektit ja haku Rustilla kirjoitetussa natiivisovelluksessa.
+letra	Real pages	Oikeat sivut
+letra	Headers, footnotes, tables of contents and a faithful print layout.	Ylä- ja alatunnisteet, alaviitteet, sisällysluettelot ja uskollinen tulostusasettelu.
+letra	Tables and equations	Taulukot ja yhtälöt
+letra	Insert tables, images, charts and equations beside the text.	Lisää taulukoita, kuvia, kaavioita ja yhtälöitä tekstin viereen.
+letra	Citations and review	Lähdeviitteet ja tarkistus
+letra	Spelling, track changes and a source manager for citations.	Oikoluku, muutosten seuranta ja lähdehallinta viitteitä varten.
+	Main window	Pääikkuna
+celdas	Formulas	Kaavat
+celdas	Hundreds of functions, dynamic arrays, LET and LAMBDA.	Satoja funktioita, dynaamiset taulukot sekä LET ja LAMBDA.
+celdas	Charts and tables	Kaaviot ja taulukot
+celdas	Pivot tables, conditional formatting and seventeen chart types.	Pivot-taulukot, ehdollinen muotoilu ja seitsemäntoista kaaviotyyppiä.
+celdas	Visual Basic macros	Visual Basic -makrot
+celdas	Record macros and edit them in a modern editor with a debugger.	Tallenna makroja ja muokkaa niitä nykyaikaisella editorilla, jossa on virheenjäljitin.
+	Dashboard	Kojelauta
+	Start screen	Aloitusnäyttö
+lamina	Slides and layouts	Diat ja asettelut
+lamina	Masters, themes, shapes, tables and charts at hand.	Pohjat, teemat, muodot, taulukot ja kaaviot käden ulottuvilla.
+lamina	Charts from your sheet	Kaaviot taulukostasi
+lamina	Build a chart from a spreadsheet and refresh it when data changes.	Luo kaavio laskentataulukosta ja päivitä se, kun tiedot muuttuvat.
+lamina	Present and print	Esitä ja tulosta
+lamina	Transitions, animations, presenter mode and printing.	Siirtymät, animaatiot, esittäjänäkymä ja tulostus.
+	Chart from a sheet	Kaavio taulukosta
+	Printing	Tulostus
+papel	View and annotate	Katsele ja merkitse
+papel	Read PDFs, highlight, add notes and draw on any page.	Lue PDF-tiedostoja, korosta, lisää muistiinpanoja ja piirrä millä tahansa sivulla.
+papel	Fill, merge and sign	Täytä, yhdistä ja allekirjoita
+papel	Complete forms, combine documents and sign them.	Täytä lomakkeita, yhdistä asiakirjoja ja allekirjoita ne.
+buzon	All your accounts	Kaikki tilisi
+buzon	IMAP, POP3 and JMAP in one unified inbox.	IMAP, POP3 ja JMAP yhdessä yhteisessä saapuneet-kansiossa.
+buzon	Private by default	Yksityinen oletuksena
+buzon	Trackers are blocked and passwords stay in the system keyring.	Seurannat estetään, ja salasanat pysyvät järjestelmän avainnipussa.
+buzon	Organize without effort	Järjestä vaivattomasti
+buzon	Filters, tags, search, snoozing and built-in translation.	Suodattimet, tunnisteet, haku, torkutus ja sisäänrakennettu käännös.
+lienzo	Layers and masks	Tasot ja maskit
+lienzo	Blend modes, adjustment layers, smart objects and layer styles.	Sekoitustilat, säätötasot, älykkäät objektit ja tasotyylit.
+lienzo	Works with PSD	Toimii PSD:n kanssa
+lienzo	Opens and saves PSD files with their layers.	Avaa ja tallentaa PSD-tiedostoja tasoineen.
+lienzo	Templates to start from	Mallipohjia aloittamiseen
+lienzo	A gallery of calm starting points on the start screen.	Rauhallisia lähtökohtia galleriassa aloitusnäytöllä.
+	Templates	Mallipohjat
+pluma	Paths and shapes	Polut ja muodot
+pluma	Draw with the pen and shapes, and edit every anchor point.	Piirrä kynätyökalulla ja muodoilla ja muokkaa jokaista ankkuripistettä.
+pluma	SVG and PDF	SVG ja PDF
+pluma	Opens and saves SVG and PDF files.	Avaa ja tallentaa SVG- ja PDF-tiedostoja.
+pliego	Precise typography	Tarkka typografia
+pliego	Text frames, paragraph styles and fine control over type.	Tekstikehykset, kappaletyylit ja hienosäätö tekstin asetteluun.
+pliego	Print-ready PDF	Painovalmis PDF
+pliego	Export PDFs with bleeds and marks for the printer.	Vie PDF-tiedostoja leikkuuvaroin ja merkein painoa varten.
+luz	Non-destructive editing	Tuhoamaton muokkaus
+luz	Light, color, curves and local masks; the original is never changed.	Valo, väri, käyrät ja paikalliset maskit; alkuperäinen ei koskaan muutu.
+luz	No account, no cloud	Ei tiliä, ei pilveä
+luz	Everything stays on your computer.	Kaikki pysyy omalla tietokoneellasi.
+	Library	Kirjasto
+toma	A native timeline	Natiivi aikajana
+toma	Cut, trim and arrange clips on a fast timeline.	Leikkaa, typistä ja järjestä klippejä nopealla aikajanalla.
+toma	Color and sound	Väri ja ääni
+toma	Grade footage and mix audio without leaving the app.	Värikorjaa kuvamateriaali ja miksaa ääni poistumatta sovelluksesta.
+pulso	Keyframes and expressions	Avainkehykset ja lausekkeet
+pulso	Animate any property with keyframes, easing and expressions.	Animoi mitä tahansa ominaisuutta avainkehyksillä, helpotuksilla ja lausekkeilla.
+pulso	Layers and effects	Tasot ja tehosteet
+pulso	Compose layers, shapes and text with a library of effects.	Sommittele tasoja, muotoja ja tekstiä tehostekirjaston avulla.
+anima	Vector drawing	Vektoripiirtäminen
+anima	Pen, pencil, brush and shapes with Bézier anchors.	Kynä, lyijykynä, sivellin ja muodot Bézier-ankkureilla.
+anima	Timeline and tweens	Aikajana ja tween-animaatiot
+anima	Layers, onion skin, keyframes and easing curves.	Tasot, sipulikuoritila, avainkehykset ja helpotuskäyrät.
+anima	Symbols and bones	Symbolit ja luut
+anima	Symbols with their own timeline, motion paths and bones.	Symbolit omalla aikajanallaan, liikepolut ja luut.
+trama	Frames and auto layout	Kehykset ja automaattinen asettelu
+trama	Design frames that rearrange themselves as content changes.	Suunnittele kehyksiä, jotka järjestyvät uudelleen sisällön muuttuessa.
+trama	Components and styles	Komponentit ja tyylit
+trama	Reusable components, variants, styles and variables.	Uudelleenkäytettävät komponentit, variantit, tyylit ja muuttujat.
+trama	Prototypes together	Prototyypit yhdessä
+trama	Link frames into clickable prototypes and design live with others.	Linkitä kehykset klikattaviksi prototyypeiksi ja suunnitelkaa yhdessä reaaliajassa.
+orbe	A scene editor	Kohtauseditori
+orbe	A node tree, inspector, 2D and 3D viewports and a debugger.	Solmupuu, ominaisuuspaneeli, 2D- ja 3D-näkymät ja virheenjäljitin.
+orbe	Rendering and physics	Renderöinti ja fysiikka
+orbe	A Vulkan renderer, a physics engine, audio and scripting.	Vulkan-renderöijä, fysiikkamoottori, ääni ja skriptaus.
+orbe	Your projects keep opening	Projektisi avautuvat edelleen
+orbe	Existing projects and scenes open as they are.	Olemassa olevat projektit ja kohtaukset avautuvat sellaisinaan.
+	Scene	Kohtaus
+forja	The command line you know	Tuttu komentorivi
+forja	Prompts, aliases, coordinates, object snaps and grips.	Kehotteet, aliakset, koordinaatit, kohteen tartunnat ja kahvat.
+forja	DWG and DXF	DWG ja DXF
+forja	Opens and saves DWG, reads and writes DXF.	Avaa ja tallentaa DWG:n, lukee ja kirjoittaa DXF:n.
+forja	Annotation and plotting	Merkinnät ja plottaus
+forja	Dimensions, hatches, blocks, layouts and PDF plotting.	Mitoitukset, vedokset, lohkot, asettelut ja PDF-plottaus.
+torno	From sketch to solid	Luonnoksesta kappaleeksi
+torno	Draw constrained sketches and extrude them into solid parts.	Piirrä rajoitetuja luonnoksia ja pursota ne kiinteiksi kappaleiksi.
+torno	Feature timeline	Ominaisuuksien aikajana
+torno	Every operation stays editable in the history of the part.	Jokainen toiminto pysyy muokattavana kappaleen historiassa.
+vortia	Set up a case	Luo tapaus
+vortia	Define the geometry, the mesh and the boundary conditions in one place.	Määritä geometria, verkko ja reunaehdot yhdessä paikassa.
+vortia	Its own solver	Oma ratkaisija
+vortia	Solves with its own engine, written in Rust.	Ratkaisee Rustilla kirjoitetulla omalla moottorillaan.
+vortia	Play the results	Toista tulokset
+vortia	Fields and streamlines you can play over time.	Kentät ja virtaviivat, joita voi toistaa ajan funktiona.
+	Flow around a body	Virtaus kappaleen ympäri
+	Sketch editor	Luonnoseditori
+circuito	Schematic editor	Kytkentäkaavioeditori
+circuito	Drag parts onto the sheet and draw wires that snap to pins.	Vedä komponentit piirtoalueelle ja piirrä johtoja, jotka tarttuvat nastoihin.
+circuito	The circuit as code	Piiri koodina
+circuito	A short text form of the schematic, in sync with the drawing.	Kytkentäkaavion lyhyt tekstimuoto, joka pysyy synkassa piirroksen kanssa.
+circuito	A simulator of its own	Oma simulaattori
+circuito	Operating point, AC and transient analysis.	Toimintapiste-, AC- ja transienttianalyysi.
+	Schematic editor	Kytkentäkaavioeditori
+abaco	Units on every number	Yksiköt jokaiselle luvulle
+abaco	Adding metres to seconds is an error that names both dimensions.	Metrien lisääminen sekunteihin on virhe, joka nimeää molemmat dimensiot.
+abaco	A matrix language	Matriisikieli
+abaco	Scripts, functions and more than 350 built-in functions and plots.	Skriptit, funktiot ja yli 350 sisäänrakennettua funktiota ja kuvaajaa.
+abaco	Block diagrams	Lohkokaaviot
+abaco	About 60 blocks, stiff solvers and linearization.	Noin 60 lohkoa, jäykät ratkaisijat ja linearisointi.
+	Calculation document	Laskenta-asiakirja
+	Block diagram	Lohkokaavio
+	Script	Skripti
+agora	Channels and messages	Kanavat ja viestit
+agora	Workspaces, threads, reactions and direct messages.	Työtilat, ketjut, reaktiot ja yksityisviestit.
+agora	End-to-end encryption	Päästä päähän salaus
+agora	The server stores only ciphertext.	Palvelin tallentaa vain salatekstiä.
+agora	Voice and video calls	Ääni- ja videopuhelut
+agora	Talk with up to twelve people in a channel.	Puhu kanavassa jopa kahdentoista ihmisen kanssa.
+	Encryption	Salaus
+hito	Projects and tasks	Projektit ja tehtävät
+hito	Boards, lists and milestones with assignees, due dates and checklists.	Taulut, listat ja välitavoitteet vastuuhenkilöillä, määräpäivillä ja tarkistuslistoilla.
+hito	Progress at a glance	Edistyminen yhdellä silmäyksellä
+hito	See what is left in every project and milestone.	Näe, mitä jokaisessa projektissa ja välitavoitteessa on vielä jäljellä.
+hito	Your own server	Oma palvelimesi
+hito	End-to-end encrypted, on a server you run yourself.	Päästä päähän salattu, itse ylläpitämälläsi palvelimella.
+vinilo	A native interface	Natiivi käyttöliittymä
+vinilo	Your library, playlists and search in a native interface.	Kirjastosi, soittolistasi ja hakusi natiivissa käyttöliittymässä.
+vinilo	Gapless playback	Katkeamaton toisto
+vinilo	Albums play through with no gap between tracks.	Albumit soivat läpi ilman taukoa kappaleiden välillä.
+	Player	Soitin
+	Queue	Jono
+brujula	Fast and private	Nopea ja yksityinen
+brujula	A quick browser that keeps your browsing to itself.	Nopea selain, joka pitää selailusi omana tietonaan.
+brujula	Essentials and extensions	Suosikit ja laajennukset
+brujula	Your favourite sites on the new tab page, and the extensions you add.	Suosikkisivustosi uuden välilehden sivulla ja lisäämäsi laajennukset.
+	Extensions	Laajennukset
+codigo	Built for speed	Rakennettu nopeaksi
+codigo	A file of a million lines opens and scrolls without trouble.	Miljoonan rivin tiedosto avautuu ja vierittyy ongelmitta.
+codigo	Quality and security	Laatu ja tietoturva
+codigo	A local analysis that finds secrets and unsafe patterns.	Paikallinen analyysi, joka löytää salaisuuksia ja turvattomia kuvioita.
+codigo	Terminal and servers	Pääte ja palvelimet
+codigo	A real terminal, F5 to run, and language servers.	Oikea pääte, F5 suorittaa ja kielipalvelimet.
+	Quality report	Laaturaportti
+	Terminal	Pääte

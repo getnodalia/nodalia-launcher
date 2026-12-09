@@ -1,4 +1,10 @@
 <p align="center">
+  <a href="https://getnodalia.com">
+    <img src="https://raw.githubusercontent.com/getnodalia/nodalia-web/main/assets/brand/nodalia-wordmark-badge.svg" width="150" alt="Nodalia">
+  </a>
+</p>
+
+<p align="center">
   <img src="assets/app-icon/hicolor/256x256/apps/dev.danielmiguelt.NodaliaLauncher.png" width="128" height="128" alt="Nodalia Launcher icon">
 </p>
 
@@ -24,7 +30,7 @@
 ## What it does
 
 Every Nodalia app ships its own builds for every platform. Nodalia Launcher saves you from hunting
-through twenty release pages: it lists every app, shows which ones you have and at which version,
+through two dozen release pages: it lists every app, shows which ones you have and at which version,
 installs the right build for your operating system and processor, and tells you when an update is
 out. It is a small native app, drawn in the Nodalia Design Language, that can sit in your menu bar
 or system tray.
@@ -118,6 +124,12 @@ New contributors and AI agents: start with [`AGENTS.md`](AGENTS.md). Release pac
 A pull request that bumps `version` in `Cargo.toml` and adds `docs/release-notes/vX.Y.Z.md` releases
 it when it merges: the tag, the packages and the release are all automatic. See
 [`docs/release-notes/README.md`](docs/release-notes/README.md).
+
+## The Nodalia suite
+
+Nodalia Launcher is the application that installs and updates the others in [Nodalia](https://getnodalia.com),
+an independent software project developed in public by
+[Daniel Miguel Tejedor](https://danielmigueltejedor.com).
 
 ## License and credits
 

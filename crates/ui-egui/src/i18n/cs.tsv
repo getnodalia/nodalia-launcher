@@ -391,7 +391,7 @@ column	Author	Autor
 	Keyboard shortcuts	Klávesové zkratky
 	Main menu	Hlavní nabídka
 	Nodalia apps	Nodalia apps
-	Office · Creator · Engineering	Office · Creator · Engineering
+	Office · Creator · Engineering · Enterprise	Office · Creator · Engineering · Enterprise
 	Report an issue	Nahlásit problém
 	Support	Podpořit
 	Support Nodalia	Podpořit Nodalii
@@ -445,6 +445,9 @@ anima	Draw, tween and animate on a timeline, then export to video, GIF or image 
 trama	Interface design and prototyping	Návrh rozhraní a prototypování
 trama	Interface design and prototyping.	Návrh rozhraní a prototypování.
 trama	Frames with auto layout, components, styles and clickable prototypes, with live collaboration.	Rámy s automatickým rozvržením, komponenty, styly a proklikávací prototypy se spoluprací v reálném čase.
+orbe	Game engine and editor	Herní engine a editor
+orbe	Make 2D and 3D games.	Tvořte 2D a 3D hry.
+orbe	Build games from scenes and nodes, script them and export them, from one editor with physics, rendering and audio built in.	Sestavujte hry ze scén a uzlů, skriptujte je a exportujte z jediného editoru s vestavěnou fyzikou, vykreslováním a zvukem.
 forja	Computer-aided design and drafting	Počítačem podporované navrhování a kreslení
 forja	Computer-aided design and drafting.	Počítačem podporované navrhování a rýsování.
 forja	Precise 2D drafting and parametric drawing, with DXF and DWG files.	Přesné 2D rýsování a parametrické kreslení se soubory DXF a DWG.
@@ -454,12 +457,21 @@ torno	Sketch, constrain and extrude solid parts with a feature timeline and a ke
 vortia	Fluid simulation (CFD)	Simulace proudění (CFD)
 vortia	Fluid simulation, from geometry to results.	Simulace proudění, od geometrie po výsledky.
 vortia	Set up, run and inspect CFD simulations in one desktop app with its own solver engine.	Nastavujte, spouštějte a zkoumejte simulace CFD v jedné desktopové aplikaci s vlastním řešičem.
+circuito	Electronics design and simulation	Návrh a simulace elektroniky
+circuito	Electronics, from schematic to simulation.	Elektronika od schématu po simulaci.
+circuito	Design electronic circuits and see how they behave, in a native app that is part of Nodalia Engineering.	Navrhujte elektronické obvody a sledujte, jak se chovají, v nativní aplikaci, která je součástí Nodalia Engineering.
+abaco	Engineering calculation	Inženýrské výpočty
+abaco	Engineering calculation, done natively.	Inženýrské výpočty v nativní podobě.
+abaco	Work out the numbers behind an engineering project in a fast native app that is part of Nodalia Engineering.	Spočítejte čísla za inženýrským projektem v rychlé nativní aplikaci, která je součástí Nodalia Engineering.
 vinilo	Apple Music, natively	Apple Music nativně
 vinilo	Apple Music, drawn natively.	Apple Music, kreslená nativně.
 vinilo	A fast native interface for Apple Music with gapless playback and controls in your system's media panel.	Rychlé nativní rozhraní pro Apple Music s přehráváním bez mezer a ovládáním v mediálním panelu systému.
 brujula	The Nodalix web browser	Webový prohlížeč Nodalix
 brujula	The browser of Nodalix.	Prohlížeč systému Nodalix.
 brujula	A fast, private web browser that comes with Nodalix.	Rychlý a soukromý webový prohlížeč, který je součástí systému Nodalix.
+codigo	Code editor	Editor kódu
+codigo	A fast, native code editor.	Rychlý nativní editor kódu.
+codigo	Edit code in any language with syntax highlighting, language-server diagnostics, projects and search, all in a native app written in Rust.	Upravujte kód v libovolném jazyce se zvýrazněním syntaxe, diagnostikou jazykového serveru, projekty a vyhledáváním, vše v nativní aplikaci napsané v Rustu.
 	Something went wrong: {detail}	Něco se nepovedlo: {detail}
 @msg	GitHub's request limit was reached. Try again later.	Byl dosažen limit požadavků GitHubu. Zkuste to znovu později.
 @msg	GitHub refused the request (HTTP {status})	GitHub požadavek odmítl (HTTP {status})
@@ -510,3 +522,149 @@ brujula	A fast, private web browser that comes with Nodalix.	Rychlý a soukromý
 @msg	Couldn't show it: {e}	Nepodařilo se to zobrazit: {e}
 @msg	couldn't start {program} ({e})	{program} se nepodařilo spustit ({e})
 @msg	{program} didn't finish within {seconds} seconds	{program} neskončil do {seconds} sekund
+letra	Real pages	Skutečné stránky
+letra	Headers, footnotes, tables of contents and a faithful print layout.	Záhlaví, poznámky pod čarou, obsahy a věrné rozvržení pro tisk.
+letra	Tables and equations	Tabulky a rovnice
+letra	Insert tables, images, charts and equations beside the text.	Vkládejte tabulky, obrázky, grafy a rovnice vedle textu.
+letra	Citations and review	Citace a revize
+letra	Spelling, track changes and a source manager for citations.	Pravopis, sledování změn a správce zdrojů pro citace.
+	Main window	Hlavní okno
+celdas	Formulas	Vzorce
+celdas	Hundreds of functions, dynamic arrays, LET and LAMBDA.	Stovky funkcí, dynamická pole, LET a LAMBDA.
+celdas	Charts and tables	Grafy a tabulky
+celdas	Pivot tables, conditional formatting and seventeen chart types.	Kontingenční tabulky, podmíněné formátování a sedmnáct typů grafů.
+celdas	Visual Basic macros	Makra ve Visual Basicu
+celdas	Record macros and edit them in a modern editor with a debugger.	Nahrávejte makra a upravujte je v moderním editoru s ladicím nástrojem.
+	Dashboard	Přehled
+	Start screen	Úvodní obrazovka
+lamina	Slides and layouts	Snímky a rozvržení
+lamina	Masters, themes, shapes, tables and charts at hand.	Předlohy, motivy, tvary, tabulky a grafy po ruce.
+lamina	Charts from your sheet	Grafy z vaší tabulky
+lamina	Build a chart from a spreadsheet and refresh it when data changes.	Vytvořte graf z tabulky a při změně dat jej obnovte.
+lamina	Present and print	Prezentace a tisk
+lamina	Transitions, animations, presenter mode and printing.	Přechody, animace, režim přednášejícího a tisk.
+	Chart from a sheet	Graf z tabulky
+	Printing	Tisk
+papel	View and annotate	Prohlížení a poznámky
+papel	Read PDFs, highlight, add notes and draw on any page.	Čtěte PDF, zvýrazňujte, přidávejte poznámky a kreslete na libovolnou stránku.
+papel	Fill, merge and sign	Vyplňte, spojte a podepište
+papel	Complete forms, combine documents and sign them.	Vyplňujte formuláře, slučujte dokumenty a podepisujte je.
+buzon	All your accounts	Všechny vaše účty
+buzon	IMAP, POP3 and JMAP in one unified inbox.	IMAP, POP3 a JMAP v jedné sjednocené schránce.
+buzon	Private by default	Soukromí ve výchozím stavu
+buzon	Trackers are blocked and passwords stay in the system keyring.	Sledovače jsou blokovány a hesla zůstávají v systémové klíčence.
+buzon	Organize without effort	Pořádek bez námahy
+buzon	Filters, tags, search, snoozing and built-in translation.	Filtry, štítky, hledání, odložení zpráv a vestavěný překlad.
+lienzo	Layers and masks	Vrstvy a masky
+lienzo	Blend modes, adjustment layers, smart objects and layer styles.	Režimy prolnutí, vrstvy úprav, chytré objekty a styly vrstev.
+lienzo	Works with PSD	Funguje s PSD
+lienzo	Opens and saves PSD files with their layers.	Otevírá a ukládá soubory PSD včetně vrstev.
+lienzo	Templates to start from	Šablony pro začátek
+lienzo	A gallery of calm starting points on the start screen.	Galerie klidných výchozích bodů na úvodní obrazovce.
+	Templates	Šablony
+pluma	Paths and shapes	Křivky a tvary
+pluma	Draw with the pen and shapes, and edit every anchor point.	Kreslete perem a tvary a upravujte každý kotevní bod.
+pluma	SVG and PDF	SVG a PDF
+pluma	Opens and saves SVG and PDF files.	Otevírá a ukládá soubory SVG a PDF.
+pliego	Precise typography	Precizní typografie
+pliego	Text frames, paragraph styles and fine control over type.	Textové rámce, styly odstavců a jemné řízení typografie.
+pliego	Print-ready PDF	PDF připravené k tisku
+pliego	Export PDFs with bleeds and marks for the printer.	Exportujte PDF se spadávkou a ořezovými značkami pro tiskárnu.
+luz	Non-destructive editing	Nedestruktivní úpravy
+luz	Light, color, curves and local masks; the original is never changed.	Světlo, barvy, křivky a lokální masky; originál se nikdy nemění.
+luz	No account, no cloud	Bez účtu, bez cloudu
+luz	Everything stays on your computer.	Všechno zůstává ve vašem počítači.
+	Library	Knihovna
+toma	A native timeline	Nativní časová osa
+toma	Cut, trim and arrange clips on a fast timeline.	Střihejte, zkracujte a řaďte klipy na rychlé časové ose.
+toma	Color and sound	Barva a zvuk
+toma	Grade footage and mix audio without leaving the app.	Barevně graduujte záběry a míchejte zvuk, aniž byste opustili aplikaci.
+pulso	Keyframes and expressions	Klíčové snímky a výrazy
+pulso	Animate any property with keyframes, easing and expressions.	Animujte libovolnou vlastnost pomocí klíčových snímků, zjemnění a výrazů.
+pulso	Layers and effects	Vrstvy a efekty
+pulso	Compose layers, shapes and text with a library of effects.	Skládejte vrstvy, tvary a text s knihovnou efektů.
+anima	Vector drawing	Vektorová kresba
+anima	Pen, pencil, brush and shapes with Bézier anchors.	Pero, tužka, štětec a tvary s Bézierovými kotvami.
+anima	Timeline and tweens	Časová osa a prolínání
+anima	Layers, onion skin, keyframes and easing curves.	Vrstvy, cibulová slupka, klíčové snímky a křivky zrychlení.
+anima	Symbols and bones	Symboly a kosti
+anima	Symbols with their own timeline, motion paths and bones.	Symboly s vlastní časovou osou, dráhy pohybu a kosti.
+trama	Frames and auto layout	Rámce a automatické rozvržení
+trama	Design frames that rearrange themselves as content changes.	Navrhujte rámce, které se samy přeskupí, když se změní obsah.
+trama	Components and styles	Komponenty a styly
+trama	Reusable components, variants, styles and variables.	Opakovaně použitelné komponenty, varianty, styly a proměnné.
+trama	Prototypes together	Prototypy společně
+trama	Link frames into clickable prototypes and design live with others.	Propojte rámce do klikacích prototypů a navrhujte živě s ostatními.
+orbe	A scene editor	Editor scén
+orbe	A node tree, inspector, 2D and 3D viewports and a debugger.	Strom uzlů, inspektor, 2D a 3D pohledy a ladicí nástroj.
+orbe	Rendering and physics	Vykreslování a fyzika
+orbe	A Vulkan renderer, a physics engine, audio and scripting.	Vykreslovač Vulkan, fyzikální engine, zvuk a skriptování.
+orbe	Your projects keep opening	Vaše projekty se dál otevírají
+orbe	Existing projects and scenes open as they are.	Stávající projekty a scény se otevřou tak, jak jsou.
+	Scene	Scéna
+forja	The command line you know	Příkazový řádek, který znáte
+forja	Prompts, aliases, coordinates, object snaps and grips.	Výzvy, aliasy, souřadnice, uchopení objektů a úchyty.
+forja	DWG and DXF	DWG a DXF
+forja	Opens and saves DWG, reads and writes DXF.	Otevírá a ukládá DWG, čte a zapisuje DXF.
+forja	Annotation and plotting	Kótování a tisk výkresů
+forja	Dimensions, hatches, blocks, layouts and PDF plotting.	Kóty, šrafy, bloky, rozvržení a tisk do PDF.
+torno	From sketch to solid	Od skici k tělesu
+torno	Draw constrained sketches and extrude them into solid parts.	Kreslete skici s vazbami a vytlačte je do plných dílů.
+torno	Feature timeline	Časová osa operací
+torno	Every operation stays editable in the history of the part.	Každá operace zůstává upravitelná v historii dílu.
+vortia	Set up a case	Příprava případu
+vortia	Define the geometry, the mesh and the boundary conditions in one place.	Definujte geometrii, síť a okrajové podmínky na jednom místě.
+vortia	Its own solver	Vlastní řešič
+vortia	Solves with its own engine, written in Rust.	Počítá vlastním jádrem napsaným v Rustu.
+vortia	Play the results	Přehrajte si výsledky
+vortia	Fields and streamlines you can play over time.	Pole a proudnice, které si můžete přehrát v čase.
+	Flow around a body	Proudění kolem tělesa
+	Sketch editor	Editor skic
+circuito	Schematic editor	Editor schémat
+circuito	Drag parts onto the sheet and draw wires that snap to pins.	Přetáhněte součástky na list a kreslete vodiče, které se přichytí ke vývodům.
+circuito	The circuit as code	Obvod jako kód
+circuito	A short text form of the schematic, in sync with the drawing.	Stručný textový zápis schématu, synchronizovaný s kresbou.
+circuito	A simulator of its own	Vlastní simulátor
+circuito	Operating point, AC and transient analysis.	Pracovní bod, AC a přechodová analýza.
+	Schematic editor	Editor schémat
+abaco	Units on every number	Jednotky u každého čísla
+abaco	Adding metres to seconds is an error that names both dimensions.	Sčítání metrů se sekundami je chyba, která pojmenuje obě veličiny.
+abaco	A matrix language	Maticový jazyk
+abaco	Scripts, functions and more than 350 built-in functions and plots.	Skripty, funkce a více než 350 vestavěných funkcí a grafů.
+abaco	Block diagrams	Blokové diagramy
+abaco	About 60 blocks, stiff solvers and linearization.	Asi 60 bloků, řešiče pro tuhé soustavy a linearizace.
+	Calculation document	Výpočetní dokument
+	Block diagram	Blokový diagram
+	Script	Skript
+agora	Channels and messages	Kanály a zprávy
+agora	Workspaces, threads, reactions and direct messages.	Pracovní prostory, vlákna, reakce a přímé zprávy.
+agora	End-to-end encryption	Koncové šifrování
+agora	The server stores only ciphertext.	Server ukládá jen zašifrovaná data.
+agora	Voice and video calls	Hlasové a video hovory
+agora	Talk with up to twelve people in a channel.	Mluvte až s dvanácti lidmi v kanálu.
+	Encryption	Šifrování
+hito	Projects and tasks	Projekty a úkoly
+hito	Boards, lists and milestones with assignees, due dates and checklists.	Tabule, seznamy a milníky s řešiteli, termíny a kontrolními seznamy.
+hito	Progress at a glance	Pokrok na první pohled
+hito	See what is left in every project and milestone.	Uvidíte, co zbývá v každém projektu a milníku.
+hito	Your own server	Váš vlastní server
+hito	End-to-end encrypted, on a server you run yourself.	Koncově šifrované, na serveru, který sami provozujete.
+vinilo	A native interface	Nativní rozhraní
+vinilo	Your library, playlists and search in a native interface.	Vaše knihovna, playlisty a vyhledávání v nativním rozhraní.
+vinilo	Gapless playback	Přehrávání bez mezer
+vinilo	Albums play through with no gap between tracks.	Alba hrají bez mezer mezi skladbami.
+	Player	Přehrávač
+	Queue	Fronta
+brujula	Fast and private	Rychlý a soukromý
+brujula	A quick browser that keeps your browsing to itself.	Rychlý prohlížeč, který si vaše procházení nechává pro sebe.
+brujula	Essentials and extensions	Oblíbené a rozšíření
+brujula	Your favourite sites on the new tab page, and the extensions you add.	Oblíbené weby na stránce nové karty a rozšíření, která si přidáte.
+	Extensions	Rozšíření
+codigo	Built for speed	Stavěný na rychlost
+codigo	A file of a million lines opens and scrolls without trouble.	Soubor s miliony řádků se otevře a posouvá bez potíží.
+codigo	Quality and security	Kvalita a bezpečnost
+codigo	A local analysis that finds secrets and unsafe patterns.	Místní analýza, která najde tajné údaje a nebezpečné vzory.
+codigo	Terminal and servers	Terminál a servery
+codigo	A real terminal, F5 to run, and language servers.	Skutečný terminál, F5 pro spuštění a jazykové servery.
+	Quality report	Zpráva o kvalitě
+	Terminal	Terminál

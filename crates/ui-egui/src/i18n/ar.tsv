@@ -501,3 +501,162 @@ brujula	A fast, private web browser that comes with Nodalix.	متصفح ويب �
 @msg	Couldn't show it: {e}	تعذّر إظهاره: {e}
 @msg	couldn't start {program} ({e})	تعذّر تشغيل {program} ({e})
 @msg	{program} didn't finish within {seconds} seconds	لم ينتهِ {program} خلال {seconds} ثانية
+	Office · Creator · Engineering · Enterprise	المكتب · الإبداع · الهندسة · المؤسسات
+orbe	Game engine and editor	محرك ألعاب ومحرر
+orbe	Make 2D and 3D games.	اصنع ألعابًا ثنائية وثلاثية الأبعاد.
+orbe	Build games from scenes and nodes, script them and export them, from one editor with physics, rendering and audio built in.	ابنِ الألعاب من المشاهد والعُقد، وبرمجها وصدّرها، من محرر واحد يضم الفيزياء والعرض والصوت.
+circuito	Electronics design and simulation	تصميم الإلكترونيات ومحاكاتها
+circuito	Electronics, from schematic to simulation.	الإلكترونيات، من المخطط إلى المحاكاة.
+circuito	Design electronic circuits and see how they behave, in a native app that is part of Nodalia Engineering.	صمّم الدوائر الإلكترونية وراقب سلوكها في تطبيق أصلي ضمن Nodalia Engineering.
+abaco	Engineering calculation	الحسابات الهندسية
+abaco	Engineering calculation, done natively.	الحسابات الهندسية بتطبيق أصلي.
+abaco	Work out the numbers behind an engineering project in a fast native app that is part of Nodalia Engineering.	احسب الأرقام الكامنة وراء مشروعك الهندسي في تطبيق أصلي سريع ضمن Nodalia Engineering.
+codigo	Code editor	محرر الشيفرة
+codigo	A fast, native code editor.	محرر شيفرة أصلي سريع.
+codigo	Edit code in any language with syntax highlighting, language-server diagnostics, projects and search, all in a native app written in Rust.	حرّر الشيفرة بأي لغة مع تمييز بنية الجملة وتشخيصات خوادم اللغة والمشاريع والبحث، كل ذلك في تطبيق أصلي مكتوب بلغة Rust.
+letra	Real pages	صفحات حقيقية
+letra	Headers, footnotes, tables of contents and a faithful print layout.	رؤوس وهوامش سفلية وفهارس محتويات وتخطيط طباعة أمين.
+letra	Tables and equations	الجداول والمعادلات
+letra	Insert tables, images, charts and equations beside the text.	أدرج الجداول والصور والمخططات والمعادلات بجوار النص.
+letra	Citations and review	الاستشهادات والمراجعة
+letra	Spelling, track changes and a source manager for citations.	تدقيق إملائي وتتبّع التغييرات ومدير مصادر للاستشهادات.
+	Main window	النافذة الرئيسية
+celdas	Formulas	الصيغ
+celdas	Hundreds of functions, dynamic arrays, LET and LAMBDA.	مئات الدوال والمصفوفات الديناميكية وLET وLAMBDA.
+celdas	Charts and tables	المخططات والجداول
+celdas	Pivot tables, conditional formatting and seventeen chart types.	جداول محورية وتنسيق شرطي وسبعة عشر نوعًا من المخططات.
+celdas	Visual Basic macros	وحدات ماكرو Visual Basic
+celdas	Record macros and edit them in a modern editor with a debugger.	سجّل وحدات الماكرو وحرّرها في محرر حديث مزوّد بمصحّح أخطاء.
+	Dashboard	لوحة المعلومات
+	Start screen	شاشة البداية
+lamina	Slides and layouts	الشرائح والتخطيطات
+lamina	Masters, themes, shapes, tables and charts at hand.	الشرائح الرئيسية والسمات والأشكال والجداول والمخططات في متناولك.
+lamina	Charts from your sheet	مخططات من جدولك
+lamina	Build a chart from a spreadsheet and refresh it when data changes.	أنشئ مخططًا من جدول بيانات وحدّثه عند تغيّر البيانات.
+lamina	Present and print	العرض والطباعة
+lamina	Transitions, animations, presenter mode and printing.	انتقالات وحركات ووضع مقدّم العرض وطباعة.
+	Chart from a sheet	مخطط من جدول
+	Printing	الطباعة
+papel	View and annotate	العرض والتعليق
+papel	Read PDFs, highlight, add notes and draw on any page.	اقرأ ملفات PDF وظلّل وأضف ملاحظات وارسم على أي صفحة.
+papel	Fill, merge and sign	الملء والدمج والتوقيع
+papel	Complete forms, combine documents and sign them.	أكمل النماذج وادمج المستندات ووقّعها.
+buzon	All your accounts	جميع حساباتك
+buzon	IMAP, POP3 and JMAP in one unified inbox.	IMAP وPOP3 وJMAP في صندوق وارد موحّد.
+buzon	Private by default	خاص افتراضيًا
+buzon	Trackers are blocked and passwords stay in the system keyring.	تُحظر أدوات التتبّع وتبقى كلمات المرور في سلسلة مفاتيح النظام.
+buzon	Organize without effort	نظّم دون عناء
+buzon	Filters, tags, search, snoozing and built-in translation.	عوامل تصفية ووسوم وبحث وتأجيل وترجمة مدمجة.
+lienzo	Layers and masks	الطبقات والأقنعة
+lienzo	Blend modes, adjustment layers, smart objects and layer styles.	أوضاع المزج وطبقات الضبط والكائنات الذكية وأنماط الطبقات.
+lienzo	Works with PSD	يعمل مع PSD
+lienzo	Opens and saves PSD files with their layers.	يفتح ملفات PSD ويحفظها مع طبقاتها.
+lienzo	Templates to start from	قوالب للانطلاق منها
+lienzo	A gallery of calm starting points on the start screen.	معرض من نقاط البداية الهادئة في شاشة البداية.
+	Templates	القوالب
+pluma	Paths and shapes	المسارات والأشكال
+pluma	Draw with the pen and shapes, and edit every anchor point.	ارسم بالقلم والأشكال وعدّل كل نقطة ارتكاز.
+pluma	SVG and PDF	SVG وPDF
+pluma	Opens and saves SVG and PDF files.	يفتح ملفات SVG وPDF ويحفظها.
+pliego	Precise typography	طباعة دقيقة
+pliego	Text frames, paragraph styles and fine control over type.	إطارات نصية وأنماط فقرات وتحكم دقيق في الخطوط.
+pliego	Print-ready PDF	PDF جاهز للطباعة
+pliego	Export PDFs with bleeds and marks for the printer.	صدّر ملفات PDF مع حدود الاقتطاع وعلاماته للمطبعة.
+luz	Non-destructive editing	تحرير غير مدمّر
+luz	Light, color, curves and local masks; the original is never changed.	الضوء واللون والمنحنيات والأقنعة الموضعية؛ ولا يتغيّر الأصل أبدًا.
+luz	No account, no cloud	بلا حساب وبلا سحابة
+luz	Everything stays on your computer.	كل شيء يبقى على حاسوبك.
+	Library	المكتبة
+toma	A native timeline	خط زمني أصلي
+toma	Cut, trim and arrange clips on a fast timeline.	قصّ المقاطع واقتطعها ورتّبها على خط زمني سريع.
+toma	Color and sound	اللون والصوت
+toma	Grade footage and mix audio without leaving the app.	صحّح ألوان اللقطات وامزج الصوت دون مغادرة التطبيق.
+pulso	Keyframes and expressions	الإطارات المفتاحية والتعبيرات
+pulso	Animate any property with keyframes, easing and expressions.	حرّك أي خاصية بالإطارات المفتاحية ومنحنيات التخفيف والتعبيرات.
+pulso	Layers and effects	الطبقات والتأثيرات
+pulso	Compose layers, shapes and text with a library of effects.	ركّب الطبقات والأشكال والنصوص مع مكتبة من التأثيرات.
+anima	Vector drawing	الرسم المتجهي
+anima	Pen, pencil, brush and shapes with Bézier anchors.	القلم وقلم الرصاص والفرشاة والأشكال مع نقاط ارتكاز Bézier.
+anima	Timeline and tweens	الخط الزمني والحركات البينية
+anima	Layers, onion skin, keyframes and easing curves.	الطبقات وتقشير البصل والإطارات المفتاحية ومنحنيات التخفيف.
+anima	Symbols and bones	الرموز والعظام
+anima	Symbols with their own timeline, motion paths and bones.	رموز بخط زمني خاص ومسارات حركة وعظام.
+trama	Frames and auto layout	الإطارات والتخطيط التلقائي
+trama	Design frames that rearrange themselves as content changes.	صمّم إطارات تعيد ترتيب نفسها عند تغيّر المحتوى.
+trama	Components and styles	المكوّنات والأنماط
+trama	Reusable components, variants, styles and variables.	مكوّنات قابلة لإعادة الاستخدام وأصناف وأنماط ومتغيّرات.
+trama	Prototypes together	نماذج أولية بالعمل المشترك
+trama	Link frames into clickable prototypes and design live with others.	اربط الإطارات في نماذج أولية قابلة للنقر وصمّم مباشرةً مع الآخرين.
+orbe	A scene editor	محرر مشاهد
+orbe	A node tree, inspector, 2D and 3D viewports and a debugger.	شجرة عُقد ومفتش خصائص ومنفذا عرض ثنائي وثلاثي الأبعاد ومصحّح أخطاء.
+orbe	Rendering and physics	العرض والفيزياء
+orbe	A Vulkan renderer, a physics engine, audio and scripting.	عارض Vulkan ومحرك فيزياء وصوت وبرمجة.
+orbe	Your projects keep opening	مشاريعك تظل تُفتح
+orbe	Existing projects and scenes open as they are.	المشاريع والمشاهد الحالية تُفتح كما هي.
+	Scene	المشهد
+forja	The command line you know	سطر الأوامر الذي تعرفه
+forja	Prompts, aliases, coordinates, object snaps and grips.	مطالبات واختصارات بديلة وإحداثيات والْتقاط الكائنات ومقابض.
+forja	DWG and DXF	DWG وDXF
+forja	Opens and saves DWG, reads and writes DXF.	يفتح DWG ويحفظه، ويقرأ DXF ويكتبه.
+forja	Annotation and plotting	التوضيح والرسم الطباعي
+forja	Dimensions, hatches, blocks, layouts and PDF plotting.	أبعاد وتهشير وكتل وتخطيطات وطباعة PDF.
+torno	From sketch to solid	من الرسم التخطيطي إلى المجسّم
+torno	Draw constrained sketches and extrude them into solid parts.	ارسم مخططات مقيَّدة وأخرجها بالبثق إلى أجزاء مجسمة.
+torno	Feature timeline	خط زمني للميزات
+torno	Every operation stays editable in the history of the part.	تبقى كل عملية قابلة للتعديل في سجل الجزء.
+vortia	Set up a case	إعداد حالة
+vortia	Define the geometry, the mesh and the boundary conditions in one place.	عرّف الهندسة والشبكة والشروط الحدّية في مكان واحد.
+vortia	Its own solver	حلّال خاص به
+vortia	Solves with its own engine, written in Rust.	يحلّ بمحرّكه الخاص المكتوب بلغة Rust.
+vortia	Play the results	شغّل النتائج
+vortia	Fields and streamlines you can play over time.	حقول وخطوط انسياب يمكنك تشغيلها عبر الزمن.
+	Flow around a body	التدفق حول جسم
+	Sketch editor	محرر الرسم التخطيطي
+circuito	Schematic editor	محرر المخططات التخطيطية
+circuito	Drag parts onto the sheet and draw wires that snap to pins.	اسحب القطع إلى اللوحة وارسم أسلاكًا تلتصق بالأطراف.
+circuito	The circuit as code	الدائرة كشيفرة
+circuito	A short text form of the schematic, in sync with the drawing.	صيغة نصية قصيرة للمخطط، متزامنة مع الرسم.
+circuito	A simulator of its own	محاكي خاص به
+circuito	Operating point, AC and transient analysis.	نقطة التشغيل والتحليل المتناوب والعابر.
+	Schematic editor	محرر المخططات التخطيطية
+abaco	Units on every number	وحدات على كل رقم
+abaco	Adding metres to seconds is an error that names both dimensions.	جمع الأمتار إلى الثواني خطأ يذكر البعدين معًا.
+abaco	A matrix language	لغة مصفوفات
+abaco	Scripts, functions and more than 350 built-in functions and plots.	نصوص برمجية ودوال وأكثر من 350 دالة ورسمًا مدمجًا.
+abaco	Block diagrams	مخططات كتلية
+abaco	About 60 blocks, stiff solvers and linearization.	نحو 60 كتلة وحلّالات للأنظمة الصلبة والتقريب الخطي.
+	Calculation document	مستند حسابات
+	Block diagram	مخطط كتلي
+	Script	نص برمجي
+agora	Channels and messages	القنوات والرسائل
+agora	Workspaces, threads, reactions and direct messages.	مساحات عمل ومحادثات فرعية وتفاعلات ورسائل مباشرة.
+agora	End-to-end encryption	التشفير التام بين الطرفين
+agora	The server stores only ciphertext.	لا يخزّن الخادم سوى النص المشفّر.
+agora	Voice and video calls	مكالمات الصوت والفيديو
+agora	Talk with up to twelve people in a channel.	تحدّث مع ما يصل إلى اثني عشر شخصًا في قناة.
+	Encryption	التشفير
+hito	Projects and tasks	المشاريع والمهام
+hito	Boards, lists and milestones with assignees, due dates and checklists.	لوحات وقوائم ومعالم مع مكلَّفين ومواعيد استحقاق وقوائم تحقق.
+hito	Progress at a glance	التقدم في لمحة
+hito	See what is left in every project and milestone.	اطّلع على ما تبقّى في كل مشروع وكل معلم.
+hito	Your own server	خادمك الخاص
+hito	End-to-end encrypted, on a server you run yourself.	تشفير تام بين الطرفين، على خادم تديره بنفسك.
+vinilo	A native interface	واجهة أصلية
+vinilo	Your library, playlists and search in a native interface.	مكتبتك وقوائم التشغيل والبحث في واجهة أصلية.
+vinilo	Gapless playback	تشغيل متواصل بلا فواصل
+vinilo	Albums play through with no gap between tracks.	تُشغَّل الألبومات كاملة دون فاصل بين المقاطع.
+	Player	المشغّل
+	Queue	قائمة الانتظار
+brujula	Fast and private	سريع وخاص
+brujula	A quick browser that keeps your browsing to itself.	متصفح سريع يُبقي تصفحك لنفسك.
+brujula	Essentials and extensions	المواقع الأساسية والإضافات
+brujula	Your favourite sites on the new tab page, and the extensions you add.	مواقعك المفضلة في صفحة التبويب الجديد، والإضافات التي تثبّتها.
+	Extensions	الإضافات
+codigo	Built for speed	مصمَّم للسرعة
+codigo	A file of a million lines opens and scrolls without trouble.	ملف من مليون سطر يُفتح ويُمرَّر دون أي عناء.
+codigo	Quality and security	الجودة والأمان
+codigo	A local analysis that finds secrets and unsafe patterns.	تحليل محلي يكشف الأسرار والأنماط غير الآمنة.
+codigo	Terminal and servers	الطرفية والخوادم
+codigo	A real terminal, F5 to run, and language servers.	طرفية حقيقية، وF5 للتشغيل، وخوادم اللغة.
+	Quality report	تقرير الجودة
+	Terminal	الطرفية

@@ -501,3 +501,162 @@ brujula	A fast, private web browser that comes with Nodalix.	En rask, privat net
 @msg	Couldn't show it: {e}	Kunne ikke vise den: {e}
 @msg	couldn't start {program} ({e})	kunne ikke starte {program} ({e})
 @msg	{program} didn't finish within {seconds} seconds	{program} ble ikke ferdig innen {seconds} sekunder
+	Office · Creator · Engineering · Enterprise	Kontor · Kreativ · Ingeniørfag · Bedrift
+orbe	Game engine and editor	Spillmotor og editor
+orbe	Make 2D and 3D games.	Lag 2D- og 3D-spill.
+orbe	Build games from scenes and nodes, script them and export them, from one editor with physics, rendering and audio built in.	Bygg spill av scener og noder, skriv skript for dem og eksporter dem, fra én editor med innebygd fysikk, rendering og lyd.
+circuito	Electronics design and simulation	Elektronikkdesign og simulering
+circuito	Electronics, from schematic to simulation.	Elektronikk, fra koblingsskjema til simulering.
+circuito	Design electronic circuits and see how they behave, in a native app that is part of Nodalia Engineering.	Design elektroniske kretser og se hvordan de oppfører seg, i en nativ app som er en del av Nodalia Engineering.
+abaco	Engineering calculation	Ingeniørberegninger
+abaco	Engineering calculation, done natively.	Ingeniørberegninger, gjort nativt.
+abaco	Work out the numbers behind an engineering project in a fast native app that is part of Nodalia Engineering.	Regn ut tallene bak et ingeniørprosjekt i en rask, nativ app som er en del av Nodalia Engineering.
+codigo	Code editor	Koderedigerer
+codigo	A fast, native code editor.	En rask, nativ koderedigerer.
+codigo	Edit code in any language with syntax highlighting, language-server diagnostics, projects and search, all in a native app written in Rust.	Rediger kode i alle språk med syntaksutheving, diagnostikk fra språkservere, prosjekter og søk, alt i en nativ app skrevet i Rust.
+letra	Real pages	Ekte sider
+letra	Headers, footnotes, tables of contents and a faithful print layout.	Topptekster, fotnoter, innholdsfortegnelser og en tro utskriftslayout.
+letra	Tables and equations	Tabeller og ligninger
+letra	Insert tables, images, charts and equations beside the text.	Sett inn tabeller, bilder, diagrammer og ligninger ved siden av teksten.
+letra	Citations and review	Sitater og gjennomgang
+letra	Spelling, track changes and a source manager for citations.	Stavekontroll, sporing av endringer og en kildebehandler for sitater.
+	Main window	Hovedvindu
+celdas	Formulas	Formler
+celdas	Hundreds of functions, dynamic arrays, LET and LAMBDA.	Hundrevis av funksjoner, dynamiske matriser, LET og LAMBDA.
+celdas	Charts and tables	Diagrammer og tabeller
+celdas	Pivot tables, conditional formatting and seventeen chart types.	Pivottabeller, betinget formatering og sytten diagramtyper.
+celdas	Visual Basic macros	Visual Basic-makroer
+celdas	Record macros and edit them in a modern editor with a debugger.	Ta opp makroer og rediger dem i en moderne editor med feilsøker.
+	Dashboard	Dashbord
+	Start screen	Startskjerm
+lamina	Slides and layouts	Lysbilder og oppsett
+lamina	Masters, themes, shapes, tables and charts at hand.	Lysbildemaler, temaer, former, tabeller og diagrammer innen rekkevidde.
+lamina	Charts from your sheet	Diagrammer fra arket ditt
+lamina	Build a chart from a spreadsheet and refresh it when data changes.	Lag et diagram fra et regneark og oppdater det når dataene endres.
+lamina	Present and print	Presenter og skriv ut
+lamina	Transitions, animations, presenter mode and printing.	Overganger, animasjoner, presentatørvisning og utskrift.
+	Chart from a sheet	Diagram fra et ark
+	Printing	Utskrift
+papel	View and annotate	Vis og kommenter
+papel	Read PDFs, highlight, add notes and draw on any page.	Les PDF-er, uthev, legg til notater og tegn på hvilken som helst side.
+papel	Fill, merge and sign	Fyll ut, slå sammen og signer
+papel	Complete forms, combine documents and sign them.	Fyll ut skjemaer, kombiner dokumenter og signer dem.
+buzon	All your accounts	Alle kontoene dine
+buzon	IMAP, POP3 and JMAP in one unified inbox.	IMAP, POP3 og JMAP i én felles innboks.
+buzon	Private by default	Privat som standard
+buzon	Trackers are blocked and passwords stay in the system keyring.	Sporere blokkeres, og passord blir værende i systemets nøkkelring.
+buzon	Organize without effort	Hold orden uten anstrengelse
+buzon	Filters, tags, search, snoozing and built-in translation.	Filtre, etiketter, søk, utsatt visning og innebygd oversettelse.
+lienzo	Layers and masks	Lag og masker
+lienzo	Blend modes, adjustment layers, smart objects and layer styles.	Blandingsmodi, justeringslag, smartobjekter og lagstiler.
+lienzo	Works with PSD	Fungerer med PSD
+lienzo	Opens and saves PSD files with their layers.	Åpner og lagrer PSD-filer med lagene intakte.
+lienzo	Templates to start from	Maler å starte fra
+lienzo	A gallery of calm starting points on the start screen.	Et galleri med rolige utgangspunkter på startskjermen.
+	Templates	Maler
+pluma	Paths and shapes	Baner og former
+pluma	Draw with the pen and shapes, and edit every anchor point.	Tegn med penn og former, og rediger hvert ankerpunkt.
+pluma	SVG and PDF	SVG og PDF
+pluma	Opens and saves SVG and PDF files.	Åpner og lagrer SVG- og PDF-filer.
+pliego	Precise typography	Presis typografi
+pliego	Text frames, paragraph styles and fine control over type.	Tekstrammer, avsnittsstiler og finkontroll over typografien.
+pliego	Print-ready PDF	Trykkeklar PDF
+pliego	Export PDFs with bleeds and marks for the printer.	Eksporter PDF-er med utfallende og merker for trykkeriet.
+luz	Non-destructive editing	Ikke-destruktiv redigering
+luz	Light, color, curves and local masks; the original is never changed.	Lys, farger, kurver og lokale masker; originalen endres aldri.
+luz	No account, no cloud	Ingen konto, ingen sky
+luz	Everything stays on your computer.	Alt blir værende på datamaskinen din.
+	Library	Bibliotek
+toma	A native timeline	En nativ tidslinje
+toma	Cut, trim and arrange clips on a fast timeline.	Klipp, trim og ordne klipp på en rask tidslinje.
+toma	Color and sound	Farge og lyd
+toma	Grade footage and mix audio without leaving the app.	Fargegrad opptak og miks lyd uten å forlate appen.
+pulso	Keyframes and expressions	Nøkkelbilder og uttrykk
+pulso	Animate any property with keyframes, easing and expressions.	Animer alle egenskaper med nøkkelbilder, lettelse og uttrykk.
+pulso	Layers and effects	Lag og effekter
+pulso	Compose layers, shapes and text with a library of effects.	Komponer lag, former og tekst med et bibliotek av effekter.
+anima	Vector drawing	Vektortegning
+anima	Pen, pencil, brush and shapes with Bézier anchors.	Penn, blyant, pensel og former med Bézier-ankre.
+anima	Timeline and tweens	Tidslinje og tweens
+anima	Layers, onion skin, keyframes and easing curves.	Lag, løkskall, nøkkelbilder og lettelseskurver.
+anima	Symbols and bones	Symboler og bein
+anima	Symbols with their own timeline, motion paths and bones.	Symboler med egen tidslinje, bevegelsesbaner og bein.
+trama	Frames and auto layout	Rammer og automatisk layout
+trama	Design frames that rearrange themselves as content changes.	Design rammer som omorganiserer seg selv når innholdet endres.
+trama	Components and styles	Komponenter og stiler
+trama	Reusable components, variants, styles and variables.	Gjenbrukbare komponenter, varianter, stiler og variabler.
+trama	Prototypes together	Prototyper sammen
+trama	Link frames into clickable prototypes and design live with others.	Koble rammer til klikkbare prototyper og design live sammen med andre.
+orbe	A scene editor	En sceneeditor
+orbe	A node tree, inspector, 2D and 3D viewports and a debugger.	Et nodetre, inspektør, 2D- og 3D-visninger og en feilsøker.
+orbe	Rendering and physics	Rendering og fysikk
+orbe	A Vulkan renderer, a physics engine, audio and scripting.	En Vulkan-renderer, en fysikkmotor, lyd og skripting.
+orbe	Your projects keep opening	Prosjektene dine åpnes fortsatt
+orbe	Existing projects and scenes open as they are.	Eksisterende prosjekter og scener åpnes som de er.
+	Scene	Scene
+forja	The command line you know	Kommandolinjen du kjenner
+forja	Prompts, aliases, coordinates, object snaps and grips.	Ledetekster, aliaser, koordinater, objektfang og håndtak.
+forja	DWG and DXF	DWG og DXF
+forja	Opens and saves DWG, reads and writes DXF.	Åpner og lagrer DWG, leser og skriver DXF.
+forja	Annotation and plotting	Annotering og plotting
+forja	Dimensions, hatches, blocks, layouts and PDF plotting.	Dimensjoner, skraveringer, blokker, layouter og PDF-plotting.
+torno	From sketch to solid	Fra skisse til solid
+torno	Draw constrained sketches and extrude them into solid parts.	Tegn skisser med bindinger og ekstruder dem til solide deler.
+torno	Feature timeline	Funksjonstidslinje
+torno	Every operation stays editable in the history of the part.	Hver operasjon kan redigeres i delens historikk.
+vortia	Set up a case	Sett opp et tilfelle
+vortia	Define the geometry, the mesh and the boundary conditions in one place.	Definer geometrien, nettet og randbetingelsene på ett sted.
+vortia	Its own solver	Egen løser
+vortia	Solves with its own engine, written in Rust.	Løser med sin egen motor, skrevet i Rust.
+vortia	Play the results	Spill av resultatene
+vortia	Fields and streamlines you can play over time.	Felt og strømlinjer du kan spille av over tid.
+	Flow around a body	Strømning rundt et legeme
+	Sketch editor	Skisseeditor
+circuito	Schematic editor	Koblingsskjemaeditor
+circuito	Drag parts onto the sheet and draw wires that snap to pins.	Dra deler inn på arket og tegn ledninger som festes til pinnene.
+circuito	The circuit as code	Kretsen som kode
+circuito	A short text form of the schematic, in sync with the drawing.	En kort tekstform av koblingsskjemaet, synkronisert med tegningen.
+circuito	A simulator of its own	Egen simulator
+circuito	Operating point, AC and transient analysis.	Arbeidspunkt, AC- og transientanalyse.
+	Schematic editor	Koblingsskjemaeditor
+abaco	Units on every number	Enheter på hvert tall
+abaco	Adding metres to seconds is an error that names both dimensions.	Å legge sammen meter og sekunder er en feil som navngir begge dimensjonene.
+abaco	A matrix language	Et matrisespråk
+abaco	Scripts, functions and more than 350 built-in functions and plots.	Skript, funksjoner og over 350 innebygde funksjoner og plott.
+abaco	Block diagrams	Blokkdiagrammer
+abaco	About 60 blocks, stiff solvers and linearization.	Omtrent 60 blokker, stive løsere og linearisering.
+	Calculation document	Beregningsdokument
+	Block diagram	Blokkdiagram
+	Script	Skript
+agora	Channels and messages	Kanaler og meldinger
+agora	Workspaces, threads, reactions and direct messages.	Arbeidsområder, tråder, reaksjoner og direktemeldinger.
+agora	End-to-end encryption	Ende-til-ende-kryptering
+agora	The server stores only ciphertext.	Serveren lagrer bare chifferttekst.
+agora	Voice and video calls	Tale- og videosamtaler
+agora	Talk with up to twelve people in a channel.	Snakk med opptil tolv personer i en kanal.
+	Encryption	Kryptering
+hito	Projects and tasks	Prosjekter og oppgaver
+hito	Boards, lists and milestones with assignees, due dates and checklists.	Tavler, lister og milepæler med ansvarlige, frister og sjekklister.
+hito	Progress at a glance	Fremdriften på et øyeblikk
+hito	See what is left in every project and milestone.	Se hva som gjenstår i hvert prosjekt og hver milepæl.
+hito	Your own server	Din egen server
+hito	End-to-end encrypted, on a server you run yourself.	Ende-til-ende-kryptert, på en server du drifter selv.
+vinilo	A native interface	Et nativt grensesnitt
+vinilo	Your library, playlists and search in a native interface.	Biblioteket, spillelistene og søket ditt i et nativt grensesnitt.
+vinilo	Gapless playback	Sømløs avspilling
+vinilo	Albums play through with no gap between tracks.	Album spilles gjennom uten opphold mellom sporene.
+	Player	Avspiller
+	Queue	Kø
+brujula	Fast and private	Raskt og privat
+brujula	A quick browser that keeps your browsing to itself.	En rask nettleser som holder surfingen din for seg selv.
+brujula	Essentials and extensions	Favoritter og utvidelser
+brujula	Your favourite sites on the new tab page, and the extensions you add.	Favorittnettstedene dine på siden for ny fane, og utvidelsene du legger til.
+	Extensions	Utvidelser
+codigo	Built for speed	Bygget for fart
+codigo	A file of a million lines opens and scrolls without trouble.	En fil på en million linjer åpnes og ruller uten problemer.
+codigo	Quality and security	Kvalitet og sikkerhet
+codigo	A local analysis that finds secrets and unsafe patterns.	En lokal analyse som finner hemmeligheter og utrygge mønstre.
+codigo	Terminal and servers	Terminal og servere
+codigo	A real terminal, F5 to run, and language servers.	En ekte terminal, F5 for å kjøre, og språkservere.
+	Quality report	Kvalitetsrapport
+	Terminal	Terminal

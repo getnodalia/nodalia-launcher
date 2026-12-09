@@ -501,3 +501,162 @@ brujula	A fast, private web browser that comes with Nodalix.	Un browser web rapi
 @msg	Couldn't show it: {e}	Nu s-a putut afișa: {e}
 @msg	couldn't start {program} ({e})	nu s-a putut porni {program} ({e})
 @msg	{program} didn't finish within {seconds} seconds	{program} nu s-a terminat în {seconds} secunde
+	Office · Creator · Engineering · Enterprise	Office · Creator · Engineering · Enterprise
+orbe	Game engine and editor	Motor de jocuri și editor
+orbe	Make 2D and 3D games.	Creează jocuri 2D și 3D.
+orbe	Build games from scenes and nodes, script them and export them, from one editor with physics, rendering and audio built in.	Construiește jocuri din scene și noduri, scriptează-le și exportă-le dintr-un singur editor cu fizică, randare și audio integrate.
+circuito	Electronics design and simulation	Proiectare și simulare electronică
+circuito	Electronics, from schematic to simulation.	Electronică, de la schemă la simulare.
+circuito	Design electronic circuits and see how they behave, in a native app that is part of Nodalia Engineering.	Proiectează circuite electronice și vezi cum se comportă, într-o aplicație nativă care face parte din Nodalia Engineering.
+abaco	Engineering calculation	Calcul ingineresc
+abaco	Engineering calculation, done natively.	Calcul ingineresc, făcut nativ.
+abaco	Work out the numbers behind an engineering project in a fast native app that is part of Nodalia Engineering.	Calculează cifrele din spatele unui proiect de inginerie într-o aplicație nativă rapidă, care face parte din Nodalia Engineering.
+codigo	Code editor	Editor de cod
+codigo	A fast, native code editor.	Un editor de cod nativ și rapid.
+codigo	Edit code in any language with syntax highlighting, language-server diagnostics, projects and search, all in a native app written in Rust.	Editează cod în orice limbaj cu evidențierea sintaxei, diagnostice de la serverele de limbaj, proiecte și căutare, totul într-o aplicație nativă scrisă în Rust.
+letra	Real pages	Pagini reale
+letra	Headers, footnotes, tables of contents and a faithful print layout.	Anteturi, note de subsol, cuprinsuri și o aranjare fidelă la tipărire.
+letra	Tables and equations	Tabele și ecuații
+letra	Insert tables, images, charts and equations beside the text.	Inserează tabele, imagini, grafice și ecuații lângă text.
+letra	Citations and review	Citări și revizuire
+letra	Spelling, track changes and a source manager for citations.	Verificare ortografică, urmărirea modificărilor și un manager de surse pentru citări.
+	Main window	Fereastra principală
+celdas	Formulas	Formule
+celdas	Hundreds of functions, dynamic arrays, LET and LAMBDA.	Sute de funcții, matrice dinamice, LET și LAMBDA.
+celdas	Charts and tables	Grafice și tabele
+celdas	Pivot tables, conditional formatting and seventeen chart types.	Tabele pivot, formatare condiționată și șaptesprezece tipuri de grafice.
+celdas	Visual Basic macros	Macrocomenzi Visual Basic
+celdas	Record macros and edit them in a modern editor with a debugger.	Înregistrează macrocomenzi și editează-le într-un editor modern cu depanator.
+	Dashboard	Tablou de bord
+	Start screen	Ecran de start
+lamina	Slides and layouts	Diapozitive și machete
+lamina	Masters, themes, shapes, tables and charts at hand.	Machete master, teme, forme, tabele și grafice la îndemână.
+lamina	Charts from your sheet	Grafice din foaia ta
+lamina	Build a chart from a spreadsheet and refresh it when data changes.	Creează un grafic dintr-o foaie de calcul și actualizează-l când datele se schimbă.
+lamina	Present and print	Prezentare și tipărire
+lamina	Transitions, animations, presenter mode and printing.	Tranziții, animații, modul prezentator și tipărire.
+	Chart from a sheet	Grafic dintr-o foaie
+	Printing	Tipărire
+papel	View and annotate	Vizualizare și adnotare
+papel	Read PDFs, highlight, add notes and draw on any page.	Citește PDF-uri, evidențiază, adaugă note și desenează pe orice pagină.
+papel	Fill, merge and sign	Completare, îmbinare și semnare
+papel	Complete forms, combine documents and sign them.	Completează formulare, combină documente și semnează-le.
+buzon	All your accounts	Toate conturile tale
+buzon	IMAP, POP3 and JMAP in one unified inbox.	IMAP, POP3 și JMAP într-o singură căsuță de e-mail unificată.
+buzon	Private by default	Privat în mod implicit
+buzon	Trackers are blocked and passwords stay in the system keyring.	Elementele de urmărire sunt blocate, iar parolele rămân în keyring-ul sistemului.
+buzon	Organize without effort	Organizare fără efort
+buzon	Filters, tags, search, snoozing and built-in translation.	Filtre, etichete, căutare, amânare și traducere integrată.
+lienzo	Layers and masks	Straturi și măști
+lienzo	Blend modes, adjustment layers, smart objects and layer styles.	Moduri de amestecare, straturi de reglare, obiecte inteligente și stiluri de strat.
+lienzo	Works with PSD	Lucrează cu PSD
+lienzo	Opens and saves PSD files with their layers.	Deschide și salvează fișiere PSD cu straturile lor.
+lienzo	Templates to start from	Șabloane de la care să pornești
+lienzo	A gallery of calm starting points on the start screen.	O galerie de puncte de pornire liniștite pe ecranul de start.
+	Templates	Șabloane
+pluma	Paths and shapes	Trasee și forme
+pluma	Draw with the pen and shapes, and edit every anchor point.	Desenează cu penița și cu forme și editează fiecare punct de ancorare.
+pluma	SVG and PDF	SVG și PDF
+pluma	Opens and saves SVG and PDF files.	Deschide și salvează fișiere SVG și PDF.
+pliego	Precise typography	Tipografie precisă
+pliego	Text frames, paragraph styles and fine control over type.	Cadre de text, stiluri de paragraf și control fin asupra textului.
+pliego	Print-ready PDF	PDF gata de tipar
+pliego	Export PDFs with bleeds and marks for the printer.	Exportă PDF-uri cu margini de tăiere și semne pentru tipografie.
+luz	Non-destructive editing	Editare nedistructivă
+luz	Light, color, curves and local masks; the original is never changed.	Lumină, culoare, curbe și măști locale; originalul nu este niciodată modificat.
+luz	No account, no cloud	Fără cont, fără cloud
+luz	Everything stays on your computer.	Totul rămâne pe computerul tău.
+	Library	Bibliotecă
+toma	A native timeline	O cronologie nativă
+toma	Cut, trim and arrange clips on a fast timeline.	Taie, ajustează și aranjează clipuri pe o cronologie rapidă.
+toma	Color and sound	Culoare și sunet
+toma	Grade footage and mix audio without leaving the app.	Etalonează imaginea și mixează sunetul fără să părăsești aplicația.
+pulso	Keyframes and expressions	Cadre cheie și expresii
+pulso	Animate any property with keyframes, easing and expressions.	Animează orice proprietate cu cadre cheie, curbe de atenuare și expresii.
+pulso	Layers and effects	Straturi și efecte
+pulso	Compose layers, shapes and text with a library of effects.	Compune straturi, forme și text cu o bibliotecă de efecte.
+anima	Vector drawing	Desen vectorial
+anima	Pen, pencil, brush and shapes with Bézier anchors.	Peniță, creion, pensulă și forme cu ancore Bézier.
+anima	Timeline and tweens	Cronologie și interpolări
+anima	Layers, onion skin, keyframes and easing curves.	Straturi, onion skin, cadre cheie și curbe de atenuare.
+anima	Symbols and bones	Simboluri și oase
+anima	Symbols with their own timeline, motion paths and bones.	Simboluri cu propria cronologie, trasee de mișcare și oase.
+trama	Frames and auto layout	Cadre și aranjare automată
+trama	Design frames that rearrange themselves as content changes.	Proiectează cadre care se reorganizează singure când conținutul se schimbă.
+trama	Components and styles	Componente și stiluri
+trama	Reusable components, variants, styles and variables.	Componente reutilizabile, variante, stiluri și variabile.
+trama	Prototypes together	Prototipuri în echipă
+trama	Link frames into clickable prototypes and design live with others.	Leagă cadrele în prototipuri interactive și proiectează în timp real împreună cu alții.
+orbe	A scene editor	Un editor de scene
+orbe	A node tree, inspector, 2D and 3D viewports and a debugger.	Un arbore de noduri, inspector, ferestre de vizualizare 2D și 3D și un depanator.
+orbe	Rendering and physics	Randare și fizică
+orbe	A Vulkan renderer, a physics engine, audio and scripting.	Un randator Vulkan, un motor de fizică, audio și scripting.
+orbe	Your projects keep opening	Proiectele tale se deschid în continuare
+orbe	Existing projects and scenes open as they are.	Proiectele și scenele existente se deschid așa cum sunt.
+	Scene	Scenă
+forja	The command line you know	Linia de comandă pe care o cunoști
+forja	Prompts, aliases, coordinates, object snaps and grips.	Prompturi, alias-uri, coordonate, puncte de agățare a obiectelor și mânere.
+forja	DWG and DXF	DWG și DXF
+forja	Opens and saves DWG, reads and writes DXF.	Deschide și salvează DWG, citește și scrie DXF.
+forja	Annotation and plotting	Adnotare și trasare
+forja	Dimensions, hatches, blocks, layouts and PDF plotting.	Cote, hașuri, blocuri, machete de tipărire și trasare în PDF.
+torno	From sketch to solid	De la schiță la solid
+torno	Draw constrained sketches and extrude them into solid parts.	Desenează schițe cu constrângeri și extrudează-le în piese solide.
+torno	Feature timeline	Cronologia operațiilor
+torno	Every operation stays editable in the history of the part.	Fiecare operație rămâne editabilă în istoricul piesei.
+vortia	Set up a case	Configurarea unui caz
+vortia	Define the geometry, the mesh and the boundary conditions in one place.	Definește geometria, rețeaua de discretizare și condițiile la limită într-un singur loc.
+vortia	Its own solver	Propriul solver
+vortia	Solves with its own engine, written in Rust.	Rezolvă cu propriul motor, scris în Rust.
+vortia	Play the results	Redarea rezultatelor
+vortia	Fields and streamlines you can play over time.	Câmpuri și linii de curent pe care le poți reda în timp.
+	Flow around a body	Curgere în jurul unui corp
+	Sketch editor	Editor de schițe
+circuito	Schematic editor	Editor de scheme
+circuito	Drag parts onto the sheet and draw wires that snap to pins.	Trage componentele pe foaie și desenează fire care se fixează pe pini.
+circuito	The circuit as code	Circuitul ca cod
+circuito	A short text form of the schematic, in sync with the drawing.	O formă text scurtă a schemei, sincronizată cu desenul.
+circuito	A simulator of its own	Un simulator propriu
+circuito	Operating point, AC and transient analysis.	Punct de funcționare, analiză AC și tranzitorie.
+	Schematic editor	Editor de scheme
+abaco	Units on every number	Unități la fiecare număr
+abaco	Adding metres to seconds is an error that names both dimensions.	Adunarea metrilor cu secundele este o eroare care numește ambele dimensiuni.
+abaco	A matrix language	Un limbaj matriceal
+abaco	Scripts, functions and more than 350 built-in functions and plots.	Scripturi, funcții și peste 350 de funcții și grafice integrate.
+abaco	Block diagrams	Diagrame bloc
+abaco	About 60 blocks, stiff solvers and linearization.	Aproximativ 60 de blocuri, solvere pentru sisteme rigide și liniarizare.
+	Calculation document	Document de calcul
+	Block diagram	Diagramă bloc
+	Script	Script
+agora	Channels and messages	Canale și mesaje
+agora	Workspaces, threads, reactions and direct messages.	Spații de lucru, fire de discuție, reacții și mesaje directe.
+agora	End-to-end encryption	Criptare end-to-end
+agora	The server stores only ciphertext.	Serverul stochează doar text cifrat.
+agora	Voice and video calls	Apeluri vocale și video
+agora	Talk with up to twelve people in a channel.	Vorbește cu până la douăsprezece persoane într-un canal.
+	Encryption	Criptare
+hito	Projects and tasks	Proiecte și sarcini
+hito	Boards, lists and milestones with assignees, due dates and checklists.	Panouri, liste și repere cu responsabili, termene limită și liste de verificare.
+hito	Progress at a glance	Progresul dintr-o privire
+hito	See what is left in every project and milestone.	Vezi ce a mai rămas în fiecare proiect și reper.
+hito	Your own server	Propriul tău server
+hito	End-to-end encrypted, on a server you run yourself.	Criptat end-to-end, pe un server administrat de tine.
+vinilo	A native interface	O interfață nativă
+vinilo	Your library, playlists and search in a native interface.	Biblioteca, listele de redare și căutarea ta într-o interfață nativă.
+vinilo	Gapless playback	Redare fără pauze
+vinilo	Albums play through with no gap between tracks.	Albumele se redau fără pauză între piese.
+	Player	Player
+	Queue	Coadă
+brujula	Fast and private	Rapid și privat
+brujula	A quick browser that keeps your browsing to itself.	Un browser rapid, care îți păstrează navigarea doar pentru tine.
+brujula	Essentials and extensions	Esențiale și extensii
+brujula	Your favourite sites on the new tab page, and the extensions you add.	Site-urile tale preferate pe pagina cu filă nouă și extensiile pe care le adaugi.
+	Extensions	Extensii
+codigo	Built for speed	Construit pentru viteză
+codigo	A file of a million lines opens and scrolls without trouble.	Un fișier cu un milion de linii se deschide și derulează fără probleme.
+codigo	Quality and security	Calitate și securitate
+codigo	A local analysis that finds secrets and unsafe patterns.	O analiză locală care găsește secrete și tipare nesigure.
+codigo	Terminal and servers	Terminal și servere
+codigo	A real terminal, F5 to run, and language servers.	Un terminal adevărat, F5 pentru rulare și servere de limbaj.
+	Quality report	Raport de calitate
+	Terminal	Terminal

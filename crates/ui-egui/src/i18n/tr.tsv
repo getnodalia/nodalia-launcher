@@ -501,3 +501,162 @@ brujula	A fast, private web browser that comes with Nodalix.	Nodalix ile birlikt
 @msg	Couldn't show it: {e}	Gösterilemedi: {e}
 @msg	couldn't start {program} ({e})	{program} başlatılamadı ({e})
 @msg	{program} didn't finish within {seconds} seconds	{program} {seconds} saniye içinde bitmedi
+	Office · Creator · Engineering · Enterprise	Office · Creator · Engineering · Enterprise
+orbe	Game engine and editor	Oyun motoru ve düzenleyici
+orbe	Make 2D and 3D games.	2D ve 3D oyunlar yapın.
+orbe	Build games from scenes and nodes, script them and export them, from one editor with physics, rendering and audio built in.	Fizik, görüntü oluşturma ve ses hazır gelen tek bir düzenleyiciden oyunları sahnelerden ve düğümlerden oluşturun, betikleyin ve dışa aktarın.
+circuito	Electronics design and simulation	Elektronik tasarımı ve benzetimi
+circuito	Electronics, from schematic to simulation.	Şemadan benzetime elektronik.
+circuito	Design electronic circuits and see how they behave, in a native app that is part of Nodalia Engineering.	Nodalia Engineering'in parçası olan yerel bir uygulamada elektronik devreler tasarlayın ve nasıl davrandıklarını görün.
+abaco	Engineering calculation	Mühendislik hesapları
+abaco	Engineering calculation, done natively.	Yerel çalışan mühendislik hesapları.
+abaco	Work out the numbers behind an engineering project in a fast native app that is part of Nodalia Engineering.	Nodalia Engineering'in parçası olan hızlı, yerel bir uygulamada bir mühendislik projesinin arkasındaki sayıları hesaplayın.
+codigo	Code editor	Kod düzenleyici
+codigo	A fast, native code editor.	Hızlı, yerel bir kod düzenleyici.
+codigo	Edit code in any language with syntax highlighting, language-server diagnostics, projects and search, all in a native app written in Rust.	Rust ile yazılmış yerel bir uygulamada her dilde kod düzenleyin; sözdizimi vurgulama, dil sunucusu tanılamaları, projeler ve arama hepsi içinde.
+letra	Real pages	Gerçek sayfalar
+letra	Headers, footnotes, tables of contents and a faithful print layout.	Üst bilgiler, dipnotlar, içindekiler tabloları ve aslına sadık bir baskı düzeni.
+letra	Tables and equations	Tablolar ve denklemler
+letra	Insert tables, images, charts and equations beside the text.	Metnin yanına tablolar, resimler, grafikler ve denklemler ekleyin.
+letra	Citations and review	Alıntılar ve gözden geçirme
+letra	Spelling, track changes and a source manager for citations.	Yazım denetimi, değişiklik izleme ve alıntılar için kaynak yöneticisi.
+	Main window	Ana pencere
+celdas	Formulas	Formüller
+celdas	Hundreds of functions, dynamic arrays, LET and LAMBDA.	Yüzlerce işlev, dinamik diziler, LET ve LAMBDA.
+celdas	Charts and tables	Grafikler ve tablolar
+celdas	Pivot tables, conditional formatting and seventeen chart types.	Özet tablolar, koşullu biçimlendirme ve on yedi grafik türü.
+celdas	Visual Basic macros	Visual Basic makroları
+celdas	Record macros and edit them in a modern editor with a debugger.	Makro kaydedin ve hata ayıklayıcılı modern bir düzenleyicide düzenleyin.
+	Dashboard	Pano
+	Start screen	Başlangıç ekranı
+lamina	Slides and layouts	Slaytlar ve düzenler
+lamina	Masters, themes, shapes, tables and charts at hand.	Slayt ana sayfaları, temalar, şekiller, tablolar ve grafikler elinizin altında.
+lamina	Charts from your sheet	Sayfanızdan grafikler
+lamina	Build a chart from a spreadsheet and refresh it when data changes.	Bir hesap tablosundan grafik oluşturun ve veriler değiştiğinde yenileyin.
+lamina	Present and print	Sunun ve yazdırın
+lamina	Transitions, animations, presenter mode and printing.	Geçişler, animasyonlar, sunucu modu ve yazdırma.
+	Chart from a sheet	Sayfadan grafik
+	Printing	Yazdırma
+papel	View and annotate	Görüntüleyin ve not alın
+papel	Read PDFs, highlight, add notes and draw on any page.	PDF'leri okuyun, vurgulayın, not ekleyin ve her sayfaya çizim yapın.
+papel	Fill, merge and sign	Doldurun, birleştirin ve imzalayın
+papel	Complete forms, combine documents and sign them.	Formları tamamlayın, belgeleri birleştirin ve imzalayın.
+buzon	All your accounts	Tüm hesaplarınız
+buzon	IMAP, POP3 and JMAP in one unified inbox.	IMAP, POP3 ve JMAP tek bir birleşik gelen kutusunda.
+buzon	Private by default	Varsayılan olarak gizli
+buzon	Trackers are blocked and passwords stay in the system keyring.	İzleyiciler engellenir ve parolalar sistem anahtar zincirinde kalır.
+buzon	Organize without effort	Zahmetsizce düzen
+buzon	Filters, tags, search, snoozing and built-in translation.	Süzgeçler, etiketler, arama, erteleme ve yerleşik çeviri.
+lienzo	Layers and masks	Katmanlar ve maskeler
+lienzo	Blend modes, adjustment layers, smart objects and layer styles.	Karışım kipleri, ayarlama katmanları, akıllı nesneler ve katman stilleri.
+lienzo	Works with PSD	PSD ile uyumlu
+lienzo	Opens and saves PSD files with their layers.	PSD dosyalarını katmanlarıyla birlikte açar ve kaydeder.
+lienzo	Templates to start from	Başlangıç için şablonlar
+lienzo	A gallery of calm starting points on the start screen.	Başlangıç ekranında sakin başlangıç noktalarından oluşan bir galeri.
+	Templates	Şablonlar
+pluma	Paths and shapes	Yollar ve şekiller
+pluma	Draw with the pen and shapes, and edit every anchor point.	Kalem ve şekillerle çizin, her bağlantı noktasını düzenleyin.
+pluma	SVG and PDF	SVG ve PDF
+pluma	Opens and saves SVG and PDF files.	SVG ve PDF dosyalarını açar ve kaydeder.
+pliego	Precise typography	Hassas tipografi
+pliego	Text frames, paragraph styles and fine control over type.	Metin çerçeveleri, paragraf stilleri ve yazı üzerinde ince denetim.
+pliego	Print-ready PDF	Baskıya hazır PDF
+pliego	Export PDFs with bleeds and marks for the printer.	Matbaa için taşma payları ve işaretlerle PDF dışa aktarın.
+luz	Non-destructive editing	Yıkıcı olmayan düzenleme
+luz	Light, color, curves and local masks; the original is never changed.	Işık, renk, eğriler ve yerel maskeler; orijinal asla değişmez.
+luz	No account, no cloud	Hesap yok, bulut yok
+luz	Everything stays on your computer.	Her şey bilgisayarınızda kalır.
+	Library	Kitaplık
+toma	A native timeline	Yerel bir zaman çizelgesi
+toma	Cut, trim and arrange clips on a fast timeline.	Klipleri hızlı bir zaman çizelgesinde kesin, kırpın ve düzenleyin.
+toma	Color and sound	Renk ve ses
+toma	Grade footage and mix audio without leaving the app.	Uygulamadan çıkmadan görüntüyü renk derecelendirin ve sesi miksleyin.
+pulso	Keyframes and expressions	Anahtar kareler ve ifadeler
+pulso	Animate any property with keyframes, easing and expressions.	Her özelliği anahtar kareler, yumuşatma ve ifadelerle canlandırın.
+pulso	Layers and effects	Katmanlar ve efektler
+pulso	Compose layers, shapes and text with a library of effects.	Katmanları, şekilleri ve metni bir efekt kitaplığıyla birleştirin.
+anima	Vector drawing	Vektör çizimi
+anima	Pen, pencil, brush and shapes with Bézier anchors.	Bézier bağlantı noktalarıyla kalem, kurşun kalem, fırça ve şekiller.
+anima	Timeline and tweens	Zaman çizelgesi ve ara kareler
+anima	Layers, onion skin, keyframes and easing curves.	Katmanlar, soğan zarı, anahtar kareler ve yumuşatma eğrileri.
+anima	Symbols and bones	Semboller ve kemikler
+anima	Symbols with their own timeline, motion paths and bones.	Kendi zaman çizelgesi olan semboller, hareket yolları ve kemikler.
+trama	Frames and auto layout	Çerçeveler ve otomatik yerleşim
+trama	Design frames that rearrange themselves as content changes.	İçerik değiştikçe kendini yeniden düzenleyen çerçeveler tasarlayın.
+trama	Components and styles	Bileşenler ve stiller
+trama	Reusable components, variants, styles and variables.	Yeniden kullanılabilir bileşenler, varyantlar, stiller ve değişkenler.
+trama	Prototypes together	Birlikte prototipler
+trama	Link frames into clickable prototypes and design live with others.	Çerçeveleri tıklanabilir prototiplere bağlayın ve başkalarıyla canlı tasarlayın.
+orbe	A scene editor	Bir sahne düzenleyici
+orbe	A node tree, inspector, 2D and 3D viewports and a debugger.	Bir düğüm ağacı, denetçi, 2D ve 3D görünümler ve bir hata ayıklayıcı.
+orbe	Rendering and physics	Görüntü oluşturma ve fizik
+orbe	A Vulkan renderer, a physics engine, audio and scripting.	Bir Vulkan işleyicisi, bir fizik motoru, ses ve betik desteği.
+orbe	Your projects keep opening	Projeleriniz açılmaya devam eder
+orbe	Existing projects and scenes open as they are.	Mevcut projeler ve sahneler olduğu gibi açılır.
+	Scene	Sahne
+forja	The command line you know	Bildiğiniz komut satırı
+forja	Prompts, aliases, coordinates, object snaps and grips.	İstemler, takma adlar, koordinatlar, nesne yakalamalar ve tutamaçlar.
+forja	DWG and DXF	DWG ve DXF
+forja	Opens and saves DWG, reads and writes DXF.	DWG açar ve kaydeder, DXF okur ve yazar.
+forja	Annotation and plotting	Ek açıklama ve çizdirme
+forja	Dimensions, hatches, blocks, layouts and PDF plotting.	Ölçülendirmeler, tarama desenleri, bloklar, düzenler ve PDF çizdirme.
+torno	From sketch to solid	Çizimden katıya
+torno	Draw constrained sketches and extrude them into solid parts.	Kısıtlı eskizler çizin ve bunları katı parçalara dönüştürün.
+torno	Feature timeline	Özellik zaman çizelgesi
+torno	Every operation stays editable in the history of the part.	Her işlem, parçanın geçmişinde düzenlenebilir kalır.
+vortia	Set up a case	Bir durum kurun
+vortia	Define the geometry, the mesh and the boundary conditions in one place.	Geometriyi, ağı ve sınır koşullarını tek bir yerde tanımlayın.
+vortia	Its own solver	Kendi çözücüsü
+vortia	Solves with its own engine, written in Rust.	Rust ile yazılmış kendi motoruyla çözer.
+vortia	Play the results	Sonuçları oynatın
+vortia	Fields and streamlines you can play over time.	Zaman içinde oynatabileceğiniz alanlar ve akım çizgileri.
+	Flow around a body	Bir cismin etrafındaki akış
+	Sketch editor	Eskiz düzenleyici
+circuito	Schematic editor	Şema düzenleyici
+circuito	Drag parts onto the sheet and draw wires that snap to pins.	Parçaları sayfaya sürükleyin ve uçlara yapışan teller çizin.
+circuito	The circuit as code	Kod olarak devre
+circuito	A short text form of the schematic, in sync with the drawing.	Çizimle eşzamanlı, şemanın kısa bir metin biçimi.
+circuito	A simulator of its own	Kendi benzetim aracı
+circuito	Operating point, AC and transient analysis.	Çalışma noktası, AC ve geçici durum analizi.
+	Schematic editor	Şema düzenleyici
+abaco	Units on every number	Her sayıda birimler
+abaco	Adding metres to seconds is an error that names both dimensions.	Metreyi saniyeye eklemek, her iki boyutu da adıyla belirten bir hatadır.
+abaco	A matrix language	Bir matris dili
+abaco	Scripts, functions and more than 350 built-in functions and plots.	Betikler, işlevler ve 350'den fazla yerleşik işlev ve grafik.
+abaco	Block diagrams	Blok diyagramları
+abaco	About 60 blocks, stiff solvers and linearization.	Yaklaşık 60 blok, katı çözücüler ve doğrusallaştırma.
+	Calculation document	Hesap belgesi
+	Block diagram	Blok diyagramı
+	Script	Betik
+agora	Channels and messages	Kanallar ve mesajlar
+agora	Workspaces, threads, reactions and direct messages.	Çalışma alanları, ileti dizileri, tepkiler ve doğrudan mesajlar.
+agora	End-to-end encryption	Uçtan uca şifreleme
+agora	The server stores only ciphertext.	Sunucu yalnızca şifreli metni saklar.
+agora	Voice and video calls	Sesli ve görüntülü aramalar
+agora	Talk with up to twelve people in a channel.	Bir kanalda en fazla on iki kişiyle konuşun.
+	Encryption	Şifreleme
+hito	Projects and tasks	Projeler ve görevler
+hito	Boards, lists and milestones with assignees, due dates and checklists.	Atananlar, bitiş tarihleri ve kontrol listeleriyle panolar, listeler ve kilometre taşları.
+hito	Progress at a glance	İlerleme bir bakışta
+hito	See what is left in every project and milestone.	Her projede ve kilometre taşında geriye ne kaldığını görün.
+hito	Your own server	Kendi sunucunuz
+hito	End-to-end encrypted, on a server you run yourself.	Kendi çalıştırdığınız bir sunucuda uçtan uca şifrelenmiş.
+vinilo	A native interface	Yerel bir arayüz
+vinilo	Your library, playlists and search in a native interface.	Kitaplığınız, çalma listeleriniz ve aramanız yerel bir arayüzde.
+vinilo	Gapless playback	Aralıksız çalma
+vinilo	Albums play through with no gap between tracks.	Albümler, parçalar arasında boşluk olmadan baştan sona çalar.
+	Player	Oynatıcı
+	Queue	Sıra
+brujula	Fast and private	Hızlı ve gizli
+brujula	A quick browser that keeps your browsing to itself.	Gezintilerinizi kendine saklayan hızlı bir tarayıcı.
+brujula	Essentials and extensions	Temel siteler ve uzantılar
+brujula	Your favourite sites on the new tab page, and the extensions you add.	Yeni sekme sayfasında en sevdiğiniz siteler ve eklediğiniz uzantılar.
+	Extensions	Uzantılar
+codigo	Built for speed	Hız için geliştirildi
+codigo	A file of a million lines opens and scrolls without trouble.	Bir milyon satırlık dosya sorunsuz açılır ve kaydırılır.
+codigo	Quality and security	Kalite ve güvenlik
+codigo	A local analysis that finds secrets and unsafe patterns.	Gizli bilgileri ve güvensiz kalıpları bulan yerel bir analiz.
+codigo	Terminal and servers	Terminal ve sunucular
+codigo	A real terminal, F5 to run, and language servers.	Gerçek bir terminal, çalıştırmak için F5 ve dil sunucuları.
+	Quality report	Kalite raporu
+	Terminal	Terminal

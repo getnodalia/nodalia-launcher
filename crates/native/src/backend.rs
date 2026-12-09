@@ -86,7 +86,7 @@ struct Shared {
     /// When GitHub was last asked about each app (Unix seconds), to keep the fallback rare.
     github_asked: Mutex<HashMap<String, i64>>,
     /// Apps whose details pictures are on their way (a second request meanwhile does nothing).
-    pictures_busy: Mutex<std::collections::HashSet<&'static str>>,
+    pictures_busy: Mutex<std::collections::HashSet<(&'static str, bool)>>,
 }
 
 #[derive(Clone, Copy)]
@@ -1172,7 +1172,7 @@ fn latest_for(
         due
     };
     if due {
-        let answer = source.latest(app.repo, pre);
+        let answer = if force { source.latest_fresh(app.repo, pre) } else { source.latest(app.repo, pre) };
         (Some(answer.latest), Some(answer.source))
     } else {
         (source.cached(app.repo, pre), None)
@@ -1203,27 +1203,28 @@ fn native_platform() -> Option<Platform> {
 struct PicturesBusy {
     shared: Arc<Shared>,
     app: &'static str,
+    dark: bool,
 }
 
 impl Drop for PicturesBusy {
     fn drop(&mut self) {
-        self.shared.pictures_busy.lock().unwrap_or_else(PoisonError::into_inner).remove(self.app);
+        self.shared.pictures_busy.lock().unwrap_or_else(PoisonError::into_inner).remove(&(self.app, self.dark));
     }
 }
 
 impl NativeBackend {
     /// Starts fetching the pictures of an app's details page, unless they are already on their way.
     /// An app without a page, or a name that isn't an app, is ignored.
-    fn fetch_screenshots(&self, app: &str) {
+    fn fetch_screenshots(&self, app: &str, dark: bool) {
         let Some(details) = nodalia_launcher_core::details::AppDetails::by_id(app) else { return };
-        if !self.shared.pictures_busy.lock().unwrap_or_else(PoisonError::into_inner).insert(details.id) {
+        if !self.shared.pictures_busy.lock().unwrap_or_else(PoisonError::into_inner).insert((details.id, dark)) {
             return;
         }
         let (shared, http, paths) = (self.shared.clone(), self.http.clone(), self.paths.clone());
         std::thread::spawn(move || {
-            let _busy = PicturesBusy { shared: shared.clone(), app: details.id };
-            crate::screenshots::fetch_all(http.as_ref(), &paths, details, |key, result| {
-                shared.emit(Event::Screenshot { app: details.id.to_string(), key: key.to_string(), result });
+            let _busy = PicturesBusy { shared: shared.clone(), app: details.id, dark };
+            crate::screenshots::fetch_all(http.as_ref(), &paths, details, dark, |key, result| {
+                shared.emit(Event::Screenshot { app: details.id.to_string(), key, result });
             });
         });
     }
@@ -1317,7 +1318,7 @@ impl Backend for NativeBackend {
                 });
             }
             Command::UpdateLauncher => self.update_launcher(),
-            Command::FetchScreenshots { app } => self.fetch_screenshots(&app),
+            Command::FetchScreenshots { app, dark } => self.fetch_screenshots(&app, dark),
             Command::DownloadOrder(order) => install::DOWNLOADS.set_order(order),
             Command::Configure(options) => {
                 let changed_pre = {
@@ -2561,5 +2562,38 @@ mod tests {
                 assert!(backend.shared.jobs.lock().unwrap().is_empty());
             }
         }
+    }
+
+    #[test]
+    fn a_forced_check_asks_for_fresh_release_files() {
+        struct Recording {
+            fresh: AtomicBool,
+            plain: AtomicBool,
+        }
+        impl ReleaseSource for Recording {
+            fn latest(&self, _repo: &str, _prereleases: bool) -> Answer {
+                self.plain.store(true, Ordering::SeqCst);
+                Answer { latest: LatestRelease::None, source: Source::GitHubPages }
+            }
+            fn latest_fresh(&self, _repo: &str, _prereleases: bool) -> Answer {
+                self.fresh.store(true, Ordering::SeqCst);
+                Answer { latest: LatestRelease::None, source: Source::GitHubPages }
+            }
+            fn cached(&self, _repo: &str, _prereleases: bool) -> Option<LatestRelease> {
+                None
+            }
+            fn rate_limited_until(&self) -> Option<i64> {
+                None
+            }
+            fn save(&self) {}
+        }
+        let app = SuiteApp::by_id("forja").unwrap();
+        let source = Recording { fresh: AtomicBool::new(false), plain: AtomicBool::new(false) };
+        let shared = shared();
+        let _ = latest_for(app, &source, &shared, false, false, 1_000);
+        assert!(source.plain.load(Ordering::SeqCst));
+        assert!(!source.fresh.load(Ordering::SeqCst));
+        let _ = latest_for(app, &source, &shared, false, true, 1_001);
+        assert!(source.fresh.load(Ordering::SeqCst));
     }
 }

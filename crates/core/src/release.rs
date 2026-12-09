@@ -286,6 +286,24 @@ fn release_from_value(v: &serde_json::Value, repo: &str) -> Result<Release, Stri
     })
 }
 
+/// Adds to `release` the files `page` (from [`release_from_assets_page`]) lists that the checksum
+/// lists left out, each with the digest GitHub shows beside it (and fills in a missing digest on
+/// an existing asset). A release can publish a list per platform and skip one (Forja's and Luz's
+/// have none for macOS), and without this a lookup that cannot use the API would find no download
+/// for that platform. A file with no digest stays out: nothing would vouch for it.
+pub fn add_listed_files(release: &mut Release, page: Release) {
+    for asset in page.assets {
+        let Some(hash) = asset.sha256.as_ref() else { continue };
+        if let Some(existing) = release.assets.iter_mut().find(|a| a.name == asset.name) {
+            if existing.sha256.is_none() {
+                existing.sha256 = Some(hash.clone());
+            }
+        } else {
+            release.assets.push(asset);
+        }
+    }
+}
+
 /// A release known only from its tag and `SHA256SUMS.txt` (the quota-free route: the
 /// `releases/latest` redirect names the tag, and the sums list every file).
 pub fn release_from_sums(repo: &str, tag: &str, sums: &[(String, String)]) -> Release {
@@ -295,16 +313,98 @@ pub fn release_from_sums(repo: &str, tag: &str, sums: &[(String, String)]) -> Re
         .map(|(hash, name)| Asset { name: name.clone(), size: 0, url: format!("{prefix}{tag}/{name}"), sha256: Some(hash.clone()) })
         .collect();
     assets.push(Asset { name: "SHA256SUMS.txt".into(), size: 0, url: format!("{prefix}{tag}/SHA256SUMS.txt"), sha256: None });
+    let version = version::parse(tag);
+    // The pages do not say, so the tag does: a semver suffix (`-rc.1`, `-nightly.3`) is a pre-release.
+    let prerelease = version.as_ref().is_some_and(|v| !v.pre.as_str().is_empty());
     Release {
         tag: tag.to_string(),
-        version: version::parse(tag),
+        version,
         name: tag.to_string(),
         published_at: None,
         html_url: format!("https://github.com/{repo}/releases/tag/{tag}"),
         notes: String::new(),
-        prerelease: false,
+        prerelease,
         assets,
     }
+}
+
+/// A release `releases.atom` names: its tag and when it was last updated (Unix seconds).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct FeedEntry {
+    pub tag: String,
+    pub updated: Option<i64>,
+}
+
+/// The releases `https://github.com/<repo>/releases.atom` lists, newest first, pre-releases
+/// included (GitHub keeps the ten most recent). The feed costs no API quota. Entries that do not
+/// link to this repository's own release pages, or whose tag we would not put in a URL, are
+/// ignored, and so is a tag listed twice.
+pub fn parse_release_feed(xml: &str, repo: &str) -> Vec<FeedEntry> {
+    let needle = format!("href=\"https://github.com/{repo}/releases/tag/");
+    let mut found: Vec<FeedEntry> = Vec::new();
+    for entry in xml.split("<entry>").skip(1) {
+        let entry = entry.split("</entry>").next().unwrap_or(entry);
+        let Some(at) = entry.find(&needle) else { continue };
+        let rest = &entry[at + needle.len()..];
+        let Some(end) = rest.find('"') else { continue };
+        let tag = rest[..end].replace("%2B", "+").replace("%2b", "+");
+        if !valid_tag(&tag) || found.iter().any(|f| f.tag == tag) {
+            continue;
+        }
+        let updated = entry
+            .split_once("<updated>")
+            .and_then(|(_, after)| after.split_once("</updated>"))
+            .and_then(|(stamp, _)| crate::time::parse_rfc3339(stamp));
+        found.push(FeedEntry { tag, updated });
+    }
+    found
+}
+
+/// The most files a release page is read for.
+const MAX_PAGE_ASSETS: usize = 200;
+
+/// A release from the page `https://github.com/<repo>/releases/expanded_assets/<tag>`: the list
+/// of files a browser loads when the release page opens, with the SHA-256 digest GitHub shows
+/// beside each. `None` when the page is not that list (GitHub changed it, or sent a sign-in or
+/// error page), so the caller can ask the API instead. The notes and the date are not on this
+/// page; the caller fills them in.
+pub fn release_from_assets_page(html: &str, repo: &str, tag: &str) -> Option<Release> {
+    if !valid_tag(tag) || !(html.contains("/releases/download/") || html.contains("/archive/refs/tags/")) {
+        return None;
+    }
+    let prefix = download_prefix(repo);
+    let needle = format!("href=\"/{repo}/releases/download/{tag}/");
+    let starts: Vec<usize> = html.match_indices(&needle).map(|(at, _)| at).collect();
+    let mut assets: Vec<Asset> = Vec::new();
+    for (index, start) in starts.iter().enumerate() {
+        // Everything up to the next file's link is this file's row: its digest is in it.
+        let end = starts.get(index + 1).copied().unwrap_or(html.len());
+        let row = &html[start + needle.len()..end];
+        let name = row.split('"').next().unwrap_or_default();
+        if !valid_file_name(name) || assets.iter().any(|a| a.name == name) {
+            continue;
+        }
+        let sha256 = row.match_indices("sha256:").find_map(|(at, _)| {
+            let hex = row.get(at + 7..at + 71)?;
+            is_hex64(hex).then(|| hex.to_ascii_lowercase())
+        });
+        assets.push(Asset { name: name.to_string(), size: 0, url: format!("{prefix}{tag}/{name}"), sha256 });
+        if assets.len() >= MAX_PAGE_ASSETS {
+            break;
+        }
+    }
+    let version = version::parse(tag);
+    let prerelease = version.as_ref().is_some_and(|v| !v.pre.as_str().is_empty());
+    Some(Release {
+        tag: tag.to_string(),
+        version,
+        name: tag.to_string(),
+        published_at: None,
+        html_url: format!("https://github.com/{repo}/releases/tag/{tag}"),
+        notes: String::new(),
+        prerelease,
+        assets,
+    })
 }
 
 /// The tag in a `https://github.com/<repo>/releases/tag/<tag>` redirect target.
@@ -667,5 +767,100 @@ mod tests {
         assert!(!download_url_under(&format!("{prefix}v1\u{202e}/a.dmg"), &prefix), "an odd tag in a download link");
         assert!(!download_url_under(&format!("{prefix}v1/a\u{202e}.dmg"), &prefix), "an odd name in a download link");
         assert_eq!(tag_from_redirect(&format!("https://github.com/{REPO}/releases/tag/v1\u{202e}"), REPO), None);
+    }
+
+    const FEED: &str = r#"<feed><entry><id>tag:github.com,2008:Repository/1/v0.6.0-rc.1</id>
+        <updated>2026-12-03T10:00:00Z</updated>
+        <link rel="alternate" type="text/html" href="https://github.com/getnodalia/lienzo/releases/tag/v0.6.0-rc.1"/></entry>
+        <entry><updated>2026-12-01T08:30:00Z</updated>
+        <link rel="alternate" type="text/html" href="https://github.com/getnodalia/lienzo/releases/tag/v0.5.0"/></entry>
+        <entry><updated>2026-11-01T08:30:00Z</updated>
+        <link rel="alternate" type="text/html" href="https://github.com/getnodalia/lienzo/releases/tag/v0.5.0"/></entry>
+        <entry><updated>2026-10-01T08:30:00Z</updated>
+        <link rel="alternate" type="text/html" href="https://github.com/other/repo/releases/tag/v9.0.0"/></entry>
+        <entry><updated>2026-10-01T08:30:00Z</updated>
+        <link rel="alternate" type="text/html" href="https://github.com/getnodalia/lienzo/releases/tag/v1%2F..%2Fx"/></entry></feed>"#;
+
+    #[test]
+    fn the_release_feed_names_tags_newest_first_and_only_this_repositorys() {
+        let entries = parse_release_feed(FEED, REPO);
+        let tags: Vec<&str> = entries.iter().map(|e| e.tag.as_str()).collect();
+        assert_eq!(tags, ["v0.6.0-rc.1", "v0.5.0"]);
+        assert_eq!(entries[0].updated, crate::time::parse_rfc3339("2026-12-03T10:00:00Z"));
+        assert!(parse_release_feed("not a feed", REPO).is_empty());
+        assert!(parse_release_feed("", REPO).is_empty());
+    }
+
+    fn assets_page(extra: &str) -> String {
+        let hash = "AB".repeat(32);
+        format!(
+            r#"<a href="/getnodalia/lienzo/releases/download/v0.5.0/lienzo-0.5.0-linux-x86_64.AppImage" rel="nofollow">x</a>
+            <span>sha256:{hash}</span><clipboard-copy value="sha256:{hash}"></clipboard-copy>
+            <a href="/getnodalia/lienzo/releases/download/v0.5.0/SHA256SUMS" rel="nofollow">y</a>
+            <a href="/getnodalia/lienzo/releases/download/v0.5.0/lienzo-0.5.0-linux-x86_64.AppImage" rel="nofollow">again</a>
+            <a href="/getnodalia/lienzo/releases/download/v0.5.0/a%2Fb.deb" rel="nofollow">slash</a>
+            <a href="/getnodalia/lienzo/releases/download/v0.5.0/.hidden" rel="nofollow">dot</a>
+            {extra}"#
+        )
+    }
+
+    #[test]
+    fn a_release_page_lists_its_files_with_their_digests() {
+        let r = release_from_assets_page(&assets_page(""), REPO, "v0.5.0").unwrap();
+        let names: Vec<&str> = r.assets.iter().map(|a| a.name.as_str()).collect();
+        assert_eq!(names, ["lienzo-0.5.0-linux-x86_64.AppImage", "SHA256SUMS"]);
+        assert_eq!(r.assets[0].sha256.as_deref(), Some("ab".repeat(32).as_str()));
+        assert_eq!(r.assets[1].sha256, None);
+        assert_eq!(r.assets[0].url, "https://github.com/getnodalia/lienzo/releases/download/v0.5.0/lienzo-0.5.0-linux-x86_64.AppImage");
+        assert!(!r.prerelease);
+        assert!(has_published_checksum(&r));
+        assert!(release_from_assets_page(&assets_page(""), REPO, "v0.6.0-rc.1").unwrap().prerelease);
+    }
+
+    #[test]
+    fn files_the_checksum_lists_left_out_come_from_the_release_page() {
+        let hash = "cd".repeat(32);
+        let page = assets_page(&format!(
+            r#"<a href="/getnodalia/lienzo/releases/download/v0.5.0/lienzo-0.5.0-macos-universal.dmg" rel="nofollow">dmg</a><span>sha256:{hash}</span>
+            <a href="/getnodalia/lienzo/releases/download/v0.5.0/no-digest.zip" rel="nofollow">z</a>"#
+        ));
+        let page = release_from_assets_page(&page, REPO, "v0.5.0").unwrap();
+        // The lists name the Linux files only, as Forja's `SHA256SUMS` and `SHA256SUMS-windows` do.
+        let sums = [("11".repeat(32), "lienzo-0.5.0-linux-x86_64.AppImage".to_string())];
+        let mut r = release_from_sums(REPO, "v0.5.0", &sums);
+        add_listed_files(&mut r, page);
+        let dmg = r.assets.iter().find(|a| a.name == "lienzo-0.5.0-macos-universal.dmg").expect("the DMG is added");
+        assert_eq!(dmg.sha256.as_deref(), Some(hash.as_str()));
+        assert_eq!(dmg.url, "https://github.com/getnodalia/lienzo/releases/download/v0.5.0/lienzo-0.5.0-macos-universal.dmg");
+        assert!(r.assets.iter().all(|a| a.name != "no-digest.zip"), "a file nothing vouches for stays out");
+        let appimage: Vec<_> = r.assets.iter().filter(|a| a.name.ends_with(".AppImage")).collect();
+        assert_eq!(appimage.len(), 1, "a file the lists name is not added twice");
+        assert_eq!(appimage[0].sha256.as_deref(), Some("11".repeat(32).as_str()), "and the list's digest stands");
+        // An existing asset without a digest still picks up the page's digest.
+        let mut without_hash = release_from_sums(REPO, "v0.5.0", &[]);
+        without_hash.assets.push(Asset {
+            name: "lienzo-0.5.0-macos-universal.dmg".into(),
+            size: 0,
+            url: "https://github.com/getnodalia/lienzo/releases/download/v0.5.0/lienzo-0.5.0-macos-universal.dmg".into(),
+            sha256: None,
+        });
+        let page2 = assets_page(&format!(
+            r#"<a href="/getnodalia/lienzo/releases/download/v0.5.0/lienzo-0.5.0-macos-universal.dmg" rel="nofollow">dmg</a><span>sha256:{hash}</span>"#
+        ));
+        add_listed_files(&mut without_hash, release_from_assets_page(&page2, REPO, "v0.5.0").unwrap());
+        let filled = without_hash.assets.iter().find(|a| a.name == "lienzo-0.5.0-macos-universal.dmg").unwrap();
+        assert_eq!(filled.sha256.as_deref(), Some(hash.as_str()));
+    }
+
+    #[test]
+    fn a_page_that_is_not_the_list_of_files_is_not_a_release() {
+        assert!(release_from_assets_page("<html>Sign in to GitHub</html>", REPO, "v0.5.0").is_none());
+        assert!(release_from_assets_page(&assets_page(""), REPO, "../x").is_none());
+    }
+
+    #[test]
+    fn a_release_found_by_its_tag_knows_a_pre_release_by_its_version() {
+        assert!(release_from_sums(REPO, "v0.6.0-nightly.3", &[]).prerelease);
+        assert!(!release_from_sums(REPO, "v0.6.0", &[]).prerelease);
     }
 }

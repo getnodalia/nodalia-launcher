@@ -422,7 +422,7 @@ column	Author	ავტორი
 	Keyboard shortcuts	კლავიატურის მალსახმობები
 	Main menu	მთავარი მენიუ
 	Nodalia apps	Nodalia apps
-	Office · Creator · Engineering	Office · Creator · Engineering
+	Office · Creator · Engineering · Enterprise	Office · Creator · Engineering · Enterprise
 	Report an issue	პრობლემის შეტყობინება
 	Support	მხარდაჭერა
 	Support Nodalia	Nodalia-ს მხარდაჭერა
@@ -476,6 +476,9 @@ anima	Draw, tween and animate on a timeline, then export to video, GIF or image 
 trama	Interface design and prototyping	ინტერფეისის დიზაინი და პროტოტიპირება
 trama	Interface design and prototyping.	ინტერფეისის დიზაინი და პროტოტიპირება.
 trama	Frames with auto layout, components, styles and clickable prototypes, with live collaboration.	ავტომატური განლაგების ჩარჩოები, კომპონენტები, სტილები და დაწკაპუნებადი პროტოტიპები, რეალურ დროში თანამშრომლობით.
+orbe	Game engine and editor	თამაშების ძრავა და რედაქტორი
+orbe	Make 2D and 3D games.	შექმენი 2D და 3D თამაშები.
+orbe	Build games from scenes and nodes, script them and export them, from one editor with physics, rendering and audio built in.	ააგე თამაშები სცენებისა და კვანძებისგან, დაწერე მათთვის სკრიპტები და გაიტანე ერთი რედაქტორიდან, ჩაშენებული ფიზიკით, რენდერინგითა და აუდიოთი.
 forja	Computer-aided design and drafting	დაპროექტება და ნახაზები
 forja	Computer-aided design and drafting.	კომპიუტერით მხარდაჭერილი დაპროექტება და ნახაზები.
 forja	Precise 2D drafting and parametric drawing, with DXF and DWG files.	ზუსტი 2D ნახაზები და პარამეტრული ხატვა DXF და DWG ფაილებით.
@@ -485,12 +488,21 @@ torno	Sketch, constrain and extrude solid parts with a feature timeline and a ke
 vortia	Fluid simulation (CFD)	სითხეების სიმულაცია (CFD)
 vortia	Fluid simulation, from geometry to results.	სითხეების სიმულაცია გეომეტრიიდან შედეგებამდე.
 vortia	Set up, run and inspect CFD simulations in one desktop app with its own solver engine.	დააყენეთ, გაუშვით და შეამოწმეთ CFD სიმულაციები ერთ დესკტოპ აპში საკუთარი ამომხსნელი ძრავით.
+circuito	Electronics design and simulation	ელექტრონიკის დაპროექტება და სიმულაცია
+circuito	Electronics, from schematic to simulation.	ელექტრონიკა სქემიდან სიმულაციამდე.
+circuito	Design electronic circuits and see how they behave, in a native app that is part of Nodalia Engineering.	დააპროექტე ელექტრონული სქემები და ნახე, როგორ იქცევიან ისინი, მშობლიურ აპლიკაციაში, რომელიც Nodalia Engineering-ის ნაწილია.
+abaco	Engineering calculation	საინჟინრო გათვლები
+abaco	Engineering calculation, done natively.	საინჟინრო გათვლები მშობლიურად.
+abaco	Work out the numbers behind an engineering project in a fast native app that is part of Nodalia Engineering.	დათვალე საინჟინრო პროექტის მონაცემები სწრაფ მშობლიურ აპლიკაციაში, რომელიც Nodalia Engineering-ის ნაწილია.
 vinilo	Apple Music, natively	Apple Music ნატიურად
 vinilo	Apple Music, drawn natively.	Apple Music, ნატიურად დახატული.
 vinilo	A fast native interface for Apple Music with gapless playback and controls in your system's media panel.	სწრაფი ნატიური ინტერფეისი Apple Music-ისთვის, უწყვეტი დაკვრითა და მართვით სისტემის მედია პანელიდან.
 brujula	The Nodalix web browser	Nodalix-ის ვებბრაუზერი
 brujula	The browser of Nodalix.	Nodalix-ის ბრაუზერი.
 brujula	A fast, private web browser that comes with Nodalix.	სწრაფი და კონფიდენციალური ვებბრაუზერი, რომელიც Nodalix-ს მოჰყვება.
+codigo	Code editor	კოდის რედაქტორი
+codigo	A fast, native code editor.	სწრაფი, მშობლიური კოდის რედაქტორი.
+codigo	Edit code in any language with syntax highlighting, language-server diagnostics, projects and search, all in a native app written in Rust.	დაარედაქტირე კოდი ნებისმიერ ენაზე სინტაქსის გამოყოფით, ენის სერვერის დიაგნოსტიკით, პროექტებითა და ძიებით, ყველაფერი Rust-ზე დაწერილ მშობლიურ აპლიკაციაში.
 	Something went wrong: {detail}	რაღაც არასწორად წარიმართა: {detail}
 @msg	GitHub's request limit was reached. Try again later.	GitHub-ის მოთხოვნების ლიმიტი ამოიწურა. სცადეთ მოგვიანებით.
 @msg	GitHub refused the request (HTTP {status})	GitHub-მა მოთხოვნა უარყო (HTTP {status})
@@ -544,3 +556,149 @@ brujula	A fast, private web browser that comes with Nodalix.	სწრაფი 
 	Website (coming soon)	ვებსაიტი (მალე)
 	Migrate Flatpak bundles to Nodalia OCI (experimental)	Flatpak-ის ბანდლების გადატანა Nodalia OCI-ზე (ექსპერიმენტული)
 	On update, switch first party apps when the matching package is available. Otherwise, keep using bundles.	განახლებისას პირველი მხარის აპლიკაციები გადაერთვება, როცა შესაბამისი პაკეტი ხელმისაწვდომია. წინააღმდეგ შემთხვევაში გამოიყენება ბანდლები.
+letra	Real pages	ნამდვილი გვერდები
+letra	Headers, footnotes, tables of contents and a faithful print layout.	ზედა კოლონტიტულები, სქოლიოები, სარჩევები და ბეჭდვისადმი ერთგული განლაგება.
+letra	Tables and equations	ცხრილები და განტოლებები
+letra	Insert tables, images, charts and equations beside the text.	ჩასვით ცხრილები, სურათები, დიაგრამები და განტოლებები ტექსტთან ერთად.
+letra	Citations and review	ციტატები და რეცენზირება
+letra	Spelling, track changes and a source manager for citations.	მართლწერა, ცვლილებების თვალყური და წყაროების მენეჯერი ციტატებისთვის.
+	Main window	მთავარი ფანჯარა
+celdas	Formulas	ფორმულები
+celdas	Hundreds of functions, dynamic arrays, LET and LAMBDA.	ასობით ფუნქცია, დინამიკური მასივები, LET და LAMBDA.
+celdas	Charts and tables	დიაგრამები და ცხრილები
+celdas	Pivot tables, conditional formatting and seventeen chart types.	შემაჯამებელი ცხრილები, პირობითი ფორმატირება და ჩვიდმეტი ტიპის დიაგრამა.
+celdas	Visual Basic macros	Visual Basic მაკროები
+celdas	Record macros and edit them in a modern editor with a debugger.	ჩაწერეთ მაკროები და შეცვალეთ თანამედროვე რედაქტორში დამგებით.
+	Dashboard	დაფა
+	Start screen	საწყისი ეკრანი
+lamina	Slides and layouts	სლაიდები და განლაგებები
+lamina	Masters, themes, shapes, tables and charts at hand.	მასტერები, თემები, ფიგურები, ცხრილები და დიაგრამები ხელთ.
+lamina	Charts from your sheet	დიაგრამები თქვენი ცხრილიდან
+lamina	Build a chart from a spreadsheet and refresh it when data changes.	შექმენით დიაგრამა ცხრილიდან და განაახლეთ, როცა მონაცემები იცვლება.
+lamina	Present and print	პრეზენტაცია და ბეჭდვა
+lamina	Transitions, animations, presenter mode and printing.	გადასვლები, ანიმაციები, მომხსენებლის რეჟიმი და ბეჭდვა.
+	Chart from a sheet	დიაგრამა ცხრილიდან
+	Printing	ბეჭდვა
+papel	View and annotate	ნახვა და ანოტირება
+papel	Read PDFs, highlight, add notes and draw on any page.	წაიკითხეთ PDF-ები, მონიშნეთ, დაამატეთ ჩანაწერები და დახატეთ ნებისმიერ გვერდზე.
+papel	Fill, merge and sign	შევსება, გაერთიანება და ხელმოწერა
+papel	Complete forms, combine documents and sign them.	შეავსეთ ფორმები, გააერთიანეთ დოკუმენტები და მოაწერეთ ხელი.
+buzon	All your accounts	თქვენი ყველა ანგარიში
+buzon	IMAP, POP3 and JMAP in one unified inbox.	IMAP, POP3 და JMAP ერთ გაერთიანებულ შემოსულებში.
+buzon	Private by default	ნაგულისხმევად კონფიდენციალური
+buzon	Trackers are blocked and passwords stay in the system keyring.	მეთვალყურეები დაბლოკილია, პაროლები კი სისტემის გასაღებების ბეჭედში რჩება.
+buzon	Organize without effort	მარტივი ორგანიზება
+buzon	Filters, tags, search, snoozing and built-in translation.	ფილტრები, ტეგები, ძიება, გადადება და ჩაშენებული თარგმანი.
+lienzo	Layers and masks	ფენები და ნიღბები
+lienzo	Blend modes, adjustment layers, smart objects and layer styles.	შერწყმის რეჟიმები, კორექტირების ფენები, ჭკვიანი ობიექტები და ფენის სტილები.
+lienzo	Works with PSD	მუშაობს PSD-თან
+lienzo	Opens and saves PSD files with their layers.	ხსნის და ინახავს PSD ფაილებს ფენებითურთ.
+lienzo	Templates to start from	დასაწყები შაბლონები
+lienzo	A gallery of calm starting points on the start screen.	მშვიდი საწყისი წერტილების გალერეა საწყის ეკრანზე.
+	Templates	შაბლონები
+pluma	Paths and shapes	ბილიკები და ფიგურები
+pluma	Draw with the pen and shapes, and edit every anchor point.	დახატეთ კალმით და ფიგურებით, შეცვალეთ ყოველი საყრდენი წერტილი.
+pluma	SVG and PDF	SVG და PDF
+pluma	Opens and saves SVG and PDF files.	ხსნის და ინახავს SVG და PDF ფაილებს.
+pliego	Precise typography	ზუსტი ტიპოგრაფია
+pliego	Text frames, paragraph styles and fine control over type.	ტექსტური ჩარჩოები, აბზაცის სტილები და შრიფტის ზუსტი მართვა.
+pliego	Print-ready PDF	ბეჭდვისთვის მზა PDF
+pliego	Export PDFs with bleeds and marks for the printer.	გააექსპორტეთ PDF გამოშვებებითა და ნიშნულებით სტამბისთვის.
+luz	Non-destructive editing	არადესტრუქციული რედაქტირება
+luz	Light, color, curves and local masks; the original is never changed.	სინათლე, ფერი, მრუდები და ლოკალური ნიღბები; ორიგინალი არასდროს იცვლება.
+luz	No account, no cloud	ანგარიშისა და ღრუბლის გარეშე
+luz	Everything stays on your computer.	ყველაფერი თქვენს კომპიუტერში რჩება.
+	Library	ბიბლიოთეკა
+toma	A native timeline	ნატიური დროის ხაზი
+toma	Cut, trim and arrange clips on a fast timeline.	გაჭერით, მოაჭერით და დაალაგეთ კლიპები სწრაფ დროის ხაზზე.
+toma	Color and sound	ფერი და ხმა
+toma	Grade footage and mix audio without leaving the app.	გააკეთეთ ფერის კორექცია და ხმის შერევა აპლიკაციიდან გაუსვლელად.
+pulso	Keyframes and expressions	საკვანძო კადრები და გამოსახულებები
+pulso	Animate any property with keyframes, easing and expressions.	გააცოცხლეთ ნებისმიერი თვისება საკვანძო კადრებით, შერბილებით და გამოსახულებებით.
+pulso	Layers and effects	ფენები და ეფექტები
+pulso	Compose layers, shapes and text with a library of effects.	შეადგინეთ ფენები, ფიგურები და ტექსტი ეფექტების ბიბლიოთეკით.
+anima	Vector drawing	ვექტორული ხატვა
+anima	Pen, pencil, brush and shapes with Bézier anchors.	კალამი, ფანქარი, ფუნჯი და ფიგურები ბეზიეს წვეროებით.
+anima	Timeline and tweens	დროის ხაზი და ტვინები
+anima	Layers, onion skin, keyframes and easing curves.	ფენები, ხახვის ქერქი, საკვანძო კადრები და ტემპის მრუდები.
+anima	Symbols and bones	სიმბოლოები და ძვლები
+anima	Symbols with their own timeline, motion paths and bones.	საკუთარი დროის ხაზის მქონე სიმბოლოები, მოძრაობის გზები და ძვლები.
+trama	Frames and auto layout	ჩარჩოები და ავტოგანლაგება
+trama	Design frames that rearrange themselves as content changes.	შექმენით ჩარჩოები, რომლებიც შინაარსის ცვლილებისას თავად გადაწყობენ თავს.
+trama	Components and styles	კომპონენტები და სტილები
+trama	Reusable components, variants, styles and variables.	მრავალჯერადი კომპონენტები, ვარიანტები, სტილები და ცვლადები.
+trama	Prototypes together	პროტოტიპები ერთად
+trama	Link frames into clickable prototypes and design live with others.	დააკავშირეთ ჩარჩოები დაწკაპუნებად პროტოტიპებად და იმუშავეთ სხვებთან ერთად რეალურ დროში.
+orbe	A scene editor	სცენის რედაქტორი
+orbe	A node tree, inspector, 2D and 3D viewports and a debugger.	კვანძების ხე, ინსპექტორი, 2D და 3D ხედები და დამგები.
+orbe	Rendering and physics	რენდერინგი და ფიზიკა
+orbe	A Vulkan renderer, a physics engine, audio and scripting.	Vulkan-რენდერერი, ფიზიკის ძრავა, აუდიო და სკრიპტირება.
+orbe	Your projects keep opening	თქვენი პროექტები კვლავ იხსნება
+orbe	Existing projects and scenes open as they are.	არსებული პროექტები და სცენები უცვლელად იხსნება.
+	Scene	სცენა
+forja	The command line you know	თქვენთვის ნაცნობი ბრძანების ველი
+forja	Prompts, aliases, coordinates, object snaps and grips.	მოთხოვნები, ფსევდონიმები, კოორდინატები, ობიექტზე მიმაგრება და სახელურები.
+forja	DWG and DXF	DWG და DXF
+forja	Opens and saves DWG, reads and writes DXF.	ხსნის და ინახავს DWG-ს, კითხულობს და წერს DXF-ს.
+forja	Annotation and plotting	ანოტაცია და ბეჭდვა
+forja	Dimensions, hatches, blocks, layouts and PDF plotting.	ზომები, ჰაჩინგები, ბლოკები, განლაგებები და PDF-ში ბეჭდვა.
+torno	From sketch to solid	ესკიზიდან სხეულამდე
+torno	Draw constrained sketches and extrude them into solid parts.	დახატეთ შეზღუდვებიანი ესკიზები და გამოწიეთ მყარ დეტალებად.
+torno	Feature timeline	ოპერაციების ხაზი
+torno	Every operation stays editable in the history of the part.	ყოველი ოპერაცია რედაქტირებადი რჩება დეტალის ისტორიაში.
+vortia	Set up a case	ამოცანის მომზადება
+vortia	Define the geometry, the mesh and the boundary conditions in one place.	განსაზღვრეთ გეომეტრია, ბადე და სასაზღვრო პირობები ერთ ადგილას.
+vortia	Its own solver	საკუთარი ამომხსნელი
+vortia	Solves with its own engine, written in Rust.	ითვლის საკუთარი, Rust-ზე დაწერილი ძრავით.
+vortia	Play the results	შედეგების გაშვება
+vortia	Fields and streamlines you can play over time.	ველები და დინების ხაზები, რომლებიც დროში შეგიძლიათ გაუშვათ.
+	Flow around a body	სხეულის გარშემო დინება
+	Sketch editor	ესკიზის რედაქტორი
+circuito	Schematic editor	სქემის რედაქტორი
+circuito	Drag parts onto the sheet and draw wires that snap to pins.	გადაიტანეთ ნაწილები ფურცელზე და გაავლეთ გამტარები, რომლებიც კონტაქტებს ეკვრის.
+circuito	The circuit as code	წრედი კოდის სახით
+circuito	A short text form of the schematic, in sync with the drawing.	სქემის მოკლე ტექსტური ფორმა, რომელიც ნახაზთან სინქრონშია.
+circuito	A simulator of its own	საკუთარი სიმულატორი
+circuito	Operating point, AC and transient analysis.	მუშა წერტილი, AC და გარდამავალი ანალიზი.
+	Schematic editor	სქემის რედაქტორი
+abaco	Units on every number	ერთეულები ყველა რიცხვზე
+abaco	Adding metres to seconds is an error that names both dimensions.	მეტრებისა და წამების შეკრება შეცდომაა, რომელიც ორივე განზომილებას ასახელებს.
+abaco	A matrix language	მატრიცული ენა
+abaco	Scripts, functions and more than 350 built-in functions and plots.	სკრიპტები, ფუნქციები და 350-ზე მეტი ჩაშენებული ფუნქცია და გრაფიკი.
+abaco	Block diagrams	ბლოკ-დიაგრამები
+abaco	About 60 blocks, stiff solvers and linearization.	დაახლოებით 60 ბლოკი, ხისტი სისტემების ამომხსნელები და ხაზოვანი აპროქსიმაცია.
+	Calculation document	გამოთვლის დოკუმენტი
+	Block diagram	ბლოკ-დიაგრამა
+	Script	სკრიპტი
+agora	Channels and messages	არხები და შეტყობინებები
+agora	Workspaces, threads, reactions and direct messages.	სამუშაო სივრცეები, თრედები, რეაქციები და პირადი შეტყობინებები.
+agora	End-to-end encryption	ბოლომდე დაშიფვრა
+agora	The server stores only ciphertext.	სერვერი მხოლოდ დაშიფრულ ტექსტს ინახავს.
+agora	Voice and video calls	ხმოვანი და ვიდეოზარები
+agora	Talk with up to twelve people in a channel.	არხში 12 ადამიანამდე ისაუბრეთ.
+	Encryption	დაშიფვრა
+hito	Projects and tasks	პროექტები და ამოცანები
+hito	Boards, lists and milestones with assignees, due dates and checklists.	დაფები, სიები და ეტაპები პასუხისმგებლებით, ვადებითა და ჩამონათვალებით.
+hito	Progress at a glance	პროგრესი ერთი შეხედვით
+hito	See what is left in every project and milestone.	ნახეთ, რა დარჩა თითოეულ პროექტსა და ეტაპში.
+hito	Your own server	თქვენი საკუთარი სერვერი
+hito	End-to-end encrypted, on a server you run yourself.	ბოლომდე დაშიფრული, თქვენ მიერ მართულ სერვერზე.
+vinilo	A native interface	ნატიური ინტერფეისი
+vinilo	Your library, playlists and search in a native interface.	თქვენი ბიბლიოთეკა, ფლეილისტები და ძიება ნატიურ ინტერფეისში.
+vinilo	Gapless playback	უპაუზო დაკვრა
+vinilo	Albums play through with no gap between tracks.	ალბომები უჩერებლად უკრავს ტრეკებს შორის.
+	Player	ფლეიერი
+	Queue	რიგი
+brujula	Fast and private	სწრაფი და კონფიდენციალური
+brujula	A quick browser that keeps your browsing to itself.	სწრაფი ბრაუზერი, რომელიც თქვენს თვალიერებას საკუთარ თავში ინახავს.
+brujula	Essentials and extensions	აუცილებლები და გაფართოებები
+brujula	Your favourite sites on the new tab page, and the extensions you add.	თქვენი რჩეული საიტები ახალ ჩანართზე და დამატებული გაფართოებები.
+	Extensions	გაფართოებები
+codigo	Built for speed	სიჩქარისთვის შექმნილი
+codigo	A file of a million lines opens and scrolls without trouble.	მილიონი ხაზის ფაილი უპრობლემოდ იხსნება და ნაწევრდება.
+codigo	Quality and security	ხარისხი და უსაფრთხოება
+codigo	A local analysis that finds secrets and unsafe patterns.	ლოკალური ანალიზი, რომელიც პოულობს საიდუმლოებებს და სახიფათო შაბლონებს.
+codigo	Terminal and servers	ტერმინალი და სერვერები
+codigo	A real terminal, F5 to run, and language servers.	ნამდვილი ტერმინალი, F5 გასაშვებად და ენის სერვერები.
+	Quality report	ხარისხის ანგარიში
+	Terminal	ტერმინალი

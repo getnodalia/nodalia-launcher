@@ -501,3 +501,162 @@ brujula	A fast, private web browser that comes with Nodalix.	Brz, privatan web p
 @msg	Couldn't show it: {e}	Nije moguće prikazati: {e}
 @msg	couldn't start {program} ({e})	nije moguće pokrenuti {program} ({e})
 @msg	{program} didn't finish within {seconds} seconds	{program} nije završio u roku od {seconds} sekundi
+	Office · Creator · Engineering · Enterprise	Office · Creator · Engineering · Enterprise
+orbe	Game engine and editor	Pokretač igara i uređivač
+orbe	Make 2D and 3D games.	Pravi 2D i 3D igre.
+orbe	Build games from scenes and nodes, script them and export them, from one editor with physics, rendering and audio built in.	Izradi igre od scena i čvorova, napiši im skripte i izvezi ih, iz jednog uređivača s ugrađenom fizikom, renderiranjem i zvukom.
+circuito	Electronics design and simulation	Projektovanje i simulacija elektronike
+circuito	Electronics, from schematic to simulation.	Elektronika, od sheme do simulacije.
+circuito	Design electronic circuits and see how they behave, in a native app that is part of Nodalia Engineering.	Projektuj elektronska kola i vidi kako se ponašaju, u nativnoj aplikaciji koja je dio paketa Nodalia Engineering.
+abaco	Engineering calculation	Inženjerski proračuni
+abaco	Engineering calculation, done natively.	Inženjerski proračuni, urađeni nativno.
+abaco	Work out the numbers behind an engineering project in a fast native app that is part of Nodalia Engineering.	Izračunaj brojke iza inženjerskog projekta u brzoj nativnoj aplikaciji koja je dio paketa Nodalia Engineering.
+codigo	Code editor	Uređivač koda
+codigo	A fast, native code editor.	Brz, nativni uređivač koda.
+codigo	Edit code in any language with syntax highlighting, language-server diagnostics, projects and search, all in a native app written in Rust.	Uređuj kod u bilo kojem jeziku uz isticanje sintakse, dijagnostiku jezičnih servera, projekte i pretragu, sve u nativnoj aplikaciji napisanoj u Rustu.
+letra	Real pages	Prave stranice
+letra	Headers, footnotes, tables of contents and a faithful print layout.	Zaglavlja, fusnote, sadržaji i vjeran raspored za štampu.
+letra	Tables and equations	Tabele i jednačine
+letra	Insert tables, images, charts and equations beside the text.	Umetni tabele, slike, grafikone i jednačine pored teksta.
+letra	Citations and review	Citati i recenzija
+letra	Spelling, track changes and a source manager for citations.	Provjera pravopisa, praćenje promjena i upravitelj izvora za citate.
+	Main window	Glavni prozor
+celdas	Formulas	Formule
+celdas	Hundreds of functions, dynamic arrays, LET and LAMBDA.	Stotine funkcija, dinamički nizovi, LET i LAMBDA.
+celdas	Charts and tables	Grafikoni i tabele
+celdas	Pivot tables, conditional formatting and seventeen chart types.	Zaokretne tabele, uslovno formatiranje i sedamnaest vrsta grafikona.
+celdas	Visual Basic macros	Visual Basic makroi
+celdas	Record macros and edit them in a modern editor with a debugger.	Snimi makroe i uređuj ih u modernom uređivaču s debagerom.
+	Dashboard	Kontrolna tabla
+	Start screen	Početni ekran
+lamina	Slides and layouts	Slajdovi i rasporedi
+lamina	Masters, themes, shapes, tables and charts at hand.	Uzorci slajdova, teme, oblici, tabele i grafikoni pri ruci.
+lamina	Charts from your sheet	Grafikoni iz tvoje tabele
+lamina	Build a chart from a spreadsheet and refresh it when data changes.	Napravi grafikon iz tabele i osvježi ga kad se podaci promijene.
+lamina	Present and print	Prikaži i štampaj
+lamina	Transitions, animations, presenter mode and printing.	Prijelazi, animacije, prezenterski način rada i štampanje.
+	Chart from a sheet	Grafikon iz tabele
+	Printing	Štampanje
+papel	View and annotate	Pregled i komentarisanje
+papel	Read PDFs, highlight, add notes and draw on any page.	Čitaj PDF-ove, označavaj, dodaj bilješke i crtaj na bilo kojoj stranici.
+papel	Fill, merge and sign	Popuni, spoji i potpiši
+papel	Complete forms, combine documents and sign them.	Popuni obrasce, spoji dokumente i potpiši ih.
+buzon	All your accounts	Svi tvoji računi
+buzon	IMAP, POP3 and JMAP in one unified inbox.	IMAP, POP3 i JMAP u jednom zajedničkom sandučetu.
+buzon	Private by default	Privatno po zadanim postavkama
+buzon	Trackers are blocked and passwords stay in the system keyring.	Alati za praćenje su blokirani, a lozinke ostaju u sistemskom čuvaru lozinki.
+buzon	Organize without effort	Organiziraj bez napora
+buzon	Filters, tags, search, snoozing and built-in translation.	Filteri, oznake, pretraga, odgađanje poruka i ugrađeno prevođenje.
+lienzo	Layers and masks	Slojevi i maske
+lienzo	Blend modes, adjustment layers, smart objects and layer styles.	Načini miješanja, slojevi za podešavanje, pametni objekti i stilovi slojeva.
+lienzo	Works with PSD	Radi s PSD-om
+lienzo	Opens and saves PSD files with their layers.	Otvara i čuva PSD datoteke zajedno s njihovim slojevima.
+lienzo	Templates to start from	Šabloni za početak
+lienzo	A gallery of calm starting points on the start screen.	Galerija mirnih polazišta na početnom ekranu.
+	Templates	Šabloni
+pluma	Paths and shapes	Putanje i oblici
+pluma	Draw with the pen and shapes, and edit every anchor point.	Crtaj perom i oblicima i uređuj svaku sidrenu tačku.
+pluma	SVG and PDF	SVG i PDF
+pluma	Opens and saves SVG and PDF files.	Otvara i čuva SVG i PDF datoteke.
+pliego	Precise typography	Precizna tipografija
+pliego	Text frames, paragraph styles and fine control over type.	Tekstualni okviri, stilovi pasusa i fina kontrola nad slovima.
+pliego	Print-ready PDF	PDF spreman za štampu
+pliego	Export PDFs with bleeds and marks for the printer.	Izvezi PDF-ove s izlivom i oznakama za štampariju.
+luz	Non-destructive editing	Nedestruktivno uređivanje
+luz	Light, color, curves and local masks; the original is never changed.	Svjetlo, boje, krive i lokalne maske; original se nikad ne mijenja.
+luz	No account, no cloud	Bez računa, bez oblaka
+luz	Everything stays on your computer.	Sve ostaje na tvom računaru.
+	Library	Biblioteka
+toma	A native timeline	Nativna vremenska linija
+toma	Cut, trim and arrange clips on a fast timeline.	Reži, skraćuj i slaži klipove na brzoj vremenskoj liniji.
+toma	Color and sound	Boja i zvuk
+toma	Grade footage and mix audio without leaving the app.	Koloriraj snimke i miksaj zvuk bez napuštanja aplikacije.
+pulso	Keyframes and expressions	Ključni kadrovi i izrazi
+pulso	Animate any property with keyframes, easing and expressions.	Animiraj bilo koje svojstvo pomoću ključnih kadrova, ublažavanja i izraza.
+pulso	Layers and effects	Slojevi i efekti
+pulso	Compose layers, shapes and text with a library of effects.	Komponuj slojeve, oblike i tekst uz biblioteku efekata.
+anima	Vector drawing	Vektorsko crtanje
+anima	Pen, pencil, brush and shapes with Bézier anchors.	Pero, olovka, četkica i oblici s Bézierovim sidrima.
+anima	Timeline and tweens	Vremenska linija i interpolacije
+anima	Layers, onion skin, keyframes and easing curves.	Slojevi, onion skin, ključni kadrovi i krive ublažavanja.
+anima	Symbols and bones	Simboli i kosti
+anima	Symbols with their own timeline, motion paths and bones.	Simboli s vlastitom vremenskom linijom, putanje kretanja i kosti.
+trama	Frames and auto layout	Okviri i automatski raspored
+trama	Design frames that rearrange themselves as content changes.	Oblikuj okvire koji se sami preslažu kad se sadržaj mijenja.
+trama	Components and styles	Komponente i stilovi
+trama	Reusable components, variants, styles and variables.	Komponente za višekratnu upotrebu, varijante, stilovi i varijable.
+trama	Prototypes together	Zajednički prototipovi
+trama	Link frames into clickable prototypes and design live with others.	Poveži okvire u prototipove na koje se može kliknuti i dizajniraj uživo s drugima.
+orbe	A scene editor	Uređivač scena
+orbe	A node tree, inspector, 2D and 3D viewports and a debugger.	Stablo čvorova, inspektor, 2D i 3D prikazi i debager.
+orbe	Rendering and physics	Renderiranje i fizika
+orbe	A Vulkan renderer, a physics engine, audio and scripting.	Vulkan renderer, fizički pokretač, zvuk i skriptiranje.
+orbe	Your projects keep opening	Tvoji projekti se i dalje otvaraju
+orbe	Existing projects and scenes open as they are.	Postojeći projekti i scene otvaraju se onakvi kakvi jesu.
+	Scene	Scena
+forja	The command line you know	Komandna linija koju već poznaješ
+forja	Prompts, aliases, coordinates, object snaps and grips.	Upiti, aliasi, koordinate, hvatišta objekata i hvataljke.
+forja	DWG and DXF	DWG i DXF
+forja	Opens and saves DWG, reads and writes DXF.	Otvara i čuva DWG, čita i piše DXF.
+forja	Annotation and plotting	Kotiranje i plotiranje
+forja	Dimensions, hatches, blocks, layouts and PDF plotting.	Kote, šrafure, blokovi, rasporedi i PDF plotiranje.
+torno	From sketch to solid	Od skice do tijela
+torno	Draw constrained sketches and extrude them into solid parts.	Crtaj skice s ograničenjima i izvlači ih u čvrste dijelove.
+torno	Feature timeline	Vremenska linija operacija
+torno	Every operation stays editable in the history of the part.	Svaka operacija ostaje uređiva u historiji dijela.
+vortia	Set up a case	Postavi slučaj
+vortia	Define the geometry, the mesh and the boundary conditions in one place.	Definiši geometriju, mrežu i granične uslove na jednom mjestu.
+vortia	Its own solver	Vlastiti rješavač
+vortia	Solves with its own engine, written in Rust.	Rješava vlastitim pokretačem napisanim u Rustu.
+vortia	Play the results	Reproduciraj rezultate
+vortia	Fields and streamlines you can play over time.	Polja i strujnice koje možeš reproducirati kroz vrijeme.
+	Flow around a body	Strujanje oko tijela
+	Sketch editor	Uređivač skica
+circuito	Schematic editor	Uređivač shema
+circuito	Drag parts onto the sheet and draw wires that snap to pins.	Prevuci dijelove na list i crtaj veze koje se hvataju za pinove.
+circuito	The circuit as code	Kolo kao kod
+circuito	A short text form of the schematic, in sync with the drawing.	Kratak tekstualni oblik sheme, usklađen s crtežom.
+circuito	A simulator of its own	Vlastiti simulator
+circuito	Operating point, AC and transient analysis.	Radna tačka, AC i tranzijentna analiza.
+	Schematic editor	Uređivač shema
+abaco	Units on every number	Jedinice uz svaki broj
+abaco	Adding metres to seconds is an error that names both dimensions.	Sabiranje metara i sekundi je greška koja imenuje obje dimenzije.
+abaco	A matrix language	Matrični jezik
+abaco	Scripts, functions and more than 350 built-in functions and plots.	Skripte, funkcije te više od 350 ugrađenih funkcija i grafikona.
+abaco	Block diagrams	Blok dijagrami
+abaco	About 60 blocks, stiff solvers and linearization.	Oko 60 blokova, kruti rješavači i linearizacija.
+	Calculation document	Dokument s proračunima
+	Block diagram	Blok dijagram
+	Script	Skripta
+agora	Channels and messages	Kanali i poruke
+agora	Workspaces, threads, reactions and direct messages.	Radni prostori, niti, reakcije i direktne poruke.
+agora	End-to-end encryption	End-to-end šifriranje
+agora	The server stores only ciphertext.	Server pohranjuje samo šifrirani tekst.
+agora	Voice and video calls	Glasovni i video pozivi
+agora	Talk with up to twelve people in a channel.	Razgovaraj s do dvanaest osoba u kanalu.
+	Encryption	Šifriranje
+hito	Projects and tasks	Projekti i zadaci
+hito	Boards, lists and milestones with assignees, due dates and checklists.	Table, liste i prekretnice s izvršiocima, rokovima i kontrolnim listama.
+hito	Progress at a glance	Napredak na prvi pogled
+hito	See what is left in every project and milestone.	Vidi šta je ostalo u svakom projektu i na svakoj prekretnici.
+hito	Your own server	Tvoj vlastiti server
+hito	End-to-end encrypted, on a server you run yourself.	End-to-end šifrirano, na serveru koji sam pokrećeš.
+vinilo	A native interface	Nativni interfejs
+vinilo	Your library, playlists and search in a native interface.	Tvoja biblioteka, plejliste i pretraga u nativnom interfejsu.
+vinilo	Gapless playback	Reprodukcija bez pauza
+vinilo	Albums play through with no gap between tracks.	Albumi se reproduciraju bez pauze između numera.
+	Player	Reproduktor
+	Queue	Red čekanja
+brujula	Fast and private	Brz i privatan
+brujula	A quick browser that keeps your browsing to itself.	Brz preglednik koji tvoje pregledavanje zadržava za sebe.
+brujula	Essentials and extensions	Osnovne stavke i proširenja
+brujula	Your favourite sites on the new tab page, and the extensions you add.	Tvoje omiljene stranice na stranici nove kartice i proširenja koja dodaš.
+	Extensions	Proširenja
+codigo	Built for speed	Napravljen za brzinu
+codigo	A file of a million lines opens and scrolls without trouble.	Datoteka od milion redova otvara se i listanje ide bez problema.
+codigo	Quality and security	Kvalitet i sigurnost
+codigo	A local analysis that finds secrets and unsafe patterns.	Lokalna analiza koja pronalazi tajne podatke i nesigurne obrasce.
+codigo	Terminal and servers	Terminal i serveri
+codigo	A real terminal, F5 to run, and language servers.	Pravi terminal, F5 za pokretanje i jezički serveri.
+	Quality report	Izvještaj o kvalitetu
+	Terminal	Terminal

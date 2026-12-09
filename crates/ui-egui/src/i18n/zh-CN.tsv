@@ -390,7 +390,7 @@ column	Version	版本
 	Keyboard shortcuts	键盘快捷键
 	Main menu	主菜单
 	Nodalia apps	Nodalia apps
-	Office · Creator · Engineering	Office · Creator · Engineering
+	Office · Creator · Engineering · Enterprise	Office · Creator · Engineering · Enterprise
 	Report an issue	报告问题
 	Support	支持
 	Support Nodalia	支持 Nodalia
@@ -444,6 +444,9 @@ anima	Draw, tween and animate on a timeline, then export to video, GIF or image 
 trama	Interface design and prototyping	界面设计与原型制作
 trama	Interface design and prototyping.	界面设计与原型制作。
 trama	Frames with auto layout, components, styles and clickable prototypes, with live collaboration.	带自动布局的画板、组件、样式和可点击的原型，并支持实时协作。
+orbe	Game engine and editor	游戏引擎与编辑器
+orbe	Make 2D and 3D games.	制作 2D 和 3D 游戏。
+orbe	Build games from scenes and nodes, script them and export them, from one editor with physics, rendering and audio built in.	用场景和节点构建游戏，编写脚本并导出，一个编辑器即可完成，内置物理、渲染和音频。
 forja	Computer-aided design and drafting	计算机辅助设计与制图
 forja	Computer-aided design and drafting.	计算机辅助设计与绘图。
 forja	Precise 2D drafting and parametric drawing, with DXF and DWG files.	精确的 2D 绘图和参数化绘制，支持 DXF 和 DWG 文件。
@@ -453,12 +456,21 @@ torno	Sketch, constrain and extrude solid parts with a feature timeline and a ke
 vortia	Fluid simulation (CFD)	流体仿真（CFD）
 vortia	Fluid simulation, from geometry to results.	流体仿真，从几何到结果。
 vortia	Set up, run and inspect CFD simulations in one desktop app with its own solver engine.	在一个桌面应用中设置、运行和查看 CFD 仿真，内置自有求解引擎。
+circuito	Electronics design and simulation	电子设计与仿真
+circuito	Electronics, from schematic to simulation.	电子电路，从原理图到仿真。
+circuito	Design electronic circuits and see how they behave, in a native app that is part of Nodalia Engineering.	设计电子电路并观察其行为，这是一款隶属于 Nodalia Engineering 的原生应用。
+abaco	Engineering calculation	工程计算
+abaco	Engineering calculation, done natively.	原生的工程计算。
+abaco	Work out the numbers behind an engineering project in a fast native app that is part of Nodalia Engineering.	在隶属于 Nodalia Engineering 的快速原生应用中，算出工程项目背后的数字。
 vinilo	Apple Music, natively	原生的 Apple Music
 vinilo	Apple Music, drawn natively.	原生绘制的 Apple Music。
 vinilo	A fast native interface for Apple Music with gapless playback and controls in your system's media panel.	面向 Apple Music 的快速原生界面，支持无缝播放，并可在系统媒体面板中控制。
 brujula	The Nodalix web browser	Nodalix 网页浏览器
 brujula	The browser of Nodalix.	Nodalix 的浏览器。
 brujula	A fast, private web browser that comes with Nodalix.	随 Nodalix 一同提供的快速、私密的网页浏览器。
+codigo	Code editor	代码编辑器
+codigo	A fast, native code editor.	快速的原生代码编辑器。
+codigo	Edit code in any language with syntax highlighting, language-server diagnostics, projects and search, all in a native app written in Rust.	以语法高亮、语言服务器诊断、项目和搜索编辑任何语言的代码，全部在一款用 Rust 编写的原生应用中完成。
 	Something went wrong: {detail}	出了点问题：{detail}
 @msg	GitHub's request limit was reached. Try again later.	已达到 GitHub 的请求上限，请稍后再试。
 @msg	GitHub refused the request (HTTP {status})	GitHub 拒绝了请求（HTTP {status}）
@@ -514,3 +526,149 @@ brujula	A fast, private web browser that comes with Nodalix.	随 Nodalix 一同�
 	Like {name}	类似 {name}
 	Website (coming soon)	网站（即将推出）
 @id	sort.inspired	灵感来源
+letra	Real pages	真正的页面
+letra	Headers, footnotes, tables of contents and a faithful print layout.	页眉、脚注、目录和忠实的打印版式。
+letra	Tables and equations	表格与公式
+letra	Insert tables, images, charts and equations beside the text.	在文字旁插入表格、图片、图表和公式。
+letra	Citations and review	引文与审阅
+letra	Spelling, track changes and a source manager for citations.	拼写检查、修订和用于引文的来源管理器。
+	Main window	主窗口
+celdas	Formulas	公式
+celdas	Hundreds of functions, dynamic arrays, LET and LAMBDA.	数百个函数、动态数组、LET 和 LAMBDA。
+celdas	Charts and tables	图表与表格
+celdas	Pivot tables, conditional formatting and seventeen chart types.	数据透视表、条件格式和十七种图表。
+celdas	Visual Basic macros	Visual Basic 宏
+celdas	Record macros and edit them in a modern editor with a debugger.	录制宏，并在带调试器的现代编辑器中修改。
+	Dashboard	仪表板
+	Start screen	开始屏幕
+lamina	Slides and layouts	幻灯片与版式
+lamina	Masters, themes, shapes, tables and charts at hand.	母版、主题、形状、表格和图表触手可及。
+lamina	Charts from your sheet	来自表格的图表
+lamina	Build a chart from a spreadsheet and refresh it when data changes.	用电子表格创建图表，数据变化时刷新即可。
+lamina	Present and print	演示与打印
+lamina	Transitions, animations, presenter mode and printing.	切换效果、动画、演讲者模式和打印。
+	Chart from a sheet	来自工作表的图表
+	Printing	打印
+papel	View and annotate	查看与批注
+papel	Read PDFs, highlight, add notes and draw on any page.	阅读 PDF，高亮、添加备注，并可在任意页面上绘制。
+papel	Fill, merge and sign	填写、合并与签名
+papel	Complete forms, combine documents and sign them.	填写表单、合并文档并为其签名。
+buzon	All your accounts	你的所有账户
+buzon	IMAP, POP3 and JMAP in one unified inbox.	IMAP、POP3 和 JMAP 汇聚在统一收件箱。
+buzon	Private by default	默认保护隐私
+buzon	Trackers are blocked and passwords stay in the system keyring.	拦截跟踪器，密码保存在系统钥匙串中。
+buzon	Organize without effort	轻松整理
+buzon	Filters, tags, search, snoozing and built-in translation.	过滤器、标签、搜索、稍后提醒和内置翻译。
+lienzo	Layers and masks	图层与蒙版
+lienzo	Blend modes, adjustment layers, smart objects and layer styles.	混合模式、调整图层、智能对象和图层样式。
+lienzo	Works with PSD	兼容 PSD
+lienzo	Opens and saves PSD files with their layers.	打开并保存 PSD 文件，图层完整保留。
+lienzo	Templates to start from	可直接开始的模板
+lienzo	A gallery of calm starting points on the start screen.	开始屏幕上的一组素雅起点。
+	Templates	模板
+pluma	Paths and shapes	路径与形状
+pluma	Draw with the pen and shapes, and edit every anchor point.	用钢笔和形状绘制，并编辑每个锚点。
+pluma	SVG and PDF	SVG 和 PDF
+pluma	Opens and saves SVG and PDF files.	打开并保存 SVG 和 PDF 文件。
+pliego	Precise typography	精确的排版
+pliego	Text frames, paragraph styles and fine control over type.	文本框、段落样式和精细的字体控制。
+pliego	Print-ready PDF	可直接印刷的 PDF
+pliego	Export PDFs with bleeds and marks for the printer.	导出带出血和裁切标记的 PDF，交给印刷厂。
+luz	Non-destructive editing	无损编辑
+luz	Light, color, curves and local masks; the original is never changed.	光线、色彩、曲线和局部蒙版；原图始终不变。
+luz	No account, no cloud	无需账户，无需云端
+luz	Everything stays on your computer.	一切都保存在你的电脑上。
+	Library	图库
+toma	A native timeline	原生时间线
+toma	Cut, trim and arrange clips on a fast timeline.	在流畅的时间线上剪切、修剪和排列片段。
+toma	Color and sound	色彩与声音
+toma	Grade footage and mix audio without leaving the app.	无需离开应用即可调色并混音。
+pulso	Keyframes and expressions	关键帧与表达式
+pulso	Animate any property with keyframes, easing and expressions.	用关键帧、缓动和表达式为任意属性制作动画。
+pulso	Layers and effects	图层与效果
+pulso	Compose layers, shapes and text with a library of effects.	用效果库合成图层、形状和文字。
+anima	Vector drawing	矢量绘图
+anima	Pen, pencil, brush and shapes with Bézier anchors.	钢笔、铅笔、画笔和带贝塞尔锚点的形状。
+anima	Timeline and tweens	时间轴与补间
+anima	Layers, onion skin, keyframes and easing curves.	图层、洋葱皮、关键帧和缓动曲线。
+anima	Symbols and bones	元件与骨骼
+anima	Symbols with their own timeline, motion paths and bones.	拥有独立时间轴的元件、运动路径和骨骼。
+trama	Frames and auto layout	画板与自动布局
+trama	Design frames that rearrange themselves as content changes.	设计可随内容变化自动重排的画板。
+trama	Components and styles	组件与样式
+trama	Reusable components, variants, styles and variables.	可复用的组件、变体、样式和变量。
+trama	Prototypes together	共同制作原型
+trama	Link frames into clickable prototypes and design live with others.	把画板连成可点击的原型，并与他人实时协作设计。
+orbe	A scene editor	场景编辑器
+orbe	A node tree, inspector, 2D and 3D viewports and a debugger.	节点树、检查器、2D 和 3D 视口以及调试器。
+orbe	Rendering and physics	渲染与物理
+orbe	A Vulkan renderer, a physics engine, audio and scripting.	Vulkan 渲染器、物理引擎、音频和脚本。
+orbe	Your projects keep opening	你的项目照常打开
+orbe	Existing projects and scenes open as they are.	现有项目和场景原样打开。
+	Scene	场景
+forja	The command line you know	熟悉的命令行
+forja	Prompts, aliases, coordinates, object snaps and grips.	提示选项、别名、坐标、对象捕捉和夹点。
+forja	DWG and DXF	DWG 和 DXF
+forja	Opens and saves DWG, reads and writes DXF.	打开并保存 DWG，读写 DXF。
+forja	Annotation and plotting	标注与出图
+forja	Dimensions, hatches, blocks, layouts and PDF plotting.	尺寸、填充图案、块、布局和 PDF 出图。
+torno	From sketch to solid	从草图到实体
+torno	Draw constrained sketches and extrude them into solid parts.	绘制带约束的草图，并拉伸为实体零件。
+torno	Feature timeline	特征时间线
+torno	Every operation stays editable in the history of the part.	每一步操作都保留在零件历史中，随时可编辑。
+vortia	Set up a case	设置算例
+vortia	Define the geometry, the mesh and the boundary conditions in one place.	在同一处定义几何、网格和边界条件。
+vortia	Its own solver	自有求解器
+vortia	Solves with its own engine, written in Rust.	使用以 Rust 编写的自有引擎求解。
+vortia	Play the results	播放结果
+vortia	Fields and streamlines you can play over time.	场和流线可随时间播放。
+	Flow around a body	绕体流动
+	Sketch editor	草图编辑器
+circuito	Schematic editor	原理图编辑器
+circuito	Drag parts onto the sheet and draw wires that snap to pins.	把元件拖到图纸上，画出会吸附到引脚的导线。
+circuito	The circuit as code	以代码表示的电路
+circuito	A short text form of the schematic, in sync with the drawing.	原理图的简短文本形式，与图纸保持同步。
+circuito	A simulator of its own	自研仿真器
+circuito	Operating point, AC and transient analysis.	工作点、交流和瞬态分析。
+	Schematic editor	原理图编辑器
+abaco	Units on every number	每个数字都带单位
+abaco	Adding metres to seconds is an error that names both dimensions.	把米和秒相加会报错，并指出两个量纲。
+abaco	A matrix language	矩阵语言
+abaco	Scripts, functions and more than 350 built-in functions and plots.	脚本、函数，以及 350 多个内置函数和绘图命令。
+abaco	Block diagrams	框图
+abaco	About 60 blocks, stiff solvers and linearization.	约 60 种模块、刚性系统求解器和线性化。
+	Calculation document	计算文档
+	Block diagram	框图
+	Script	脚本
+agora	Channels and messages	频道与消息
+agora	Workspaces, threads, reactions and direct messages.	工作区、讨论串、表情回应和私信。
+agora	End-to-end encryption	端到端加密
+agora	The server stores only ciphertext.	服务器只保存密文。
+agora	Voice and video calls	语音和视频通话
+agora	Talk with up to twelve people in a channel.	在频道中最多可与十二人通话。
+	Encryption	加密
+hito	Projects and tasks	项目与任务
+hito	Boards, lists and milestones with assignees, due dates and checklists.	带负责人、截止日期和检查清单的看板、列表和里程碑。
+hito	Progress at a glance	进度一目了然
+hito	See what is left in every project and milestone.	查看每个项目和里程碑还剩什么。
+hito	Your own server	你自己的服务器
+hito	End-to-end encrypted, on a server you run yourself.	端到端加密，运行在你自己管理的服务器上。
+vinilo	A native interface	原生界面
+vinilo	Your library, playlists and search in a native interface.	资料库、播放列表和搜索，全在原生界面中。
+vinilo	Gapless playback	无缝播放
+vinilo	Albums play through with no gap between tracks.	专辑连续播放，曲目之间没有间隙。
+	Player	播放器
+	Queue	队列
+brujula	Fast and private	快速且私密
+brujula	A quick browser that keeps your browsing to itself.	快速的浏览器，你的浏览记录只属于你。
+brujula	Essentials and extensions	常用站点与扩展
+brujula	Your favourite sites on the new tab page, and the extensions you add.	新标签页上的常用站点，以及你添加的扩展。
+	Extensions	扩展
+codigo	Built for speed	为速度而生
+codigo	A file of a million lines opens and scrolls without trouble.	百万行的文件也能顺畅打开和滚动。
+codigo	Quality and security	质量与安全
+codigo	A local analysis that finds secrets and unsafe patterns.	本地分析，找出密钥和不安全的写法。
+codigo	Terminal and servers	终端与服务器
+codigo	A real terminal, F5 to run, and language servers.	真正的终端，F5 运行，并支持语言服务器。
+	Quality report	质量报告
+	Terminal	终端

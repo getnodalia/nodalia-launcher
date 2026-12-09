@@ -501,3 +501,162 @@ brujula	A fast, private web browser that comes with Nodalix.	Trình duyệt web 
 @msg	Couldn't show it: {e}	Không thể hiển thị: {e}
 @msg	couldn't start {program} ({e})	không thể khởi động {program} ({e})
 @msg	{program} didn't finish within {seconds} seconds	{program} chưa hoàn tất trong {seconds} giây
+	Office · Creator · Engineering · Enterprise	Văn phòng · Sáng tạo · Kỹ thuật · Doanh nghiệp
+orbe	Game engine and editor	Công cụ và trình soạn game
+orbe	Make 2D and 3D games.	Làm game 2D và 3D.
+orbe	Build games from scenes and nodes, script them and export them, from one editor with physics, rendering and audio built in.	Xây dựng game từ các cảnh và nút, viết tập lệnh và xuất bản chúng, từ một trình soạn thảo với vật lý, kết xuất và âm thanh tích hợp sẵn.
+circuito	Electronics design and simulation	Thiết kế và mô phỏng điện tử
+circuito	Electronics, from schematic to simulation.	Điện tử, từ sơ đồ mạch đến mô phỏng.
+circuito	Design electronic circuits and see how they behave, in a native app that is part of Nodalia Engineering.	Thiết kế mạch điện tử và xem chúng hoạt động ra sao, trong một ứng dụng gốc thuộc Nodalia Engineering.
+abaco	Engineering calculation	Tính toán kỹ thuật
+abaco	Engineering calculation, done natively.	Tính toán kỹ thuật, bằng công nghệ gốc.
+abaco	Work out the numbers behind an engineering project in a fast native app that is part of Nodalia Engineering.	Tính các con số đằng sau một dự án kỹ thuật trong một ứng dụng gốc nhanh thuộc Nodalia Engineering.
+codigo	Code editor	Trình soạn thảo mã
+codigo	A fast, native code editor.	Trình soạn thảo mã gốc, nhanh.
+codigo	Edit code in any language with syntax highlighting, language-server diagnostics, projects and search, all in a native app written in Rust.	Soạn mã ở mọi ngôn ngữ với tô sáng cú pháp, chẩn đoán từ máy chủ ngôn ngữ, dự án và tìm kiếm, tất cả trong một ứng dụng gốc viết bằng Rust.
+letra	Real pages	Trang thật
+letra	Headers, footnotes, tables of contents and a faithful print layout.	Đầu trang, chú thích cuối trang, mục lục và bố cục in trung thực.
+letra	Tables and equations	Bảng và phương trình
+letra	Insert tables, images, charts and equations beside the text.	Chèn bảng, hình ảnh, biểu đồ và phương trình bên cạnh văn bản.
+letra	Citations and review	Trích dẫn và rà soát
+letra	Spelling, track changes and a source manager for citations.	Kiểm tra chính tả, theo dõi thay đổi và trình quản lý nguồn cho trích dẫn.
+	Main window	Cửa sổ chính
+celdas	Formulas	Công thức
+celdas	Hundreds of functions, dynamic arrays, LET and LAMBDA.	Hàng trăm hàm, mảng động, LET và LAMBDA.
+celdas	Charts and tables	Biểu đồ và bảng
+celdas	Pivot tables, conditional formatting and seventeen chart types.	Bảng tổng hợp, định dạng có điều kiện và mười bảy loại biểu đồ.
+celdas	Visual Basic macros	Macro Visual Basic
+celdas	Record macros and edit them in a modern editor with a debugger.	Ghi macro và chỉnh sửa trong một trình soạn thảo hiện đại có trình gỡ lỗi.
+	Dashboard	Bảng điều khiển
+	Start screen	Màn hình bắt đầu
+lamina	Slides and layouts	Trang chiếu và bố cục
+lamina	Masters, themes, shapes, tables and charts at hand.	Trang chiếu mẫu, chủ đề, hình dạng, bảng và biểu đồ trong tầm tay.
+lamina	Charts from your sheet	Biểu đồ từ bảng tính của bạn
+lamina	Build a chart from a spreadsheet and refresh it when data changes.	Tạo biểu đồ từ bảng tính và làm mới khi dữ liệu thay đổi.
+lamina	Present and print	Trình chiếu và in
+lamina	Transitions, animations, presenter mode and printing.	Hiệu ứng chuyển trang, hoạt ảnh, chế độ người trình bày và in ấn.
+	Chart from a sheet	Biểu đồ từ bảng tính
+	Printing	In
+papel	View and annotate	Xem và chú thích
+papel	Read PDFs, highlight, add notes and draw on any page.	Đọc PDF, tô sáng, thêm ghi chú và vẽ trên mọi trang.
+papel	Fill, merge and sign	Điền, gộp và ký
+papel	Complete forms, combine documents and sign them.	Hoàn thành biểu mẫu, kết hợp tài liệu và ký tên.
+buzon	All your accounts	Mọi tài khoản của bạn
+buzon	IMAP, POP3 and JMAP in one unified inbox.	IMAP, POP3 và JMAP trong một hộp thư đến hợp nhất.
+buzon	Private by default	Riêng tư theo mặc định
+buzon	Trackers are blocked and passwords stay in the system keyring.	Trình theo dõi bị chặn và mật khẩu được lưu trong chuỗi khóa hệ thống.
+buzon	Organize without effort	Sắp xếp không tốn sức
+buzon	Filters, tags, search, snoozing and built-in translation.	Bộ lọc, thẻ, tìm kiếm, tạm hoãn và dịch tích hợp sẵn.
+lienzo	Layers and masks	Lớp và mặt nạ
+lienzo	Blend modes, adjustment layers, smart objects and layer styles.	Chế độ hòa trộn, lớp điều chỉnh, đối tượng thông minh và kiểu lớp.
+lienzo	Works with PSD	Làm việc với PSD
+lienzo	Opens and saves PSD files with their layers.	Mở và lưu tệp PSD cùng các lớp của chúng.
+lienzo	Templates to start from	Mẫu để bắt đầu
+lienzo	A gallery of calm starting points on the start screen.	Một bộ sưu tập các điểm khởi đầu nhẹ nhàng trên màn hình bắt đầu.
+	Templates	Mẫu
+pluma	Paths and shapes	Đường dẫn và hình dạng
+pluma	Draw with the pen and shapes, and edit every anchor point.	Vẽ bằng bút và các hình dạng, và chỉnh sửa từng điểm neo.
+pluma	SVG and PDF	SVG và PDF
+pluma	Opens and saves SVG and PDF files.	Mở và lưu tệp SVG và PDF.
+pliego	Precise typography	Kiểu chữ chính xác
+pliego	Text frames, paragraph styles and fine control over type.	Khung văn bản, kiểu đoạn văn và khả năng kiểm soát chi tiết kiểu chữ.
+pliego	Print-ready PDF	PDF sẵn sàng để in
+pliego	Export PDFs with bleeds and marks for the printer.	Xuất PDF có vùng tràn lề và dấu cắt cho nhà in.
+luz	Non-destructive editing	Chỉnh sửa không phá hủy
+luz	Light, color, curves and local masks; the original is never changed.	Ánh sáng, màu sắc, đường cong và mặt nạ cục bộ; bản gốc không bao giờ bị thay đổi.
+luz	No account, no cloud	Không tài khoản, không đám mây
+luz	Everything stays on your computer.	Mọi thứ nằm lại trên máy tính của bạn.
+	Library	Thư viện
+toma	A native timeline	Dòng thời gian gốc
+toma	Cut, trim and arrange clips on a fast timeline.	Cắt, tỉa và sắp xếp các đoạn phim trên một dòng thời gian nhanh.
+toma	Color and sound	Màu sắc và âm thanh
+toma	Grade footage and mix audio without leaving the app.	Chỉnh màu cảnh quay và trộn âm thanh mà không cần rời khỏi ứng dụng.
+pulso	Keyframes and expressions	Khung hình chính và biểu thức
+pulso	Animate any property with keyframes, easing and expressions.	Tạo hoạt ảnh cho mọi thuộc tính bằng khung hình chính, đường cong làm mượt và biểu thức.
+pulso	Layers and effects	Lớp và hiệu ứng
+pulso	Compose layers, shapes and text with a library of effects.	Kết hợp lớp, hình dạng và văn bản với thư viện hiệu ứng.
+anima	Vector drawing	Vẽ vector
+anima	Pen, pencil, brush and shapes with Bézier anchors.	Bút, bút chì, cọ và hình dạng với điểm neo Bézier.
+anima	Timeline and tweens	Dòng thời gian và nội suy
+anima	Layers, onion skin, keyframes and easing curves.	Lớp, onion skin, khung hình chính và đường cong làm mượt.
+anima	Symbols and bones	Biểu tượng và xương
+anima	Symbols with their own timeline, motion paths and bones.	Biểu tượng có dòng thời gian riêng, đường chuyển động và xương.
+trama	Frames and auto layout	Khung và bố cục tự động
+trama	Design frames that rearrange themselves as content changes.	Thiết kế các khung tự sắp xếp lại khi nội dung thay đổi.
+trama	Components and styles	Thành phần và kiểu
+trama	Reusable components, variants, styles and variables.	Thành phần tái sử dụng, biến thể, kiểu và biến.
+trama	Prototypes together	Cùng làm nguyên mẫu
+trama	Link frames into clickable prototypes and design live with others.	Liên kết các khung thành nguyên mẫu có thể nhấp và thiết kế trực tiếp cùng người khác.
+orbe	A scene editor	Trình soạn thảo cảnh
+orbe	A node tree, inspector, 2D and 3D viewports and a debugger.	Cây nút, bảng thuộc tính, khung nhìn 2D và 3D và trình gỡ lỗi.
+orbe	Rendering and physics	Kết xuất và vật lý
+orbe	A Vulkan renderer, a physics engine, audio and scripting.	Bộ kết xuất Vulkan, công cụ vật lý, âm thanh và tập lệnh.
+orbe	Your projects keep opening	Dự án của bạn vẫn mở được
+orbe	Existing projects and scenes open as they are.	Các dự án và cảnh hiện có được mở nguyên trạng.
+	Scene	Cảnh
+forja	The command line you know	Dòng lệnh bạn đã quen
+forja	Prompts, aliases, coordinates, object snaps and grips.	Lời nhắc, bí danh, tọa độ, điểm bắt đối tượng và tay nắm.
+forja	DWG and DXF	DWG và DXF
+forja	Opens and saves DWG, reads and writes DXF.	Mở và lưu DWG, đọc và ghi DXF.
+forja	Annotation and plotting	Chú thích và in vẽ
+forja	Dimensions, hatches, blocks, layouts and PDF plotting.	Kích thước, mẫu tô, khối, bố cục và in PDF.
+torno	From sketch to solid	Từ bản phác đến khối đặc
+torno	Draw constrained sketches and extrude them into solid parts.	Vẽ bản phác có ràng buộc và đùn thành các chi tiết khối đặc.
+torno	Feature timeline	Dòng thời gian tính năng
+torno	Every operation stays editable in the history of the part.	Mọi thao tác vẫn có thể chỉnh sửa trong lịch sử của chi tiết.
+vortia	Set up a case	Thiết lập một ca tính toán
+vortia	Define the geometry, the mesh and the boundary conditions in one place.	Xác định hình học, lưới và điều kiện biên ở cùng một nơi.
+vortia	Its own solver	Bộ giải riêng
+vortia	Solves with its own engine, written in Rust.	Giải bằng công cụ riêng, viết bằng Rust.
+vortia	Play the results	Phát lại kết quả
+vortia	Fields and streamlines you can play over time.	Trường và đường dòng bạn có thể phát lại theo thời gian.
+	Flow around a body	Dòng chảy quanh một vật thể
+	Sketch editor	Trình soạn thảo bản phác
+circuito	Schematic editor	Trình soạn thảo sơ đồ mạch
+circuito	Drag parts onto the sheet and draw wires that snap to pins.	Kéo linh kiện vào trang và vẽ dây tự bắt vào chân.
+circuito	The circuit as code	Mạch dưới dạng mã
+circuito	A short text form of the schematic, in sync with the drawing.	Dạng văn bản ngắn của sơ đồ mạch, đồng bộ với bản vẽ.
+circuito	A simulator of its own	Bộ mô phỏng riêng
+circuito	Operating point, AC and transient analysis.	Phân tích điểm làm việc, AC và quá độ.
+	Schematic editor	Trình soạn thảo sơ đồ mạch
+abaco	Units on every number	Đơn vị trên mọi con số
+abaco	Adding metres to seconds is an error that names both dimensions.	Cộng mét với giây là một lỗi nêu rõ cả hai thứ nguyên.
+abaco	A matrix language	Ngôn ngữ ma trận
+abaco	Scripts, functions and more than 350 built-in functions and plots.	Tập lệnh, hàm và hơn 350 hàm và đồ thị tích hợp sẵn.
+abaco	Block diagrams	Sơ đồ khối
+abaco	About 60 blocks, stiff solvers and linearization.	Khoảng 60 khối, bộ giải cứng và tuyến tính hóa.
+	Calculation document	Tài liệu tính toán
+	Block diagram	Sơ đồ khối
+	Script	Tập lệnh
+agora	Channels and messages	Kênh và tin nhắn
+agora	Workspaces, threads, reactions and direct messages.	Không gian làm việc, luồng, biểu cảm và tin nhắn trực tiếp.
+agora	End-to-end encryption	Mã hóa đầu cuối
+agora	The server stores only ciphertext.	Máy chủ chỉ lưu bản mã.
+agora	Voice and video calls	Cuộc gọi thoại và video
+agora	Talk with up to twelve people in a channel.	Trò chuyện với tối đa mười hai người trong một kênh.
+	Encryption	Mã hóa
+hito	Projects and tasks	Dự án và nhiệm vụ
+hito	Boards, lists and milestones with assignees, due dates and checklists.	Bảng, danh sách và cột mốc với người được giao, hạn chót và danh sách kiểm.
+hito	Progress at a glance	Tiến độ trong tầm mắt
+hito	See what is left in every project and milestone.	Xem còn lại gì trong mỗi dự án và cột mốc.
+hito	Your own server	Máy chủ của riêng bạn
+hito	End-to-end encrypted, on a server you run yourself.	Mã hóa đầu cuối, trên máy chủ do bạn tự vận hành.
+vinilo	A native interface	Giao diện gốc
+vinilo	Your library, playlists and search in a native interface.	Thư viện, danh sách phát và tìm kiếm của bạn trong một giao diện gốc.
+vinilo	Gapless playback	Phát liền mạch
+vinilo	Albums play through with no gap between tracks.	Album phát trọn vẹn, không có khoảng lặng giữa các bài.
+	Player	Trình phát
+	Queue	Hàng đợi
+brujula	Fast and private	Nhanh và riêng tư
+brujula	A quick browser that keeps your browsing to itself.	Trình duyệt nhanh, giữ việc duyệt web của bạn cho riêng bạn.
+brujula	Essentials and extensions	Trang web thiết yếu và tiện ích mở rộng
+brujula	Your favourite sites on the new tab page, and the extensions you add.	Các trang web yêu thích ngay trên trang thẻ mới, cùng các tiện ích mở rộng bạn thêm vào.
+	Extensions	Tiện ích mở rộng
+codigo	Built for speed	Được xây dựng cho tốc độ
+codigo	A file of a million lines opens and scrolls without trouble.	Tệp một triệu dòng mở ra và cuộn mượt mà.
+codigo	Quality and security	Chất lượng và bảo mật
+codigo	A local analysis that finds secrets and unsafe patterns.	Phân tích cục bộ tìm ra bí mật và các mẫu không an toàn.
+codigo	Terminal and servers	Terminal và máy chủ
+codigo	A real terminal, F5 to run, and language servers.	Một terminal thật, F5 để chạy, và máy chủ ngôn ngữ.
+	Quality report	Báo cáo chất lượng
+	Terminal	Terminal

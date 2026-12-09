@@ -328,6 +328,37 @@ fn app_and_launcher_offer_version_choices_without_starting_an_install() {
     assert!(sent.borrow().iter().any(|c| matches!(c, Command::ListVersions { app } if app == nodalia_launcher_core::catalog::LAUNCHER_ID)));
 }
 
+/// A drop-down wider than the room its row leaves used to push the right column past the card, and
+/// the card grew with it: the header band stopped short of the edge and the footer buttons sat
+/// outside the header's width.
+#[test]
+fn settings_content_stays_inside_the_card() {
+    let (mut h, _sent) = harness_full(
+        events(),
+        ViewMode::Grid,
+        egui::Theme::Light,
+        true,
+        1.0,
+        nodalia_launcher_ui_egui::TitleBar::Native,
+        Some(Platform { os: Os::Linux, arch: Arch::X64 }),
+    );
+    h.run_steps(6);
+    h.get_by_label("Main menu").click();
+    h.run_steps(2);
+    h.get_by_label("Settings").click();
+    h.run_steps(6);
+    // The card is 1000 wide (its cap), centred in the 1180-wide window, with 24 of padding.
+    let card_right = (1180.0 + 1000.0) / 2.0;
+    let done = h.get_by_label("Done").rect();
+    assert!(done.right() <= card_right + 1.0, "Done ends at {}, past the card's edge at {card_right}", done.right());
+    let combo = h
+        .query_all_by_role(egui::accesskit::Role::ComboBox)
+        .find(|node| node.accesskit_node().label().as_deref() == Some("Install new apps as"))
+        .expect("the install-format chooser is on screen")
+        .rect();
+    assert!(combo.right() <= card_right - 24.0 + 1.0, "the install-format box ends at {}, outside the card's padding", combo.right());
+}
+
 #[test]
 fn version_choices_have_room_and_nightly_scrolls_with_the_versions() {
     let releases: Vec<_> = (1..=25)
@@ -1704,6 +1735,8 @@ fn assert_update_commands(sent: &RefCell<Vec<Command>>, apps: &[&str]) {
 #[test]
 fn downloads_can_be_paused_resumed_and_discarded() {
     let (mut h, sent) = harness(ViewMode::Grid, egui::Theme::Dark, true);
+    // Tall enough that every not-installed card is on screen, however many apps the catalog has.
+    h.set_size(egui::vec2(1180.0, 1700.0));
     h.run_steps(4);
     // Bring the paused and reconnecting apps on screen.
     if let Some(l) = h.state_mut().as_mut() {
@@ -3142,19 +3175,20 @@ fn details_drawer_in_the_light_theme() {
 }
 
 #[test]
-fn a_page_that_lists_no_pictures_has_no_gallery() {
+fn a_page_with_pictures_has_a_gallery_and_its_features() {
     let (mut h, _sent) = harness(ViewMode::Grid, egui::Theme::Dark, true);
     h.run_steps(8);
-    // No Nodalia app lists pictures yet, so no page has a gallery.
     h.get_by_label("Papel details").scroll_to_me();
     h.run_steps(3);
     h.get_by_label("Papel details").click();
     h.run_steps(10);
-    snapshot(&mut h, "details-no-pictures-dark");
+    snapshot(&mut h, "details-pictures-dark");
     h.get_all_by_label_contains("Read, organize and protect your PDFs.").last().unwrap();
     h.get_by_label_contains("View, annotate, fill, merge and sign PDF files");
-    assert!(h.query_by_label("Enlarge picture").is_none());
-    assert!(h.query_by_label("Next picture (→)").is_none());
+    h.get_by_label("View and annotate");
+    h.get_by_label("Fill, merge and sign");
+    // Papel lists two pictures (not fetched in this harness), so the gallery can step between them.
+    h.get_by_label("Next picture (→)");
 }
 
 /// The drawer at sizes far below what the desktop window allows (its minimum is

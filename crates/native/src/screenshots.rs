@@ -50,23 +50,23 @@ fn download(http: &Http, url: &str, saved: &Path) -> Result<Vec<u8>, Failure> {
     Ok(bytes)
 }
 
-/// Every picture of `details`, lead first, handed to `emit` one by one as it is had. Saved copies
+/// Every picture of `details` in the dark or the light theme, lead first, handed to `emit` one by one as it is had. Saved copies
 /// need no network. Once the network or the server has failed, the pictures still to fetch fail at
 /// once with the same reason instead of each waiting for its own timeout; saved ones are still
 /// served. A picture that is merely missing doesn't hold the others back.
-pub fn fetch_all(http: Option<&Http>, paths: &Paths, details: &AppDetails, mut emit: impl FnMut(&'static str, Result<Vec<u8>, String>)) {
+pub fn fetch_all(http: Option<&Http>, paths: &Paths, details: &AppDetails, dark: bool, mut emit: impl FnMut(String, Result<Vec<u8>, String>)) {
     let mut failed: Option<String> = None;
-    for shot in details.shots {
-        let saved = paths.screenshot(details.id, shot.key);
+    for stem in details.stems(dark) {
+        let saved = paths.screenshot(details.id, &stem);
         if let Some(bytes) = saved_copy(&saved) {
-            emit(shot.key, Ok(bytes));
+            emit(stem, Ok(bytes));
             continue;
         }
         if let Some(why) = &failed {
-            emit(shot.key, Err(why.clone()));
+            emit(stem, Err(why.clone()));
             continue;
         }
-        let result = match (http, details.screenshot_url(shot.key)) {
+        let result = match (http, details.screenshot_url(&stem)) {
             (Some(http), Some(url)) => download(http, &url, &saved),
             (None, _) => Err(Failure::Network("HTTPS isn't available".into())),
             (_, None) => Err(Failure::Picture("this page has no such picture".into())),
@@ -79,10 +79,10 @@ pub fn fetch_all(http: Option<&Http>, paths: &Paths, details: &AppDetails, mut e
                 }
                 Failure::Picture(why) => why,
             };
-            log::warn!("picture {}/{} unavailable: {why}", details.id, shot.key);
+            log::warn!("picture {}/{stem} unavailable: {why}", details.id);
             why
         });
-        emit(shot.key, result);
+        emit(stem, result);
     }
 }
 
@@ -171,20 +171,27 @@ mod tests {
     fn saved_pictures_need_no_network_and_a_failure_ends_the_run() {
         let paths = Paths::under(tempfile::tempdir().unwrap().path());
         const SHOTS: [Shot; 4] = [
-            Shot { key: "one", caption: "" },
-            Shot { key: "two", caption: "" },
-            Shot { key: "three", caption: "" },
-            Shot { key: "four", caption: "" },
+            Shot { key: "one", caption: "", dark: false },
+            Shot { key: "two", caption: "", dark: true },
+            Shot { key: "three", caption: "", dark: false },
+            Shot { key: "four", caption: "", dark: false },
         ];
         let page = &AppDetails { id: "lienzo", headline: "", about: "", features: &[], shots: &SHOTS };
         // The second picture is saved already; the first and the others need the network, which is not there.
-        let second = paths.screenshot(page.id, page.shots[1].key);
+        let second = paths.screenshot(page.id, "two");
         write_atomic(&second, &jpeg()).unwrap();
         let mut seen = Vec::new();
-        fetch_all(None, &paths, page, |key, result| seen.push((key, result)));
-        let keys: Vec<_> = seen.iter().map(|(k, _)| *k).collect();
-        assert_eq!(keys, page.shots.iter().map(|s| s.key).collect::<Vec<_>>(), "every picture is answered, in order");
+        fetch_all(None, &paths, page, false, |key, result| seen.push((key, result)));
+        let keys: Vec<_> = seen.iter().map(|(k, _)| k.as_str()).collect();
+        assert_eq!(keys, ["one", "two", "three", "four"], "every picture is answered, in order");
         assert!(seen[0].1.is_err() && seen[2].1.is_err() && seen[3].1.is_err());
         assert_eq!(seen[1].1.as_ref().unwrap(), &jpeg());
+
+        // The dark theme asks for the dark versions: the saved light one doesn't answer for it.
+        let mut dark = Vec::new();
+        fetch_all(None, &paths, page, true, |key, result| dark.push((key, result)));
+        let keys: Vec<_> = dark.iter().map(|(k, _)| k.as_str()).collect();
+        assert_eq!(keys, ["one", "two-dark", "three", "four"]);
+        assert!(dark.iter().all(|(_, r)| r.is_err()));
     }
 }

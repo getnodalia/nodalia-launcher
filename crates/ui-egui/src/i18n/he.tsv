@@ -501,3 +501,162 @@ brujula	A fast, private web browser that comes with Nodalix.	דפדפן אינט
 @msg	Couldn't show it: {e}	לא ניתן להציג זאת: {e}
 @msg	couldn't start {program} ({e})	לא ניתן להפעיל את {program} ({e})
 @msg	{program} didn't finish within {seconds} seconds	{program} לא הסתיים תוך {seconds} שניות
+	Office · Creator · Engineering · Enterprise	משרד · יצירה · הנדסה · ארגוני
+orbe	Game engine and editor	מנוע משחקים ועורך
+orbe	Make 2D and 3D games.	צור משחקים דו-ממדיים ותלת-ממדיים.
+orbe	Build games from scenes and nodes, script them and export them, from one editor with physics, rendering and audio built in.	בנה משחקים מסצנות וצמתים, כתוב להם סקריפטים וייצא אותם, מעורך אחד עם פיזיקה, רינדור ואודיו מובנים.
+circuito	Electronics design and simulation	תכנון והדמיה של אלקטרוניקה
+circuito	Electronics, from schematic to simulation.	אלקטרוניקה, מהסכמה ועד ההדמיה.
+circuito	Design electronic circuits and see how they behave, in a native app that is part of Nodalia Engineering.	תכנן מעגלים אלקטרוניים וראה כיצד הם מתנהגים, באפליקציה מקורית שהיא חלק מ-Nodalia Engineering.
+abaco	Engineering calculation	חישובים הנדסיים
+abaco	Engineering calculation, done natively.	חישובים הנדסיים, באופן מקורי.
+abaco	Work out the numbers behind an engineering project in a fast native app that is part of Nodalia Engineering.	חשב את המספרים שמאחורי פרויקט הנדסי באפליקציה מהירה ומקורית שהיא חלק מ-Nodalia Engineering.
+codigo	Code editor	עורך קוד
+codigo	A fast, native code editor.	עורך קוד מהיר ומקורי.
+codigo	Edit code in any language with syntax highlighting, language-server diagnostics, projects and search, all in a native app written in Rust.	ערוך קוד בכל שפה עם הדגשת תחביר, אבחוני שרת שפה, פרויקטים וחיפוש, הכול באפליקציה מקורית שנכתבה ב-Rust.
+letra	Real pages	עמודים אמיתיים
+letra	Headers, footnotes, tables of contents and a faithful print layout.	כותרות עליונות, הערות שוליים, תוכני עניינים ופריסת הדפסה נאמנה.
+letra	Tables and equations	טבלאות ומשוואות
+letra	Insert tables, images, charts and equations beside the text.	הוסף טבלאות, תמונות, תרשימים ומשוואות לצד הטקסט.
+letra	Citations and review	ציטוטים וסקירה
+letra	Spelling, track changes and a source manager for citations.	בדיקת איות, מעקב שינויים ומנהל מקורות לציטוטים.
+	Main window	חלון ראשי
+celdas	Formulas	נוסחאות
+celdas	Hundreds of functions, dynamic arrays, LET and LAMBDA.	מאות פונקציות, מערכים דינמיים, LET ו-LAMBDA.
+celdas	Charts and tables	תרשימים וטבלאות
+celdas	Pivot tables, conditional formatting and seventeen chart types.	טבלאות ציר, עיצוב מותנה ושבעה עשר סוגי תרשימים.
+celdas	Visual Basic macros	פקודות מאקרו של Visual Basic
+celdas	Record macros and edit them in a modern editor with a debugger.	הקלט פקודות מאקרו וערוך אותן בעורך מודרני עם מנפה שגיאות.
+	Dashboard	לוח בקרה
+	Start screen	מסך פתיחה
+lamina	Slides and layouts	שקופיות ופריסות
+lamina	Masters, themes, shapes, tables and charts at hand.	תבניות אב, ערכות נושא, צורות, טבלאות ותרשימים בהישג יד.
+lamina	Charts from your sheet	תרשימים מהגיליון שלך
+lamina	Build a chart from a spreadsheet and refresh it when data changes.	בנה תרשים מגיליון אלקטרוני ורענן אותו כשהנתונים משתנים.
+lamina	Present and print	הצגה והדפסה
+lamina	Transitions, animations, presenter mode and printing.	מעברים, הנפשות, מצב מציג והדפסה.
+	Chart from a sheet	תרשים מגיליון
+	Printing	הדפסה
+papel	View and annotate	הצגה והוספת הערות
+papel	Read PDFs, highlight, add notes and draw on any page.	קרא קובצי PDF, הדגש, הוסף הערות וצייר בכל עמוד.
+papel	Fill, merge and sign	מילוי, מיזוג וחתימה
+papel	Complete forms, combine documents and sign them.	מלא טפסים, אחד מסמכים וחתום עליהם.
+buzon	All your accounts	כל החשבונות שלך
+buzon	IMAP, POP3 and JMAP in one unified inbox.	IMAP, POP3 ו-JMAP בתיבת דואר נכנס מאוחדת אחת.
+buzon	Private by default	פרטי כברירת מחדל
+buzon	Trackers are blocked and passwords stay in the system keyring.	מעקבים נחסמים והסיסמאות נשארות בצרור המפתחות של המערכת.
+buzon	Organize without effort	ארגון ללא מאמץ
+buzon	Filters, tags, search, snoozing and built-in translation.	מסננים, תגיות, חיפוש, דחיית הודעות ותרגום מובנה.
+lienzo	Layers and masks	שכבות ומסכות
+lienzo	Blend modes, adjustment layers, smart objects and layer styles.	מצבי מיזוג, שכבות כוונון, אובייקטים חכמים וסגנונות שכבה.
+lienzo	Works with PSD	עובד עם PSD
+lienzo	Opens and saves PSD files with their layers.	פותח ושומר קובצי PSD יחד עם השכבות שלהם.
+lienzo	Templates to start from	תבניות להתחלה
+lienzo	A gallery of calm starting points on the start screen.	גלריה של נקודות פתיחה רגועות במסך הפתיחה.
+	Templates	תבניות
+pluma	Paths and shapes	נתיבים וצורות
+pluma	Draw with the pen and shapes, and edit every anchor point.	צייר עם עט וצורות, וערוך כל נקודת עיגון.
+pluma	SVG and PDF	SVG ו-PDF
+pluma	Opens and saves SVG and PDF files.	פותח ושומר קובצי SVG ו-PDF.
+pliego	Precise typography	טיפוגרפיה מדויקת
+pliego	Text frames, paragraph styles and fine control over type.	מסגרות טקסט, סגנונות פסקה ושליטה עדינה בטיפוגרפיה.
+pliego	Print-ready PDF	PDF מוכן להדפסה
+pliego	Export PDFs with bleeds and marks for the printer.	ייצא קובצי PDF עם שוליים לחיתוך וסימנים עבור בית הדפוס.
+luz	Non-destructive editing	עריכה לא הרסנית
+luz	Light, color, curves and local masks; the original is never changed.	אור, צבע, עקומות ומסכות מקומיות; המקור לעולם אינו משתנה.
+luz	No account, no cloud	ללא חשבון, ללא ענן
+luz	Everything stays on your computer.	הכול נשאר במחשב שלך.
+	Library	ספרייה
+toma	A native timeline	ציר זמן מקורי
+toma	Cut, trim and arrange clips on a fast timeline.	חתוך, קצץ וסדר קטעים על ציר זמן מהיר.
+toma	Color and sound	צבע וסאונד
+toma	Grade footage and mix audio without leaving the app.	דרג צבע בצילומים ומקס אודיו בלי לצאת מהאפליקציה.
+pulso	Keyframes and expressions	מסגרות מפתח וביטויים
+pulso	Animate any property with keyframes, easing and expressions.	הנפש כל מאפיין עם מסגרות מפתח, האצה והאטה וביטויים.
+pulso	Layers and effects	שכבות ואפקטים
+pulso	Compose layers, shapes and text with a library of effects.	צור קומפוזיציה משכבות, צורות וטקסט עם ספרייה של אפקטים.
+anima	Vector drawing	ציור וקטורי
+anima	Pen, pencil, brush and shapes with Bézier anchors.	עט, עיפרון, מכחול וצורות עם נקודות עיגון של בזייה.
+anima	Timeline and tweens	ציר זמן ותנועה בין מצבים
+anima	Layers, onion skin, keyframes and easing curves.	שכבות, עור בצל, מסגרות מפתח ועקומות האצה והאטה.
+anima	Symbols and bones	סמלים ועצמות
+anima	Symbols with their own timeline, motion paths and bones.	סמלים עם ציר זמן משלהם, נתיבי תנועה ועצמות.
+trama	Frames and auto layout	מסגרות ופריסה אוטומטית
+trama	Design frames that rearrange themselves as content changes.	עצב מסגרות שמסדרות את עצמן מחדש כשהתוכן משתנה.
+trama	Components and styles	רכיבים וסגנונות
+trama	Reusable components, variants, styles and variables.	רכיבים לשימוש חוזר, וריאנטים, סגנונות ומשתנים.
+trama	Prototypes together	אבות-טיפוס ביחד
+trama	Link frames into clickable prototypes and design live with others.	קשר מסגרות לאבות-טיפוס לחיצים ועצב בזמן אמת עם אחרים.
+orbe	A scene editor	עורך סצנות
+orbe	A node tree, inspector, 2D and 3D viewports and a debugger.	עץ צמתים, חלון מאפיינים, חלונות תצוגה דו-ממדיים ותלת-ממדיים ומנפה שגיאות.
+orbe	Rendering and physics	רינדור ופיזיקה
+orbe	A Vulkan renderer, a physics engine, audio and scripting.	מנוע רינדור מבוסס Vulkan, מנוע פיזיקה, אודיו וסקריפטים.
+orbe	Your projects keep opening	הפרויקטים שלך ממשיכים להיפתח
+orbe	Existing projects and scenes open as they are.	פרויקטים וסצנות קיימים נפתחים כמות שהם.
+	Scene	סצנה
+forja	The command line you know	שורת הפקודה שאתה מכיר
+forja	Prompts, aliases, coordinates, object snaps and grips.	הנחיות, כינויים, קואורדינטות, נקודות הצמדה לאובייקטים ונקודות אחיזה.
+forja	DWG and DXF	DWG ו-DXF
+forja	Opens and saves DWG, reads and writes DXF.	פותח ושומר DWG, קורא וכותב DXF.
+forja	Annotation and plotting	הערות והדפסה
+forja	Dimensions, hatches, blocks, layouts and PDF plotting.	מידות, קווי מילוי, בלוקים, פריסות והדפסת PDF.
+torno	From sketch to solid	מסקיצה ועד גוף מוצק
+torno	Draw constrained sketches and extrude them into solid parts.	צייר סקיצות מוגבלות והבלט אותן לחלקים מוצקים.
+torno	Feature timeline	ציר זמן של תכונות
+torno	Every operation stays editable in the history of the part.	כל פעולה נשארת ניתנת לעריכה בהיסטוריית החלק.
+vortia	Set up a case	הגדרת מקרה
+vortia	Define the geometry, the mesh and the boundary conditions in one place.	הגדר את הגיאומטריה, הרשת ותנאי הגבול במקום אחד.
+vortia	Its own solver	פותר משלו
+vortia	Solves with its own engine, written in Rust.	פותר באמצעות מנוע משלו, שנכתב ב-Rust.
+vortia	Play the results	הצגת התוצאות
+vortia	Fields and streamlines you can play over time.	שדות וקווי זרימה שאפשר להשמיע לאורך זמן.
+	Flow around a body	זרימה סביב גוף
+	Sketch editor	עורך סקיצות
+circuito	Schematic editor	עורך סכמות
+circuito	Drag parts onto the sheet and draw wires that snap to pins.	גרור רכיבים אל הגיליון וצייר חוטים שנצמדים לפינים.
+circuito	The circuit as code	המעגל כקוד
+circuito	A short text form of the schematic, in sync with the drawing.	צורת טקסט קצרה של הסכמה, מסונכרנת עם הציור.
+circuito	A simulator of its own	סימולטור משלו
+circuito	Operating point, AC and transient analysis.	נקודת עבודה, ניתוח AC וניתוח מעברי.
+	Schematic editor	עורך סכמות
+abaco	Units on every number	יחידות בכל מספר
+abaco	Adding metres to seconds is an error that names both dimensions.	חיבור מטרים לשניות הוא שגיאה שמציינת את שני הממדים.
+abaco	A matrix language	שפת מטריצות
+abaco	Scripts, functions and more than 350 built-in functions and plots.	סקריפטים, פונקציות ויותר מ-350 פונקציות ותרשימים מובנים.
+abaco	Block diagrams	דיאגרמות בלוקים
+abaco	About 60 blocks, stiff solvers and linearization.	כ-60 בלוקים, פותרים לבעיות קשיחות וליניאריזציה.
+	Calculation document	מסמך חישוב
+	Block diagram	דיאגרמת בלוקים
+	Script	סקריפט
+agora	Channels and messages	ערוצים והודעות
+agora	Workspaces, threads, reactions and direct messages.	סביבות עבודה, שרשורים, תגובות והודעות ישירות.
+agora	End-to-end encryption	הצפנה מקצה לקצה
+agora	The server stores only ciphertext.	השרת שומר רק טקסט מוצפן.
+agora	Voice and video calls	שיחות קוליות ושיחות וידאו
+agora	Talk with up to twelve people in a channel.	שוחח עם עד שנים עשר אנשים בערוץ.
+	Encryption	הצפנה
+hito	Projects and tasks	פרויקטים ומשימות
+hito	Boards, lists and milestones with assignees, due dates and checklists.	לוחות, רשימות ואבני דרך עם אחראים, תאריכי יעד ורשימות משימות.
+hito	Progress at a glance	התקדמות במבט אחד
+hito	See what is left in every project and milestone.	ראה מה נשאר בכל פרויקט ובכל אבן דרך.
+hito	Your own server	שרת משלך
+hito	End-to-end encrypted, on a server you run yourself.	מוצפן מקצה לקצה, בשרת שאתה מפעיל בעצמך.
+vinilo	A native interface	ממשק מקורי
+vinilo	Your library, playlists and search in a native interface.	הספרייה, רשימות ההשמעה והחיפוש שלך בממשק מקורי.
+vinilo	Gapless playback	השמעה ללא הפסקות
+vinilo	Albums play through with no gap between tracks.	אלבומים מושמעים ברצף, בלי הפסקה בין השירים.
+	Player	נגן
+	Queue	תור
+brujula	Fast and private	מהיר ופרטי
+brujula	A quick browser that keeps your browsing to itself.	דפדפן מהיר ששומר את הגלישה שלך לעצמך.
+brujula	Essentials and extensions	אתרים חיוניים ותוספים
+brujula	Your favourite sites on the new tab page, and the extensions you add.	האתרים המועדפים עליך בדף הלשונית החדשה, והתוספים שתוסיף.
+	Extensions	תוספים
+codigo	Built for speed	נבנה למהירות
+codigo	A file of a million lines opens and scrolls without trouble.	קובץ של מיליון שורות נפתח וגולל בלי בעיה.
+codigo	Quality and security	איכות ואבטחה
+codigo	A local analysis that finds secrets and unsafe patterns.	ניתוח מקומי שמוצא סודות ודפוסים לא בטוחים.
+codigo	Terminal and servers	מסוף ושרתים
+codigo	A real terminal, F5 to run, and language servers.	מסוף אמיתי, F5 להרצה ושרתי שפה.
+	Quality report	דוח איכות
+	Terminal	מסוף

@@ -410,7 +410,7 @@ filter	Installed	Встановлені
 	Keyboard shortcuts	Сполучення клавіш
 	Main menu	Головне меню
 	Nodalia apps	Nodalia apps
-	Office · Creator · Engineering	Office · Creator · Engineering
+	Office · Creator · Engineering · Enterprise	Office · Creator · Engineering · Enterprise
 	Report an issue	Повідомити про проблему
 	Support	Підтримати
 	Support Nodalia	Підтримати Nodalia
@@ -464,6 +464,9 @@ anima	Draw, tween and animate on a timeline, then export to video, GIF or image 
 trama	Interface design and prototyping	Дизайн інтерфейсів та прототипування
 trama	Interface design and prototyping.	Проєктування інтерфейсів і прототипування.
 trama	Frames with auto layout, components, styles and clickable prototypes, with live collaboration.	Фрейми з автоматичною компоновкою, компоненти, стилі та клікабельні прототипи, зі спільною роботою в реальному часі.
+orbe	Game engine and editor	Ігровий рушій і редактор
+orbe	Make 2D and 3D games.	Створюйте 2D- і 3D-ігри.
+orbe	Build games from scenes and nodes, script them and export them, from one editor with physics, rendering and audio built in.	Збирайте ігри зі сцен і вузлів, пишіть для них скрипти й експортуйте їх з одного редактора з вбудованими фізикою, рендерингом і звуком.
 forja	Computer-aided design and drafting	Комп’ютерне проєктування та креслення
 forja	Computer-aided design and drafting.	Автоматизоване проєктування та креслення.
 forja	Precise 2D drafting and parametric drawing, with DXF and DWG files.	Точне 2D-креслення та параметричне малювання з файлами DXF і DWG.
@@ -473,12 +476,21 @@ torno	Sketch, constrain and extrude solid parts with a feature timeline and a ke
 vortia	Fluid simulation (CFD)	Моделювання течій (CFD)
 vortia	Fluid simulation, from geometry to results.	Моделювання течій: від геометрії до результатів.
 vortia	Set up, run and inspect CFD simulations in one desktop app with its own solver engine.	Налаштовуйте, запускайте та аналізуйте CFD-розрахунки в одному настільному застосунку з власним розв'язувачем.
+circuito	Electronics design and simulation	Проєктування та моделювання електроніки
+circuito	Electronics, from schematic to simulation.	Електроніка: від схеми до моделювання.
+circuito	Design electronic circuits and see how they behave, in a native app that is part of Nodalia Engineering.	Проєктуйте електронні схеми та дивіться, як вони працюють, у нативному застосунку з родини Nodalia Engineering.
+abaco	Engineering calculation	Інженерні розрахунки
+abaco	Engineering calculation, done natively.	Інженерні розрахунки в нативному застосунку.
+abaco	Work out the numbers behind an engineering project in a fast native app that is part of Nodalia Engineering.	Виконуйте розрахунки інженерного проєкту в швидкому нативному застосунку з родини Nodalia Engineering.
 vinilo	Apple Music, natively	Apple Music, нативно
 vinilo	Apple Music, drawn natively.	Apple Music, намальована нативно.
 vinilo	A fast native interface for Apple Music with gapless playback and controls in your system's media panel.	Швидкий нативний інтерфейс Apple Music з безперервним відтворенням і керуванням на медіапанелі вашої системи.
 brujula	The Nodalix web browser	Веббраузер Nodalix
 brujula	The browser of Nodalix.	Браузер Nodalix.
 brujula	A fast, private web browser that comes with Nodalix.	Швидкий і приватний веббраузер, що входить до складу Nodalix.
+codigo	Code editor	Редактор коду
+codigo	A fast, native code editor.	Швидкий нативний редактор коду.
+codigo	Edit code in any language with syntax highlighting, language-server diagnostics, projects and search, all in a native app written in Rust.	Редагуйте код будь-якою мовою з підсвічуванням синтаксису, діагностикою мовного сервера, проєктами й пошуком — усе в нативному застосунку, написаному на Rust.
 	Something went wrong: {detail}	Щось пішло не так: {detail}
 @msg	GitHub's request limit was reached. Try again later.	Досягнуто ліміту запитів GitHub. Повторіть спробу пізніше.
 @msg	GitHub refused the request (HTTP {status})	GitHub відхилив запит (HTTP {status})
@@ -540,3 +552,149 @@ brujula	A fast, private web browser that comes with Nodalix.	Швидкий і �
 	Unlock version?	Розблокувати версію?
 	{app} is pinned to {version}. Follow the latest release instead?	Застосунок {app} закріплено на {version}. Натомість стежити за останнім випуском?
 	Unlock	Розблокувати
+letra	Real pages	Справжні сторінки
+letra	Headers, footnotes, tables of contents and a faithful print layout.	Колонтитули, виноски, змісти та точне верстання для друку.
+letra	Tables and equations	Таблиці та формули
+letra	Insert tables, images, charts and equations beside the text.	Вставляйте таблиці, зображення, діаграми та формули поруч із текстом.
+letra	Citations and review	Цитати й рецензування
+letra	Spelling, track changes and a source manager for citations.	Орфографія, відстеження змін і менеджер джерел для цитування.
+	Main window	Головне вікно
+celdas	Formulas	Формули
+celdas	Hundreds of functions, dynamic arrays, LET and LAMBDA.	Сотні функцій, динамічні масиви, LET і LAMBDA.
+celdas	Charts and tables	Діаграми та таблиці
+celdas	Pivot tables, conditional formatting and seventeen chart types.	Зведені таблиці, умовне форматування та сімнадцять типів діаграм.
+celdas	Visual Basic macros	Макроси Visual Basic
+celdas	Record macros and edit them in a modern editor with a debugger.	Записуйте макроси та редагуйте їх у сучасному редакторі з налагоджувачем.
+	Dashboard	Панель
+	Start screen	Початковий екран
+lamina	Slides and layouts	Слайди й макети
+lamina	Masters, themes, shapes, tables and charts at hand.	Зразки, теми, фігури, таблиці й діаграми під рукою.
+lamina	Charts from your sheet	Діаграми з вашої таблиці
+lamina	Build a chart from a spreadsheet and refresh it when data changes.	Створіть діаграму з таблиці та оновлюйте її, коли дані змінюються.
+lamina	Present and print	Показ і друк
+lamina	Transitions, animations, presenter mode and printing.	Переходи, анімації, режим доповідача та друк.
+	Chart from a sheet	Діаграма з таблиці
+	Printing	Друк
+papel	View and annotate	Перегляд і нотатки
+papel	Read PDFs, highlight, add notes and draw on any page.	Читайте PDF, виділяйте, додавайте нотатки й малюйте на будь-якій сторінці.
+papel	Fill, merge and sign	Заповнення, об’єднання та підпис
+papel	Complete forms, combine documents and sign them.	Заповнюйте форми, об’єднуйте документи та підписуйте їх.
+buzon	All your accounts	Усі ваші облікові записи
+buzon	IMAP, POP3 and JMAP in one unified inbox.	IMAP, POP3 і JMAP в одній спільній скриньці.
+buzon	Private by default	Приватність за замовчуванням
+buzon	Trackers are blocked and passwords stay in the system keyring.	Трекери блокуються, а паролі зберігаються в системній в’язці ключів.
+buzon	Organize without effort	Порядок без зусиль
+buzon	Filters, tags, search, snoozing and built-in translation.	Фільтри, мітки, пошук, відкладання листів і вбудований переклад.
+lienzo	Layers and masks	Шари та маски
+lienzo	Blend modes, adjustment layers, smart objects and layer styles.	Режими накладання, коригувальні шари, смарт-об’єкти та стилі шару.
+lienzo	Works with PSD	Працює з PSD
+lienzo	Opens and saves PSD files with their layers.	Відкриває й зберігає файли PSD разом із шарами.
+lienzo	Templates to start from	Шаблони для старту
+lienzo	A gallery of calm starting points on the start screen.	Галерея спокійних заготовок на початковому екрані.
+	Templates	Шаблони
+pluma	Paths and shapes	Контури та фігури
+pluma	Draw with the pen and shapes, and edit every anchor point.	Малюйте пером і фігурами та редагуйте кожну опорну точку.
+pluma	SVG and PDF	SVG і PDF
+pluma	Opens and saves SVG and PDF files.	Відкриває й зберігає файли SVG та PDF.
+pliego	Precise typography	Точна типографіка
+pliego	Text frames, paragraph styles and fine control over type.	Текстові блоки, стилі абзаців і тонке налаштування типографіки.
+pliego	Print-ready PDF	PDF, готовий до друку
+pliego	Export PDFs with bleeds and marks for the printer.	Експортуйте PDF із вильотами та позначками для друкарні.
+luz	Non-destructive editing	Неруйнівне редагування
+luz	Light, color, curves and local masks; the original is never changed.	Світло, колір, криві та локальні маски; оригінал не змінюється.
+luz	No account, no cloud	Без облікового запису й хмари
+luz	Everything stays on your computer.	Усе залишається на вашому комп’ютері.
+	Library	Бібліотека
+toma	A native timeline	Нативна монтажна лінійка
+toma	Cut, trim and arrange clips on a fast timeline.	Розрізайте, підрізайте та розташовуйте кліпи на швидкій монтажній лінійці.
+toma	Color and sound	Колір і звук
+toma	Grade footage and mix audio without leaving the app.	Кольорокоригуйте матеріал і зводьте звук, не виходячи із застосунку.
+pulso	Keyframes and expressions	Ключові кадри та вирази
+pulso	Animate any property with keyframes, easing and expressions.	Анімуйте будь-яку властивість за допомогою ключових кадрів, плавності та виразів.
+pulso	Layers and effects	Шари та ефекти
+pulso	Compose layers, shapes and text with a library of effects.	Компонуйте шари, фігури й текст із бібліотекою ефектів.
+anima	Vector drawing	Векторне малювання
+anima	Pen, pencil, brush and shapes with Bézier anchors.	Перо, олівець, пензель і фігури з опорними точками Безьє.
+anima	Timeline and tweens	Часова шкала й твіни
+anima	Layers, onion skin, keyframes and easing curves.	Шари, калька, ключові кадри та криві плавності.
+anima	Symbols and bones	Символи й кістки
+anima	Symbols with their own timeline, motion paths and bones.	Символи з власною часовою шкалою, траєкторії руху й кістки.
+trama	Frames and auto layout	Фрейми й автолейаут
+trama	Design frames that rearrange themselves as content changes.	Створюйте фрейми, що самі перебудовуються, коли змінюється вміст.
+trama	Components and styles	Компоненти та стилі
+trama	Reusable components, variants, styles and variables.	Компоненти для повторного використання, варіанти, стилі та змінні.
+trama	Prototypes together	Прототипи разом
+trama	Link frames into clickable prototypes and design live with others.	З’єднуйте фрейми в клікабельні прототипи й працюйте над дизайном разом у реальному часі.
+orbe	A scene editor	Редактор сцен
+orbe	A node tree, inspector, 2D and 3D viewports and a debugger.	Дерево вузлів, інспектор, 2D- і 3D-перегляди та налагоджувач.
+orbe	Rendering and physics	Рендеринг і фізика
+orbe	A Vulkan renderer, a physics engine, audio and scripting.	Рендерер Vulkan, фізичний рушій, звук і скрипти.
+orbe	Your projects keep opening	Ваші проєкти й далі відкриваються
+orbe	Existing projects and scenes open as they are.	Наявні проєкти й сцени відкриваються як є.
+	Scene	Сцена
+forja	The command line you know	Звичний командний рядок
+forja	Prompts, aliases, coordinates, object snaps and grips.	Запити, псевдоніми, координати, об’єктна прив’язка та ручки.
+forja	DWG and DXF	DWG і DXF
+forja	Opens and saves DWG, reads and writes DXF.	Відкриває й зберігає DWG, читає та записує DXF.
+forja	Annotation and plotting	Анотації та друк креслень
+forja	Dimensions, hatches, blocks, layouts and PDF plotting.	Розміри, штрихування, блоки, аркуші та друк у PDF.
+torno	From sketch to solid	Від ескіза до тіла
+torno	Draw constrained sketches and extrude them into solid parts.	Малюйте ескізи з обмеженнями та видавлюйте їх у тверді деталі.
+torno	Feature timeline	Стрічка операцій
+torno	Every operation stays editable in the history of the part.	Кожна операція лишається редагованою в історії деталі.
+vortia	Set up a case	Підготовка розрахунку
+vortia	Define the geometry, the mesh and the boundary conditions in one place.	Задайте геометрію, сітку та граничні умови в одному місці.
+vortia	Its own solver	Власний розв’язувач
+vortia	Solves with its own engine, written in Rust.	Рахує власним рушієм, написаним на Rust.
+vortia	Play the results	Відтворення результатів
+vortia	Fields and streamlines you can play over time.	Поля та лінії току, які можна відтворити в часі.
+	Flow around a body	Обтікання тіла
+	Sketch editor	Редактор ескізів
+circuito	Schematic editor	Редактор схем
+circuito	Drag parts onto the sheet and draw wires that snap to pins.	Перетягуйте деталі на аркуш і малюйте дроти, що прилипають до виводів.
+circuito	The circuit as code	Схема як код
+circuito	A short text form of the schematic, in sync with the drawing.	Короткий текстовий запис схеми, синхронний із кресленням.
+circuito	A simulator of its own	Власний симулятор
+circuito	Operating point, AC and transient analysis.	Робоча точка, аналіз змінного струму та перехідні процеси.
+	Schematic editor	Редактор схем
+abaco	Units on every number	Одиниці в кожному числі
+abaco	Adding metres to seconds is an error that names both dimensions.	Додавання метрів до секунд — це помилка, що називає обидві розмірності.
+abaco	A matrix language	Мова матриць
+abaco	Scripts, functions and more than 350 built-in functions and plots.	Скрипти, функції та понад 350 вбудованих функцій і графіків.
+abaco	Block diagrams	Блок-схеми
+abaco	About 60 blocks, stiff solvers and linearization.	Близько 60 блоків, розв’язувачі для жорстких систем і лінеаризація.
+	Calculation document	Документ із розрахунками
+	Block diagram	Блок-схема
+	Script	Скрипт
+agora	Channels and messages	Канали й повідомлення
+agora	Workspaces, threads, reactions and direct messages.	Робочі простори, обговорення, реакції та особисті повідомлення.
+agora	End-to-end encryption	Наскрізне шифрування
+agora	The server stores only ciphertext.	Сервер зберігає лише зашифрований текст.
+agora	Voice and video calls	Голосові та відеодзвінки
+agora	Talk with up to twelve people in a channel.	Спілкуйтеся в каналі до дванадцяти людей.
+	Encryption	Шифрування
+hito	Projects and tasks	Проєкти й завдання
+hito	Boards, lists and milestones with assignees, due dates and checklists.	Дошки, списки та віхи з виконавцями, термінами й чек-листами.
+hito	Progress at a glance	Прогрес на виду
+hito	See what is left in every project and milestone.	Видно, що лишилося в кожному проєкті й кожній віхі.
+hito	Your own server	Ваш власний сервер
+hito	End-to-end encrypted, on a server you run yourself.	Зі наскрізним шифруванням, на сервері, який ви запускаєте самі.
+vinilo	A native interface	Нативний інтерфейс
+vinilo	Your library, playlists and search in a native interface.	Ваша медіатека, плейлисти та пошук у нативному інтерфейсі.
+vinilo	Gapless playback	Відтворення без пауз
+vinilo	Albums play through with no gap between tracks.	Альбоми відтворюються без пауз між треками.
+	Player	Плеєр
+	Queue	Черга
+brujula	Fast and private	Швидко й приватно
+brujula	A quick browser that keeps your browsing to itself.	Швидкий браузер, що не розголошує, що ви переглядаєте.
+brujula	Essentials and extensions	Головне та розширення
+brujula	Your favourite sites on the new tab page, and the extensions you add.	Улюблені сайти на сторінці нової вкладки та додані вами розширення.
+	Extensions	Розширення
+codigo	Built for speed	Створений для швидкості
+codigo	A file of a million lines opens and scrolls without trouble.	Файл на мільйон рядків відкривається й прокручується без проблем.
+codigo	Quality and security	Якість і безпека
+codigo	A local analysis that finds secrets and unsafe patterns.	Локальний аналіз знаходить секрети та небезпечні конструкції.
+codigo	Terminal and servers	Термінал і сервери
+codigo	A real terminal, F5 to run, and language servers.	Справжній термінал, F5 для запуску та мовні сервери.
+	Quality report	Звіт про якість
+	Terminal	Термінал

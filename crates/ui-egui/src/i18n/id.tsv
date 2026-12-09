@@ -501,3 +501,162 @@ brujula	A fast, private web browser that comes with Nodalix.	Peramban web yang c
 @msg	Couldn't show it: {e}	Tidak dapat menampilkannya: {e}
 @msg	couldn't start {program} ({e})	tidak dapat memulai {program} ({e})
 @msg	{program} didn't finish within {seconds} seconds	{program} tidak selesai dalam {seconds} detik
+	Office · Creator · Engineering · Enterprise	Office · Kreator · Teknik · Enterprise
+orbe	Game engine and editor	Mesin dan editor game
+orbe	Make 2D and 3D games.	Buat game 2D dan 3D.
+orbe	Build games from scenes and nodes, script them and export them, from one editor with physics, rendering and audio built in.	Bangun game dari scene dan node, beri skrip, lalu ekspor, semuanya dari satu editor dengan fisika, rendering, dan audio bawaan.
+circuito	Electronics design and simulation	Desain dan simulasi elektronika
+circuito	Electronics, from schematic to simulation.	Elektronika, dari skema hingga simulasi.
+circuito	Design electronic circuits and see how they behave, in a native app that is part of Nodalia Engineering.	Rancang rangkaian elektronik dan lihat cara kerjanya, dalam aplikasi native yang merupakan bagian dari Nodalia Engineering.
+abaco	Engineering calculation	Perhitungan teknik
+abaco	Engineering calculation, done natively.	Perhitungan teknik, secara native.
+abaco	Work out the numbers behind an engineering project in a fast native app that is part of Nodalia Engineering.	Hitung angka di balik proyek teknik dalam aplikasi native yang cepat dan merupakan bagian dari Nodalia Engineering.
+codigo	Code editor	Editor kode
+codigo	A fast, native code editor.	Editor kode native yang cepat.
+codigo	Edit code in any language with syntax highlighting, language-server diagnostics, projects and search, all in a native app written in Rust.	Edit kode dalam bahasa apa pun dengan penyorotan sintaksis, diagnostik language server, proyek, dan pencarian, semuanya dalam aplikasi native yang ditulis dengan Rust.
+letra	Real pages	Halaman sungguhan
+letra	Headers, footnotes, tables of contents and a faithful print layout.	Header, catatan kaki, daftar isi, dan tata letak cetak yang setia.
+letra	Tables and equations	Tabel dan persamaan
+letra	Insert tables, images, charts and equations beside the text.	Sisipkan tabel, gambar, bagan, dan persamaan di samping teks.
+letra	Citations and review	Sitasi dan peninjauan
+letra	Spelling, track changes and a source manager for citations.	Pemeriksa ejaan, pelacakan perubahan, dan pengelola sumber untuk sitasi.
+	Main window	Jendela utama
+celdas	Formulas	Rumus
+celdas	Hundreds of functions, dynamic arrays, LET and LAMBDA.	Ratusan fungsi, array dinamis, LET, dan LAMBDA.
+celdas	Charts and tables	Bagan dan tabel
+celdas	Pivot tables, conditional formatting and seventeen chart types.	Tabel pivot, pemformatan bersyarat, dan tujuh belas jenis bagan.
+celdas	Visual Basic macros	Makro Visual Basic
+celdas	Record macros and edit them in a modern editor with a debugger.	Rekam makro dan edit di editor modern dengan debugger.
+	Dashboard	Dasbor
+	Start screen	Layar awal
+lamina	Slides and layouts	Slide dan tata letak
+lamina	Masters, themes, shapes, tables and charts at hand.	Master, tema, bentuk, tabel, dan bagan siap pakai.
+lamina	Charts from your sheet	Bagan dari lembar kerja Anda
+lamina	Build a chart from a spreadsheet and refresh it when data changes.	Buat bagan dari spreadsheet dan segarkan saat data berubah.
+lamina	Present and print	Presentasikan dan cetak
+lamina	Transitions, animations, presenter mode and printing.	Transisi, animasi, mode presenter, dan pencetakan.
+	Chart from a sheet	Bagan dari lembar kerja
+	Printing	Pencetakan
+papel	View and annotate	Lihat dan beri anotasi
+papel	Read PDFs, highlight, add notes and draw on any page.	Baca PDF, sorot, tambahkan catatan, dan gambar di halaman mana pun.
+papel	Fill, merge and sign	Isi, gabungkan, dan tanda tangani
+papel	Complete forms, combine documents and sign them.	Lengkapi formulir, gabungkan dokumen, dan tanda tangani.
+buzon	All your accounts	Semua akun Anda
+buzon	IMAP, POP3 and JMAP in one unified inbox.	IMAP, POP3, dan JMAP dalam satu kotak masuk terpadu.
+buzon	Private by default	Privat secara default
+buzon	Trackers are blocked and passwords stay in the system keyring.	Pelacak diblokir dan kata sandi tetap tersimpan di keyring sistem.
+buzon	Organize without effort	Atur tanpa repot
+buzon	Filters, tags, search, snoozing and built-in translation.	Filter, tag, pencarian, penundaan, dan terjemahan bawaan.
+lienzo	Layers and masks	Layer dan mask
+lienzo	Blend modes, adjustment layers, smart objects and layer styles.	Mode campuran, layer penyesuaian, smart object, dan gaya layer.
+lienzo	Works with PSD	Bekerja dengan PSD
+lienzo	Opens and saves PSD files with their layers.	Membuka dan menyimpan file PSD beserta layer-nya.
+lienzo	Templates to start from	Templat untuk memulai
+lienzo	A gallery of calm starting points on the start screen.	Galeri titik awal yang tenang di layar awal.
+	Templates	Templat
+pluma	Paths and shapes	Path dan bentuk
+pluma	Draw with the pen and shapes, and edit every anchor point.	Gambar dengan pen dan bentuk, lalu edit setiap titik jangkar.
+pluma	SVG and PDF	SVG dan PDF
+pluma	Opens and saves SVG and PDF files.	Membuka dan menyimpan file SVG dan PDF.
+pliego	Precise typography	Tipografi presisi
+pliego	Text frames, paragraph styles and fine control over type.	Bingkai teks, gaya paragraf, dan kendali halus atas tipografi.
+pliego	Print-ready PDF	PDF siap cetak
+pliego	Export PDFs with bleeds and marks for the printer.	Ekspor PDF dengan bleed dan tanda potong untuk percetakan.
+luz	Non-destructive editing	Pengeditan nondestruktif
+luz	Light, color, curves and local masks; the original is never changed.	Cahaya, warna, kurva, dan mask lokal; file asli tidak pernah diubah.
+luz	No account, no cloud	Tanpa akun, tanpa cloud
+luz	Everything stays on your computer.	Semuanya tetap berada di komputer Anda.
+	Library	Pustaka
+toma	A native timeline	Timeline native
+toma	Cut, trim and arrange clips on a fast timeline.	Potong, trim, dan susun klip pada timeline yang cepat.
+toma	Color and sound	Warna dan suara
+toma	Grade footage and mix audio without leaving the app.	Atur warna rekaman dan campur audio tanpa meninggalkan aplikasi.
+pulso	Keyframes and expressions	Keyframe dan ekspresi
+pulso	Animate any property with keyframes, easing and expressions.	Animasikan properti apa pun dengan keyframe, easing, dan ekspresi.
+pulso	Layers and effects	Layer dan efek
+pulso	Compose layers, shapes and text with a library of effects.	Susun layer, bentuk, dan teks dengan pustaka efek.
+anima	Vector drawing	Gambar vektor
+anima	Pen, pencil, brush and shapes with Bézier anchors.	Pen, pensil, kuas, dan bentuk dengan jangkar Bézier.
+anima	Timeline and tweens	Timeline dan tween
+anima	Layers, onion skin, keyframes and easing curves.	Layer, onion skin, keyframe, dan kurva easing.
+anima	Symbols and bones	Simbol dan bone
+anima	Symbols with their own timeline, motion paths and bones.	Simbol dengan timeline sendiri, path gerak, dan bone.
+trama	Frames and auto layout	Frame dan auto layout
+trama	Design frames that rearrange themselves as content changes.	Rancang frame yang menata ulang dirinya saat konten berubah.
+trama	Components and styles	Komponen dan gaya
+trama	Reusable components, variants, styles and variables.	Komponen yang dapat dipakai ulang, varian, gaya, dan variabel.
+trama	Prototypes together	Prototipe bersama
+trama	Link frames into clickable prototypes and design live with others.	Hubungkan frame menjadi prototipe interaktif dan desain secara langsung bersama orang lain.
+orbe	A scene editor	Editor scene
+orbe	A node tree, inspector, 2D and 3D viewports and a debugger.	Pohon node, inspektur, viewport 2D dan 3D, serta debugger.
+orbe	Rendering and physics	Rendering dan fisika
+orbe	A Vulkan renderer, a physics engine, audio and scripting.	Renderer Vulkan, mesin fisika, audio, dan skrip.
+orbe	Your projects keep opening	Proyek Anda tetap bisa dibuka
+orbe	Existing projects and scenes open as they are.	Proyek dan scene yang sudah ada terbuka apa adanya.
+	Scene	Scene
+forja	The command line you know	Command line yang sudah Anda kenal
+forja	Prompts, aliases, coordinates, object snaps and grips.	Prompt, alias, koordinat, object snap, dan grip.
+forja	DWG and DXF	DWG dan DXF
+forja	Opens and saves DWG, reads and writes DXF.	Membuka dan menyimpan DWG, membaca dan menulis DXF.
+forja	Annotation and plotting	Anotasi dan plotting
+forja	Dimensions, hatches, blocks, layouts and PDF plotting.	Dimensi, hatch, blok, layout, dan plotting PDF.
+torno	From sketch to solid	Dari sketsa ke solid
+torno	Draw constrained sketches and extrude them into solid parts.	Gambar sketsa berbatasan lalu ekstrusi menjadi komponen solid.
+torno	Feature timeline	Timeline fitur
+torno	Every operation stays editable in the history of the part.	Setiap operasi tetap dapat diedit dalam riwayat komponen.
+vortia	Set up a case	Siapkan sebuah kasus
+vortia	Define the geometry, the mesh and the boundary conditions in one place.	Tentukan geometri, mesh, dan kondisi batas di satu tempat.
+vortia	Its own solver	Solver sendiri
+vortia	Solves with its own engine, written in Rust.	Menyelesaikan dengan mesinnya sendiri, yang ditulis dalam Rust.
+vortia	Play the results	Putar hasilnya
+vortia	Fields and streamlines you can play over time.	Medan dan streamline yang dapat diputar menurut waktu.
+	Flow around a body	Aliran di sekitar benda
+	Sketch editor	Editor sketsa
+circuito	Schematic editor	Editor skema
+circuito	Drag parts onto the sheet and draw wires that snap to pins.	Seret komponen ke lembar dan gambar kabel yang menempel ke pin.
+circuito	The circuit as code	Rangkaian sebagai kode
+circuito	A short text form of the schematic, in sync with the drawing.	Bentuk teks ringkas dari skema, selalu sinkron dengan gambar.
+circuito	A simulator of its own	Simulator sendiri
+circuito	Operating point, AC and transient analysis.	Analisis titik operasi, AC, dan transien.
+	Schematic editor	Editor skema
+abaco	Units on every number	Satuan pada setiap angka
+abaco	Adding metres to seconds is an error that names both dimensions.	Menjumlahkan meter dengan detik adalah kesalahan yang menyebutkan kedua dimensinya.
+abaco	A matrix language	Bahasa matriks
+abaco	Scripts, functions and more than 350 built-in functions and plots.	Skrip, fungsi, serta lebih dari 350 fungsi bawaan dan plot.
+abaco	Block diagrams	Diagram blok
+abaco	About 60 blocks, stiff solvers and linearization.	Sekitar 60 blok, solver stiff, dan linearisasi.
+	Calculation document	Dokumen perhitungan
+	Block diagram	Diagram blok
+	Script	Skrip
+agora	Channels and messages	Kanal dan pesan
+agora	Workspaces, threads, reactions and direct messages.	Ruang kerja, utas, reaksi, dan pesan langsung.
+agora	End-to-end encryption	Enkripsi ujung ke ujung
+agora	The server stores only ciphertext.	Server hanya menyimpan ciphertext.
+agora	Voice and video calls	Panggilan suara dan video
+agora	Talk with up to twelve people in a channel.	Berbicara dengan hingga dua belas orang dalam satu kanal.
+	Encryption	Enkripsi
+hito	Projects and tasks	Proyek dan tugas
+hito	Boards, lists and milestones with assignees, due dates and checklists.	Papan, daftar, dan milestone dengan penerima tugas, tenggat, dan daftar periksa.
+hito	Progress at a glance	Progres sekilas
+hito	See what is left in every project and milestone.	Lihat apa yang tersisa di setiap proyek dan milestone.
+hito	Your own server	Server Anda sendiri
+hito	End-to-end encrypted, on a server you run yourself.	Terenkripsi ujung ke ujung, di server yang Anda kelola sendiri.
+vinilo	A native interface	Antarmuka native
+vinilo	Your library, playlists and search in a native interface.	Pustaka, playlist, dan pencarian Anda dalam antarmuka native.
+vinilo	Gapless playback	Pemutaran tanpa jeda
+vinilo	Albums play through with no gap between tracks.	Album diputar tuntas tanpa jeda antar lagu.
+	Player	Pemutar
+	Queue	Antrean
+brujula	Fast and private	Cepat dan privat
+brujula	A quick browser that keeps your browsing to itself.	Peramban yang cepat dan menjaga aktivitas penjelajahan Anda tetap untuk Anda sendiri.
+brujula	Essentials and extensions	Situs pilihan dan ekstensi
+brujula	Your favourite sites on the new tab page, and the extensions you add.	Situs favorit Anda di halaman tab baru, beserta ekstensi yang Anda tambahkan.
+	Extensions	Ekstensi
+codigo	Built for speed	Dibuat untuk kecepatan
+codigo	A file of a million lines opens and scrolls without trouble.	File sejuta baris terbuka dan digulir tanpa masalah.
+codigo	Quality and security	Kualitas dan keamanan
+codigo	A local analysis that finds secrets and unsafe patterns.	Analisis lokal yang menemukan rahasia dan pola yang tidak aman.
+codigo	Terminal and servers	Terminal dan server
+codigo	A real terminal, F5 to run, and language servers.	Terminal sungguhan, F5 untuk menjalankan, dan language server.
+	Quality report	Laporan kualitas
+	Terminal	Terminal

@@ -501,3 +501,162 @@ brujula	A fast, private web browser that comes with Nodalix.	Een snelle, privé 
 @msg	Couldn't show it: {e}	Kon het niet tonen: {e}
 @msg	couldn't start {program} ({e})	kon {program} niet starten ({e})
 @msg	{program} didn't finish within {seconds} seconds	{program} is niet binnen {seconds} seconden klaar
+	Office · Creator · Engineering · Enterprise	Office · Creator · Engineering · Enterprise
+orbe	Game engine and editor	Game-engine en editor
+orbe	Make 2D and 3D games.	Maak 2D- en 3D-games.
+orbe	Build games from scenes and nodes, script them and export them, from one editor with physics, rendering and audio built in.	Bouw games op basis van scènes en nodes, schrijf er scripts voor en exporteer ze, vanuit één editor met ingebouwde fysica, rendering en audio.
+circuito	Electronics design and simulation	Elektronica-ontwerp en simulatie
+circuito	Electronics, from schematic to simulation.	Elektronica, van schema tot simulatie.
+circuito	Design electronic circuits and see how they behave, in a native app that is part of Nodalia Engineering.	Ontwerp elektronische schakelingen en zie hoe ze zich gedragen, in een native app die deel uitmaakt van Nodalia Engineering.
+abaco	Engineering calculation	Technische berekeningen
+abaco	Engineering calculation, done natively.	Technische berekeningen, native uitgevoerd.
+abaco	Work out the numbers behind an engineering project in a fast native app that is part of Nodalia Engineering.	Reken de cijfers achter een technisch project door in een snelle native app die deel uitmaakt van Nodalia Engineering.
+codigo	Code editor	Code-editor
+codigo	A fast, native code editor.	Een snelle, native code-editor.
+codigo	Edit code in any language with syntax highlighting, language-server diagnostics, projects and search, all in a native app written in Rust.	Bewerk code in elke taal met syntaxiskleuring, diagnostiek van language servers, projecten en zoeken, allemaal in een native app geschreven in Rust.
+letra	Real pages	Echte pagina's
+letra	Headers, footnotes, tables of contents and a faithful print layout.	Kopteksten, voetnoten, inhoudsopgaven en een getrouwe afdrukopmaak.
+letra	Tables and equations	Tabellen en vergelijkingen
+letra	Insert tables, images, charts and equations beside the text.	Voeg tabellen, afbeeldingen, grafieken en vergelijkingen naast de tekst in.
+letra	Citations and review	Citaten en revisie
+letra	Spelling, track changes and a source manager for citations.	Spellingcontrole, wijzigingen bijhouden en een bronnenbeheer voor citaten.
+	Main window	Hoofdvenster
+celdas	Formulas	Formules
+celdas	Hundreds of functions, dynamic arrays, LET and LAMBDA.	Honderden functies, dynamische matrices, LET en LAMBDA.
+celdas	Charts and tables	Grafieken en tabellen
+celdas	Pivot tables, conditional formatting and seventeen chart types.	Draaitabellen, voorwaardelijke opmaak en zeventien grafiektypen.
+celdas	Visual Basic macros	Visual Basic-macro's
+celdas	Record macros and edit them in a modern editor with a debugger.	Neem macro's op en bewerk ze in een moderne editor met een debugger.
+	Dashboard	Dashboard
+	Start screen	Startscherm
+lamina	Slides and layouts	Dia's en indelingen
+lamina	Masters, themes, shapes, tables and charts at hand.	Dia-masters, thema's, vormen, tabellen en grafieken binnen handbereik.
+lamina	Charts from your sheet	Grafieken uit je werkblad
+lamina	Build a chart from a spreadsheet and refresh it when data changes.	Maak een grafiek van een spreadsheet en ververs die wanneer de gegevens veranderen.
+lamina	Present and print	Presenteren en afdrukken
+lamina	Transitions, animations, presenter mode and printing.	Overgangen, animaties, presentatormodus en afdrukken.
+	Chart from a sheet	Grafiek uit een werkblad
+	Printing	Afdrukken
+papel	View and annotate	Bekijken en annoteren
+papel	Read PDFs, highlight, add notes and draw on any page.	Lees PDF's, markeer, voeg notities toe en teken op elke pagina.
+papel	Fill, merge and sign	Invullen, samenvoegen en ondertekenen
+papel	Complete forms, combine documents and sign them.	Vul formulieren in, combineer documenten en onderteken ze.
+buzon	All your accounts	Al je accounts
+buzon	IMAP, POP3 and JMAP in one unified inbox.	IMAP, POP3 en JMAP in één gecombineerde inbox.
+buzon	Private by default	Standaard privé
+buzon	Trackers are blocked and passwords stay in the system keyring.	Trackers worden geblokkeerd en wachtwoorden blijven in de sleutelhanger van het systeem.
+buzon	Organize without effort	Moeiteloos ordenen
+buzon	Filters, tags, search, snoozing and built-in translation.	Filters, labels, zoeken, uitstellen en ingebouwde vertaling.
+lienzo	Layers and masks	Lagen en maskers
+lienzo	Blend modes, adjustment layers, smart objects and layer styles.	Overvloeimodi, aanpassingslagen, slimme objecten en laagstijlen.
+lienzo	Works with PSD	Werkt met PSD
+lienzo	Opens and saves PSD files with their layers.	Opent en bewaart PSD-bestanden met hun lagen.
+lienzo	Templates to start from	Sjablonen om mee te beginnen
+lienzo	A gallery of calm starting points on the start screen.	Een galerij met rustige beginpunten op het startscherm.
+	Templates	Sjablonen
+pluma	Paths and shapes	Paden en vormen
+pluma	Draw with the pen and shapes, and edit every anchor point.	Teken met de pen en vormen en bewerk elk ankerpunt.
+pluma	SVG and PDF	SVG en PDF
+pluma	Opens and saves SVG and PDF files.	Opent en bewaart SVG- en PDF-bestanden.
+pliego	Precise typography	Nauwkeurige typografie
+pliego	Text frames, paragraph styles and fine control over type.	Tekstkaders, alinea-stijlen en fijne controle over de letterzetting.
+pliego	Print-ready PDF	Drukklare PDF
+pliego	Export PDFs with bleeds and marks for the printer.	Exporteer PDF's met afloop en snijtekens voor de drukker.
+luz	Non-destructive editing	Niet-destructief bewerken
+luz	Light, color, curves and local masks; the original is never changed.	Licht, kleur, curven en lokale maskers; het origineel wordt nooit gewijzigd.
+luz	No account, no cloud	Geen account, geen cloud
+luz	Everything stays on your computer.	Alles blijft op je eigen computer.
+	Library	Bibliotheek
+toma	A native timeline	Een native tijdlijn
+toma	Cut, trim and arrange clips on a fast timeline.	Knip, trim en rangschik clips op een snelle tijdlijn.
+toma	Color and sound	Kleur en geluid
+toma	Grade footage and mix audio without leaving the app.	Kleurcorrigeer beeldmateriaal en mix audio zonder de app te verlaten.
+pulso	Keyframes and expressions	Keyframes en expressies
+pulso	Animate any property with keyframes, easing and expressions.	Animeer elke eigenschap met keyframes, easing en expressies.
+pulso	Layers and effects	Lagen en effecten
+pulso	Compose layers, shapes and text with a library of effects.	Combineer lagen, vormen en tekst met een bibliotheek aan effecten.
+anima	Vector drawing	Vectortekenen
+anima	Pen, pencil, brush and shapes with Bézier anchors.	Pen, potlood, penseel en vormen met Bézier-ankers.
+anima	Timeline and tweens	Tijdlijn en tweens
+anima	Layers, onion skin, keyframes and easing curves.	Lagen, onion skin, keyframes en easingcurven.
+anima	Symbols and bones	Symbolen en botten
+anima	Symbols with their own timeline, motion paths and bones.	Symbolen met een eigen tijdlijn, bewegingspaden en botten.
+trama	Frames and auto layout	Frames en auto-layout
+trama	Design frames that rearrange themselves as content changes.	Ontwerp frames die zichzelf herschikken wanneer de inhoud verandert.
+trama	Components and styles	Componenten en stijlen
+trama	Reusable components, variants, styles and variables.	Herbruikbare componenten, varianten, stijlen en variabelen.
+trama	Prototypes together	Samen prototypes maken
+trama	Link frames into clickable prototypes and design live with others.	Koppel frames aan klikbare prototypes en ontwerp live samen met anderen.
+orbe	A scene editor	Een scène-editor
+orbe	A node tree, inspector, 2D and 3D viewports and a debugger.	Een nodeboom, inspector, 2D- en 3D-viewports en een debugger.
+orbe	Rendering and physics	Rendering en fysica
+orbe	A Vulkan renderer, a physics engine, audio and scripting.	Een Vulkan-renderer, een fysica-engine, audio en scripting.
+orbe	Your projects keep opening	Je projecten blijven openen
+orbe	Existing projects and scenes open as they are.	Bestaande projecten en scènes openen zoals ze zijn.
+	Scene	Scène
+forja	The command line you know	De opdrachtregel die je kent
+forja	Prompts, aliases, coordinates, object snaps and grips.	Prompts, aliassen, coördinaten, objectsnaps en grips.
+forja	DWG and DXF	DWG en DXF
+forja	Opens and saves DWG, reads and writes DXF.	Opent en bewaart DWG, leest en schrijft DXF.
+forja	Annotation and plotting	Annotatie en plotten
+forja	Dimensions, hatches, blocks, layouts and PDF plotting.	Maatvoering, arceringen, blokken, lay-outs en PDF-plots.
+torno	From sketch to solid	Van schets tot volumemodel
+torno	Draw constrained sketches and extrude them into solid parts.	Teken geconstrainde schetsen en extrudeer ze tot massieve onderdelen.
+torno	Feature timeline	Featuretijdlijn
+torno	Every operation stays editable in the history of the part.	Elke bewerking blijft aanpasbaar in de geschiedenis van het onderdeel.
+vortia	Set up a case	Een case opzetten
+vortia	Define the geometry, the mesh and the boundary conditions in one place.	Definieer de geometrie, het grid en de randvoorwaarden op één plek.
+vortia	Its own solver	Een eigen solver
+vortia	Solves with its own engine, written in Rust.	Rekent met een eigen engine, geschreven in Rust.
+vortia	Play the results	De resultaten afspelen
+vortia	Fields and streamlines you can play over time.	Velden en stroomlijnen die je in de tijd kunt afspelen.
+	Flow around a body	Stroming rond een lichaam
+	Sketch editor	Schets-editor
+circuito	Schematic editor	Schema-editor
+circuito	Drag parts onto the sheet and draw wires that snap to pins.	Sleep onderdelen op het blad en teken draden die aan pinnen vastklikken.
+circuito	The circuit as code	De schakeling als code
+circuito	A short text form of the schematic, in sync with the drawing.	Een korte tekstvorm van het schema, synchroon met de tekening.
+circuito	A simulator of its own	Een eigen simulator
+circuito	Operating point, AC and transient analysis.	Werkpuntanalyse, AC- en transiënte analyse.
+	Schematic editor	Schema-editor
+abaco	Units on every number	Eenheden bij elk getal
+abaco	Adding metres to seconds is an error that names both dimensions.	Meters bij seconden optellen is een fout die beide dimensies noemt.
+abaco	A matrix language	Een matrixtaal
+abaco	Scripts, functions and more than 350 built-in functions and plots.	Scripts, functies en meer dan 350 ingebouwde functies en grafieken.
+abaco	Block diagrams	Blokdiagrammen
+abaco	About 60 blocks, stiff solvers and linearization.	Ongeveer 60 blokken, stijve solvers en linearisatie.
+	Calculation document	Rekendocument
+	Block diagram	Blokdiagram
+	Script	Script
+agora	Channels and messages	Kanalen en berichten
+agora	Workspaces, threads, reactions and direct messages.	Werkruimten, threads, reacties en directe berichten.
+agora	End-to-end encryption	End-to-end-versleuteling
+agora	The server stores only ciphertext.	De server slaat alleen versleutelde gegevens op.
+agora	Voice and video calls	Spraak- en videogesprekken
+agora	Talk with up to twelve people in a channel.	Praat met maximaal twaalf mensen in een kanaal.
+	Encryption	Versleuteling
+hito	Projects and tasks	Projecten en taken
+hito	Boards, lists and milestones with assignees, due dates and checklists.	Borden, lijsten en mijlpalen met toegewezen personen, deadlines en checklists.
+hito	Progress at a glance	Voortgang in één oogopslag
+hito	See what is left in every project and milestone.	Zie wat er nog te doen is in elk project en elke mijlpaal.
+hito	Your own server	Je eigen server
+hito	End-to-end encrypted, on a server you run yourself.	End-to-end versleuteld, op een server die je zelf beheert.
+vinilo	A native interface	Een native interface
+vinilo	Your library, playlists and search in a native interface.	Je bibliotheek, afspeellijsten en zoeken in een native interface.
+vinilo	Gapless playback	Gapless afspelen
+vinilo	Albums play through with no gap between tracks.	Albums spelen door zonder pauze tussen de nummers.
+	Player	Speler
+	Queue	Wachtrij
+brujula	Fast and private	Snel en privé
+brujula	A quick browser that keeps your browsing to itself.	Een snelle browser die je surfgedrag voor zichzelf houdt.
+brujula	Essentials and extensions	Favorieten en extensies
+brujula	Your favourite sites on the new tab page, and the extensions you add.	Je favoriete sites op de nieuwe-tabbladpagina en de extensies die je toevoegt.
+	Extensions	Extensies
+codigo	Built for speed	Gebouwd voor snelheid
+codigo	A file of a million lines opens and scrolls without trouble.	Een bestand van een miljoen regels opent en scrolt zonder problemen.
+codigo	Quality and security	Kwaliteit en beveiliging
+codigo	A local analysis that finds secrets and unsafe patterns.	Een lokale analyse die geheimen en onveilige patronen vindt.
+codigo	Terminal and servers	Terminal en servers
+codigo	A real terminal, F5 to run, and language servers.	Een echte terminal, F5 om uit te voeren en language servers.
+	Quality report	Kwaliteitsrapport
+	Terminal	Terminal

@@ -424,7 +424,7 @@ column	Author	作者
 	Keyboard shortcuts	キーボードショートカット
 	Main menu	メインメニュー
 	Nodalia apps	Nodalia apps
-	Office · Creator · Engineering	Office · Creator · Engineering
+	Office · Creator · Engineering · Enterprise	Office · Creator · Engineering · Enterprise
 	Report an issue	問題を報告
 	Support	支援する
 	Support Nodalia	Nodalia を支援する
@@ -478,6 +478,9 @@ anima	Draw, tween and animate on a timeline, then export to video, GIF or image 
 trama	Interface design and prototyping	インターフェースデザインとプロトタイピング
 trama	Interface design and prototyping.	インターフェースのデザインとプロトタイピング。
 trama	Frames with auto layout, components, styles and clickable prototypes, with live collaboration.	オートレイアウト対応のフレーム、コンポーネント、スタイル、クリックできるプロトタイプ、リアルタイムの共同編集に対応します。
+orbe	Game engine and editor	ゲームエンジンとエディター
+orbe	Make 2D and 3D games.	2D・3Dゲームを作ろう。
+orbe	Build games from scenes and nodes, script them and export them, from one editor with physics, rendering and audio built in.	シーンとノードからゲームを組み立て、スクリプトを書いて書き出せます。物理演算、レンダリング、オーディオを備えた1つのエディターで完結します。
 forja	Computer-aided design and drafting	コンピューター支援設計と製図
 forja	Computer-aided design and drafting.	コンピュータ支援による設計と製図。
 forja	Precise 2D drafting and parametric drawing, with DXF and DWG files.	正確な 2D 製図とパラメトリック作図。DXF と DWG ファイルに対応します。
@@ -487,12 +490,21 @@ torno	Sketch, constrain and extrude solid parts with a feature timeline and a ke
 vortia	Fluid simulation (CFD)	流体シミュレーション（CFD）
 vortia	Fluid simulation, from geometry to results.	ジオメトリから結果まで、流体シミュレーション。
 vortia	Set up, run and inspect CFD simulations in one desktop app with its own solver engine.	独自のソルバーエンジンを備えた 1 つのデスクトップアプリで、CFD シミュレーションの設定、実行、確認ができます。
+circuito	Electronics design and simulation	電子回路の設計とシミュレーション
+circuito	Electronics, from schematic to simulation.	回路図からシミュレーションまで。
+circuito	Design electronic circuits and see how they behave, in a native app that is part of Nodalia Engineering.	電子回路を設計し、その動作を確かめられます。Nodalia Engineering の一員であるネイティブアプリです。
+abaco	Engineering calculation	エンジニアリング計算
+abaco	Engineering calculation, done natively.	ネイティブで行うエンジニアリング計算。
+abaco	Work out the numbers behind an engineering project in a fast native app that is part of Nodalia Engineering.	エンジニアリングプロジェクトの数値を、Nodalia Engineering の一員である高速なネイティブアプリで計算します。
 vinilo	Apple Music, natively	Apple Music をネイティブで
 vinilo	Apple Music, drawn natively.	ネイティブで描かれた Apple Music。
 vinilo	A fast native interface for Apple Music with gapless playback and controls in your system's media panel.	ギャップレス再生と、システムのメディアパネルからの操作に対応した、Apple Music 用の高速なネイティブインターフェース。
 brujula	The Nodalix web browser	Nodalix のウェブブラウザ
 brujula	The browser of Nodalix.	Nodalix のブラウザ。
 brujula	A fast, private web browser that comes with Nodalix.	Nodalix に付属する、高速でプライベートなウェブブラウザ。
+codigo	Code editor	コードエディター
+codigo	A fast, native code editor.	高速なネイティブコードエディター。
+codigo	Edit code in any language with syntax highlighting, language-server diagnostics, projects and search, all in a native app written in Rust.	構文ハイライト、言語サーバーによる診断、プロジェクト、検索を備え、あらゆる言語のコードを編集できます。Rust で書かれたネイティブアプリです。
 	Something went wrong: {detail}	問題が発生しました: {detail}
 @msg	GitHub's request limit was reached. Try again later.	GitHub のリクエスト上限に達しました。しばらくしてからもう一度お試しください。
 @msg	GitHub refused the request (HTTP {status})	GitHub がリクエストを拒否しました (HTTP {status})
@@ -543,3 +555,149 @@ brujula	A fast, private web browser that comes with Nodalix.	Nodalix に付属�
 @msg	Couldn't show it: {e}	表示できませんでした: {e}
 @msg	couldn't start {program} ({e})	{program} を起動できませんでした ({e})
 @msg	{program} didn't finish within {seconds} seconds	{program} が {seconds} 秒以内に終了しませんでした
+letra	Real pages	本物のページ
+letra	Headers, footnotes, tables of contents and a faithful print layout.	ヘッダー、脚注、目次、印刷に忠実なレイアウト。
+letra	Tables and equations	表と数式
+letra	Insert tables, images, charts and equations beside the text.	表、画像、グラフ、数式を本文のそばに挿入できます。
+letra	Citations and review	引用と校閲
+letra	Spelling, track changes and a source manager for citations.	スペルチェック、変更履歴、引用のための文献管理。
+	Main window	メインウィンドウ
+celdas	Formulas	数式
+celdas	Hundreds of functions, dynamic arrays, LET and LAMBDA.	数百の関数、動的配列、LET と LAMBDA。
+celdas	Charts and tables	グラフと表
+celdas	Pivot tables, conditional formatting and seventeen chart types.	ピボットテーブル、条件付き書式、17 種類のグラフ。
+celdas	Visual Basic macros	Visual Basic マクロ
+celdas	Record macros and edit them in a modern editor with a debugger.	マクロを記録し、デバッガー付きの最新エディタで編集できます。
+	Dashboard	ダッシュボード
+	Start screen	スタート画面
+lamina	Slides and layouts	スライドとレイアウト
+lamina	Masters, themes, shapes, tables and charts at hand.	マスター、テーマ、図形、表、グラフがすぐ使えます。
+lamina	Charts from your sheet	スプレッドシートからのグラフ
+lamina	Build a chart from a spreadsheet and refresh it when data changes.	表計算ファイルからグラフを作り、データ変更時に更新できます。
+lamina	Present and print	発表と印刷
+lamina	Transitions, animations, presenter mode and printing.	画面切り替え、アニメーション、発表者ツール、印刷。
+	Chart from a sheet	シートからのグラフ
+	Printing	印刷
+papel	View and annotate	閲覧と注釈
+papel	Read PDFs, highlight, add notes and draw on any page.	PDF を読み、ハイライトやメモを加え、どのページにも描き込めます。
+papel	Fill, merge and sign	入力、結合、署名
+papel	Complete forms, combine documents and sign them.	フォームに入力し、文書を結合し、署名できます。
+buzon	All your accounts	すべてのアカウント
+buzon	IMAP, POP3 and JMAP in one unified inbox.	IMAP、POP3、JMAP を 1 つの統合受信トレイに。
+buzon	Private by default	初期設定でプライベート
+buzon	Trackers are blocked and passwords stay in the system keyring.	トラッカーはブロックされ、パスワードはシステムのキーリングに保管されます。
+buzon	Organize without effort	手間なく整理
+buzon	Filters, tags, search, snoozing and built-in translation.	フィルター、ラベル、検索、スヌーズ、翻訳機能内蔵。
+lienzo	Layers and masks	レイヤーとマスク
+lienzo	Blend modes, adjustment layers, smart objects and layer styles.	描画モード、調整レイヤー、スマートオブジェクト、レイヤースタイル。
+lienzo	Works with PSD	PSD 対応
+lienzo	Opens and saves PSD files with their layers.	PSD ファイルをレイヤーごと開いて保存します。
+lienzo	Templates to start from	はじめのためのテンプレート
+lienzo	A gallery of calm starting points on the start screen.	スタート画面に並ぶ、落ち着いた雛形のギャラリー。
+	Templates	テンプレート
+pluma	Paths and shapes	パスと図形
+pluma	Draw with the pen and shapes, and edit every anchor point.	ペンや図形で描き、すべてのアンカーポイントを編集できます。
+pluma	SVG and PDF	SVG と PDF
+pluma	Opens and saves SVG and PDF files.	SVG と PDF ファイルを開いて保存します。
+pliego	Precise typography	精密なタイポグラフィ
+pliego	Text frames, paragraph styles and fine control over type.	テキストフレーム、段落スタイル、細やかな文字組み。
+pliego	Print-ready PDF	印刷用 PDF
+pliego	Export PDFs with bleeds and marks for the printer.	裁ち落としとトンボ付きの PDF を印刷所向けに書き出せます。
+luz	Non-destructive editing	非破壊編集
+luz	Light, color, curves and local masks; the original is never changed.	明るさ、色、カーブ、ローカルマスク。元の写真は変更されません。
+luz	No account, no cloud	アカウントもクラウドも不要
+luz	Everything stays on your computer.	すべてあなたのコンピューターに残ります。
+	Library	ライブラリ
+toma	A native timeline	ネイティブなタイムライン
+toma	Cut, trim and arrange clips on a fast timeline.	高速なタイムライン上でクリップをカット、トリム、配置できます。
+toma	Color and sound	カラーとサウンド
+toma	Grade footage and mix audio without leaving the app.	アプリを離れずに、映像のカラーグレーディングと音声のミックスができます。
+pulso	Keyframes and expressions	キーフレームとエクスプレッション
+pulso	Animate any property with keyframes, easing and expressions.	キーフレーム、イージング、エクスプレッションで、あらゆるプロパティをアニメーション化します。
+pulso	Layers and effects	レイヤーとエフェクト
+pulso	Compose layers, shapes and text with a library of effects.	エフェクトのライブラリで、レイヤー、図形、テキストを合成します。
+anima	Vector drawing	ベクター描画
+anima	Pen, pencil, brush and shapes with Bézier anchors.	ペン、鉛筆、ブラシ、図形。ベジェのアンカー付き。
+anima	Timeline and tweens	タイムラインとトゥイーン
+anima	Layers, onion skin, keyframes and easing curves.	レイヤー、オニオンスキン、キーフレーム、イージングカーブ。
+anima	Symbols and bones	シンボルとボーン
+anima	Symbols with their own timeline, motion paths and bones.	独自のタイムラインを持つシンボル、モーションパス、ボーン。
+trama	Frames and auto layout	フレームとオートレイアウト
+trama	Design frames that rearrange themselves as content changes.	内容が変わると自動で並び直すフレームをデザインできます。
+trama	Components and styles	コンポーネントとスタイル
+trama	Reusable components, variants, styles and variables.	再利用できるコンポーネント、バリアント、スタイル、変数。
+trama	Prototypes together	一緒にプロトタイプ
+trama	Link frames into clickable prototypes and design live with others.	フレームをつないでクリックできるプロトタイプにし、他の人とリアルタイムで共同作業できます。
+orbe	A scene editor	シーンエディタ
+orbe	A node tree, inspector, 2D and 3D viewports and a debugger.	ノードツリー、インスペクター、2D/3D ビューポート、デバッガー。
+orbe	Rendering and physics	レンダリングと物理
+orbe	A Vulkan renderer, a physics engine, audio and scripting.	Vulkan レンダラー、物理エンジン、オーディオ、スクリプト。
+orbe	Your projects keep opening	既存のプロジェクトもそのまま開ける
+orbe	Existing projects and scenes open as they are.	既存のプロジェクトやシーンはそのまま開きます。
+	Scene	シーン
+forja	The command line you know	おなじみのコマンドライン
+forja	Prompts, aliases, coordinates, object snaps and grips.	プロンプト、エイリアス、座標、オブジェクトスナップ、グリップ。
+forja	DWG and DXF	DWG と DXF
+forja	Opens and saves DWG, reads and writes DXF.	DWG を開いて保存し、DXF を読み書きします。
+forja	Annotation and plotting	注釈とプロット
+forja	Dimensions, hatches, blocks, layouts and PDF plotting.	寸法、ハッチング、ブロック、レイアウト、PDF へのプロット。
+torno	From sketch to solid	スケッチからソリッドへ
+torno	Draw constrained sketches and extrude them into solid parts.	拘束付きスケッチを描き、押し出してソリッドパーツにします。
+torno	Feature timeline	フィーチャータイムライン
+torno	Every operation stays editable in the history of the part.	すべての操作がパーツの履歴に残り、いつでも編集できます。
+vortia	Set up a case	ケースの設定
+vortia	Define the geometry, the mesh and the boundary conditions in one place.	形状、メッシュ、境界条件を1か所で定義します。
+vortia	Its own solver	独自のソルバー
+vortia	Solves with its own engine, written in Rust.	Rust で書かれた独自のエンジンで計算します。
+vortia	Play the results	結果を再生
+vortia	Fields and streamlines you can play over time.	場や流線を時間に沿って再生できます。
+	Flow around a body	物体まわりの流れ
+	Sketch editor	スケッチエディタ
+circuito	Schematic editor	回路図エディタ
+circuito	Drag parts onto the sheet and draw wires that snap to pins.	部品をシートにドラッグし、ピンに吸着する配線を引きます。
+circuito	The circuit as code	コードとしての回路
+circuito	A short text form of the schematic, in sync with the drawing.	回路図の短いテキスト形式。図と常に同期します。
+circuito	A simulator of its own	独自のシミュレータ
+circuito	Operating point, AC and transient analysis.	動作点解析、AC 解析、過渡解析。
+	Schematic editor	回路図エディタ
+abaco	Units on every number	すべての数値に単位
+abaco	Adding metres to seconds is an error that names both dimensions.	メートルと秒を足すとエラーになり、両方の次元が示されます。
+abaco	A matrix language	行列言語
+abaco	Scripts, functions and more than 350 built-in functions and plots.	スクリプト、関数、350 を超える組み込み関数とグラフ。
+abaco	Block diagrams	ブロック線図
+abaco	About 60 blocks, stiff solvers and linearization.	約 60 種類のブロック、スティッフ系のソルバー、線形化。
+	Calculation document	計算ドキュメント
+	Block diagram	ブロック線図
+	Script	スクリプト
+agora	Channels and messages	チャンネルとメッセージ
+agora	Workspaces, threads, reactions and direct messages.	ワークスペース、スレッド、リアクション、ダイレクトメッセージ。
+agora	End-to-end encryption	エンドツーエンド暗号化
+agora	The server stores only ciphertext.	サーバーには暗号文だけが保存されます。
+agora	Voice and video calls	音声・ビデオ通話
+agora	Talk with up to twelve people in a channel.	チャンネルで最大 12 人と通話できます。
+	Encryption	暗号化
+hito	Projects and tasks	プロジェクトとタスク
+hito	Boards, lists and milestones with assignees, due dates and checklists.	ボード、リスト、マイルストーン。担当者、期限、チェックリスト付き。
+hito	Progress at a glance	進捗がひと目で分かる
+hito	See what is left in every project and milestone.	各プロジェクトとマイルストーンの残りが分かります。
+hito	Your own server	自分のサーバー
+hito	End-to-end encrypted, on a server you run yourself.	エンドツーエンドで暗号化され、自分で運用するサーバー上で動作します。
+vinilo	A native interface	ネイティブなインターフェース
+vinilo	Your library, playlists and search in a native interface.	ライブラリ、プレイリスト、検索をネイティブなインターフェースで。
+vinilo	Gapless playback	ギャップレス再生
+vinilo	Albums play through with no gap between tracks.	アルバムは曲間の途切れなく再生されます。
+	Player	プレーヤー
+	Queue	キュー
+brujula	Fast and private	高速でプライベート
+brujula	A quick browser that keeps your browsing to itself.	閲覧内容を外に出さない、軽快なブラウザー。
+brujula	Essentials and extensions	よく使うサイトと拡張機能
+brujula	Your favourite sites on the new tab page, and the extensions you add.	新しいタブに並ぶお気に入りのサイトと、追加した拡張機能。
+	Extensions	拡張機能
+codigo	Built for speed	速さのための設計
+codigo	A file of a million lines opens and scrolls without trouble.	100 万行のファイルも問題なく開け、スクロールできます。
+codigo	Quality and security	品質とセキュリティ
+codigo	A local analysis that finds secrets and unsafe patterns.	シークレットや危険なパターンを見つけるローカル解析。
+codigo	Terminal and servers	ターミナルとサーバー
+codigo	A real terminal, F5 to run, and language servers.	本物のターミナル、F5 で実行、言語サーバー対応。
+	Quality report	品質レポート
+	Terminal	ターミナル

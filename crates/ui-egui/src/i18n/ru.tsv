@@ -417,7 +417,7 @@ column	Author	Автор
 	Keyboard shortcuts	Сочетания клавиш
 	Main menu	Главное меню
 	Nodalia apps	Nodalia apps
-	Office · Creator · Engineering	Office · Creator · Engineering
+	Office · Creator · Engineering · Enterprise	Office · Creator · Engineering · Enterprise
 	Report an issue	Сообщить о проблеме
 	Support	Поддержать
 	Support Nodalia	Поддержать Nodalia
@@ -471,6 +471,9 @@ anima	Draw, tween and animate on a timeline, then export to video, GIF or image 
 trama	Interface design and prototyping	Дизайн интерфейсов и прототипирование
 trama	Interface design and prototyping.	Проектирование интерфейсов и прототипирование.
 trama	Frames with auto layout, components, styles and clickable prototypes, with live collaboration.	Фреймы с автоматической компоновкой, компоненты, стили и кликабельные прототипы, с совместной работой в реальном времени.
+orbe	Game engine and editor	Игровой движок и редактор
+orbe	Make 2D and 3D games.	Создавайте 2D- и 3D-игры.
+orbe	Build games from scenes and nodes, script them and export them, from one editor with physics, rendering and audio built in.	Собирайте игры из сцен и узлов, пишите для них скрипты и экспортируйте их из одного редактора со встроенными физикой, рендерингом и звуком.
 forja	Computer-aided design and drafting	Автоматизированное проектирование и черчение
 forja	Computer-aided design and drafting.	Автоматизированное проектирование и черчение.
 forja	Precise 2D drafting and parametric drawing, with DXF and DWG files.	Точное 2D-черчение и параметрическое рисование с файлами DXF и DWG.
@@ -480,12 +483,21 @@ torno	Sketch, constrain and extrude solid parts with a feature timeline and a ke
 vortia	Fluid simulation (CFD)	Моделирование течений (CFD)
 vortia	Fluid simulation, from geometry to results.	Моделирование течений: от геометрии до результатов.
 vortia	Set up, run and inspect CFD simulations in one desktop app with its own solver engine.	Настраивайте, запускайте и анализируйте CFD-расчёты в одном настольном приложении с собственным решателем.
+circuito	Electronics design and simulation	Проектирование и моделирование электроники
+circuito	Electronics, from schematic to simulation.	Электроника: от схемы до моделирования.
+circuito	Design electronic circuits and see how they behave, in a native app that is part of Nodalia Engineering.	Проектируйте электронные схемы и смотрите, как они работают, в нативном приложении из семейства Nodalia Engineering.
+abaco	Engineering calculation	Инженерные расчёты
+abaco	Engineering calculation, done natively.	Инженерные расчёты в нативном приложении.
+abaco	Work out the numbers behind an engineering project in a fast native app that is part of Nodalia Engineering.	Выполняйте расчёты инженерного проекта в быстром нативном приложении из семейства Nodalia Engineering.
 vinilo	Apple Music, natively	Apple Music, нативно
 vinilo	Apple Music, drawn natively.	Apple Music, нарисованная нативно.
 vinilo	A fast native interface for Apple Music with gapless playback and controls in your system's media panel.	Быстрый нативный интерфейс Apple Music с непрерывным воспроизведением и управлением в медиапанели вашей системы.
 brujula	The Nodalix web browser	Веб-браузер Nodalix
 brujula	The browser of Nodalix.	Браузер Nodalix.
 brujula	A fast, private web browser that comes with Nodalix.	Быстрый и приватный веб-браузер, входящий в состав Nodalix.
+codigo	Code editor	Редактор кода
+codigo	A fast, native code editor.	Быстрый нативный редактор кода.
+codigo	Edit code in any language with syntax highlighting, language-server diagnostics, projects and search, all in a native app written in Rust.	Редактируйте код на любом языке с подсветкой синтаксиса, диагностикой языкового сервера, проектами и поиском — всё в нативном приложении, написанном на Rust.
 	Something went wrong: {detail}	Что-то пошло не так: {detail}
 @msg	GitHub's request limit was reached. Try again later.	Достигнут лимит запросов GitHub. Повторите попытку позже.
 @msg	GitHub refused the request (HTTP {status})	GitHub отклонил запрос (HTTP {status})
@@ -540,3 +552,149 @@ brujula	A fast, private web browser that comes with Nodalix.	Быстрый и �
 	Like {name}	Как {name}
 	Website (coming soon)	Сайт (скоро)
 @id	sort.inspired	По мотивам
+letra	Real pages	Настоящие страницы
+letra	Headers, footnotes, tables of contents and a faithful print layout.	Колонтитулы, сноски, оглавления и точная вёрстка для печати.
+letra	Tables and equations	Таблицы и формулы
+letra	Insert tables, images, charts and equations beside the text.	Вставляйте таблицы, изображения, диаграммы и формулы рядом с текстом.
+letra	Citations and review	Цитаты и рецензирование
+letra	Spelling, track changes and a source manager for citations.	Орфография, исправления и менеджер источников для цитирования.
+	Main window	Главное окно
+celdas	Formulas	Формулы
+celdas	Hundreds of functions, dynamic arrays, LET and LAMBDA.	Сотни функций, динамические массивы, LET и LAMBDA.
+celdas	Charts and tables	Диаграммы и таблицы
+celdas	Pivot tables, conditional formatting and seventeen chart types.	Сводные таблицы, условное форматирование и семнадцать типов диаграмм.
+celdas	Visual Basic macros	Макросы на Visual Basic
+celdas	Record macros and edit them in a modern editor with a debugger.	Записывайте макросы и правьте их в современном редакторе с отладчиком.
+	Dashboard	Панель
+	Start screen	Начальный экран
+lamina	Slides and layouts	Слайды и макеты
+lamina	Masters, themes, shapes, tables and charts at hand.	Образцы, темы, фигуры, таблицы и диаграммы под рукой.
+lamina	Charts from your sheet	Диаграммы из вашей таблицы
+lamina	Build a chart from a spreadsheet and refresh it when data changes.	Создайте диаграмму из таблицы и обновляйте её при изменении данных.
+lamina	Present and print	Показ и печать
+lamina	Transitions, animations, presenter mode and printing.	Переходы, анимации, режим докладчика и печать.
+	Chart from a sheet	Диаграмма из таблицы
+	Printing	Печать
+papel	View and annotate	Просмотр и пометки
+papel	Read PDFs, highlight, add notes and draw on any page.	Читайте PDF, выделяйте, добавляйте заметки и рисуйте на любой странице.
+papel	Fill, merge and sign	Заполнение, объединение и подпись
+papel	Complete forms, combine documents and sign them.	Заполняйте формы, объединяйте документы и подписывайте их.
+buzon	All your accounts	Все ваши учётные записи
+buzon	IMAP, POP3 and JMAP in one unified inbox.	IMAP, POP3 и JMAP в одном общем ящике.
+buzon	Private by default	Приватность по умолчанию
+buzon	Trackers are blocked and passwords stay in the system keyring.	Трекеры блокируются, а пароли хранятся в системной связке ключей.
+buzon	Organize without effort	Порядок без усилий
+buzon	Filters, tags, search, snoozing and built-in translation.	Фильтры, метки, поиск, отложенные письма и встроенный перевод.
+lienzo	Layers and masks	Слои и маски
+lienzo	Blend modes, adjustment layers, smart objects and layer styles.	Режимы наложения, корректирующие слои, смарт-объекты и стили слоя.
+lienzo	Works with PSD	Работает с PSD
+lienzo	Opens and saves PSD files with their layers.	Открывает и сохраняет файлы PSD вместе со слоями.
+lienzo	Templates to start from	Шаблоны для старта
+lienzo	A gallery of calm starting points on the start screen.	Галерея спокойных заготовок на начальном экране.
+	Templates	Шаблоны
+pluma	Paths and shapes	Контуры и фигуры
+pluma	Draw with the pen and shapes, and edit every anchor point.	Рисуйте пером и фигурами и правьте каждую опорную точку.
+pluma	SVG and PDF	SVG и PDF
+pluma	Opens and saves SVG and PDF files.	Открывает и сохраняет файлы SVG и PDF.
+pliego	Precise typography	Точная типографика
+pliego	Text frames, paragraph styles and fine control over type.	Текстовые блоки, стили абзацев и тонкая настройка типографики.
+pliego	Print-ready PDF	PDF, готовый к печати
+pliego	Export PDFs with bleeds and marks for the printer.	Экспортируйте PDF с выпусками под обрез и метками для типографии.
+luz	Non-destructive editing	Неразрушающее редактирование
+luz	Light, color, curves and local masks; the original is never changed.	Свет, цвет, кривые и локальные маски; оригинал не меняется.
+luz	No account, no cloud	Без аккаунта и облака
+luz	Everything stays on your computer.	Всё остаётся на вашем компьютере.
+	Library	Библиотека
+toma	A native timeline	Нативная монтажная линейка
+toma	Cut, trim and arrange clips on a fast timeline.	Режьте, подрезайте и располагайте клипы на быстрой монтажной линейке.
+toma	Color and sound	Цвет и звук
+toma	Grade footage and mix audio without leaving the app.	Цветокорректируйте материал и сводите звук, не выходя из приложения.
+pulso	Keyframes and expressions	Ключевые кадры и выражения
+pulso	Animate any property with keyframes, easing and expressions.	Анимируйте любое свойство с помощью ключевых кадров, плавности и выражений.
+pulso	Layers and effects	Слои и эффекты
+pulso	Compose layers, shapes and text with a library of effects.	Собирайте слои, фигуры и текст с библиотекой эффектов.
+anima	Vector drawing	Векторное рисование
+anima	Pen, pencil, brush and shapes with Bézier anchors.	Перо, карандаш, кисть и фигуры с опорными точками Безье.
+anima	Timeline and tweens	Шкала времени и твины
+anima	Layers, onion skin, keyframes and easing curves.	Слои, калька, ключевые кадры и кривые плавности.
+anima	Symbols and bones	Символы и кости
+anima	Symbols with their own timeline, motion paths and bones.	Символы с собственной шкалой времени, траектории движения и кости.
+trama	Frames and auto layout	Фреймы и автолейаут
+trama	Design frames that rearrange themselves as content changes.	Создавайте фреймы, которые сами перестраиваются при изменении содержимого.
+trama	Components and styles	Компоненты и стили
+trama	Reusable components, variants, styles and variables.	Повторно используемые компоненты, варианты, стили и переменные.
+trama	Prototypes together	Прототипы вместе
+trama	Link frames into clickable prototypes and design live with others.	Связывайте фреймы в кликабельные прототипы и работайте над дизайном вместе в реальном времени.
+orbe	A scene editor	Редактор сцен
+orbe	A node tree, inspector, 2D and 3D viewports and a debugger.	Дерево узлов, инспектор, 2D- и 3D-виды и отладчик.
+orbe	Rendering and physics	Рендеринг и физика
+orbe	A Vulkan renderer, a physics engine, audio and scripting.	Рендерер Vulkan, физический движок, звук и скрипты.
+orbe	Your projects keep opening	Ваши проекты по-прежнему открываются
+orbe	Existing projects and scenes open as they are.	Существующие проекты и сцены открываются как есть.
+	Scene	Сцена
+forja	The command line you know	Привычная командная строка
+forja	Prompts, aliases, coordinates, object snaps and grips.	Запросы, псевдонимы, координаты, объектная привязка и ручки.
+forja	DWG and DXF	DWG и DXF
+forja	Opens and saves DWG, reads and writes DXF.	Открывает и сохраняет DWG, читает и записывает DXF.
+forja	Annotation and plotting	Аннотации и печать чертежей
+forja	Dimensions, hatches, blocks, layouts and PDF plotting.	Размеры, штриховки, блоки, листы и печать в PDF.
+torno	From sketch to solid	От эскиза к твёрдому телу
+torno	Draw constrained sketches and extrude them into solid parts.	Рисуйте эскизы с ограничениями и выдавливайте их в твёрдые детали.
+torno	Feature timeline	Лента операций
+torno	Every operation stays editable in the history of the part.	Каждая операция остаётся редактируемой в истории детали.
+vortia	Set up a case	Подготовка расчёта
+vortia	Define the geometry, the mesh and the boundary conditions in one place.	Задайте геометрию, сетку и граничные условия в одном месте.
+vortia	Its own solver	Собственный решатель
+vortia	Solves with its own engine, written in Rust.	Считает собственным движком, написанным на Rust.
+vortia	Play the results	Воспроизведение результатов
+vortia	Fields and streamlines you can play over time.	Поля и линии тока, которые можно воспроизвести во времени.
+	Flow around a body	Обтекание тела
+	Sketch editor	Редактор эскизов
+circuito	Schematic editor	Редактор схем
+circuito	Drag parts onto the sheet and draw wires that snap to pins.	Перетаскивайте детали на лист и рисуйте провода, которые привязываются к выводам.
+circuito	The circuit as code	Схема как код
+circuito	A short text form of the schematic, in sync with the drawing.	Короткая текстовая запись схемы, синхронная с чертежом.
+circuito	A simulator of its own	Собственный симулятор
+circuito	Operating point, AC and transient analysis.	Рабочая точка, анализ на переменном токе и переходные процессы.
+	Schematic editor	Редактор схем
+abaco	Units on every number	Единицы у каждого числа
+abaco	Adding metres to seconds is an error that names both dimensions.	Сложение метров с секундами — ошибка, в которой названы обе размерности.
+abaco	A matrix language	Язык матриц
+abaco	Scripts, functions and more than 350 built-in functions and plots.	Скрипты, функции и более 350 встроенных функций и графиков.
+abaco	Block diagrams	Блок-схемы
+abaco	About 60 blocks, stiff solvers and linearization.	Около 60 блоков, решатели для жёстких систем и линеаризация.
+	Calculation document	Документ с расчётами
+	Block diagram	Блок-схема
+	Script	Скрипт
+agora	Channels and messages	Каналы и сообщения
+agora	Workspaces, threads, reactions and direct messages.	Рабочие пространства, обсуждения, реакции и личные сообщения.
+agora	End-to-end encryption	Сквозное шифрование
+agora	The server stores only ciphertext.	Сервер хранит только зашифрованный текст.
+agora	Voice and video calls	Голосовые и видеозвонки
+agora	Talk with up to twelve people in a channel.	Звоните в канале: до двенадцати участников.
+	Encryption	Шифрование
+hito	Projects and tasks	Проекты и задачи
+hito	Boards, lists and milestones with assignees, due dates and checklists.	Доски, списки и вехи с исполнителями, сроками и чек-листами.
+hito	Progress at a glance	Прогресс на виду
+hito	See what is left in every project and milestone.	Видно, что осталось в каждом проекте и каждой вехе.
+hito	Your own server	Ваш собственный сервер
+hito	End-to-end encrypted, on a server you run yourself.	Со сквозным шифрованием, на сервере, который вы запускаете сами.
+vinilo	A native interface	Нативный интерфейс
+vinilo	Your library, playlists and search in a native interface.	Ваша медиатека, плейлисты и поиск в нативном интерфейсе.
+vinilo	Gapless playback	Воспроизведение без пауз
+vinilo	Albums play through with no gap between tracks.	Альбомы играют без пауз между треками.
+	Player	Плеер
+	Queue	Очередь
+brujula	Fast and private	Быстро и приватно
+brujula	A quick browser that keeps your browsing to itself.	Быстрый браузер, который не выдаёт, что вы смотрите.
+brujula	Essentials and extensions	Главное и расширения
+brujula	Your favourite sites on the new tab page, and the extensions you add.	Любимые сайты на странице новой вкладки и добавленные вами расширения.
+	Extensions	Расширения
+codigo	Built for speed	Создан для скорости
+codigo	A file of a million lines opens and scrolls without trouble.	Файл на миллион строк открывается и прокручивается без проблем.
+codigo	Quality and security	Качество и безопасность
+codigo	A local analysis that finds secrets and unsafe patterns.	Локальный анализ находит секреты и небезопасные конструкции.
+codigo	Terminal and servers	Терминал и серверы
+codigo	A real terminal, F5 to run, and language servers.	Настоящий терминал, F5 для запуска и языковые серверы.
+	Quality report	Отчёт о качестве
+	Terminal	Терминал

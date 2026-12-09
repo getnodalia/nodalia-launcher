@@ -401,7 +401,7 @@ column	Author	Autor
 	Keyboard shortcuts	Atajos de teclado
 	Main menu	Menú principal
 	Nodalia apps	Nodalia apps
-	Office · Creator · Engineering	Office · Creator · Engineering
+	Office · Creator · Engineering · Enterprise	Office · Creator · Engineering · Enterprise
 	Report an issue	Informar de un problema
 	Support	Apoyar
 	Support Nodalia	Apoyar a Nodalia
@@ -455,6 +455,9 @@ anima	Draw, tween and animate on a timeline, then export to video, GIF or image 
 trama	Interface design and prototyping	Diseño de interfaces y prototipos
 trama	Interface design and prototyping.	Diseño de interfaces y prototipos.
 trama	Frames with auto layout, components, styles and clickable prototypes, with live collaboration.	Marcos con diseño automático, componentes, estilos y prototipos interactivos, con colaboración en vivo.
+orbe	Game engine and editor	Motor de juegos y editor
+orbe	Make 2D and 3D games.	Crea juegos 2D y 3D.
+orbe	Build games from scenes and nodes, script them and export them, from one editor with physics, rendering and audio built in.	Crea juegos a partir de escenas y nodos, prográmalos y expórtalos, desde un único editor con física, renderizado y audio integrados.
 forja	Computer-aided design and drafting	CAD: diseño y dibujo técnico
 forja	Computer-aided design and drafting.	Diseño y delineación asistidos por ordenador.
 forja	Precise 2D drafting and parametric drawing, with DXF and DWG files.	Delineación 2D precisa y dibujo paramétrico, con archivos DXF y DWG.
@@ -464,12 +467,21 @@ torno	Sketch, constrain and extrude solid parts with a feature timeline and a ke
 vortia	Fluid simulation (CFD)	Simulación de fluidos (CFD)
 vortia	Fluid simulation, from geometry to results.	Simulación de fluidos, de la geometría a los resultados.
 vortia	Set up, run and inspect CFD simulations in one desktop app with its own solver engine.	Configura, ejecuta e inspecciona simulaciones CFD en una sola app de escritorio con su propio motor de resolución.
+circuito	Electronics design and simulation	Diseño y simulación electrónica
+circuito	Electronics, from schematic to simulation.	Electrónica, del esquema a la simulación.
+circuito	Design electronic circuits and see how they behave, in a native app that is part of Nodalia Engineering.	Diseña circuitos electrónicos y comprueba cómo se comportan, en una app nativa que forma parte de Nodalia Engineering.
+abaco	Engineering calculation	Cálculo de ingeniería
+abaco	Engineering calculation, done natively.	Cálculo de ingeniería, de forma nativa.
+abaco	Work out the numbers behind an engineering project in a fast native app that is part of Nodalia Engineering.	Resuelve las cuentas de un proyecto de ingeniería en una app nativa y rápida que forma parte de Nodalia Engineering.
 vinilo	Apple Music, natively	Apple Music, de forma nativa
 vinilo	Apple Music, drawn natively.	Apple Music, dibujado de forma nativa.
 vinilo	A fast native interface for Apple Music with gapless playback and controls in your system's media panel.	Una interfaz nativa y rápida para Apple Music con reproducción sin pausas y controles en el panel multimedia de tu sistema.
 brujula	The Nodalix web browser	El navegador web de Nodalix
 brujula	The browser of Nodalix.	El navegador de Nodalix.
 brujula	A fast, private web browser that comes with Nodalix.	Un navegador web rápido y privado que se incluye con Nodalix.
+codigo	Code editor	Editor de código
+codigo	A fast, native code editor.	Un editor de código nativo y rápido.
+codigo	Edit code in any language with syntax highlighting, language-server diagnostics, projects and search, all in a native app written in Rust.	Edita código en cualquier lenguaje con resaltado de sintaxis, diagnósticos del servidor de lenguaje, proyectos y búsqueda, todo en una app nativa escrita en Rust.
 	Something went wrong: {detail}	Algo salió mal: {detail}
 @msg	GitHub's request limit was reached. Try again later.	Se alcanzó el límite de peticiones de GitHub. Vuelve a intentarlo más tarde.
 @msg	GitHub refused the request (HTTP {status})	GitHub rechazó la petición (HTTP {status})
@@ -520,3 +532,149 @@ brujula	A fast, private web browser that comes with Nodalix.	Un navegador web r�
 @msg	Couldn't show it: {e}	No se pudo mostrar: {e}
 @msg	couldn't start {program} ({e})	no se pudo iniciar {program} ({e})
 @msg	{program} didn't finish within {seconds} seconds	{program} no terminó en {seconds} segundos
+letra	Real pages	Páginas de verdad
+letra	Headers, footnotes, tables of contents and a faithful print layout.	Encabezados, notas al pie, índices y una maquetación de impresión fiel.
+letra	Tables and equations	Tablas y ecuaciones
+letra	Insert tables, images, charts and equations beside the text.	Inserta tablas, imágenes, gráficos y ecuaciones junto al texto.
+letra	Citations and review	Citas y revisión
+letra	Spelling, track changes and a source manager for citations.	Ortografía, control de cambios y un gestor de fuentes para citas.
+	Main window	Ventana principal
+celdas	Formulas	Fórmulas
+celdas	Hundreds of functions, dynamic arrays, LET and LAMBDA.	Cientos de funciones, matrices dinámicas, LET y LAMBDA.
+celdas	Charts and tables	Gráficos y tablas
+celdas	Pivot tables, conditional formatting and seventeen chart types.	Tablas dinámicas, formato condicional y diecisiete tipos de gráfico.
+celdas	Visual Basic macros	Macros en Visual Basic
+celdas	Record macros and edit them in a modern editor with a debugger.	Graba macros y edítalas en un editor moderno con depurador.
+	Dashboard	Panel
+	Start screen	Pantalla de inicio
+lamina	Slides and layouts	Diapositivas y diseños
+lamina	Masters, themes, shapes, tables and charts at hand.	Patrones, temas, formas, tablas y gráficos a mano.
+lamina	Charts from your sheet	Gráficos desde tu hoja
+lamina	Build a chart from a spreadsheet and refresh it when data changes.	Crea un gráfico desde una hoja de cálculo y actualízalo cuando cambien los datos.
+lamina	Present and print	Presenta e imprime
+lamina	Transitions, animations, presenter mode and printing.	Transiciones, animaciones, modo presentador e impresión.
+	Chart from a sheet	Gráfico desde una hoja
+	Printing	Impresión
+papel	View and annotate	Ver y anotar
+papel	Read PDFs, highlight, add notes and draw on any page.	Lee PDF, resalta, añade notas y dibuja en cualquier página.
+papel	Fill, merge and sign	Rellena, une y firma
+papel	Complete forms, combine documents and sign them.	Completa formularios, combina documentos y fírmalos.
+buzon	All your accounts	Todas tus cuentas
+buzon	IMAP, POP3 and JMAP in one unified inbox.	IMAP, POP3 y JMAP en una sola bandeja unificada.
+buzon	Private by default	Privado por defecto
+buzon	Trackers are blocked and passwords stay in the system keyring.	Se bloquean los rastreadores y las contraseñas quedan en el llavero del sistema.
+buzon	Organize without effort	Organiza sin esfuerzo
+buzon	Filters, tags, search, snoozing and built-in translation.	Filtros, etiquetas, búsqueda, posponer mensajes y traducción integrada.
+lienzo	Layers and masks	Capas y máscaras
+lienzo	Blend modes, adjustment layers, smart objects and layer styles.	Modos de fusión, capas de ajuste, objetos inteligentes y estilos de capa.
+lienzo	Works with PSD	Compatible con PSD
+lienzo	Opens and saves PSD files with their layers.	Abre y guarda archivos PSD con sus capas.
+lienzo	Templates to start from	Plantillas para empezar
+lienzo	A gallery of calm starting points on the start screen.	Una galería de puntos de partida tranquilos en la pantalla de inicio.
+	Templates	Plantillas
+pluma	Paths and shapes	Trazados y formas
+pluma	Draw with the pen and shapes, and edit every anchor point.	Dibuja con la pluma y las formas, y edita cada punto de ancla.
+pluma	SVG and PDF	SVG y PDF
+pluma	Opens and saves SVG and PDF files.	Abre y guarda archivos SVG y PDF.
+pliego	Precise typography	Tipografía precisa
+pliego	Text frames, paragraph styles and fine control over type.	Marcos de texto, estilos de párrafo y control fino de la tipografía.
+pliego	Print-ready PDF	PDF listo para imprimir
+pliego	Export PDFs with bleeds and marks for the printer.	Exporta PDF con sangrados y marcas para la imprenta.
+luz	Non-destructive editing	Edición no destructiva
+luz	Light, color, curves and local masks; the original is never changed.	Luz, color, curvas y máscaras locales; el original nunca se modifica.
+luz	No account, no cloud	Sin cuenta, sin nube
+luz	Everything stays on your computer.	Todo se queda en tu ordenador.
+	Library	Biblioteca
+toma	A native timeline	Una línea de tiempo nativa
+toma	Cut, trim and arrange clips on a fast timeline.	Corta, recorta y ordena clips en una línea de tiempo rápida.
+toma	Color and sound	Color y sonido
+toma	Grade footage and mix audio without leaving the app.	Corrige el color del metraje y mezcla el audio sin salir de la aplicación.
+pulso	Keyframes and expressions	Fotogramas clave y expresiones
+pulso	Animate any property with keyframes, easing and expressions.	Anima cualquier propiedad con fotogramas clave, suavizado y expresiones.
+pulso	Layers and effects	Capas y efectos
+pulso	Compose layers, shapes and text with a library of effects.	Compón capas, formas y texto con una biblioteca de efectos.
+anima	Vector drawing	Dibujo vectorial
+anima	Pen, pencil, brush and shapes with Bézier anchors.	Pluma, lápiz, pincel y formas con puntos de anclaje Bézier.
+anima	Timeline and tweens	Línea de tiempo e interpolaciones
+anima	Layers, onion skin, keyframes and easing curves.	Capas, papel cebolla, fotogramas clave y curvas de suavizado.
+anima	Symbols and bones	Símbolos y huesos
+anima	Symbols with their own timeline, motion paths and bones.	Símbolos con su propia línea de tiempo, trayectorias de movimiento y huesos.
+trama	Frames and auto layout	Marcos y auto layout
+trama	Design frames that rearrange themselves as content changes.	Diseña marcos que se reorganizan solos cuando cambia el contenido.
+trama	Components and styles	Componentes y estilos
+trama	Reusable components, variants, styles and variables.	Componentes reutilizables, variantes, estilos y variables.
+trama	Prototypes together	Prototipos en equipo
+trama	Link frames into clickable prototypes and design live with others.	Enlaza marcos en prototipos interactivos y diseña en directo con otras personas.
+orbe	A scene editor	Un editor de escenas
+orbe	A node tree, inspector, 2D and 3D viewports and a debugger.	Árbol de nodos, inspector, vistas 2D y 3D y un depurador.
+orbe	Rendering and physics	Renderizado y física
+orbe	A Vulkan renderer, a physics engine, audio and scripting.	Un renderizador Vulkan, un motor de física, audio y scripting.
+orbe	Your projects keep opening	Tus proyectos siguen abriéndose
+orbe	Existing projects and scenes open as they are.	Los proyectos y escenas existentes se abren tal cual.
+	Scene	Escena
+forja	The command line you know	La línea de comandos de siempre
+forja	Prompts, aliases, coordinates, object snaps and grips.	Opciones, alias, coordenadas, referencias a objetos y pinzamientos.
+forja	DWG and DXF	DWG y DXF
+forja	Opens and saves DWG, reads and writes DXF.	Abre y guarda DWG; lee y escribe DXF.
+forja	Annotation and plotting	Anotación y trazado
+forja	Dimensions, hatches, blocks, layouts and PDF plotting.	Cotas, sombreados, bloques, presentaciones y trazado a PDF.
+torno	From sketch to solid	Del croquis al sólido
+torno	Draw constrained sketches and extrude them into solid parts.	Dibuja croquis con restricciones y extrúyelos en piezas sólidas.
+torno	Feature timeline	Línea de operaciones
+torno	Every operation stays editable in the history of the part.	Cada operación sigue siendo editable en el historial de la pieza.
+vortia	Set up a case	Prepara un caso
+vortia	Define the geometry, the mesh and the boundary conditions in one place.	Define la geometría, la malla y las condiciones de contorno en un solo lugar.
+vortia	Its own solver	Su propio solucionador
+vortia	Solves with its own engine, written in Rust.	Resuelve con su propio motor, escrito en Rust.
+vortia	Play the results	Reproduce los resultados
+vortia	Fields and streamlines you can play over time.	Campos y líneas de corriente que puedes reproducir en el tiempo.
+	Flow around a body	Flujo alrededor de un cuerpo
+	Sketch editor	Editor de croquis
+circuito	Schematic editor	Editor de esquemas
+circuito	Drag parts onto the sheet and draw wires that snap to pins.	Arrastra piezas a la hoja y dibuja cables que se ajustan a los pines.
+circuito	The circuit as code	El circuito como código
+circuito	A short text form of the schematic, in sync with the drawing.	Una forma de texto breve del esquema, sincronizada con el dibujo.
+circuito	A simulator of its own	Un simulador propio
+circuito	Operating point, AC and transient analysis.	Punto de operación, análisis de CA y transitorio.
+	Schematic editor	Editor de esquemas
+abaco	Units on every number	Unidades en cada número
+abaco	Adding metres to seconds is an error that names both dimensions.	Sumar metros a segundos es un error que nombra ambas dimensiones.
+abaco	A matrix language	Un lenguaje de matrices
+abaco	Scripts, functions and more than 350 built-in functions and plots.	Scripts, funciones y más de 350 funciones y gráficos integrados.
+abaco	Block diagrams	Diagramas de bloques
+abaco	About 60 blocks, stiff solvers and linearization.	Unos 60 bloques, solucionadores para sistemas rígidos y linealización.
+	Calculation document	Documento de cálculo
+	Block diagram	Diagrama de bloques
+	Script	Script
+agora	Channels and messages	Canales y mensajes
+agora	Workspaces, threads, reactions and direct messages.	Espacios de trabajo, hilos, reacciones y mensajes directos.
+agora	End-to-end encryption	Cifrado de extremo a extremo
+agora	The server stores only ciphertext.	El servidor solo guarda texto cifrado.
+agora	Voice and video calls	Llamadas de voz y vídeo
+agora	Talk with up to twelve people in a channel.	Habla con hasta doce personas en un canal.
+	Encryption	Cifrado
+hito	Projects and tasks	Proyectos y tareas
+hito	Boards, lists and milestones with assignees, due dates and checklists.	Tableros, listas e hitos con responsables, fechas límite y listas de comprobación.
+hito	Progress at a glance	El progreso, a la vista
+hito	See what is left in every project and milestone.	Ve lo que falta en cada proyecto e hito.
+hito	Your own server	Tu propio servidor
+hito	End-to-end encrypted, on a server you run yourself.	Cifrado de extremo a extremo, en un servidor que tú mismo gestionas.
+vinilo	A native interface	Una interfaz nativa
+vinilo	Your library, playlists and search in a native interface.	Tu biblioteca, tus listas y la búsqueda en una interfaz nativa.
+vinilo	Gapless playback	Reproducción sin pausas
+vinilo	Albums play through with no gap between tracks.	Los álbumes suenan de principio a fin sin pausa entre pistas.
+	Player	Reproductor
+	Queue	Cola
+brujula	Fast and private	Rápido y privado
+brujula	A quick browser that keeps your browsing to itself.	Un navegador veloz que guarda tu navegación para ti.
+brujula	Essentials and extensions	Esenciales y extensiones
+brujula	Your favourite sites on the new tab page, and the extensions you add.	Tus sitios favoritos en la página de pestaña nueva y las extensiones que añadas.
+	Extensions	Extensiones
+codigo	Built for speed	Pensado para la velocidad
+codigo	A file of a million lines opens and scrolls without trouble.	Un archivo de un millón de líneas se abre y se desplaza sin problemas.
+codigo	Quality and security	Calidad y seguridad
+codigo	A local analysis that finds secrets and unsafe patterns.	Un análisis local que encuentra secretos y patrones inseguros.
+codigo	Terminal and servers	Terminal y servidores
+codigo	A real terminal, F5 to run, and language servers.	Un terminal de verdad, F5 para ejecutar y servidores de lenguaje.
+	Quality report	Informe de calidad
+	Terminal	Terminal
