@@ -557,6 +557,9 @@ codigo	Edit code in any language with syntax highlighting, language-server diagn
 @msg	Couldn't show it: {e}	ჩვენება ვერ მოხერხდა: {e}
 @msg	couldn't start {program} ({e})	{program}-ის გაშვება ვერ მოხერხდა ({e})
 @msg	{program} didn't finish within {seconds} seconds	{program} {seconds} წამში არ დასრულდა
+	Website (coming soon)	ვებსაიტი (მალე)
+	Migrate Flatpak bundles to Nodalia OCI (experimental)	Flatpak-ის ბანდლების გადატანა Nodalia OCI-ზე (ექსპერიმენტული)
+	On update, switch first party apps when the matching package is available. Otherwise, keep using bundles.	განახლებისას პირველი მხარის აპლიკაციები გადაერთვება, როცა შესაბამისი პაკეტი ხელმისაწვდომია. წინააღმდეგ შემთხვევაში გამოიყენება ბანდლები.
 letra	Real pages	ნამდვილი გვერდები
 letra	Headers, footnotes, tables of contents and a faithful print layout.	ზედა კოლონტიტულები, სქოლიოები, სარჩევები და ბეჭდვისადმი ერთგული განლაგება.
 letra	Tables and equations	ცხრილები და განტოლებები

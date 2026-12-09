@@ -556,6 +556,7 @@ codigo	Edit code in any language with syntax highlighting, language-server diagn
 @msg	Couldn't show it: {e}	Anzeigen nicht möglich: {e}
 @msg	couldn't start {program} ({e})	{program} konnte nicht gestartet werden ({e})
 @msg	{program} didn't finish within {seconds} seconds	{program} wurde nicht innerhalb von {seconds} Sekunden fertig
+	Website (coming soon)	Website (demnächst verfügbar)
 letra	Real pages	Echte Seiten
 letra	Headers, footnotes, tables of contents and a faithful print layout.	Kopfzeilen, Fußnoten, Inhaltsverzeichnisse und ein getreues Druckbild.
 letra	Tables and equations	Tabellen und Gleichungen

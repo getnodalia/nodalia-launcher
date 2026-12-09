@@ -1,0 +1,666 @@
+# Finnish (fi) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	Launcher	Launcher
+	Settings	Asetukset
+	Check for updates	Tarkista päivitykset
+	Grid	Ruudukko
+	Table	Taulukko
+	Show apps as cards	Näytä sovellukset kortteina
+	Show apps as a table	Näytä sovellukset taulukkona
+	All	Kaikki
+	Updates	Päivitykset
+	Not installed	Ei asennettu
+	Search apps	Hae sovelluksia
+	Sort	Lajittele
+	Suite order	Sarjan mukainen järjestys
+	Name	Nimi
+	Inspired by	Innoittajana
+	Status	Tila
+	Installed version	Asennettu versio
+	Latest version	Uusin versio
+	Newest release	Uusin julkaisu
+	GitHub	GitHub
+	Website	Verkkosivusto
+	Classic apps	Klassiset sovellukset
+	New apps	Uudet sovellukset
+	NEW	UUSI
+	Install	Asenna
+	Update to {v}	Päivitä versioon {v}
+	Open	Avaa
+	Open {version}	Avaa {version}
+	Open {installed} without updating. {latest} stays available.	Avaa {installed} päivittämättä. {latest} pysyy saatavilla.
+	{latest} is out, but Nodalia Launcher can't install it over this copy.	{latest} on julkaistu, mutta Nodalia Launcher ei voi asentaa sitä tämän kopion päälle.
+	Nodalia Launcher can't install version {version} over this copy.	Nodalia Launcher ei voi asentaa versiota {version} tämän kopion päälle.
+	Download for {os}	Lataa kohteelle {os}
+	Download	Lataa
+	Coming soon	Tulossa pian
+	Checking…	Tarkistetaan…
+	Not available	Ei saatavilla
+	Offline	Offline
+	Downloading {done} of {total}	Ladataan {done} / {total}
+	Downloading…	Ladataan…
+	Reconnecting…	Yhdistetään uudelleen…
+	Verifying…	Vahvistetaan…
+	Installing, then restarting…	Asennetaan, sitten käynnistetään uudelleen…
+	Installing…	Asennetaan…
+	Removing…	Poistetaan…
+	Pause download	Keskeytä lataus
+	Cancel download	Peruuta lataus
+	Resume download	Jatka latausta
+	Discard download	Hylkää lataus
+	Release notes	Julkaisutiedot
+	Show in Finder	Näytä Finderissa
+	Show in Explorer	Näytä Resurssienhallinnassa
+	Show in Files	Näytä tiedostonhallinnassa
+	Reinstall	Asenna uudelleen
+	Add desktop shortcut	Lisää työpöydän pikakuvake
+	Uninstall…	Poista asennus…
+	Launch options…	Käynnistysasetukset…
+	{name} launch options	{name}: käynnistysasetukset
+	Flags added each time the app is opened	Liput, jotka lisätään aina, kun sovellus avataan
+	Separate flags with spaces. Quote a value that has spaces in it.	Erota liput välilyönneillä. Laita lainausmerkkeihin arvo, jossa on välilyöntejä.
+	A quote isn't closed.	Lainausmerkki on sulkematta.
+	{name} wasn't opened: a quote in its launch options isn't closed.	Sovellusta {name} ei avattu: sen käynnistysasetuksissa on sulkematon lainausmerkki.
+	Save	Tallenna
+	All releases	Kaikki julkaisut
+	Nodalia Launcher {version} is available.	Nodalia Launcher {version} on saatavilla.
+	Dismiss	Hylkää
+	Update and restart	Päivitä ja käynnistä uudelleen
+	A new version is available. Would you like to relaunch with the updated version?	Uusi versio on saatavilla. Haluatko käynnistää sovelluksen uudelleen päivitetyllä versiolla?
+	A new version is available. Download it to replace this version?	Uusi versio on saatavilla. Ladataanko se tämän version korvaamiseksi?
+	Later	Myöhemmin
+	What's new	Uutta
+	No notes were published with this release.	Tämän julkaisun mukana ei julkaistu tietoja.
+	Released {date}	Julkaistu {date}
+	Open on GitHub	Avaa GitHubissa
+	Close	Sulje
+	Nodalia Launcher {version}	Nodalia Launcher {version}
+	Only when I ask	Vain pyynnöstä
+	Automatically download and install updates	Lataa ja asenna päivitykset automaattisesti
+	Ask for permission once when updating all apps	Kysy lupa kerran, kun kaikki sovellukset päivitetään
+	Notify me when an installed app has an update	Ilmoita, kun asennetulle sovellukselle on päivitys
+	Include pre-releases (betas and release candidates)	Sisällytä esijulkaisut (beetat ja julkaisuehdokkaat)
+	Installing on Linux	Asennus Linuxissa
+	Installing on Windows	Asennus Windowsissa
+	Install new apps as	Asenna uudet sovellukset muodossa
+	System package (recommended)	Järjestelmäpaketti (suositus)
+	Updates always use the format an app was installed with.	Päivitykset käyttävät aina samaa muotoa, jolla sovellus asennettiin.
+	Running in the background	Toiminta taustalla
+	Keep running in the tray when the window is closed	Pidä käynnissä ilmaisinalueella, kun ikkuna suljetaan
+	Hide Nodalia Launcher from the Dock while in the background	Piilota Nodalia Launcher Dockista taustalla ollessaan
+	Nodalia Launcher is still running	Nodalia Launcher on yhä käynnissä
+	It's in the tray: open it or quit it from the tray icon, or turn this off in the settings.	Se on ilmaisinalueella: avaa tai lopeta se sieltä kuvakkeesta tai poista tämä käytöstä asetuksista.
+	Show the window on the current desktop	Näytä ikkuna nykyisellä työpöydällä
+	Start Nodalia Launcher when I log in	Käynnistä Nodalia Launcher, kun kirjaudun sisään
+	Questions, ideas and news from the Nodalia team	Kysymyksiä, ideoita ja uutisia Nodalian tiimiltä
+	Appearance	Ulkoasu
+	Quit Nodalia Launcher	Lopeta Nodalia Launcher
+	Done	Valmis
+	Uninstall {name}?	Poistetaanko {name}?
+	The app will be moved to the Trash. Your documents and settings stay.	Sovellus siirretään roskakoriin. Asiakirjasi ja asetuksesi säilyvät.
+	Windows will remove it like any installed program. Your documents and settings stay.	Windows poistaa sen kuten minkä tahansa asennetun ohjelman. Asiakirjasi ja asetuksesi säilyvät.
+	Your system's package manager will remove it, and may ask for your password. Your documents and settings stay.	Järjestelmäsi paketinhallinta poistaa sen ja saattaa kysyä salasanaasi. Asiakirjasi ja asetuksesi säilyvät.
+	The app will be removed. Your documents and settings stay.	Sovellus poistetaan. Asiakirjasi ja asetuksesi säilyvät.
+	Uninstall	Poista asennus
+	Cancel	Peruuta
+	Checked {ago}	Tarkistettu {ago}
+	just now	juuri nyt
+	yesterday	eilen
+	{month} {day}, {year}	{day}. {month} {year}
+	Automatically	Automaattisesti
+	Apps on this computer	Tämän tietokoneen sovellukset
+	Installed apps with a newer version	Asennetut sovellukset, joista on uudempi versio
+	Apps you can install	Asennettavissa olevat sovellukset
+	Pin to top	Kiinnitä ylös
+	Unpin	Poista kiinnitys
+	Pinned	Kiinnitetty
+	Pin {name} to top	Kiinnitä {name} ylös
+	Unpin {name}	Poista kohteen {name} kiinnitys
+	Reorder {name}	Järjestä {name} uudelleen
+	Move up	Siirrä ylös
+	Move down	Siirrä alas
+	Hide App	Piilota sovellus
+	Unhide App	Näytä sovellus
+	Hidden Apps	Piilotetut sovellukset
+	Apps you hid	Piilottamasi sovellukset
+	{a} and {b}	{a} ja {b}
+	Learn more	Lisätietoja
+	Minimize	Pienennä
+	Maximize	Suurenna
+	Restore	Palauta
+	New	Uusi
+	OK	OK
+	Open link	Avaa linkki
+	Update	Päivitä
+	{name} icon	{name}-kuvake
+	Loading Nodalia Launcher…	Ladataan Nodalia Launcheria…
+	Cancel update	Peruuta päivitys
+	Stop waiting; the update can be started again later	Lopeta odottaminen; päivityksen voi aloittaa myöhemmin uudelleen
+	Download again	Lataa uudelleen
+	Install cancelled	Asennus peruutettu
+	Install cancelled. The download is kept for the next try.	Asennus peruutettu. Lataus säilytetään seuraavaa yritystä varten.
+	Update cancelled	Päivitys peruutettu
+	Uninstall cancelled	Asennuksen poisto peruutettu
+	Retry install	Yritä asennusta uudelleen
+	Retry update	Yritä päivitystä uudelleen
+	Retry update to {version}	Yritä päivitystä versioon {version} uudelleen
+	The download is still here. It's checked again, then installed.	Lataus on yhä tallessa. Se tarkistetaan uudelleen ja asennetaan sitten.
+	Waiting for another app…	Odotetaan toista sovellusta…
+	Waiting for another download…	Odotetaan toista latausta…
+	Simultaneous downloads	Samanaikaiset lataukset
+	No limit	Ei rajaa
+	Downloads running together share your connection, so each one is slower.	Samanaikaiset lataukset jakavat yhteytesi, joten jokainen niistä on hitaampi.
+	Waiting for other installs…	Odotetaan muita asennuksia…
+	Installer (.msi)	Asennusohjelma (.msi)
+	Portable (.zip)	Kannettava (.zip)
+	Disk image (.dmg)	Levykuva (.dmg)
+	Debian package (.deb)	Debian-paketti (.deb)
+	RPM package (.rpm)	RPM-paketti (.rpm)
+	Arch package (.pkg.tar.zst)	Arch-paketti (.pkg.tar.zst)
+	Flatpak bundle	Flatpak-paketti
+	Tarball (.tar.gz)	Tar-arkisto (.tar.gz)
+month	Jan	tammik.
+month	Feb	helmik.
+month	Mar	maalisk.
+month	Apr	huhtik.
+month	May	toukok.
+month	Jun	kesäk.
+month	Jul	heinäk.
+month	Aug	elok.
+month	Sep	syysk.
+month	Oct	lokak.
+month	Nov	marrask.
+month	Dec	jouluk.
+	Not checked yet	Ei vielä tarkistettu
+	GitHub's hourly limit was reached; full details return in {min} min	GitHubin tuntikohtainen raja saavutettiin; täydet tiedot palaavat {min} min kuluttua
+	GitHub limit hit; back in {min} min	GitHubin raja saavutettu; takaisin {min} min kuluttua
+	Installing for {platform}	Asennetaan kohteelle {platform}
+	Downloads for {platform}	Lataukset kohteelle {platform}
+	No downloads for this system	Ei latauksia tälle järjestelmälle
+	Nodalia on {name}	Nodalia kohteessa {name}
+	Couldn't open {name}: {e}	Kohdetta {name} ei voitu avata: {e}
+	Download cancelled	Lataus peruutettu
+	Available to install	Asennettavissa
+	Available	Saatavilla
+	Installed · up to date	Asennettu · ajan tasalla
+	Update available	Päivitys saatavilla
+	Installed	Asennettu
+	installed	asennettu
+	Not available here	Ei saatavilla täällä
+	Updating…	Päivitetään…
+	Update paused	Päivitys keskeytetty
+	Download paused	Lataus keskeytetty
+	{version} installed → {latest} released	{version} asennettu → {latest} julkaistu
+	Version {version}	Versio {version}
+	{installed} installed · latest {latest}	{installed} asennettu · uusin {latest}
+	Installed · latest {latest}	Asennettu · uusin {latest}
+	Version {version} installed	Versio {version} asennettu
+	Version {latest}	Versio {latest}
+	No release published yet	Ei vielä julkaistua versiota
+	Nodalia Launcher	Nodalia Launcher
+	App	Sovellus
+	Latest	Uusin
+	Released	Julkaistu
+	Auto	Auto
+	Language	Kieli
+	Ascending	Nouseva
+	Descending	Laskeva
+	Click to reverse the order	Napsauta kääntääksesi järjestyksen
+	Click to sort by this column	Napsauta lajitellaksesi tämän sarakkeen mukaan
+	Like {name}	Kuten {name}
+	{done} of {total}	{done} / {total}
+	Downloading	Ladataan
+	Verifying checksum…	Tarkistetaan tarkistussummaa…
+	Resume	Jatka
+	{done} of {total} downloaded	{done} / {total} ladattu
+	{done} downloaded	{done} ladattu
+	Checking for updates…	Tarkistetaan päivityksiä…
+	Downloads the new version, replaces this one and opens it again	Lataa uuden version, korvaa tämän ja avaa sovelluksen uudelleen
+	Couldn't check for updates: {f}	Päivitysten tarkistus epäonnistui: {f}
+	Website (coming soon)	Verkkosivusto (tulossa pian)
+	GitHub repository	GitHub-tietovarasto
+	Nodalia	Nodalia
+	Update 1 app	Päivitä 1 sovellus
+	Update all ({count})	Päivitä kaikki ({count})
+	⊞  Grid	⊞  Ruudukko
+	☰  Table	☰  Taulukko
+	🔍  Search apps	🔍  Hae sovelluksia
+	{name} {version}	{name} {version}
+	Match system	Järjestelmän mukaan
+	Dark	Tumma
+	Light	Vaalea
+	Full changelog	Koko muutosloki
+	link	linkki
+	No apps match	Ei hakua vastaavia sovelluksia
+	Open Nodalia Launcher to update.	Päivitä avaamalla Nodalia Launcher.
+	{name} {v} is available	{name} {v} on saatavilla
+	{count} updates are available	{count} päivitystä on saatavilla
+	These notes weren't fetched (GitHub's request limit was reached). They're on the release page.	Näitä tietoja ei haettu (GitHubin pyyntöraja saavutettiin). Ne löytyvät julkaisusivulta.
+	When on, opening the launcher from the menu bar brings its window to the desktop you're on. When off, macOS switches you to the desktop the window was on.	Kun tämä on päällä, Launcherin avaaminen valikkopalkista tuo sen ikkunan siihen työpöytään, jolla olet. Kun se on pois päältä, macOS siirtää sinut työpöytään, jolla ikkuna oli.
+	Couldn't change the login item: {e}	Kirjautumiskohdetta ei voitu muuttaa: {e}
+column	App	Sovellus
+column	Installed	Asennettu
+column	Latest	Uusin
+column	Released	Julkaistu
+filter	Installed	Asennetut
+	App details	Sovelluksen tiedot
+	More actions for {name}	Lisää toimintoja: {name}
+	Close (Esc)	Sulje (Esc)
+	Features	Ominaisuudet
+	Latest release	Uusin julkaisu
+	Version	Versio
+	Platforms	Alustat
+	Releases	Julkaisut
+	Enlarge picture	Suurenna kuva
+	Click to enlarge	Suurenna napsauttamalla
+	Previous picture (←)	Edellinen kuva (←)
+	Next picture (→)	Seuraava kuva (→)
+	Loading pictures…	Ladataan kuvia…
+	Pictures couldn't be loaded. Reopen this page to try again.	Kuvien lataaminen epäonnistui. Yritä uudelleen avaamalla tämä sivu uudelleen.
+	{name} details	{name}: tiedot
+@plural	{n} app|{n} apps	{n} sovellus|{n} sovellusta
+@plural	{n} min ago|{n} min ago	{n} min sitten|{n} min sitten
+@plural	{n} h ago|{n} h ago	{n} t sitten|{n} t sitten
+@plural	{n} day ago|{n} days ago	{n} päivä sitten|{n} päivää sitten
+@msg	Couldn't open {name}: {e}	Kohdetta {name} ei voitu avata: {e}
+@msg	Nodalia Launcher couldn't start its window on {backend}: {e}	Nodalia Launcher ei voinut käynnistää ikkunaansa taustajärjestelmässä {backend}: {e}
+@msg	Download cancelled	Lataus peruutettu
+@msg	{name} updated to {version}	{name} päivitetty versioon {version}
+@msg	{name} installed: {version}	{name} asennettu: {version}
+@msg	{name} updated to {version} (this release publishes no checksum, so only its size was checked)	{name} päivitetty versioon {version} (tämä julkaisu ei sisällä tarkistussummaa, joten vain sen koko tarkistettiin)
+@msg	{name} installed: {version} (this release publishes no checksum, so only its size was checked)	{name} asennettu: {version} (tämä julkaisu ei sisällä tarkistussummaa, joten vain sen koko tarkistettiin)
+@msg	{name} was removed	{name} poistettiin
+@msg	{name} is running. Quit it, then try again.	{name} on käynnissä. Sulje se ja yritä uudelleen.
+@msg	{name} was installed from the {repo} repository or the AUR ({pkg}). Update it with {cmd} or sudo pacman -Syu	{name} asennettiin {repo}-tietovarastosta tai AUR:sta ({pkg}). Päivitä se komennolla {cmd} tai sudo pacman -Syu
+@msg	{name} was installed from the {repo} repository or the AUR ({pkg}). Update it with your AUR helper (for example: yay -S {pkg}) or sudo pacman -Syu	{name} asennettiin {repo}-tietovarastosta tai AUR:sta ({pkg}). Päivitä se AUR-apuohjelmallasi (esimerkiksi: yay -S {pkg}) tai komennolla sudo pacman -Syu
+@msg	{name} was installed from the AUR ({pkg}). Update it with {cmd}	{name} asennettiin AUR:sta ({pkg}). Päivitä se komennolla {cmd}
+@msg	{name} was installed from the AUR ({pkg}). Update it with your AUR helper (for example: yay -S {pkg})	{name} asennettiin AUR:sta ({pkg}). Päivitä se AUR-apuohjelmallasi (esimerkiksi: yay -S {pkg})
+@id	app.install	Asenna
+@id	app.update	Päivitä
+@id	app.open	Avaa
+@id	app.download	Lataa
+@id	app.reveal	Näytä tiedostonhallinnassa
+@id	app.reinstall	Asenna uudelleen
+@id	app.uninstall	Poista asennus
+@id	app.notes	Julkaisutiedot
+@id	app.website	Verkkosivusto
+@id	app.github	GitHub
+@id	app.releases	Julkaisut
+@id	launcher.update	Päivitä ja käynnistä uudelleen
+@id	launcher.download	Lataa päivitys
+@id	launcher.notes	Julkaisutiedot
+@id	launcher.dismiss	Hylkää
+@id	settings.open	Asetukset
+@id	settings.quit	Lopeta
+@id	view.grid	Ruudukko
+@id	view.table	Taulukko
+@id	filter.all	Kaikki
+@id	filter.installed	Asennetut
+@id	filter.updates	Päivitykset
+@id	filter.notinstalled	Ei asennetut
+@id	sort.suite	Sarjan mukainen järjestys
+@id	sort.name	Nimi
+@id	sort.inspired	Innoittajana
+@id	sort.status	Tila
+@id	sort.installed	Asennettu versio
+@id	sort.latest	Uusin versio
+@id	sort.released	Julkaistu
+@id	help.github	GitHub
+@id	help.website	Verkkosivusto
+@id	update.check	Tarkista päivitykset
+@id	update.check_auto	Tarkista päivitykset automaattisesti
+@id	update.notify	Ilmoita päivityksistä
+@id	update.prereleases	Sisällytä esijulkaisut
+@id	linux.preferred_kind	Asenna uudet sovellukset muodossa
+@id	tray.close_to_tray	Pienennä ilmoitusalueelle suljettaessa
+@id	tray.show_on_current_desktop	Näytä nykyisellä työpöydällä
+@id	tray.login_item	Käynnistä kirjautuessa
+@id	appearance.theme	Teema
+	Show Nodalia Launcher	Näytä Nodalia Launcher
+	Check for Updates	Tarkista päivitykset
+	Visit getnodalia.com	Käy osoitteessa getnodalia.com
+	Nodalia on GitHub	Nodalia GitHubissa
+@plural	Nodalia Launcher · {n} update available|Nodalia Launcher · {n} updates available	Nodalia Launcher · {n} päivitys saatavilla|Nodalia Launcher · {n} päivitystä saatavilla
+	Download size: {size}	Latauksen koko: {size}
+	Install folder	Asennuskansio
+	Default install folder	Oletusasennuskansio
+	System default	Järjestelmän oletus
+	Browse…	Selaa…
+	Use default	Käytä oletusta
+	New installs use this folder. Updates stay in their current location.	Uudet asennukset käyttävät tätä kansiota. Päivitykset pysyvät nykyisessä sijainnissaan.
+	Custom folders use AppImage on Linux.	Mukautetut kansiot käyttävät AppImagea Linuxissa.
+	On Linux, custom folders use AppImage format.	Linuxissa mukautetut kansiot käyttävät AppImage-muotoa.
+	The system manages install locations here.	Järjestelmä hallitsee asennussijainteja täällä.
+@msg	couldn't use install folder {path}: {reason}	asennuskansiota {path} ei voitu käyttää: {reason}
+@msg	this release has no AppImage for a custom install folder	tässä julkaisussa ei ole AppImagea mukautettua asennuskansiota varten
+@msg	custom install folders aren't supported on this system	mukautetut asennuskansiot eivät ole tuettuja tässä järjestelmässä
+@msg	{path} already exists and wasn't installed by Nodalia Launcher	{path} on jo olemassa, eikä Nodalia Launcher asentanut sitä
+@msg	couldn't move {path} to Trash ({reason}). Remove it in Finder instead.	kohdetta {path} ei voitu siirtää roskakoriin ({reason}). Poista se Finderissa.
+@msg	Desktop shortcut created for {name}	Työpöydän pikakuvake luotu: {name}
+@msg	Couldn't create the desktop shortcut: {e}	Työpöydän pikakuvaketta ei voitu luoda: {e}
+@msg	A desktop shortcut named {name} already exists	Työpöydän pikakuvake nimeltä {name} on jo olemassa
+	Apps are placed inside this folder.	Sovellukset sijoitetaan tähän kansioon.
+	Replace what's there?	Korvataanko siellä oleva?
+	{path} already exists. Installing {name} will overwrite it.	{path} on jo olemassa. Kohteen {name} asentaminen korvaa sen.
+	Replace	Korvaa
+	Recently updated	Äskettäin päivitetyt
+	Name (A–Z)	Nimi (A–Ö)
+	Name (Z–A)	Nimi (Ö–A)
+	Frequently used	Usein käytetyt
+	Next app	Seuraava sovellus
+	Previous app	Edellinen sovellus
+	Show {n} more changes	Näytä {n} muuta muutosta
+	Last updated: {date}	Päivitetty viimeksi: {date}
+column	Version	Versio
+column	Author	Tekijä
+	Choose version	Valitse versio
+	latest {version}	uusin {version}
+	{version} (latest release)	{version} (uusin julkaisu)
+	Launcher version	Launcherin versio
+	Nightly	Nightly
+	Nightly (none published yet)	Nightly (ei vielä julkaistu)
+	Install version {version}	Asenna versio {version}
+	Download selected version	Lataa valittu versio
+	Older launcher versions require a manual reinstall.	Vanhemmat Launcher-versiot vaativat uudelleenasennuksen käsin.
+	Your files may not open in older versions.	Tiedostosi eivät ehkä aukea vanhemmissa versioissa.
+	Enable automatic installs in Settings to follow new nightly builds.	Ota automaattiset asennukset käyttöön Asetuksissa, niin seuraat uusia nightly-versioita.
+	Migrate Flatpak bundles to Nodalia OCI (experimental)	Siirrä Flatpak-paketit Nodalia OCI:hin (kokeellinen)
+	On update, switch first party apps when the matching package is available. Otherwise, keep using bundles.	Päivityksen yhteydessä vaihdetaan Nodalian omat sovellukset, kun vastaava paketti on saatavilla. Muuten jatketaan Flatpak-pakettien käyttöä.
+	Version pinned to {version}. Click to unlock.	Versio kiinnitetty: {version}. Napsauta avataksesi lukituksen.
+	Unlock version?	Avataanko version lukitus?
+	{app} is pinned to {version}. Follow the latest release instead?	{app} on kiinnitetty versioon {version}. Seurataanko sen sijaan uusinta julkaisua?
+	Unlock	Avaa lukitus
+	Apps agents can reach: {count}	Sovellukset, joihin agentit yltävät: {count}
+	Added	Lisätty
+	Remove	Poista
+	Add	Lisää
+	About Nodalia Launcher	Tietoja: Nodalia Launcher
+	Close this window	Sulje tämä ikkuna
+	Community	Yhteisö
+	Install, update and open the Nodalia apps from one place.	Asenna, päivitä ja avaa Nodalia-sovellukset yhdestä paikasta.
+	Keyboard shortcuts	Pikanäppäimet
+	Main menu	Päävalikko
+	Nodalia apps	Nodalia apps
+	Office · Creator · Engineering	Office · Creator · Engineering
+	Report an issue	Ilmoita ongelmasta
+	Support	Tuki
+	Support Nodalia	Tue Nodaliaa
+	Use the desktop's own window controls	Käytä työpöydän omia ikkunanhallintapainikkeita
+	Zoom in the release notes	Lähennä julkaisutietoja
+	Zoom out the release notes	Loitonna julkaisutietoja
+suite	Everyday	Arki
+column	Suite	Sarja
+letra	Writing and document design	Kirjoittaminen ja asiakirjojen suunnittelu
+letra	The word processor that stays out of your way.	Tekstinkäsittelyohjelma, joka ei ole tiellä.
+letra	Letters, reports and books in a fast native editor. It opens and saves DOCX and keeps your layout intact.	Kirjeet, raportit ja kirjat nopeassa natiivieditorissa. Se avaa ja tallentaa DOCX-tiedostoja ja säilyttää taiton ehjänä.
+celdas	Spreadsheets and data	Laskentataulukot ja data
+celdas	Spreadsheets that open instantly.	Laskentataulukot, jotka aukeavat heti.
+celdas	Formulas, charts and large tables in a native app, with XLSX files that round-trip.	Kaavat, kaaviot ja suuret taulukot natiivisovelluksessa, ja XLSX-tiedostot säilyvät ehjinä molempiin suuntiin.
+lamina	Presentations and slide shows	Esitykset ja diaesitykset
+lamina	Slides without the weight.	Diat ilman painolastia.
+lamina	Build and present decks in a fast native app, and open and save PPTX files.	Rakenna ja esitä esityksiä nopeassa natiivisovelluksessa sekä avaa ja tallenna PPTX-tiedostoja.
+papel	Reading, organizing and protecting PDFs	PDF-tiedostojen lukeminen, järjestäminen ja suojaaminen
+papel	Read, organize and protect your PDFs.	Lue, järjestä ja suojaa PDF-tiedostosi.
+papel	View, annotate, fill, merge and sign PDF files, all on your own computer.	Katsele, merkitse, täytä, yhdistä ja allekirjoita PDF-tiedostoja, kaikki omalla tietokoneellasi.
+buzon	Mail, calendar and contacts	Sähköposti, kalenteri ja yhteystiedot
+buzon	Your mail, calendar and contacts in one place.	Sähköpostisi, kalenterisi ja yhteystietosi yhdessä paikassa.
+buzon	A native client for IMAP, POP3 and JMAP accounts, with mail rendered safely and your passwords kept in the system keyring.	Natiiviasiakas IMAP-, POP3- ja JMAP-tileille, turvallisesti näytetyllä postilla ja salasanat järjestelmän avainnipussa.
+hito	Tasks, milestones and progress	Tehtävät, välitavoitteet ja edistyminen
+hito	Tasks, milestones and progress for your team.	Tehtävät, välitavoitteet ja edistyminen tiimillesi.
+hito	Plan projects, track tasks and see progress on a server you run yourself, with end-to-end encryption.	Suunnittele projekteja, seuraa tehtäviä ja näe edistyminen itse ylläpitämälläsi palvelimella päästä päähän salattuna.
+agora	Team chat on your own server	Tiimichat omalla palvelimellasi
+agora	Team chat on a server you run yourself.	Tiimichat itse ylläpitämälläsi palvelimella.
+agora	Workspaces, channels, threads and direct messages with end-to-end encryption, in a native desktop app.	Työtilat, kanavat, ketjut ja yksityisviestit päästä päähän salattuina natiivissa työpöytäsovelluksessa.
+lienzo	Image editing	Kuvankäsittely
+lienzo	The image editor you already know how to use.	Kuvankäsittelyohjelma, jota osaat jo käyttää.
+lienzo	Layers, masks, adjustment layers, layer styles, type and brushes in a native app, with PSD files that open and save.	Tasot, maskit, säätötasot, tasotyylit, teksti ja siveltimet natiivisovelluksessa, ja PSD-tiedostot aukeavat ja tallentuvat.
+pluma	Vector illustration	Vektoripiirtäminen
+pluma	Vector illustration, drawn natively.	Vektoripiirtämistä, piirretty natiivisti.
+pluma	Paths, shapes, type and effects for logos and illustrations, with SVG and PDF in and out.	Polut, muodot, teksti ja tehosteet logoihin ja kuvituksiin, SVG ja PDF sisään ja ulos.
+pliego	Page layout and publishing	Taitto ja julkaiseminen
+pliego	Page layout and publishing.	Taitto ja julkaiseminen.
+pliego	Lay out magazines, books and posters with precise typography and print-ready PDF export.	Taita lehtiä, kirjoja ja julisteita tarkalla typografialla ja painovalmiilla PDF-viennillä.
+luz	Photo library and raw development	Valokuvakirjasto ja raw-kuvien kehitys
+luz	Your photo library and raw developer.	Valokuvakirjastosi ja raw-kehitin.
+luz	Organize photos and develop raw files without ever touching the originals.	Järjestä valokuvia ja kehitä raw-tiedostoja koskematta koskaan alkuperäisiin.
+toma	Video editing, color and sound	Videonmuokkaus, väri ja ääni
+toma	Video editing, color and sound.	Videonmuokkaus, väri ja ääni.
+toma	Cut, grade and mix video on a fast native timeline.	Leikkaa, väritä ja miksaa videota nopealla natiivilla aikajanalla.
+pulso	Motion graphics and visual effects	Liikegrafiikka ja visuaaliset tehosteet
+pulso	Motion graphics and visual effects.	Liikegrafiikka ja visuaaliset tehosteet.
+pulso	Animate layers, shapes and text with keyframes, expressions and effects.	Animoi tasoja, muotoja ja tekstiä avainkuvilla, lausekkeilla ja tehosteilla.
+anima	2D animation	2D-animaatio
+anima	2D animation, frame by frame.	2D-animaatio, kuva kuvalta.
+anima	Draw, tween and animate on a timeline, then export to video, GIF or image sequences.	Piirrä, tweenaa ja animoi aikajanalla ja vie sitten videoksi, GIFiksi tai kuvasarjoiksi.
+trama	Interface design and prototyping	Käyttöliittymäsuunnittelu ja prototyypit
+trama	Interface design and prototyping.	Käyttöliittymäsuunnittelu ja prototyypit.
+trama	Frames with auto layout, components, styles and clickable prototypes, with live collaboration.	Kehykset automaattisella asettelulla, komponentit, tyylit ja klikattavat prototyypit sekä reaaliaikainen yhteistyö.
+forja	Computer-aided design and drafting	Tietokoneavusteinen suunnittelu ja piirtäminen
+forja	Computer-aided design and drafting.	Tietokoneavusteinen suunnittelu ja piirtäminen.
+forja	Precise 2D drafting and parametric drawing, with DXF and DWG files.	Tarkka 2D-piirtäminen ja parametrinen piirtäminen DXF- ja DWG-tiedostoilla.
+torno	Parametric 3D CAD	Parametrinen 3D-CAD
+torno	Parametric 3D CAD.	Parametrinen 3D-CAD.
+torno	Sketch, constrain and extrude solid parts with a feature timeline and a kernel written in Rust.	Luonnostele, rajoita ja pursota kiinteitä kappaleita ominaisuusaikajanalla ja Rustilla kirjoitetulla ytimellä.
+vortia	Fluid simulation (CFD)	Virtaussimulaatio (CFD)
+vortia	Fluid simulation, from geometry to results.	Virtaussimulaatio geometriasta tuloksiin.
+vortia	Set up, run and inspect CFD simulations in one desktop app with its own solver engine.	Määritä, aja ja tarkastele CFD-simulaatioita yhdessä työpöytäsovelluksessa, jossa on oma ratkaisinmoottori.
+vinilo	Apple Music, natively	Apple Music natiivisti
+vinilo	Apple Music, drawn natively.	Apple Music, piirretty natiivisti.
+vinilo	A fast native interface for Apple Music with gapless playback and controls in your system's media panel.	Nopea natiivi käyttöliittymä Apple Musicille saumattomalla toistolla ja hallintapainikkeilla järjestelmän mediapaneelissa.
+brujula	The Nodalix web browser	Nodalixin verkkoselain
+brujula	The browser of Nodalix.	Nodalixin selain.
+brujula	A fast, private web browser that comes with Nodalix.	Nopea, yksityinen verkkoselain, joka tulee Nodalixin mukana.
+	Something went wrong: {detail}	Jokin meni pieleen: {detail}
+@msg	GitHub's request limit was reached. Try again later.	GitHubin pyyntöraja saavutettiin. Yritä myöhemmin uudelleen.
+@msg	GitHub refused the request (HTTP {status})	GitHub hylkäsi pyynnön (HTTP {status})
+@msg	{host} answered HTTP {status}	{host} vastasi HTTP {status}
+@msg	couldn't reach {host} ({e})	palvelimeen {host} ei saatu yhteyttä ({e})
+@msg	unreadable answer from GitHub ({e})	GitHubin vastaus on lukukelvoton ({e})
+@msg	unreadable answer ({e})	lukukelvoton vastaus ({e})
+@msg	the answer is larger than {max} bytes	vastaus on suurempi kuin {max} tavua
+@msg	the download doesn't match its published checksum, so it wasn't installed	lataus ei vastaa sen julkaistua tarkistussummaa, joten sitä ei asennettu
+@msg	couldn't fetch the release's checksums ({e}). Try again	julkaisun tarkistussummia ei voitu hakea ({e}). Yritä uudelleen
+@msg	the release publishes no checksum for {name}, so it can't be verified and wasn't installed. Try again later, or report it on GitHub.	julkaisu ei sisällä tarkistussummaa kohteelle {name}, joten sitä ei voi varmentaa eikä sitä asennettu. Yritä myöhemmin uudelleen tai ilmoita asiasta GitHubissa.
+@msg	The download paused because the connection keeps dropping. Press Resume to continue where it stopped.	Lataus keskeytettiin, koska yhteys katkeilee. Jatka painamalla Jatka, niin lataus jatkuu siitä, mihin se jäi.
+@msg	couldn't save the download ({e})	latausta ei voitu tallentaa ({e})
+@msg	{name} isn't installed	{name} ei ole asennettu
+@msg	{path} already exists	{path} on jo olemassa
+@msg	{name} wasn't installed by the launcher. Remove it the way it was added.	Launcher ei asentanut kohdetta {name}. Poista se samalla tavalla kuin se lisättiin.
+@msg	{name} isn't where it was installed ({path})	{name} ei ole siellä, minne se asennettiin ({path})
+@msg	Cannot update {name} to {version}: installed version {installed} is newer	Kohdetta {name} ei voi päivittää versioon {version}: asennettu versio {installed} on uudempi
+@msg	Going back to an older version of {name} isn't available for this kind of install yet.	Kohteen {name} vanhempaan versioon palaaminen ei ole vielä mahdollista tämäntyyppisessä asennuksessa.
+@msg	the selected version isn't available yet. Check for updates before installing.	valittu versio ei ole vielä saatavilla. Tarkista päivitykset ennen asentamista.
+@msg	the selected release hasn't been found yet. Check for updates first.	valittua julkaisua ei ole vielä löydetty. Tarkista ensin päivitykset.
+@msg	the app inside isn't version {version}, so it wasn't installed	sisällä oleva sovellus ei ole versio {version}, joten sitä ei asennettu
+@msg	the download doesn't contain the app	lataus ei sisällä sovellusta
+@msg	the disk image doesn't contain the app	levykuva ei sisällä sovellusta
+@msg	couldn't open the disk image: {e}	levykuvaa ei voitu avata: {e}
+@msg	couldn't copy the app: {e}	sovellusta ei voitu kopioida: {e}
+@msg	couldn't put the new copy in place ({e})	uutta kopiota ei voitu asettaa paikalleen ({e})
+@msg	couldn't move the old copy aside ({e})	vanhaa kopiota ei voitu siirtää syrjään ({e})
+@msg	the system installer stopped with error {code}	järjestelmän asennusohjelma pysähtyi virheeseen {code}
+@msg	the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)	järjestelmän asennusohjelma pysähtyi virheeseen 127 (yleensä lupa evättiin tai polkit-todennusagenttia ei ole)
+@msg	the system installer was interrupted	järjestelmän asennusohjelma keskeytettiin
+@msg	installing system-wide needs polkit (pkexec), which isn't installed	järjestelmänlaajuinen asennus vaatii polkitin (pkexec), jota ei ole asennettu
+@msg	the Windows Installer stopped with error {code}	Windows Installer pysähtyi virheeseen {code}
+@msg	the Windows Installer was interrupted	Windows Installer keskeytettiin
+@msg	Windows didn't allow the install (administrator permission is needed)	Windows ei sallinut asennusta (tarvitaan järjestelmänvalvojan lupa)
+@msg	another installation is in progress. Wait for it to finish, then try again.	toinen asennus on käynnissä. Odota sen valmistumista ja yritä sitten uudelleen.
+@msg	Flatpak couldn't install the bundle: {e}	Flatpak ei voinut asentaa pakettia: {e}
+@msg	Flatpak couldn't install the bundle (it needs the Flathub remote for its runtime)	Flatpak ei voinut asentaa pakettia (se tarvitsee Flathub-lähteen ajonaikaista ympäristöä varten)
+@msg	Flatpak couldn't update {name}: {e}	Flatpak ei voinut päivittää kohdetta {name}: {e}
+@msg	Flatpak couldn't update {name}	Flatpak ei voinut päivittää kohdetta {name}
+@msg	{label} isn't supported on this system	{label} ei ole tuettu tässä järjestelmässä
+@msg	this copy of Nodalia Launcher can't update itself; download the new version instead	tämä Nodalia Launcherin kopio ei voi päivittää itseään; lataa sen sijaan uusi versio
+@msg	Nodalia Launcher is restarting to finish its update. Try again once it's back.	Nodalia Launcher käynnistyy uudelleen päivityksen viimeistelyä varten. Yritä uudelleen, kun se on palannut.
+@msg	couldn't uninstall {id}	kohdetta {id} ei voitu poistaa
+@msg	{name} can't be removed from here	kohdetta {name} ei voi poistaa täältä
+@msg	couldn't create {path} ({e})	kohdetta {path} ei voitu luoda ({e})
+@msg	couldn't write {path} ({e})	kohdetta {path} ei voitu kirjoittaa ({e})
+@msg	Couldn't show it: {e}	Sen näyttäminen epäonnistui: {e}
+@msg	couldn't start {program} ({e})	ohjelmaa {program} ei voitu käynnistää ({e})
+@msg	{program} didn't finish within {seconds} seconds	{program} ei valmistunut {seconds} sekunnin kuluessa
+	Office · Creator · Engineering · Enterprise	Office · Creator · Engineering · Enterprise
+orbe	Game engine and editor	Pelimoottori ja editori
+orbe	Make 2D and 3D games.	Tee 2D- ja 3D-pelejä.
+orbe	Build games from scenes and nodes, script them and export them, from one editor with physics, rendering and audio built in.	Rakenna pelit kohtauksista ja solmuista, skriptaa ne ja vie ne yhdestä editorista, jossa fysiikka, renderöinti ja ääni ovat valmiina.
+circuito	Electronics design and simulation	Elektroniikan suunnittelu ja simulointi
+circuito	Electronics, from schematic to simulation.	Elektroniikkaa kytkentäkaaviosta simulointiin.
+circuito	Design electronic circuits and see how they behave, in a native app that is part of Nodalia Engineering.	Suunnittele elektroniikkapiirejä ja katso, miten ne toimivat, natiivisovelluksessa, joka kuuluu Nodalia Engineeringiin.
+abaco	Engineering calculation	Insinöörilaskenta
+abaco	Engineering calculation, done natively.	Insinöörilaskentaa natiivisti.
+abaco	Work out the numbers behind an engineering project in a fast native app that is part of Nodalia Engineering.	Laske insinöörihankkeen luvut nopealla natiivisovelluksella, joka kuuluu Nodalia Engineeringiin.
+codigo	Code editor	Koodieditori
+codigo	A fast, native code editor.	Nopea, natiivi koodieditori.
+codigo	Edit code in any language with syntax highlighting, language-server diagnostics, projects and search, all in a native app written in Rust.	Muokkaa koodia millä tahansa kielellä: syntaksikorostus, kielipalvelimen diagnostiikka, projektit ja haku Rustilla kirjoitetussa natiivisovelluksessa.
+letra	Real pages	Oikeat sivut
+letra	Headers, footnotes, tables of contents and a faithful print layout.	Ylä- ja alatunnisteet, alaviitteet, sisällysluettelot ja uskollinen tulostusasettelu.
+letra	Tables and equations	Taulukot ja yhtälöt
+letra	Insert tables, images, charts and equations beside the text.	Lisää taulukoita, kuvia, kaavioita ja yhtälöitä tekstin viereen.
+letra	Citations and review	Lähdeviitteet ja tarkistus
+letra	Spelling, track changes and a source manager for citations.	Oikoluku, muutosten seuranta ja lähdehallinta viitteitä varten.
+	Main window	Pääikkuna
+celdas	Formulas	Kaavat
+celdas	Hundreds of functions, dynamic arrays, LET and LAMBDA.	Satoja funktioita, dynaamiset taulukot sekä LET ja LAMBDA.
+celdas	Charts and tables	Kaaviot ja taulukot
+celdas	Pivot tables, conditional formatting and seventeen chart types.	Pivot-taulukot, ehdollinen muotoilu ja seitsemäntoista kaaviotyyppiä.
+celdas	Visual Basic macros	Visual Basic -makrot
+celdas	Record macros and edit them in a modern editor with a debugger.	Tallenna makroja ja muokkaa niitä nykyaikaisella editorilla, jossa on virheenjäljitin.
+	Dashboard	Kojelauta
+	Start screen	Aloitusnäyttö
+lamina	Slides and layouts	Diat ja asettelut
+lamina	Masters, themes, shapes, tables and charts at hand.	Pohjat, teemat, muodot, taulukot ja kaaviot käden ulottuvilla.
+lamina	Charts from your sheet	Kaaviot taulukostasi
+lamina	Build a chart from a spreadsheet and refresh it when data changes.	Luo kaavio laskentataulukosta ja päivitä se, kun tiedot muuttuvat.
+lamina	Present and print	Esitä ja tulosta
+lamina	Transitions, animations, presenter mode and printing.	Siirtymät, animaatiot, esittäjänäkymä ja tulostus.
+	Chart from a sheet	Kaavio taulukosta
+	Printing	Tulostus
+papel	View and annotate	Katsele ja merkitse
+papel	Read PDFs, highlight, add notes and draw on any page.	Lue PDF-tiedostoja, korosta, lisää muistiinpanoja ja piirrä millä tahansa sivulla.
+papel	Fill, merge and sign	Täytä, yhdistä ja allekirjoita
+papel	Complete forms, combine documents and sign them.	Täytä lomakkeita, yhdistä asiakirjoja ja allekirjoita ne.
+buzon	All your accounts	Kaikki tilisi
+buzon	IMAP, POP3 and JMAP in one unified inbox.	IMAP, POP3 ja JMAP yhdessä yhteisessä saapuneet-kansiossa.
+buzon	Private by default	Yksityinen oletuksena
+buzon	Trackers are blocked and passwords stay in the system keyring.	Seurannat estetään, ja salasanat pysyvät järjestelmän avainnipussa.
+buzon	Organize without effort	Järjestä vaivattomasti
+buzon	Filters, tags, search, snoozing and built-in translation.	Suodattimet, tunnisteet, haku, torkutus ja sisäänrakennettu käännös.
+lienzo	Layers and masks	Tasot ja maskit
+lienzo	Blend modes, adjustment layers, smart objects and layer styles.	Sekoitustilat, säätötasot, älykkäät objektit ja tasotyylit.
+lienzo	Works with PSD	Toimii PSD:n kanssa
+lienzo	Opens and saves PSD files with their layers.	Avaa ja tallentaa PSD-tiedostoja tasoineen.
+lienzo	Templates to start from	Mallipohjia aloittamiseen
+lienzo	A gallery of calm starting points on the start screen.	Rauhallisia lähtökohtia galleriassa aloitusnäytöllä.
+	Templates	Mallipohjat
+pluma	Paths and shapes	Polut ja muodot
+pluma	Draw with the pen and shapes, and edit every anchor point.	Piirrä kynätyökalulla ja muodoilla ja muokkaa jokaista ankkuripistettä.
+pluma	SVG and PDF	SVG ja PDF
+pluma	Opens and saves SVG and PDF files.	Avaa ja tallentaa SVG- ja PDF-tiedostoja.
+pliego	Precise typography	Tarkka typografia
+pliego	Text frames, paragraph styles and fine control over type.	Tekstikehykset, kappaletyylit ja hienosäätö tekstin asetteluun.
+pliego	Print-ready PDF	Painovalmis PDF
+pliego	Export PDFs with bleeds and marks for the printer.	Vie PDF-tiedostoja leikkuuvaroin ja merkein painoa varten.
+luz	Non-destructive editing	Tuhoamaton muokkaus
+luz	Light, color, curves and local masks; the original is never changed.	Valo, väri, käyrät ja paikalliset maskit; alkuperäinen ei koskaan muutu.
+luz	No account, no cloud	Ei tiliä, ei pilveä
+luz	Everything stays on your computer.	Kaikki pysyy omalla tietokoneellasi.
+	Library	Kirjasto
+toma	A native timeline	Natiivi aikajana
+toma	Cut, trim and arrange clips on a fast timeline.	Leikkaa, typistä ja järjestä klippejä nopealla aikajanalla.
+toma	Color and sound	Väri ja ääni
+toma	Grade footage and mix audio without leaving the app.	Värikorjaa kuvamateriaali ja miksaa ääni poistumatta sovelluksesta.
+pulso	Keyframes and expressions	Avainkehykset ja lausekkeet
+pulso	Animate any property with keyframes, easing and expressions.	Animoi mitä tahansa ominaisuutta avainkehyksillä, helpotuksilla ja lausekkeilla.
+pulso	Layers and effects	Tasot ja tehosteet
+pulso	Compose layers, shapes and text with a library of effects.	Sommittele tasoja, muotoja ja tekstiä tehostekirjaston avulla.
+anima	Vector drawing	Vektoripiirtäminen
+anima	Pen, pencil, brush and shapes with Bézier anchors.	Kynä, lyijykynä, sivellin ja muodot Bézier-ankkureilla.
+anima	Timeline and tweens	Aikajana ja tween-animaatiot
+anima	Layers, onion skin, keyframes and easing curves.	Tasot, sipulikuoritila, avainkehykset ja helpotuskäyrät.
+anima	Symbols and bones	Symbolit ja luut
+anima	Symbols with their own timeline, motion paths and bones.	Symbolit omalla aikajanallaan, liikepolut ja luut.
+trama	Frames and auto layout	Kehykset ja automaattinen asettelu
+trama	Design frames that rearrange themselves as content changes.	Suunnittele kehyksiä, jotka järjestyvät uudelleen sisällön muuttuessa.
+trama	Components and styles	Komponentit ja tyylit
+trama	Reusable components, variants, styles and variables.	Uudelleenkäytettävät komponentit, variantit, tyylit ja muuttujat.
+trama	Prototypes together	Prototyypit yhdessä
+trama	Link frames into clickable prototypes and design live with others.	Linkitä kehykset klikattaviksi prototyypeiksi ja suunnitelkaa yhdessä reaaliajassa.
+orbe	A scene editor	Kohtauseditori
+orbe	A node tree, inspector, 2D and 3D viewports and a debugger.	Solmupuu, ominaisuuspaneeli, 2D- ja 3D-näkymät ja virheenjäljitin.
+orbe	Rendering and physics	Renderöinti ja fysiikka
+orbe	A Vulkan renderer, a physics engine, audio and scripting.	Vulkan-renderöijä, fysiikkamoottori, ääni ja skriptaus.
+orbe	Your projects keep opening	Projektisi avautuvat edelleen
+orbe	Existing projects and scenes open as they are.	Olemassa olevat projektit ja kohtaukset avautuvat sellaisinaan.
+	Scene	Kohtaus
+forja	The command line you know	Tuttu komentorivi
+forja	Prompts, aliases, coordinates, object snaps and grips.	Kehotteet, aliakset, koordinaatit, kohteen tartunnat ja kahvat.
+forja	DWG and DXF	DWG ja DXF
+forja	Opens and saves DWG, reads and writes DXF.	Avaa ja tallentaa DWG:n, lukee ja kirjoittaa DXF:n.
+forja	Annotation and plotting	Merkinnät ja plottaus
+forja	Dimensions, hatches, blocks, layouts and PDF plotting.	Mitoitukset, vedokset, lohkot, asettelut ja PDF-plottaus.
+torno	From sketch to solid	Luonnoksesta kappaleeksi
+torno	Draw constrained sketches and extrude them into solid parts.	Piirrä rajoitetuja luonnoksia ja pursota ne kiinteiksi kappaleiksi.
+torno	Feature timeline	Ominaisuuksien aikajana
+torno	Every operation stays editable in the history of the part.	Jokainen toiminto pysyy muokattavana kappaleen historiassa.
+vortia	Set up a case	Luo tapaus
+vortia	Define the geometry, the mesh and the boundary conditions in one place.	Määritä geometria, verkko ja reunaehdot yhdessä paikassa.
+vortia	Its own solver	Oma ratkaisija
+vortia	Solves with its own engine, written in Rust.	Ratkaisee Rustilla kirjoitetulla omalla moottorillaan.
+vortia	Play the results	Toista tulokset
+vortia	Fields and streamlines you can play over time.	Kentät ja virtaviivat, joita voi toistaa ajan funktiona.
+	Flow around a body	Virtaus kappaleen ympäri
+	Sketch editor	Luonnoseditori
+circuito	Schematic editor	Kytkentäkaavioeditori
+circuito	Drag parts onto the sheet and draw wires that snap to pins.	Vedä komponentit piirtoalueelle ja piirrä johtoja, jotka tarttuvat nastoihin.
+circuito	The circuit as code	Piiri koodina
+circuito	A short text form of the schematic, in sync with the drawing.	Kytkentäkaavion lyhyt tekstimuoto, joka pysyy synkassa piirroksen kanssa.
+circuito	A simulator of its own	Oma simulaattori
+circuito	Operating point, AC and transient analysis.	Toimintapiste-, AC- ja transienttianalyysi.
+	Schematic editor	Kytkentäkaavioeditori
+abaco	Units on every number	Yksiköt jokaiselle luvulle
+abaco	Adding metres to seconds is an error that names both dimensions.	Metrien lisääminen sekunteihin on virhe, joka nimeää molemmat dimensiot.
+abaco	A matrix language	Matriisikieli
+abaco	Scripts, functions and more than 350 built-in functions and plots.	Skriptit, funktiot ja yli 350 sisäänrakennettua funktiota ja kuvaajaa.
+abaco	Block diagrams	Lohkokaaviot
+abaco	About 60 blocks, stiff solvers and linearization.	Noin 60 lohkoa, jäykät ratkaisijat ja linearisointi.
+	Calculation document	Laskenta-asiakirja
+	Block diagram	Lohkokaavio
+	Script	Skripti
+agora	Channels and messages	Kanavat ja viestit
+agora	Workspaces, threads, reactions and direct messages.	Työtilat, ketjut, reaktiot ja yksityisviestit.
+agora	End-to-end encryption	Päästä päähän salaus
+agora	The server stores only ciphertext.	Palvelin tallentaa vain salatekstiä.
+agora	Voice and video calls	Ääni- ja videopuhelut
+agora	Talk with up to twelve people in a channel.	Puhu kanavassa jopa kahdentoista ihmisen kanssa.
+	Encryption	Salaus
+hito	Projects and tasks	Projektit ja tehtävät
+hito	Boards, lists and milestones with assignees, due dates and checklists.	Taulut, listat ja välitavoitteet vastuuhenkilöillä, määräpäivillä ja tarkistuslistoilla.
+hito	Progress at a glance	Edistyminen yhdellä silmäyksellä
+hito	See what is left in every project and milestone.	Näe, mitä jokaisessa projektissa ja välitavoitteessa on vielä jäljellä.
+hito	Your own server	Oma palvelimesi
+hito	End-to-end encrypted, on a server you run yourself.	Päästä päähän salattu, itse ylläpitämälläsi palvelimella.
+vinilo	A native interface	Natiivi käyttöliittymä
+vinilo	Your library, playlists and search in a native interface.	Kirjastosi, soittolistasi ja hakusi natiivissa käyttöliittymässä.
+vinilo	Gapless playback	Katkeamaton toisto
+vinilo	Albums play through with no gap between tracks.	Albumit soivat läpi ilman taukoa kappaleiden välillä.
+	Player	Soitin
+	Queue	Jono
+brujula	Fast and private	Nopea ja yksityinen
+brujula	A quick browser that keeps your browsing to itself.	Nopea selain, joka pitää selailusi omana tietonaan.
+brujula	Essentials and extensions	Suosikit ja laajennukset
+brujula	Your favourite sites on the new tab page, and the extensions you add.	Suosikkisivustosi uuden välilehden sivulla ja lisäämäsi laajennukset.
+	Extensions	Laajennukset
+codigo	Built for speed	Rakennettu nopeaksi
+codigo	A file of a million lines opens and scrolls without trouble.	Miljoonan rivin tiedosto avautuu ja vierittyy ongelmitta.
+codigo	Quality and security	Laatu ja tietoturva
+codigo	A local analysis that finds secrets and unsafe patterns.	Paikallinen analyysi, joka löytää salaisuuksia ja turvattomia kuvioita.
+codigo	Terminal and servers	Pääte ja palvelimet
+codigo	A real terminal, F5 to run, and language servers.	Oikea pääte, F5 suorittaa ja kielipalvelimet.
+	Quality report	Laaturaportti
+	Terminal	Pääte
+	All apps	Kaikki sovellukset
+	Installed apps	Asennetut sovellukset
+	Suites	Paketit
+	Updates ready: {count}	Päivityksiä valmiina: {count}

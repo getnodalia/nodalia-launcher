@@ -6,7 +6,8 @@
 //! - `@id` context = keyed by command id (`tr_id`).
 //! - `@plural` context = plural forms: the English `one|other` key, and the language's forms
 //!   separated by `|` (one form for a language whose nouns don't inflect for number, up to
-//!   three: `one|few|many` for Russian, Ukrainian and Polish).
+//!   three: `one|few|many` for Russian, Ukrainian and Polish, and up to six for Arabic:
+//!   `zero|one|two|few|many|other`).
 //! - `@msg` context = a status/error message, or a template whose `{placeholders}` match any text
 //!   (`message`, `msg`).
 //! - Any other context = disambiguation for `tr_ctx`.
@@ -16,6 +17,9 @@
 //! A trailing `…` (U+2026) in source must be preserved in translation.
 
 use std::collections::HashMap;
+
+/// The most plural forms a row carries: Arabic has six (CLDR's zero, one, two, few, many, other).
+const MAX_PLURAL_FORMS: usize = 6;
 
 /// A parsed translation catalog for one language.
 #[derive(Debug, Default)]
@@ -120,8 +124,11 @@ impl Catalog {
                 "@id" => cat.by_id.insert(source_text.clone(), translation).is_some(),
                 "@plural" => {
                     let forms: Vec<String> = translation.split('|').map(str::to_string).collect();
-                    if forms.len() > 3 {
-                        log::warn!("i18n catalog: line {line_no}: @plural expects 1 to 3 forms separated by '|', got {}", forms.len());
+                    if forms.len() > MAX_PLURAL_FORMS {
+                        log::warn!(
+                            "i18n catalog: line {line_no}: @plural expects 1 to {MAX_PLURAL_FORMS} forms separated by '|', got {}",
+                            forms.len()
+                        );
                         continue;
                     }
                     cat.plural.insert(source_text.clone(), forms).is_some()

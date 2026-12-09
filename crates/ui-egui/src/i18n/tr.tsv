@@ -1,0 +1,666 @@
+# Turkish (tr) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	Launcher	Launcher
+	Settings	Ayarlar
+	Check for updates	Güncellemeleri denetle
+	Grid	Izgara
+	Table	Tablo
+	Show apps as cards	Uygulamaları kart olarak göster
+	Show apps as a table	Uygulamaları tablo olarak göster
+	All	Tümü
+	Updates	Güncellemeler
+	Not installed	Yüklü değil
+	Search apps	Uygulama ara
+	Sort	Sırala
+	Suite order	Paket sırası
+	Name	Ad
+	Inspired by	İlham alınan
+	Status	Durum
+	Installed version	Yüklü sürüm
+	Latest version	Son sürüm
+	Newest release	En yeni sürüm
+	GitHub	GitHub
+	Website	Web sitesi
+	Classic apps	Klasik uygulamalar
+	New apps	Yeni uygulamalar
+	NEW	YENİ
+	Install	Yükle
+	Update to {v}	{v} sürümüne güncelle
+	Open	Aç
+	Open {version}	{version} sürümünü aç
+	Open {installed} without updating. {latest} stays available.	{installed} sürümünü güncellemeden aç. {latest} kullanılabilir durumda kalır.
+	{latest} is out, but Nodalia Launcher can't install it over this copy.	{latest} yayımlandı, ancak Nodalia Launcher onu bu kopyanın üzerine yükleyemiyor.
+	Nodalia Launcher can't install version {version} over this copy.	Nodalia Launcher, {version} sürümünü bu kopyanın üzerine yükleyemiyor.
+	Download for {os}	{os} için indir
+	Download	İndir
+	Coming soon	Çok yakında
+	Checking…	Denetleniyor…
+	Not available	Kullanılamıyor
+	Offline	Çevrimdışı
+	Downloading {done} of {total}	{done} / {total} indiriliyor
+	Downloading…	İndiriliyor…
+	Reconnecting…	Yeniden bağlanılıyor…
+	Verifying…	Doğrulanıyor…
+	Installing, then restarting…	Yükleniyor, ardından yeniden başlatılıyor…
+	Installing…	Yükleniyor…
+	Removing…	Kaldırılıyor…
+	Pause download	İndirmeyi duraklat
+	Cancel download	İndirmeyi iptal et
+	Resume download	İndirmeyi sürdür
+	Discard download	İndirmeyi at
+	Release notes	Sürüm notları
+	Show in Finder	Finder'da göster
+	Show in Explorer	Dosya Gezgini'nde göster
+	Show in Files	Dosyalar'da göster
+	Reinstall	Yeniden yükle
+	Add desktop shortcut	Masaüstü kısayolu ekle
+	Uninstall…	Kaldır…
+	Launch options…	Başlatma seçenekleri…
+	{name} launch options	{name} başlatma seçenekleri
+	Flags added each time the app is opened	Uygulama her açıldığında eklenen bayraklar
+	Separate flags with spaces. Quote a value that has spaces in it.	Bayrakları boşlukla ayırın. Boşluk içeren bir değeri tırnak içine alın.
+	A quote isn't closed.	Bir tırnak kapatılmamış.
+	{name} wasn't opened: a quote in its launch options isn't closed.	{name} açılmadı: başlatma seçeneklerindeki bir tırnak kapatılmamış.
+	Save	Kaydet
+	All releases	Tüm sürümler
+	Nodalia Launcher {version} is available.	Nodalia Launcher {version} kullanılabilir.
+	Dismiss	Kapat
+	Update and restart	Güncelle ve yeniden başlat
+	A new version is available. Would you like to relaunch with the updated version?	Yeni bir sürüm kullanılabilir. Güncellenmiş sürümle yeniden başlatmak ister misiniz?
+	A new version is available. Download it to replace this version?	Yeni bir sürüm kullanılabilir. Bu sürümün yerine geçmesi için indirilsin mi?
+	Later	Daha sonra
+	What's new	Yenilikler
+	No notes were published with this release.	Bu sürümle birlikte not yayımlanmadı.
+	Released {date}	{date} tarihinde yayımlandı
+	Open on GitHub	GitHub'da aç
+	Close	Kapat
+	Nodalia Launcher {version}	Nodalia Launcher {version}
+	Only when I ask	Yalnızca ben istediğimde
+	Automatically download and install updates	Güncellemeleri otomatik indir ve yükle
+	Ask for permission once when updating all apps	Tüm uygulamalar güncellenirken yalnızca bir kez izin iste
+	Notify me when an installed app has an update	Yüklü bir uygulamanın güncellemesi olduğunda beni bilgilendir
+	Include pre-releases (betas and release candidates)	Ön sürümleri dahil et (beta ve sürüm adayları)
+	Installing on Linux	Linux'ta yükleme
+	Installing on Windows	Windows'ta yükleme
+	Install new apps as	Yeni uygulamaları şu olarak yükle
+	System package (recommended)	Sistem paketi (önerilir)
+	Updates always use the format an app was installed with.	Güncellemeler her zaman uygulamanın yüklendiği biçimi kullanır.
+	Running in the background	Arka planda çalışma
+	Keep running in the tray when the window is closed	Pencere kapatıldığında tepside çalışmaya devam et
+	Hide Nodalia Launcher from the Dock while in the background	Arka plandayken Nodalia Launcher'ı Dock'tan gizle
+	Nodalia Launcher is still running	Nodalia Launcher hâlâ çalışıyor
+	It's in the tray: open it or quit it from the tray icon, or turn this off in the settings.	Tepside duruyor: tepsi simgesinden açın veya çıkın, ya da bunu ayarlardan kapatın.
+	Show the window on the current desktop	Pencereyi geçerli masaüstünde göster
+	Start Nodalia Launcher when I log in	Oturum açtığımda Nodalia Launcher'ı başlat
+	Questions, ideas and news from the Nodalia team	Nodalia ekibinden sorular, fikirler ve haberler
+	Appearance	Görünüm
+	Quit Nodalia Launcher	Nodalia Launcher'dan çık
+	Done	Bitti
+	Uninstall {name}?	{name} kaldırılsın mı?
+	The app will be moved to the Trash. Your documents and settings stay.	Uygulama Çöp Sepeti'ne taşınacak. Belgeleriniz ve ayarlarınız kalır.
+	Windows will remove it like any installed program. Your documents and settings stay.	Windows, onu yüklü her program gibi kaldıracak. Belgeleriniz ve ayarlarınız kalır.
+	Your system's package manager will remove it, and may ask for your password. Your documents and settings stay.	Sisteminizin paket yöneticisi onu kaldıracak ve parolanızı isteyebilir. Belgeleriniz ve ayarlarınız kalır.
+	The app will be removed. Your documents and settings stay.	Uygulama kaldırılacak. Belgeleriniz ve ayarlarınız kalır.
+	Uninstall	Kaldır
+	Cancel	İptal
+	Checked {ago}	{ago} denetlendi
+	just now	az önce
+	yesterday	dün
+	{month} {day}, {year}	{day} {month} {year}
+	Automatically	Otomatik olarak
+	Apps on this computer	Bu bilgisayardaki uygulamalar
+	Installed apps with a newer version	Daha yeni sürümü olan yüklü uygulamalar
+	Apps you can install	Yükleyebileceğiniz uygulamalar
+	Pin to top	En üste sabitle
+	Unpin	Sabitlemeyi kaldır
+	Pinned	Sabitlenenler
+	Pin {name} to top	{name} uygulamasını en üste sabitle
+	Unpin {name}	{name} uygulamasının sabitlemesini kaldır
+	Reorder {name}	{name} uygulamasını yeniden sırala
+	Move up	Yukarı taşı
+	Move down	Aşağı taşı
+	Hide App	Uygulamayı gizle
+	Unhide App	Uygulamayı göster
+	Hidden Apps	Gizli uygulamalar
+	Apps you hid	Gizlediğiniz uygulamalar
+	{a} and {b}	{a} ve {b}
+	Learn more	Daha fazla bilgi
+	Minimize	Simge durumuna küçült
+	Maximize	Büyüt
+	Restore	Geri yükle
+	New	Yeni
+	OK	Tamam
+	Open link	Bağlantıyı aç
+	Update	Güncelle
+	{name} icon	{name} simgesi
+	Loading Nodalia Launcher…	Nodalia Launcher yükleniyor…
+	Cancel update	Güncellemeyi iptal et
+	Stop waiting; the update can be started again later	Beklemeyi bırak; güncelleme daha sonra yeniden başlatılabilir
+	Download again	Yeniden indir
+	Install cancelled	Yükleme iptal edildi
+	Install cancelled. The download is kept for the next try.	Yükleme iptal edildi. İndirilen dosya bir sonraki deneme için saklanıyor.
+	Update cancelled	Güncelleme iptal edildi
+	Uninstall cancelled	Kaldırma iptal edildi
+	Retry install	Yüklemeyi yeniden dene
+	Retry update	Güncellemeyi yeniden dene
+	Retry update to {version}	{version} sürümüne güncellemeyi yeniden dene
+	The download is still here. It's checked again, then installed.	İndirilen dosya hâlâ burada. Yeniden denetlenecek, ardından yüklenecek.
+	Waiting for another app…	Başka bir uygulama bekleniyor…
+	Waiting for another download…	Başka bir indirme bekleniyor…
+	Simultaneous downloads	Eşzamanlı indirmeler
+	No limit	Sınırsız
+	Downloads running together share your connection, so each one is slower.	Birlikte çalışan indirmeler bağlantınızı paylaşır, bu yüzden her biri daha yavaş olur.
+	Waiting for other installs…	Diğer yüklemeler bekleniyor…
+	Installer (.msi)	Yükleyici (.msi)
+	Portable (.zip)	Taşınabilir (.zip)
+	Disk image (.dmg)	Disk görüntüsü (.dmg)
+	Debian package (.deb)	Debian paketi (.deb)
+	RPM package (.rpm)	RPM paketi (.rpm)
+	Arch package (.pkg.tar.zst)	Arch paketi (.pkg.tar.zst)
+	Flatpak bundle	Flatpak paketi
+	Tarball (.tar.gz)	Tarball (.tar.gz)
+month	Jan	Oca
+month	Feb	Şub
+month	Mar	Mar
+month	Apr	Nis
+month	May	May
+month	Jun	Haz
+month	Jul	Tem
+month	Aug	Ağu
+month	Sep	Eyl
+month	Oct	Eki
+month	Nov	Kas
+month	Dec	Ara
+	Not checked yet	Henüz denetlenmedi
+	GitHub's hourly limit was reached; full details return in {min} min	GitHub'ın saatlik sınırına ulaşıldı; tüm ayrıntılar {min} dk sonra geri gelecek
+	GitHub limit hit; back in {min} min	GitHub sınırına ulaşıldı; {min} dk sonra geri gelecek
+	Installing for {platform}	{platform} için yükleniyor
+	Downloads for {platform}	{platform} için indirmeler
+	No downloads for this system	Bu sistem için indirme yok
+	Nodalia on {name}	{name} üzerinde Nodalia
+	Couldn't open {name}: {e}	{name} açılamadı: {e}
+	Download cancelled	İndirme iptal edildi
+	Available to install	Yüklenebilir
+	Available	Kullanılabilir
+	Installed · up to date	Yüklü · güncel
+	Update available	Güncelleme var
+	Installed	Yüklü
+	installed	yüklü
+	Not available here	Burada kullanılamıyor
+	Updating…	Güncelleniyor…
+	Update paused	Güncelleme duraklatıldı
+	Download paused	İndirme duraklatıldı
+	{version} installed → {latest} released	{version} yüklü → {latest} yayımlandı
+	Version {version}	Sürüm {version}
+	{installed} installed · latest {latest}	{installed} yüklü · son sürüm {latest}
+	Installed · latest {latest}	Yüklü · son sürüm {latest}
+	Version {version} installed	{version} sürümü yüklü
+	Version {latest}	Sürüm {latest}
+	No release published yet	Henüz yayımlanmış sürüm yok
+	Nodalia Launcher	Nodalia Launcher
+	App	Uygulama
+	Latest	Son
+	Released	Yayımlandı
+	Auto	Otomatik
+	Language	Dil
+	Ascending	Artan
+	Descending	Azalan
+	Click to reverse the order	Sıralamayı tersine çevirmek için tıklayın
+	Click to sort by this column	Bu sütuna göre sıralamak için tıklayın
+	Like {name}	{name} gibi
+	{done} of {total}	{done} / {total}
+	Downloading	İndiriliyor
+	Verifying checksum…	Sağlama toplamı doğrulanıyor…
+	Resume	Sürdür
+	{done} of {total} downloaded	{done} / {total} indirildi
+	{done} downloaded	{done} indirildi
+	Checking for updates…	Güncellemeler denetleniyor…
+	Downloads the new version, replaces this one and opens it again	Yeni sürümü indirir, bunun yerine geçirir ve yeniden açar
+	Couldn't check for updates: {f}	Güncellemeler denetlenemedi: {f}
+	Website (coming soon)	Web sitesi (çok yakında)
+	GitHub repository	GitHub deposu
+	Nodalia	Nodalia
+	Update 1 app	1 uygulamayı güncelle
+	Update all ({count})	Tümünü güncelle ({count})
+	⊞  Grid	⊞  Izgara
+	☰  Table	☰  Tablo
+	🔍  Search apps	🔍  Uygulama ara
+	{name} {version}	{name} {version}
+	Match system	Sistemle eşleştir
+	Dark	Koyu
+	Light	Açık
+	Full changelog	Tüm değişiklik günlüğü
+	link	bağlantı
+	No apps match	Eşleşen uygulama yok
+	Open Nodalia Launcher to update.	Güncellemek için Nodalia Launcher'ı açın.
+	{name} {v} is available	{name} {v} kullanılabilir
+	{count} updates are available	{count} güncelleme kullanılabilir
+	These notes weren't fetched (GitHub's request limit was reached). They're on the release page.	Bu notlar alınamadı (GitHub'ın istek sınırına ulaşıldı). Sürüm sayfasında bulunuyorlar.
+	When on, opening the launcher from the menu bar brings its window to the desktop you're on. When off, macOS switches you to the desktop the window was on.	Açıkken, launcher'ı menü çubuğundan açmak penceresini bulunduğunuz masaüstüne getirir. Kapalıyken macOS sizi pencerenin bulunduğu masaüstüne geçirir.
+	Couldn't change the login item: {e}	Oturum açma öğesi değiştirilemedi: {e}
+column	App	Uygulama
+column	Installed	Yüklü
+column	Latest	Son
+column	Released	Yayımlandı
+filter	Installed	Yüklü
+	App details	Uygulama ayrıntıları
+	More actions for {name}	{name} için diğer eylemler
+	Close (Esc)	Kapat (Esc)
+	Features	Özellikler
+	Latest release	Son sürüm
+	Version	Sürüm
+	Platforms	Platformlar
+	Releases	Sürümler
+	Enlarge picture	Resmi büyüt
+	Click to enlarge	Büyütmek için tıklayın
+	Previous picture (←)	Önceki resim (←)
+	Next picture (→)	Sonraki resim (→)
+	Loading pictures…	Resimler yükleniyor…
+	Pictures couldn't be loaded. Reopen this page to try again.	Resimler yüklenemedi. Yeniden denemek için bu sayfayı yeniden açın.
+	{name} details	{name} ayrıntıları
+@plural	{n} app|{n} apps	{n} uygulama|{n} uygulama
+@plural	{n} min ago|{n} min ago	{n} dk önce|{n} dk önce
+@plural	{n} h ago|{n} h ago	{n} sa önce|{n} sa önce
+@plural	{n} day ago|{n} days ago	{n} gün önce|{n} gün önce
+@msg	Couldn't open {name}: {e}	{name} açılamadı: {e}
+@msg	Nodalia Launcher couldn't start its window on {backend}: {e}	Nodalia Launcher, {backend} üzerinde penceresini başlatamadı: {e}
+@msg	Download cancelled	İndirme iptal edildi
+@msg	{name} updated to {version}	{name}, {version} sürümüne güncellendi
+@msg	{name} installed: {version}	{name} yüklendi: {version}
+@msg	{name} updated to {version} (this release publishes no checksum, so only its size was checked)	{name}, {version} sürümüne güncellendi (bu sürüm sağlama toplamı yayımlamıyor, bu yüzden yalnızca boyutu denetlendi)
+@msg	{name} installed: {version} (this release publishes no checksum, so only its size was checked)	{name} yüklendi: {version} (bu sürüm sağlama toplamı yayımlamıyor, bu yüzden yalnızca boyutu denetlendi)
+@msg	{name} was removed	{name} kaldırıldı
+@msg	{name} is running. Quit it, then try again.	{name} çalışıyor. Çıkın, ardından yeniden deneyin.
+@msg	{name} was installed from the {repo} repository or the AUR ({pkg}). Update it with {cmd} or sudo pacman -Syu	{name}, {repo} deposundan veya AUR'dan ({pkg}) yüklendi. {cmd} ile ya da sudo pacman -Syu ile güncelleyin
+@msg	{name} was installed from the {repo} repository or the AUR ({pkg}). Update it with your AUR helper (for example: yay -S {pkg}) or sudo pacman -Syu	{name}, {repo} deposundan veya AUR'dan ({pkg}) yüklendi. AUR yardımcınızla (örneğin: yay -S {pkg}) ya da sudo pacman -Syu ile güncelleyin
+@msg	{name} was installed from the AUR ({pkg}). Update it with {cmd}	{name}, AUR'dan ({pkg}) yüklendi. {cmd} ile güncelleyin
+@msg	{name} was installed from the AUR ({pkg}). Update it with your AUR helper (for example: yay -S {pkg})	{name}, AUR'dan ({pkg}) yüklendi. AUR yardımcınızla (örneğin: yay -S {pkg}) güncelleyin
+@id	app.install	Yükle
+@id	app.update	Güncelle
+@id	app.open	Aç
+@id	app.download	İndir
+@id	app.reveal	Klasörde göster
+@id	app.reinstall	Yeniden yükle
+@id	app.uninstall	Kaldır
+@id	app.notes	Sürüm notları
+@id	app.website	Web sitesi
+@id	app.github	GitHub
+@id	app.releases	Sürümler
+@id	launcher.update	Launcher'ı güncelle
+@id	launcher.download	Launcher'ı indir
+@id	launcher.notes	Launcher sürüm notları
+@id	launcher.dismiss	Kapat
+@id	settings.open	Ayarlar
+@id	settings.quit	Çık
+@id	view.grid	Izgara
+@id	view.table	Tablo
+@id	filter.all	Tümü
+@id	filter.installed	Yüklü olanlar
+@id	filter.updates	Güncellemeler
+@id	filter.notinstalled	Yüklü olmayanlar
+@id	sort.suite	Paket sırası
+@id	sort.name	Ad
+@id	sort.inspired	İlham alınan
+@id	sort.status	Durum
+@id	sort.installed	Yüklü
+@id	sort.latest	Son
+@id	sort.released	Yayımlandı
+@id	help.github	GitHub'da Nodalia
+@id	help.website	Nodalia web sitesi
+@id	update.check	Güncellemeleri denetle
+@id	update.check_auto	Güncellemeleri otomatik indir ve yükle
+@id	update.notify	Güncellemeler için beni bilgilendir
+@id	update.prereleases	Ön sürümleri dahil et
+@id	linux.preferred_kind	Linux'ta tercih edilen biçim
+@id	tray.close_to_tray	Pencere kapatıldığında tepside çalışmaya devam et
+@id	tray.show_on_current_desktop	Pencereyi geçerli masaüstünde göster
+@id	tray.login_item	Oturum açıldığında başlat
+@id	appearance.theme	Tema
+	Show Nodalia Launcher	Nodalia Launcher'ı göster
+	Check for Updates	Güncellemeleri denetle
+	Visit getnodalia.com	getnodalia.com'u ziyaret edin
+	Nodalia on GitHub	GitHub'da Nodalia
+@plural	Nodalia Launcher · {n} update available|Nodalia Launcher · {n} updates available	Nodalia Launcher · {n} güncelleme var|Nodalia Launcher · {n} güncelleme var
+	Download size: {size}	İndirme boyutu: {size}
+	Install folder	Yükleme klasörü
+	Default install folder	Varsayılan yükleme klasörü
+	System default	Sistem varsayılanı
+	Browse…	Gözat…
+	Use default	Varsayılanı kullan
+	New installs use this folder. Updates stay in their current location.	Yeni yüklemeler bu klasörü kullanır. Güncellemeler mevcut konumlarında kalır.
+	Custom folders use AppImage on Linux.	Özel klasörler Linux'ta AppImage kullanır.
+	On Linux, custom folders use AppImage format.	Linux'ta özel klasörler AppImage biçimini kullanır.
+	The system manages install locations here.	Yükleme konumlarını burada sistem yönetir.
+@msg	couldn't use install folder {path}: {reason}	{path} yükleme klasörü kullanılamadı: {reason}
+@msg	this release has no AppImage for a custom install folder	bu sürümde özel yükleme klasörü için AppImage yok
+@msg	custom install folders aren't supported on this system	özel yükleme klasörleri bu sistemde desteklenmiyor
+@msg	{path} already exists and wasn't installed by Nodalia Launcher	{path} zaten var ve Nodalia Launcher tarafından yüklenmemiş
+@msg	couldn't move {path} to Trash ({reason}). Remove it in Finder instead.	{path} Çöp Sepeti'ne taşınamadı ({reason}). Bunun yerine Finder'da kaldırın.
+@msg	Desktop shortcut created for {name}	{name} için masaüstü kısayolu oluşturuldu
+@msg	Couldn't create the desktop shortcut: {e}	Masaüstü kısayolu oluşturulamadı: {e}
+@msg	A desktop shortcut named {name} already exists	{name} adlı bir masaüstü kısayolu zaten var
+	Apps are placed inside this folder.	Uygulamalar bu klasörün içine yerleştirilir.
+	Replace what's there?	Buradakilerin yerine geçilsin mi?
+	{path} already exists. Installing {name} will overwrite it.	{path} zaten var. {name} yüklemesi onun üzerine yazacak.
+	Replace	Değiştir
+	Recently updated	Yakın zamanda güncellenenler
+	Name (A–Z)	Ad (A–Z)
+	Name (Z–A)	Ad (Z–A)
+	Frequently used	Sık kullanılanlar
+	Next app	Sonraki uygulama
+	Previous app	Önceki uygulama
+	Show {n} more changes	{n} değişiklik daha göster
+	Last updated: {date}	Son güncelleme: {date}
+column	Version	Sürüm
+column	Author	Yazar
+	Choose version	Sürüm seç
+	latest {version}	son sürüm {version}
+	{version} (latest release)	{version} (son sürüm)
+	Launcher version	Launcher sürümü
+	Nightly	Nightly
+	Nightly (none published yet)	Nightly (henüz yayımlanmadı)
+	Install version {version}	{version} sürümünü yükle
+	Download selected version	Seçilen sürümü indir
+	Older launcher versions require a manual reinstall.	Daha eski Launcher sürümleri elle yeniden yükleme gerektirir.
+	Your files may not open in older versions.	Dosyalarınız eski sürümlerde açılmayabilir.
+	Enable automatic installs in Settings to follow new nightly builds.	Yeni nightly derlemeleri izlemek için Ayarlar'da otomatik yüklemeleri etkinleştirin.
+	Migrate Flatpak bundles to Nodalia OCI (experimental)	Flatpak paketlerini Nodalia OCI'ye taşı (deneysel)
+	On update, switch first party apps when the matching package is available. Otherwise, keep using bundles.	Güncelleme sırasında, eşleşen paket mevcutsa Nodalia'nın kendi uygulamalarına geç. Aksi halde paketleri kullanmayı sürdür.
+	Version pinned to {version}. Click to unlock.	Sürüm {version} olarak sabitlendi. Kilidi açmak için tıklayın.
+	Unlock version?	Sürümün kilidi açılsın mı?
+	{app} is pinned to {version}. Follow the latest release instead?	{app}, {version} sürümüne sabitlenmiş. Bunun yerine son sürüm izlensin mi?
+	Unlock	Kilidi aç
+	Apps agents can reach: {count}	Aracıların erişebildiği uygulamalar: {count}
+	Added	Eklendi
+	Remove	Kaldır
+	Add	Ekle
+	About Nodalia Launcher	Nodalia Launcher hakkında
+	Close this window	Bu pencereyi kapat
+	Community	Topluluk
+	Install, update and open the Nodalia apps from one place.	Nodalia uygulamalarını tek yerden yükleyin, güncelleyin ve açın.
+	Keyboard shortcuts	Klavye kısayolları
+	Main menu	Ana menü
+	Nodalia apps	Nodalia apps
+	Office · Creator · Engineering	Office · Creator · Engineering
+	Report an issue	Sorun bildir
+	Support	Destek
+	Support Nodalia	Nodalia'yı destekle
+	Use the desktop's own window controls	Masaüstünün kendi pencere denetimlerini kullan
+	Zoom in the release notes	Sürüm notlarını büyüt
+	Zoom out the release notes	Sürüm notlarını küçült
+suite	Everyday	Günlük
+column	Suite	Paket
+letra	Writing and document design	Yazı ve belge tasarımı
+letra	The word processor that stays out of your way.	Yolunuzdan çekilen kelime işlemci.
+letra	Letters, reports and books in a fast native editor. It opens and saves DOCX and keeps your layout intact.	Hızlı bir yerel düzenleyicide mektuplar, raporlar ve kitaplar. DOCX açar ve kaydeder, sayfa düzeninizi bozmaz.
+celdas	Spreadsheets and data	Hesap tabloları ve veriler
+celdas	Spreadsheets that open instantly.	Anında açılan hesap tabloları.
+celdas	Formulas, charts and large tables in a native app, with XLSX files that round-trip.	Yerel bir uygulamada formüller, grafikler ve büyük tablolar; XLSX dosyaları kayıpsız açılıp kaydedilir.
+lamina	Presentations and slide shows	Sunumlar ve slayt gösterileri
+lamina	Slides without the weight.	Ağırlığı olmayan slaytlar.
+lamina	Build and present decks in a fast native app, and open and save PPTX files.	Hızlı bir yerel uygulamada sunumlar hazırlayın ve sunun; PPTX dosyalarını açın ve kaydedin.
+papel	Reading, organizing and protecting PDFs	PDF'leri okuma, düzenleme ve koruma
+papel	Read, organize and protect your PDFs.	PDF'lerinizi okuyun, düzenleyin ve koruyun.
+papel	View, annotate, fill, merge and sign PDF files, all on your own computer.	PDF dosyalarını görüntüleyin, not ekleyin, doldurun, birleştirin ve imzalayın; hepsi kendi bilgisayarınızda.
+buzon	Mail, calendar and contacts	E-posta, takvim ve kişiler
+buzon	Your mail, calendar and contacts in one place.	E-postanız, takviminiz ve kişileriniz tek yerde.
+buzon	A native client for IMAP, POP3 and JMAP accounts, with mail rendered safely and your passwords kept in the system keyring.	IMAP, POP3 ve JMAP hesapları için yerel bir istemci; e-postalar güvenle görüntülenir, parolalarınız sistem anahtar zincirinde tutulur.
+hito	Tasks, milestones and progress	Görevler, kilometre taşları ve ilerleme
+hito	Tasks, milestones and progress for your team.	Ekibiniz için görevler, kilometre taşları ve ilerleme.
+hito	Plan projects, track tasks and see progress on a server you run yourself, with end-to-end encryption.	Kendi çalıştırdığınız bir sunucuda, uçtan uca şifrelemeyle projeleri planlayın, görevleri izleyin ve ilerlemeyi görün.
+agora	Team chat on your own server	Kendi sunucunuzda ekip sohbeti
+agora	Team chat on a server you run yourself.	Kendi çalıştırdığınız bir sunucuda ekip sohbeti.
+agora	Workspaces, channels, threads and direct messages with end-to-end encryption, in a native desktop app.	Yerel bir masaüstü uygulamasında, uçtan uca şifrelemeyle çalışma alanları, kanallar, ileti dizileri ve doğrudan mesajlar.
+lienzo	Image editing	Görüntü düzenleme
+lienzo	The image editor you already know how to use.	Nasıl kullanılacağını zaten bildiğiniz görüntü düzenleyici.
+lienzo	Layers, masks, adjustment layers, layer styles, type and brushes in a native app, with PSD files that open and save.	Yerel bir uygulamada katmanlar, maskeler, ayarlama katmanları, katman stilleri, yazı ve fırçalar; PSD dosyaları açılır ve kaydedilir.
+pluma	Vector illustration	Vektör çizim
+pluma	Vector illustration, drawn natively.	Yerel olarak çizilen vektör çizim.
+pluma	Paths, shapes, type and effects for logos and illustrations, with SVG and PDF in and out.	Logolar ve çizimler için yollar, şekiller, yazı ve efektler; SVG ve PDF içe ve dışa aktarma.
+pliego	Page layout and publishing	Sayfa düzeni ve yayıncılık
+pliego	Page layout and publishing.	Sayfa düzeni ve yayıncılık.
+pliego	Lay out magazines, books and posters with precise typography and print-ready PDF export.	Dergileri, kitapları ve afişleri hassas tipografi ve baskıya hazır PDF dışa aktarımıyla düzenleyin.
+luz	Photo library and raw development	Fotoğraf kitaplığı ve raw geliştirme
+luz	Your photo library and raw developer.	Fotoğraf kitaplığınız ve raw geliştiriciniz.
+luz	Organize photos and develop raw files without ever touching the originals.	Fotoğrafları düzenleyin ve raw dosyalarını orijinallerine hiç dokunmadan geliştirin.
+toma	Video editing, color and sound	Video düzenleme, renk ve ses
+toma	Video editing, color and sound.	Video düzenleme, renk ve ses.
+toma	Cut, grade and mix video on a fast native timeline.	Videoyu hızlı bir yerel zaman çizelgesinde kesin, renklendirin ve miksleyin.
+pulso	Motion graphics and visual effects	Hareketli grafikler ve görsel efektler
+pulso	Motion graphics and visual effects.	Hareketli grafikler ve görsel efektler.
+pulso	Animate layers, shapes and text with keyframes, expressions and effects.	Katmanları, şekilleri ve yazıyı anahtar karelerle, ifadelerle ve efektlerle canlandırın.
+anima	2D animation	2D animasyon
+anima	2D animation, frame by frame.	2D animasyon, kare kare.
+anima	Draw, tween and animate on a timeline, then export to video, GIF or image sequences.	Bir zaman çizelgesinde çizin, ara kareleri oluşturun ve canlandırın; ardından video, GIF veya görüntü dizileri olarak dışa aktarın.
+trama	Interface design and prototyping	Arayüz tasarımı ve prototip oluşturma
+trama	Interface design and prototyping.	Arayüz tasarımı ve prototip oluşturma.
+trama	Frames with auto layout, components, styles and clickable prototypes, with live collaboration.	Otomatik düzenli çerçeveler, bileşenler, stiller ve tıklanabilir prototipler; canlı iş birliğiyle.
+forja	Computer-aided design and drafting	Bilgisayar destekli tasarım ve çizim
+forja	Computer-aided design and drafting.	Bilgisayar destekli tasarım ve çizim.
+forja	Precise 2D drafting and parametric drawing, with DXF and DWG files.	Hassas 2D çizim ve parametrik çizim; DXF ve DWG dosyalarıyla.
+torno	Parametric 3D CAD	Parametrik 3D CAD
+torno	Parametric 3D CAD.	Parametrik 3D CAD.
+torno	Sketch, constrain and extrude solid parts with a feature timeline and a kernel written in Rust.	Katı parçaları bir özellik zaman çizelgesi ve Rust ile yazılmış bir çekirdekle eskiz çizin, kısıtlayın ve ekstrüde edin.
+vortia	Fluid simulation (CFD)	Akışkan simülasyonu (CFD)
+vortia	Fluid simulation, from geometry to results.	Akışkan simülasyonu, geometriden sonuçlara.
+vortia	Set up, run and inspect CFD simulations in one desktop app with its own solver engine.	CFD simülasyonlarını kendi çözücü motoruna sahip tek bir masaüstü uygulamasında kurun, çalıştırın ve inceleyin.
+vinilo	Apple Music, natively	Apple Music, yerel olarak
+vinilo	Apple Music, drawn natively.	Apple Music, yerel olarak çizildi.
+vinilo	A fast native interface for Apple Music with gapless playback and controls in your system's media panel.	Apple Music için hızlı bir yerel arayüz; kesintisiz oynatma ve sisteminizin medya panelinde denetimler.
+brujula	The Nodalix web browser	Nodalix web tarayıcısı
+brujula	The browser of Nodalix.	Nodalix tarayıcısı.
+brujula	A fast, private web browser that comes with Nodalix.	Nodalix ile birlikte gelen hızlı ve gizli bir web tarayıcısı.
+	Something went wrong: {detail}	Bir şeyler ters gitti: {detail}
+@msg	GitHub's request limit was reached. Try again later.	GitHub'ın istek sınırına ulaşıldı. Daha sonra yeniden deneyin.
+@msg	GitHub refused the request (HTTP {status})	GitHub isteği reddetti (HTTP {status})
+@msg	{host} answered HTTP {status}	{host} HTTP {status} yanıtı verdi
+@msg	couldn't reach {host} ({e})	{host} sunucusuna ulaşılamadı ({e})
+@msg	unreadable answer from GitHub ({e})	GitHub'dan okunamayan yanıt ({e})
+@msg	unreadable answer ({e})	okunamayan yanıt ({e})
+@msg	the answer is larger than {max} bytes	yanıt {max} bayttan büyük
+@msg	the download doesn't match its published checksum, so it wasn't installed	indirme, yayımlanan sağlama toplamıyla eşleşmiyor, bu yüzden yüklenmedi
+@msg	couldn't fetch the release's checksums ({e}). Try again	sürümün sağlama toplamları alınamadı ({e}). Yeniden deneyin
+@msg	the release publishes no checksum for {name}, so it can't be verified and wasn't installed. Try again later, or report it on GitHub.	sürüm, {name} için sağlama toplamı yayımlamıyor; bu yüzden doğrulanamıyor ve yüklenmedi. Daha sonra yeniden deneyin ya da GitHub'da bildirin.
+@msg	The download paused because the connection keeps dropping. Press Resume to continue where it stopped.	Bağlantı sürekli koptuğu için indirme duraklatıldı. Kaldığı yerden devam etmek için Sürdür'e basın.
+@msg	couldn't save the download ({e})	indirme kaydedilemedi ({e})
+@msg	{name} isn't installed	{name} yüklü değil
+@msg	{path} already exists	{path} zaten var
+@msg	{name} wasn't installed by the launcher. Remove it the way it was added.	{name}, launcher tarafından yüklenmemiş. Eklendiği şekilde kaldırın.
+@msg	{name} isn't where it was installed ({path})	{name}, yüklendiği yerde değil ({path})
+@msg	Cannot update {name} to {version}: installed version {installed} is newer	{name}, {version} sürümüne güncellenemiyor: yüklü {installed} sürümü daha yeni
+@msg	Going back to an older version of {name} isn't available for this kind of install yet.	{name} uygulamasının eski bir sürümüne dönmek bu yükleme türü için henüz kullanılamıyor.
+@msg	the selected version isn't available yet. Check for updates before installing.	seçilen sürüm henüz kullanılamıyor. Yüklemeden önce güncellemeleri denetleyin.
+@msg	the selected release hasn't been found yet. Check for updates first.	seçilen sürüm henüz bulunamadı. Önce güncellemeleri denetleyin.
+@msg	the app inside isn't version {version}, so it wasn't installed	içindeki uygulama {version} sürümü değil, bu yüzden yüklenmedi
+@msg	the download doesn't contain the app	indirme uygulamayı içermiyor
+@msg	the disk image doesn't contain the app	disk görüntüsü uygulamayı içermiyor
+@msg	couldn't open the disk image: {e}	disk görüntüsü açılamadı: {e}
+@msg	couldn't copy the app: {e}	uygulama kopyalanamadı: {e}
+@msg	couldn't put the new copy in place ({e})	yeni kopya yerine konamadı ({e})
+@msg	couldn't move the old copy aside ({e})	eski kopya kenara taşınamadı ({e})
+@msg	the system installer stopped with error {code}	sistem yükleyicisi {code} hatasıyla durdu
+@msg	the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)	sistem yükleyicisi 127 hatasıyla durdu (genellikle izin reddedildi ya da polkit kimlik doğrulama aracısı yok)
+@msg	the system installer was interrupted	sistem yükleyicisi kesintiye uğradı
+@msg	installing system-wide needs polkit (pkexec), which isn't installed	sistem genelinde yükleme için yüklü olmayan polkit (pkexec) gerekir
+@msg	the Windows Installer stopped with error {code}	Windows Installer {code} hatasıyla durdu
+@msg	the Windows Installer was interrupted	Windows Installer kesintiye uğradı
+@msg	Windows didn't allow the install (administrator permission is needed)	Windows yüklemeye izin vermedi (yönetici izni gerekir)
+@msg	another installation is in progress. Wait for it to finish, then try again.	başka bir yükleme sürüyor. Bitmesini bekleyin, ardından yeniden deneyin.
+@msg	Flatpak couldn't install the bundle: {e}	Flatpak paketi yükleyemedi: {e}
+@msg	Flatpak couldn't install the bundle (it needs the Flathub remote for its runtime)	Flatpak paketi yükleyemedi (çalışma zamanı için Flathub uzak deposuna ihtiyaç duyar)
+@msg	Flatpak couldn't update {name}: {e}	Flatpak {name} uygulamasını güncelleyemedi: {e}
+@msg	Flatpak couldn't update {name}	Flatpak {name} uygulamasını güncelleyemedi
+@msg	{label} isn't supported on this system	{label} bu sistemde desteklenmiyor
+@msg	this copy of Nodalia Launcher can't update itself; download the new version instead	Nodalia Launcher'ın bu kopyası kendini güncelleyemez; bunun yerine yeni sürümü indirin
+@msg	Nodalia Launcher is restarting to finish its update. Try again once it's back.	Nodalia Launcher güncellemesini tamamlamak için yeniden başlıyor. Geri döndüğünde yeniden deneyin.
+@msg	couldn't uninstall {id}	{id} kaldırılamadı
+@msg	{name} can't be removed from here	{name} buradan kaldırılamaz
+@msg	couldn't create {path} ({e})	{path} oluşturulamadı ({e})
+@msg	couldn't write {path} ({e})	{path} yazılamadı ({e})
+@msg	Couldn't show it: {e}	Gösterilemedi: {e}
+@msg	couldn't start {program} ({e})	{program} başlatılamadı ({e})
+@msg	{program} didn't finish within {seconds} seconds	{program} {seconds} saniye içinde bitmedi
+	Office · Creator · Engineering · Enterprise	Office · Creator · Engineering · Enterprise
+orbe	Game engine and editor	Oyun motoru ve düzenleyici
+orbe	Make 2D and 3D games.	2D ve 3D oyunlar yapın.
+orbe	Build games from scenes and nodes, script them and export them, from one editor with physics, rendering and audio built in.	Fizik, görüntü oluşturma ve ses hazır gelen tek bir düzenleyiciden oyunları sahnelerden ve düğümlerden oluşturun, betikleyin ve dışa aktarın.
+circuito	Electronics design and simulation	Elektronik tasarımı ve benzetimi
+circuito	Electronics, from schematic to simulation.	Şemadan benzetime elektronik.
+circuito	Design electronic circuits and see how they behave, in a native app that is part of Nodalia Engineering.	Nodalia Engineering'in parçası olan yerel bir uygulamada elektronik devreler tasarlayın ve nasıl davrandıklarını görün.
+abaco	Engineering calculation	Mühendislik hesapları
+abaco	Engineering calculation, done natively.	Yerel çalışan mühendislik hesapları.
+abaco	Work out the numbers behind an engineering project in a fast native app that is part of Nodalia Engineering.	Nodalia Engineering'in parçası olan hızlı, yerel bir uygulamada bir mühendislik projesinin arkasındaki sayıları hesaplayın.
+codigo	Code editor	Kod düzenleyici
+codigo	A fast, native code editor.	Hızlı, yerel bir kod düzenleyici.
+codigo	Edit code in any language with syntax highlighting, language-server diagnostics, projects and search, all in a native app written in Rust.	Rust ile yazılmış yerel bir uygulamada her dilde kod düzenleyin; sözdizimi vurgulama, dil sunucusu tanılamaları, projeler ve arama hepsi içinde.
+letra	Real pages	Gerçek sayfalar
+letra	Headers, footnotes, tables of contents and a faithful print layout.	Üst bilgiler, dipnotlar, içindekiler tabloları ve aslına sadık bir baskı düzeni.
+letra	Tables and equations	Tablolar ve denklemler
+letra	Insert tables, images, charts and equations beside the text.	Metnin yanına tablolar, resimler, grafikler ve denklemler ekleyin.
+letra	Citations and review	Alıntılar ve gözden geçirme
+letra	Spelling, track changes and a source manager for citations.	Yazım denetimi, değişiklik izleme ve alıntılar için kaynak yöneticisi.
+	Main window	Ana pencere
+celdas	Formulas	Formüller
+celdas	Hundreds of functions, dynamic arrays, LET and LAMBDA.	Yüzlerce işlev, dinamik diziler, LET ve LAMBDA.
+celdas	Charts and tables	Grafikler ve tablolar
+celdas	Pivot tables, conditional formatting and seventeen chart types.	Özet tablolar, koşullu biçimlendirme ve on yedi grafik türü.
+celdas	Visual Basic macros	Visual Basic makroları
+celdas	Record macros and edit them in a modern editor with a debugger.	Makro kaydedin ve hata ayıklayıcılı modern bir düzenleyicide düzenleyin.
+	Dashboard	Pano
+	Start screen	Başlangıç ekranı
+lamina	Slides and layouts	Slaytlar ve düzenler
+lamina	Masters, themes, shapes, tables and charts at hand.	Slayt ana sayfaları, temalar, şekiller, tablolar ve grafikler elinizin altında.
+lamina	Charts from your sheet	Sayfanızdan grafikler
+lamina	Build a chart from a spreadsheet and refresh it when data changes.	Bir hesap tablosundan grafik oluşturun ve veriler değiştiğinde yenileyin.
+lamina	Present and print	Sunun ve yazdırın
+lamina	Transitions, animations, presenter mode and printing.	Geçişler, animasyonlar, sunucu modu ve yazdırma.
+	Chart from a sheet	Sayfadan grafik
+	Printing	Yazdırma
+papel	View and annotate	Görüntüleyin ve not alın
+papel	Read PDFs, highlight, add notes and draw on any page.	PDF'leri okuyun, vurgulayın, not ekleyin ve her sayfaya çizim yapın.
+papel	Fill, merge and sign	Doldurun, birleştirin ve imzalayın
+papel	Complete forms, combine documents and sign them.	Formları tamamlayın, belgeleri birleştirin ve imzalayın.
+buzon	All your accounts	Tüm hesaplarınız
+buzon	IMAP, POP3 and JMAP in one unified inbox.	IMAP, POP3 ve JMAP tek bir birleşik gelen kutusunda.
+buzon	Private by default	Varsayılan olarak gizli
+buzon	Trackers are blocked and passwords stay in the system keyring.	İzleyiciler engellenir ve parolalar sistem anahtar zincirinde kalır.
+buzon	Organize without effort	Zahmetsizce düzen
+buzon	Filters, tags, search, snoozing and built-in translation.	Süzgeçler, etiketler, arama, erteleme ve yerleşik çeviri.
+lienzo	Layers and masks	Katmanlar ve maskeler
+lienzo	Blend modes, adjustment layers, smart objects and layer styles.	Karışım kipleri, ayarlama katmanları, akıllı nesneler ve katman stilleri.
+lienzo	Works with PSD	PSD ile uyumlu
+lienzo	Opens and saves PSD files with their layers.	PSD dosyalarını katmanlarıyla birlikte açar ve kaydeder.
+lienzo	Templates to start from	Başlangıç için şablonlar
+lienzo	A gallery of calm starting points on the start screen.	Başlangıç ekranında sakin başlangıç noktalarından oluşan bir galeri.
+	Templates	Şablonlar
+pluma	Paths and shapes	Yollar ve şekiller
+pluma	Draw with the pen and shapes, and edit every anchor point.	Kalem ve şekillerle çizin, her bağlantı noktasını düzenleyin.
+pluma	SVG and PDF	SVG ve PDF
+pluma	Opens and saves SVG and PDF files.	SVG ve PDF dosyalarını açar ve kaydeder.
+pliego	Precise typography	Hassas tipografi
+pliego	Text frames, paragraph styles and fine control over type.	Metin çerçeveleri, paragraf stilleri ve yazı üzerinde ince denetim.
+pliego	Print-ready PDF	Baskıya hazır PDF
+pliego	Export PDFs with bleeds and marks for the printer.	Matbaa için taşma payları ve işaretlerle PDF dışa aktarın.
+luz	Non-destructive editing	Yıkıcı olmayan düzenleme
+luz	Light, color, curves and local masks; the original is never changed.	Işık, renk, eğriler ve yerel maskeler; orijinal asla değişmez.
+luz	No account, no cloud	Hesap yok, bulut yok
+luz	Everything stays on your computer.	Her şey bilgisayarınızda kalır.
+	Library	Kitaplık
+toma	A native timeline	Yerel bir zaman çizelgesi
+toma	Cut, trim and arrange clips on a fast timeline.	Klipleri hızlı bir zaman çizelgesinde kesin, kırpın ve düzenleyin.
+toma	Color and sound	Renk ve ses
+toma	Grade footage and mix audio without leaving the app.	Uygulamadan çıkmadan görüntüyü renk derecelendirin ve sesi miksleyin.
+pulso	Keyframes and expressions	Anahtar kareler ve ifadeler
+pulso	Animate any property with keyframes, easing and expressions.	Her özelliği anahtar kareler, yumuşatma ve ifadelerle canlandırın.
+pulso	Layers and effects	Katmanlar ve efektler
+pulso	Compose layers, shapes and text with a library of effects.	Katmanları, şekilleri ve metni bir efekt kitaplığıyla birleştirin.
+anima	Vector drawing	Vektör çizimi
+anima	Pen, pencil, brush and shapes with Bézier anchors.	Bézier bağlantı noktalarıyla kalem, kurşun kalem, fırça ve şekiller.
+anima	Timeline and tweens	Zaman çizelgesi ve ara kareler
+anima	Layers, onion skin, keyframes and easing curves.	Katmanlar, soğan zarı, anahtar kareler ve yumuşatma eğrileri.
+anima	Symbols and bones	Semboller ve kemikler
+anima	Symbols with their own timeline, motion paths and bones.	Kendi zaman çizelgesi olan semboller, hareket yolları ve kemikler.
+trama	Frames and auto layout	Çerçeveler ve otomatik yerleşim
+trama	Design frames that rearrange themselves as content changes.	İçerik değiştikçe kendini yeniden düzenleyen çerçeveler tasarlayın.
+trama	Components and styles	Bileşenler ve stiller
+trama	Reusable components, variants, styles and variables.	Yeniden kullanılabilir bileşenler, varyantlar, stiller ve değişkenler.
+trama	Prototypes together	Birlikte prototipler
+trama	Link frames into clickable prototypes and design live with others.	Çerçeveleri tıklanabilir prototiplere bağlayın ve başkalarıyla canlı tasarlayın.
+orbe	A scene editor	Bir sahne düzenleyici
+orbe	A node tree, inspector, 2D and 3D viewports and a debugger.	Bir düğüm ağacı, denetçi, 2D ve 3D görünümler ve bir hata ayıklayıcı.
+orbe	Rendering and physics	Görüntü oluşturma ve fizik
+orbe	A Vulkan renderer, a physics engine, audio and scripting.	Bir Vulkan işleyicisi, bir fizik motoru, ses ve betik desteği.
+orbe	Your projects keep opening	Projeleriniz açılmaya devam eder
+orbe	Existing projects and scenes open as they are.	Mevcut projeler ve sahneler olduğu gibi açılır.
+	Scene	Sahne
+forja	The command line you know	Bildiğiniz komut satırı
+forja	Prompts, aliases, coordinates, object snaps and grips.	İstemler, takma adlar, koordinatlar, nesne yakalamalar ve tutamaçlar.
+forja	DWG and DXF	DWG ve DXF
+forja	Opens and saves DWG, reads and writes DXF.	DWG açar ve kaydeder, DXF okur ve yazar.
+forja	Annotation and plotting	Ek açıklama ve çizdirme
+forja	Dimensions, hatches, blocks, layouts and PDF plotting.	Ölçülendirmeler, tarama desenleri, bloklar, düzenler ve PDF çizdirme.
+torno	From sketch to solid	Çizimden katıya
+torno	Draw constrained sketches and extrude them into solid parts.	Kısıtlı eskizler çizin ve bunları katı parçalara dönüştürün.
+torno	Feature timeline	Özellik zaman çizelgesi
+torno	Every operation stays editable in the history of the part.	Her işlem, parçanın geçmişinde düzenlenebilir kalır.
+vortia	Set up a case	Bir durum kurun
+vortia	Define the geometry, the mesh and the boundary conditions in one place.	Geometriyi, ağı ve sınır koşullarını tek bir yerde tanımlayın.
+vortia	Its own solver	Kendi çözücüsü
+vortia	Solves with its own engine, written in Rust.	Rust ile yazılmış kendi motoruyla çözer.
+vortia	Play the results	Sonuçları oynatın
+vortia	Fields and streamlines you can play over time.	Zaman içinde oynatabileceğiniz alanlar ve akım çizgileri.
+	Flow around a body	Bir cismin etrafındaki akış
+	Sketch editor	Eskiz düzenleyici
+circuito	Schematic editor	Şema düzenleyici
+circuito	Drag parts onto the sheet and draw wires that snap to pins.	Parçaları sayfaya sürükleyin ve uçlara yapışan teller çizin.
+circuito	The circuit as code	Kod olarak devre
+circuito	A short text form of the schematic, in sync with the drawing.	Çizimle eşzamanlı, şemanın kısa bir metin biçimi.
+circuito	A simulator of its own	Kendi benzetim aracı
+circuito	Operating point, AC and transient analysis.	Çalışma noktası, AC ve geçici durum analizi.
+	Schematic editor	Şema düzenleyici
+abaco	Units on every number	Her sayıda birimler
+abaco	Adding metres to seconds is an error that names both dimensions.	Metreyi saniyeye eklemek, her iki boyutu da adıyla belirten bir hatadır.
+abaco	A matrix language	Bir matris dili
+abaco	Scripts, functions and more than 350 built-in functions and plots.	Betikler, işlevler ve 350'den fazla yerleşik işlev ve grafik.
+abaco	Block diagrams	Blok diyagramları
+abaco	About 60 blocks, stiff solvers and linearization.	Yaklaşık 60 blok, katı çözücüler ve doğrusallaştırma.
+	Calculation document	Hesap belgesi
+	Block diagram	Blok diyagramı
+	Script	Betik
+agora	Channels and messages	Kanallar ve mesajlar
+agora	Workspaces, threads, reactions and direct messages.	Çalışma alanları, ileti dizileri, tepkiler ve doğrudan mesajlar.
+agora	End-to-end encryption	Uçtan uca şifreleme
+agora	The server stores only ciphertext.	Sunucu yalnızca şifreli metni saklar.
+agora	Voice and video calls	Sesli ve görüntülü aramalar
+agora	Talk with up to twelve people in a channel.	Bir kanalda en fazla on iki kişiyle konuşun.
+	Encryption	Şifreleme
+hito	Projects and tasks	Projeler ve görevler
+hito	Boards, lists and milestones with assignees, due dates and checklists.	Atananlar, bitiş tarihleri ve kontrol listeleriyle panolar, listeler ve kilometre taşları.
+hito	Progress at a glance	İlerleme bir bakışta
+hito	See what is left in every project and milestone.	Her projede ve kilometre taşında geriye ne kaldığını görün.
+hito	Your own server	Kendi sunucunuz
+hito	End-to-end encrypted, on a server you run yourself.	Kendi çalıştırdığınız bir sunucuda uçtan uca şifrelenmiş.
+vinilo	A native interface	Yerel bir arayüz
+vinilo	Your library, playlists and search in a native interface.	Kitaplığınız, çalma listeleriniz ve aramanız yerel bir arayüzde.
+vinilo	Gapless playback	Aralıksız çalma
+vinilo	Albums play through with no gap between tracks.	Albümler, parçalar arasında boşluk olmadan baştan sona çalar.
+	Player	Oynatıcı
+	Queue	Sıra
+brujula	Fast and private	Hızlı ve gizli
+brujula	A quick browser that keeps your browsing to itself.	Gezintilerinizi kendine saklayan hızlı bir tarayıcı.
+brujula	Essentials and extensions	Temel siteler ve uzantılar
+brujula	Your favourite sites on the new tab page, and the extensions you add.	Yeni sekme sayfasında en sevdiğiniz siteler ve eklediğiniz uzantılar.
+	Extensions	Uzantılar
+codigo	Built for speed	Hız için geliştirildi
+codigo	A file of a million lines opens and scrolls without trouble.	Bir milyon satırlık dosya sorunsuz açılır ve kaydırılır.
+codigo	Quality and security	Kalite ve güvenlik
+codigo	A local analysis that finds secrets and unsafe patterns.	Gizli bilgileri ve güvensiz kalıpları bulan yerel bir analiz.
+codigo	Terminal and servers	Terminal ve sunucular
+codigo	A real terminal, F5 to run, and language servers.	Gerçek bir terminal, çalıştırmak için F5 ve dil sunucuları.
+	Quality report	Kalite raporu
+	Terminal	Terminal
+	All apps	Tüm uygulamalar
+	Installed apps	Yüklü uygulamalar
+	Suites	Paketler
+	Updates ready: {count}	Hazır güncellemeler: {count}

@@ -518,6 +518,13 @@ codigo	Edit code in any language with syntax highlighting, language-server diagn
 @msg	Couldn't show it: {e}	無法顯示：{e}
 @msg	couldn't start {program} ({e})	無法啟動 {program}（{e}）
 @msg	{program} didn't finish within {seconds} seconds	{program} 未在 {seconds} 秒內完成
+	Inspired by	靈感來源
+	Couldn't open {name}: {e}	無法開啟{name}：{e}
+	Like {name}	類似 {name}
+	Website (coming soon)	網站（即將推出）
+@id	sort.inspired	靈感來源
+	Migrate Flatpak bundles to Nodalia OCI (experimental)	將 Flatpak 套件包移轉至 Nodalia OCI（實驗性）
+	On update, switch first party apps when the matching package is available. Otherwise, keep using bundles.	更新時，若有對應的套件，就改用 Nodalia 自家的應用程式；否則繼續使用 Flatpak 套件包。
 letra	Real pages	真正的頁面
 letra	Headers, footnotes, tables of contents and a faithful print layout.	頁首、註腳、目錄與忠實的列印版面。
 letra	Tables and equations	表格與公式

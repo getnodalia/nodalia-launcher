@@ -1,0 +1,666 @@
+# Danish (da) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	Launcher	Launcher
+	Settings	Indstillinger
+	Check for updates	Søg efter opdateringer
+	Grid	Gitter
+	Table	Tabel
+	Show apps as cards	Vis apps som kort
+	Show apps as a table	Vis apps som tabel
+	All	Alle
+	Updates	Opdateringer
+	Not installed	Ikke installeret
+	Search apps	Søg i apps
+	Sort	Sortér
+	Suite order	Rækkefølge i pakken
+	Name	Navn
+	Inspired by	Inspireret af
+	Status	Status
+	Installed version	Installeret version
+	Latest version	Seneste version
+	Newest release	Seneste udgivelse
+	GitHub	GitHub
+	Website	Websted
+	Classic apps	Klassiske apps
+	New apps	Nye apps
+	NEW	NY
+	Install	Installér
+	Update to {v}	Opdatér til {v}
+	Open	Åbn
+	Open {version}	Åbn {version}
+	Open {installed} without updating. {latest} stays available.	Åbn {installed} uden at opdatere. {latest} er stadig tilgængelig.
+	{latest} is out, but Nodalia Launcher can't install it over this copy.	{latest} er udkommet, men Nodalia Launcher kan ikke installere den oven på denne kopi.
+	Nodalia Launcher can't install version {version} over this copy.	Nodalia Launcher kan ikke installere version {version} oven på denne kopi.
+	Download for {os}	Download til {os}
+	Download	Download
+	Coming soon	Kommer snart
+	Checking…	Tjekker…
+	Not available	Ikke tilgængelig
+	Offline	Offline
+	Downloading {done} of {total}	Downloader {done} af {total}
+	Downloading…	Downloader…
+	Reconnecting…	Opretter forbindelse igen…
+	Verifying…	Verificerer…
+	Installing, then restarting…	Installerer og genstarter derefter…
+	Installing…	Installerer…
+	Removing…	Fjerner…
+	Pause download	Sæt download på pause
+	Cancel download	Annullér download
+	Resume download	Genoptag download
+	Discard download	Kassér download
+	Release notes	Udgivelsesnoter
+	Show in Finder	Vis i Finder
+	Show in Explorer	Vis i Stifinder
+	Show in Files	Vis i Filer
+	Reinstall	Geninstallér
+	Add desktop shortcut	Tilføj genvej på skrivebordet
+	Uninstall…	Afinstallér…
+	Launch options…	Startindstillinger…
+	{name} launch options	Startindstillinger for {name}
+	Flags added each time the app is opened	Flag, der tilføjes, hver gang appen åbnes
+	Separate flags with spaces. Quote a value that has spaces in it.	Adskil flag med mellemrum. Sæt en værdi med mellemrum i anførselstegn.
+	A quote isn't closed.	Et anførselstegn er ikke lukket.
+	{name} wasn't opened: a quote in its launch options isn't closed.	{name} blev ikke åbnet: et anførselstegn i startindstillingerne er ikke lukket.
+	Save	Gem
+	All releases	Alle udgivelser
+	Nodalia Launcher {version} is available.	Nodalia Launcher {version} er tilgængelig.
+	Dismiss	Afvis
+	Update and restart	Opdatér og genstart
+	A new version is available. Would you like to relaunch with the updated version?	Der er en ny version tilgængelig. Vil du genstarte med den opdaterede version?
+	A new version is available. Download it to replace this version?	Der er en ny version tilgængelig. Vil du downloade den og erstatte denne version?
+	Later	Senere
+	What's new	Nyheder
+	No notes were published with this release.	Der blev ikke udgivet noter med denne udgivelse.
+	Released {date}	Udgivet {date}
+	Open on GitHub	Åbn på GitHub
+	Close	Luk
+	Nodalia Launcher {version}	Nodalia Launcher {version}
+	Only when I ask	Kun når jeg beder om det
+	Automatically download and install updates	Download og installér opdateringer automatisk
+	Ask for permission once when updating all apps	Spørg kun om tilladelse én gang, når alle apps opdateres
+	Notify me when an installed app has an update	Giv mig besked, når en installeret app har en opdatering
+	Include pre-releases (betas and release candidates)	Medtag førudgivelser (betaversioner og release candidates)
+	Installing on Linux	Installation på Linux
+	Installing on Windows	Installation på Windows
+	Install new apps as	Installér nye apps som
+	System package (recommended)	Systempakke (anbefalet)
+	Updates always use the format an app was installed with.	Opdateringer bruger altid det format, appen blev installeret med.
+	Running in the background	Kører i baggrunden
+	Keep running in the tray when the window is closed	Fortsæt med at køre i systembakken, når vinduet lukkes
+	Hide Nodalia Launcher from the Dock while in the background	Skjul Nodalia Launcher fra Dock, mens den kører i baggrunden
+	Nodalia Launcher is still running	Nodalia Launcher kører stadig
+	It's in the tray: open it or quit it from the tray icon, or turn this off in the settings.	Den ligger i systembakken: åbn den eller afslut den fra bakkeikonet, eller slå dette fra i indstillingerne.
+	Show the window on the current desktop	Vis vinduet på det aktuelle skrivebord
+	Start Nodalia Launcher when I log in	Start Nodalia Launcher, når jeg logger ind
+	Questions, ideas and news from the Nodalia team	Spørgsmål, idéer og nyheder fra Nodalia-teamet
+	Appearance	Udseende
+	Quit Nodalia Launcher	Afslut Nodalia Launcher
+	Done	Færdig
+	Uninstall {name}?	Afinstallér {name}?
+	The app will be moved to the Trash. Your documents and settings stay.	Appen flyttes til papirkurven. Dine dokumenter og indstillinger bevares.
+	Windows will remove it like any installed program. Your documents and settings stay.	Windows fjerner den som ethvert andet installeret program. Dine dokumenter og indstillinger bevares.
+	Your system's package manager will remove it, and may ask for your password. Your documents and settings stay.	Systemets pakkehåndtering fjerner den og beder måske om din adgangskode. Dine dokumenter og indstillinger bevares.
+	The app will be removed. Your documents and settings stay.	Appen fjernes. Dine dokumenter og indstillinger bevares.
+	Uninstall	Afinstallér
+	Cancel	Annullér
+	Checked {ago}	Tjekket {ago}
+	just now	lige nu
+	yesterday	i går
+	{month} {day}, {year}	{day}. {month} {year}
+	Automatically	Automatisk
+	Apps on this computer	Apps på denne computer
+	Installed apps with a newer version	Installerede apps med en nyere version
+	Apps you can install	Apps, du kan installere
+	Pin to top	Fastgør øverst
+	Unpin	Frigør
+	Pinned	Fastgjort
+	Pin {name} to top	Fastgør {name} øverst
+	Unpin {name}	Frigør {name}
+	Reorder {name}	Omarranger {name}
+	Move up	Flyt op
+	Move down	Flyt ned
+	Hide App	Skjul app
+	Unhide App	Vis app
+	Hidden Apps	Skjulte apps
+	Apps you hid	Apps, du har skjult
+	{a} and {b}	{a} og {b}
+	Learn more	Læs mere
+	Minimize	Minimér
+	Maximize	Maksimér
+	Restore	Gendan
+	New	Ny
+	OK	OK
+	Open link	Åbn link
+	Update	Opdatér
+	{name} icon	Ikon for {name}
+	Loading Nodalia Launcher…	Indlæser Nodalia Launcher…
+	Cancel update	Annullér opdatering
+	Stop waiting; the update can be started again later	Stop med at vente; opdateringen kan startes igen senere
+	Download again	Download igen
+	Install cancelled	Installation annulleret
+	Install cancelled. The download is kept for the next try.	Installationen er annulleret. Downloaden gemmes til næste forsøg.
+	Update cancelled	Opdatering annulleret
+	Uninstall cancelled	Afinstallation annulleret
+	Retry install	Prøv installationen igen
+	Retry update	Prøv opdateringen igen
+	Retry update to {version}	Prøv opdateringen til {version} igen
+	The download is still here. It's checked again, then installed.	Downloaden er her stadig. Den kontrolleres igen og installeres derefter.
+	Waiting for another app…	Venter på en anden app…
+	Waiting for another download…	Venter på en anden download…
+	Simultaneous downloads	Samtidige downloads
+	No limit	Ingen grænse
+	Downloads running together share your connection, so each one is slower.	Downloads, der kører samtidig, deler din forbindelse, så hver enkelt bliver langsommere.
+	Waiting for other installs…	Venter på andre installationer…
+	Installer (.msi)	Installationsprogram (.msi)
+	Portable (.zip)	Bærbar (.zip)
+	Disk image (.dmg)	Diskbillede (.dmg)
+	Debian package (.deb)	Debian-pakke (.deb)
+	RPM package (.rpm)	RPM-pakke (.rpm)
+	Arch package (.pkg.tar.zst)	Arch-pakke (.pkg.tar.zst)
+	Flatpak bundle	Flatpak-bundle
+	Tarball (.tar.gz)	Tarball (.tar.gz)
+month	Jan	Jan
+month	Feb	Feb
+month	Mar	Mar
+month	Apr	Apr
+month	May	Maj
+month	Jun	Jun
+month	Jul	Jul
+month	Aug	Aug
+month	Sep	Sep
+month	Oct	Okt
+month	Nov	Nov
+month	Dec	Dec
+	Not checked yet	Endnu ikke tjekket
+	GitHub's hourly limit was reached; full details return in {min} min	GitHubs timegrænse er nået; alle detaljer vender tilbage om {min} min
+	GitHub limit hit; back in {min} min	GitHub-grænsen er nået; tilbage om {min} min
+	Installing for {platform}	Installation til {platform}
+	Downloads for {platform}	Downloads til {platform}
+	No downloads for this system	Ingen downloads til dette system
+	Nodalia on {name}	Nodalia på {name}
+	Couldn't open {name}: {e}	Kunne ikke åbne {name}: {e}
+	Download cancelled	Download annulleret
+	Available to install	Kan installeres
+	Available	Tilgængelig
+	Installed · up to date	Installeret · opdateret
+	Update available	Opdatering tilgængelig
+	Installed	Installeret
+	installed	installeret
+	Not available here	Ikke tilgængelig her
+	Updating…	Opdaterer…
+	Update paused	Opdatering sat på pause
+	Download paused	Download sat på pause
+	{version} installed → {latest} released	{version} installeret → {latest} udgivet
+	Version {version}	Version {version}
+	{installed} installed · latest {latest}	{installed} installeret · seneste {latest}
+	Installed · latest {latest}	Installeret · seneste {latest}
+	Version {version} installed	Version {version} installeret
+	Version {latest}	Version {latest}
+	No release published yet	Ingen udgivelse offentliggjort endnu
+	Nodalia Launcher	Nodalia Launcher
+	App	App
+	Latest	Seneste
+	Released	Udgivet
+	Auto	Auto
+	Language	Sprog
+	Ascending	Stigende
+	Descending	Faldende
+	Click to reverse the order	Klik for at vende rækkefølgen
+	Click to sort by this column	Klik for at sortere efter denne kolonne
+	Like {name}	Som {name}
+	{done} of {total}	{done} af {total}
+	Downloading	Downloader
+	Verifying checksum…	Verificerer kontrolsum…
+	Resume	Genoptag
+	{done} of {total} downloaded	{done} af {total} downloadet
+	{done} downloaded	{done} downloadet
+	Checking for updates…	Søger efter opdateringer…
+	Downloads the new version, replaces this one and opens it again	Downloader den nye version, erstatter denne og åbner den igen
+	Couldn't check for updates: {f}	Kunne ikke søge efter opdateringer: {f}
+	Website (coming soon)	Websted (kommer snart)
+	GitHub repository	GitHub-repository
+	Nodalia	Nodalia
+	Update 1 app	Opdater 1 app
+	Update all ({count})	Opdater alle ({count})
+	⊞  Grid	⊞  Gitter
+	☰  Table	☰  Tabel
+	🔍  Search apps	🔍  Søg efter apps
+	{name} {version}	{name} {version}
+	Match system	Følg systemet
+	Dark	Mørk
+	Light	Lys
+	Full changelog	Fuld ændringslog
+	link	link
+	No apps match	Ingen apps matcher
+	Open Nodalia Launcher to update.	Åbn Nodalia Launcher for at opdatere.
+	{name} {v} is available	{name} {v} er tilgængelig
+	{count} updates are available	{count} opdateringer er tilgængelige
+	These notes weren't fetched (GitHub's request limit was reached). They're on the release page.	Disse noter blev ikke hentet (GitHubs anmodningsgrænse er nået). De findes på udgivelsessiden.
+	When on, opening the launcher from the menu bar brings its window to the desktop you're on. When off, macOS switches you to the desktop the window was on.	Når det er slået til, flytter åbning af launcheren fra menulinjen dens vindue til det skrivebord, du er på. Når det er slået fra, skifter macOS til det skrivebord, som vinduet lå på.
+	Couldn't change the login item: {e}	Kunne ikke ændre startelementet ved login: {e}
+column	App	App
+column	Installed	Installeret
+column	Latest	Seneste
+column	Released	Udgivet
+filter	Installed	Installeret
+	App details	Appdetaljer
+	More actions for {name}	Flere handlinger for {name}
+	Close (Esc)	Luk (Esc)
+	Features	Funktioner
+	Latest release	Seneste udgivelse
+	Version	Version
+	Platforms	Platforme
+	Releases	Udgivelser
+	Enlarge picture	Forstør billedet
+	Click to enlarge	Klik for at forstørre
+	Previous picture (←)	Forrige billede (←)
+	Next picture (→)	Næste billede (→)
+	Loading pictures…	Indlæser billeder…
+	Pictures couldn't be loaded. Reopen this page to try again.	Billederne kunne ikke indlæses. Åbn siden igen for at prøve igen.
+	{name} details	Detaljer for {name}
+@plural	{n} app|{n} apps	{n} app|{n} apps
+@plural	{n} min ago|{n} min ago	for {n} min. siden|for {n} min. siden
+@plural	{n} h ago|{n} h ago	for {n} t. siden|for {n} t. siden
+@plural	{n} day ago|{n} days ago	for {n} dag siden|for {n} dage siden
+@msg	Couldn't open {name}: {e}	Kunne ikke åbne {name}: {e}
+@msg	Nodalia Launcher couldn't start its window on {backend}: {e}	Nodalia Launcher kunne ikke starte sit vindue på {backend}: {e}
+@msg	Download cancelled	Download annulleret
+@msg	{name} updated to {version}	{name} er opdateret til {version}
+@msg	{name} installed: {version}	{name} er installeret: {version}
+@msg	{name} updated to {version} (this release publishes no checksum, so only its size was checked)	{name} er opdateret til {version} (denne udgivelse offentliggør ingen kontrolsum, så kun størrelsen blev kontrolleret)
+@msg	{name} installed: {version} (this release publishes no checksum, so only its size was checked)	{name} er installeret: {version} (denne udgivelse offentliggør ingen kontrolsum, så kun størrelsen blev kontrolleret)
+@msg	{name} was removed	{name} er fjernet
+@msg	{name} is running. Quit it, then try again.	{name} kører. Afslut den, og prøv igen.
+@msg	{name} was installed from the {repo} repository or the AUR ({pkg}). Update it with {cmd} or sudo pacman -Syu	{name} blev installeret fra {repo}-repositoriet eller AUR ({pkg}). Opdater den med {cmd} eller sudo pacman -Syu
+@msg	{name} was installed from the {repo} repository or the AUR ({pkg}). Update it with your AUR helper (for example: yay -S {pkg}) or sudo pacman -Syu	{name} blev installeret fra {repo}-repositoriet eller AUR ({pkg}). Opdater den med din AUR-helper (for eksempel: yay -S {pkg}) eller sudo pacman -Syu
+@msg	{name} was installed from the AUR ({pkg}). Update it with {cmd}	{name} blev installeret fra AUR ({pkg}). Opdater den med {cmd}
+@msg	{name} was installed from the AUR ({pkg}). Update it with your AUR helper (for example: yay -S {pkg})	{name} blev installeret fra AUR ({pkg}). Opdater den med din AUR-helper (for eksempel: yay -S {pkg})
+@id	app.install	Installer
+@id	app.update	Opdater
+@id	app.open	Åbn
+@id	app.download	Download
+@id	app.reveal	Vis i filhåndtering
+@id	app.reinstall	Geninstaller
+@id	app.uninstall	Afinstaller
+@id	app.notes	Udgivelsesnoter
+@id	app.website	Websted
+@id	app.github	GitHub
+@id	app.releases	Udgivelser
+@id	launcher.update	Opdater launcher
+@id	launcher.download	Download launcher
+@id	launcher.notes	Udgivelsesnoter for launcher
+@id	launcher.dismiss	Afvis launcher-opdatering
+@id	settings.open	Indstillinger
+@id	settings.quit	Afslut
+@id	view.grid	Gittervisning
+@id	view.table	Tabelvisning
+@id	filter.all	Alle
+@id	filter.installed	Installerede
+@id	filter.updates	Opdateringer
+@id	filter.notinstalled	Ikke installerede
+@id	sort.suite	Suiterækkefølge
+@id	sort.name	Navn
+@id	sort.inspired	Inspireret af
+@id	sort.status	Status
+@id	sort.installed	Installeret version
+@id	sort.latest	Seneste version
+@id	sort.released	Udgivelsesdato
+@id	help.github	GitHub
+@id	help.website	Websted
+@id	update.check	Søg efter opdateringer
+@id	update.check_auto	Søg automatisk efter opdateringer
+@id	update.notify	Giv besked om opdateringer
+@id	update.prereleases	Medtag prereleases
+@id	linux.preferred_kind	Foretrukket format på Linux
+@id	tray.close_to_tray	Luk til systembakken
+@id	tray.show_on_current_desktop	Vis på det aktuelle skrivebord
+@id	tray.login_item	Start ved login
+@id	appearance.theme	Udseende
+	Show Nodalia Launcher	Vis Nodalia Launcher
+	Check for Updates	Søg efter opdateringer
+	Visit getnodalia.com	Besøg getnodalia.com
+	Nodalia on GitHub	Nodalia på GitHub
+@plural	Nodalia Launcher · {n} update available|Nodalia Launcher · {n} updates available	Nodalia Launcher · {n} opdatering tilgængelig|Nodalia Launcher · {n} opdateringer tilgængelige
+	Download size: {size}	Downloadstørrelse: {size}
+	Install folder	Installationsmappe
+	Default install folder	Standardinstallationsmappe
+	System default	Systemstandard
+	Browse…	Gennemse…
+	Use default	Brug standard
+	New installs use this folder. Updates stay in their current location.	Nye installationer bruger denne mappe. Opdateringer bliver, hvor de er.
+	Custom folders use AppImage on Linux.	Brugerdefinerede mapper bruger AppImage på Linux.
+	On Linux, custom folders use AppImage format.	På Linux bruger brugerdefinerede mapper AppImage-formatet.
+	The system manages install locations here.	Systemet administrerer installationsplaceringer her.
+@msg	couldn't use install folder {path}: {reason}	kunne ikke bruge installationsmappen {path}: {reason}
+@msg	this release has no AppImage for a custom install folder	denne udgivelse har ingen AppImage til en brugerdefineret installationsmappe
+@msg	custom install folders aren't supported on this system	brugerdefinerede installationsmapper understøttes ikke på dette system
+@msg	{path} already exists and wasn't installed by Nodalia Launcher	{path} findes allerede og blev ikke installeret af Nodalia Launcher
+@msg	couldn't move {path} to Trash ({reason}). Remove it in Finder instead.	kunne ikke flytte {path} til papirkurven ({reason}). Fjern den i Finder i stedet.
+@msg	Desktop shortcut created for {name}	Skrivebordsgenvej oprettet til {name}
+@msg	Couldn't create the desktop shortcut: {e}	Kunne ikke oprette skrivebordsgenvejen: {e}
+@msg	A desktop shortcut named {name} already exists	En skrivebordsgenvej med navnet {name} findes allerede
+	Apps are placed inside this folder.	Apps placeres i denne mappe.
+	Replace what's there?	Erstat det, der er der?
+	{path} already exists. Installing {name} will overwrite it.	{path} findes allerede. Installationen af {name} overskriver den.
+	Replace	Erstat
+	Recently updated	Nyligt opdateret
+	Name (A–Z)	Navn (A–Å)
+	Name (Z–A)	Navn (Å–A)
+	Frequently used	Ofte brugt
+	Next app	Næste app
+	Previous app	Forrige app
+	Show {n} more changes	Vis {n} flere ændringer
+	Last updated: {date}	Senest opdateret: {date}
+column	Version	Version
+column	Author	Forfatter
+	Choose version	Vælg version
+	latest {version}	seneste {version}
+	{version} (latest release)	{version} (seneste udgivelse)
+	Launcher version	Launcher-version
+	Nightly	Nightly
+	Nightly (none published yet)	Nightly (ingen udgivet endnu)
+	Install version {version}	Installer version {version}
+	Download selected version	Download den valgte version
+	Older launcher versions require a manual reinstall.	Ældre launcher-versioner kræver en manuel geninstallation.
+	Your files may not open in older versions.	Dine filer kan muligvis ikke åbnes i ældre versioner.
+	Enable automatic installs in Settings to follow new nightly builds.	Slå automatiske installationer til i Indstillinger for at følge nye nightly-builds.
+	Migrate Flatpak bundles to Nodalia OCI (experimental)	Migrer Flatpak-bundles til Nodalia OCI (eksperimentel)
+	On update, switch first party apps when the matching package is available. Otherwise, keep using bundles.	Ved opdatering skiftes førsteparts-apps, når den tilsvarende pakke er tilgængelig. Ellers bruges bundles stadig.
+	Version pinned to {version}. Click to unlock.	Versionen er fastlåst til {version}. Klik for at låse op.
+	Unlock version?	Låse versionen op?
+	{app} is pinned to {version}. Follow the latest release instead?	{app} er fastlåst til {version}. Vil du følge den seneste udgivelse i stedet?
+	Unlock	Lås op
+	Apps agents can reach: {count}	Apps, som agenter kan nå: {count}
+	Added	Tilføjet
+	Remove	Fjern
+	Add	Tilføj
+	About Nodalia Launcher	Om Nodalia Launcher
+	Close this window	Luk dette vindue
+	Community	Fællesskab
+	Install, update and open the Nodalia apps from one place.	Installer, opdater og åbn Nodalia-apps ét sted.
+	Keyboard shortcuts	Tastaturgenveje
+	Main menu	Hovedmenu
+	Nodalia apps	Nodalia apps
+	Office · Creator · Engineering	Office · Creator · Engineering
+	Report an issue	Rapportér et problem
+	Support	Support
+	Support Nodalia	Støt Nodalia
+	Use the desktop's own window controls	Brug skrivebordets egne vinduesknapper
+	Zoom in the release notes	Zoom ind på udgivelsesnoterne
+	Zoom out the release notes	Zoom ud på udgivelsesnoterne
+suite	Everyday	Hverdag
+column	Suite	Suite
+letra	Writing and document design	Tekstbehandling og dokumentdesign
+letra	The word processor that stays out of your way.	Tekstbehandlingen, der holder sig af vejen.
+letra	Letters, reports and books in a fast native editor. It opens and saves DOCX and keeps your layout intact.	Breve, rapporter og bøger i en hurtig, indbygget editor. Den åbner og gemmer DOCX og bevarer dit layout intakt.
+celdas	Spreadsheets and data	Regneark og data
+celdas	Spreadsheets that open instantly.	Regneark, der åbner med det samme.
+celdas	Formulas, charts and large tables in a native app, with XLSX files that round-trip.	Formler, diagrammer og store tabeller i en indbygget app, med XLSX-filer, der kan gemmes og åbnes igen uden tab.
+lamina	Presentations and slide shows	Præsentationer og diasshow
+lamina	Slides without the weight.	Slides uden tyngden.
+lamina	Build and present decks in a fast native app, and open and save PPTX files.	Opbyg og afhold præsentationer i en hurtig indbygget app, og åbn og gem PPTX-filer.
+papel	Reading, organizing and protecting PDFs	Læsning, organisering og beskyttelse af PDF'er
+papel	Read, organize and protect your PDFs.	Læs, organiser og beskyt dine PDF'er.
+papel	View, annotate, fill, merge and sign PDF files, all on your own computer.	Se, annoter, udfyld, flet og underskriv PDF-filer, alt sammen på din egen computer.
+buzon	Mail, calendar and contacts	Mail, kalender og kontakter
+buzon	Your mail, calendar and contacts in one place.	Din mail, kalender og dine kontakter ét sted.
+buzon	A native client for IMAP, POP3 and JMAP accounts, with mail rendered safely and your passwords kept in the system keyring.	En indbygget klient til IMAP-, POP3- og JMAP-konti, med sikker visning af mails, og hvor dine adgangskoder opbevares i systemets nøglering.
+hito	Tasks, milestones and progress	Opgaver, milepæle og fremdrift
+hito	Tasks, milestones and progress for your team.	Opgaver, milepæle og fremdrift til dit team.
+hito	Plan projects, track tasks and see progress on a server you run yourself, with end-to-end encryption.	Planlæg projekter, følg opgaver og se fremdriften på en server, du selv driver, med end-to-end-kryptering.
+agora	Team chat on your own server	Teamchat på din egen server
+agora	Team chat on a server you run yourself.	Teamchat på en server, du selv driver.
+agora	Workspaces, channels, threads and direct messages with end-to-end encryption, in a native desktop app.	Arbejdsområder, kanaler, tråde og direkte beskeder med end-to-end-kryptering, i en indbygget skrivebordsapp.
+lienzo	Image editing	Billedredigering
+lienzo	The image editor you already know how to use.	Billededitoren, du allerede ved, hvordan man bruger.
+lienzo	Layers, masks, adjustment layers, layer styles, type and brushes in a native app, with PSD files that open and save.	Lag, masker, justeringslag, lagstilarter, tekst og pensler i en indbygget app, med PSD-filer, der kan åbnes og gemmes.
+pluma	Vector illustration	Vektorillustration
+pluma	Vector illustration, drawn natively.	Vektorillustration, tegnet indbygget.
+pluma	Paths, shapes, type and effects for logos and illustrations, with SVG and PDF in and out.	Stier, former, tekst og effekter til logoer og illustrationer, med SVG og PDF ind og ud.
+pliego	Page layout and publishing	Sidelayout og udgivelse
+pliego	Page layout and publishing.	Sidelayout og udgivelse.
+pliego	Lay out magazines, books and posters with precise typography and print-ready PDF export.	Opsæt magasiner, bøger og plakater med præcis typografi og trykklar PDF-eksport.
+luz	Photo library and raw development	Fotobibliotek og raw-fremkaldelse
+luz	Your photo library and raw developer.	Dit fotobibliotek og din raw-fremkalder.
+luz	Organize photos and develop raw files without ever touching the originals.	Organiser fotos og fremkald raw-filer uden nogensinde at røre originalerne.
+toma	Video editing, color and sound	Videoredigering, farve og lyd
+toma	Video editing, color and sound.	Videoredigering, farve og lyd.
+toma	Cut, grade and mix video on a fast native timeline.	Klip, farvekorriger og mix video på en hurtig indbygget tidslinje.
+pulso	Motion graphics and visual effects	Motion graphics og visuelle effekter
+pulso	Motion graphics and visual effects.	Motion graphics og visuelle effekter.
+pulso	Animate layers, shapes and text with keyframes, expressions and effects.	Animer lag, former og tekst med keyframes, udtryk og effekter.
+anima	2D animation	2D-animation
+anima	2D animation, frame by frame.	2D-animation, billede for billede.
+anima	Draw, tween and animate on a timeline, then export to video, GIF or image sequences.	Tegn, tween og animer på en tidslinje, og eksporter derefter til video, GIF eller billedsekvenser.
+trama	Interface design and prototyping	Brugerfladedesign og prototyper
+trama	Interface design and prototyping.	Brugerfladedesign og prototyper.
+trama	Frames with auto layout, components, styles and clickable prototypes, with live collaboration.	Frames med auto layout, komponenter, stilarter og klikbare prototyper, med samarbejde i realtid.
+forja	Computer-aided design and drafting	Computerstøttet design og konstruktionstegning
+forja	Computer-aided design and drafting.	Computerstøttet design og konstruktionstegning.
+forja	Precise 2D drafting and parametric drawing, with DXF and DWG files.	Præcis 2D-tegning og parametrisk tegning, med DXF- og DWG-filer.
+torno	Parametric 3D CAD	Parametrisk 3D-CAD
+torno	Parametric 3D CAD.	Parametrisk 3D-CAD.
+torno	Sketch, constrain and extrude solid parts with a feature timeline and a kernel written in Rust.	Skitsér, begræns og ekstruder solide dele med en feature-tidslinje og en kerne skrevet i Rust.
+vortia	Fluid simulation (CFD)	Væskesimulering (CFD)
+vortia	Fluid simulation, from geometry to results.	Væskesimulering, fra geometri til resultater.
+vortia	Set up, run and inspect CFD simulations in one desktop app with its own solver engine.	Opsæt, kør og gennemse CFD-simuleringer i én skrivebordsapp med sin egen solver-motor.
+vinilo	Apple Music, natively	Apple Music, indbygget
+vinilo	Apple Music, drawn natively.	Apple Music, tegnet indbygget.
+vinilo	A fast native interface for Apple Music with gapless playback and controls in your system's media panel.	En hurtig indbygget brugerflade til Apple Music med gapless-afspilning og styring i systemets mediepanel.
+brujula	The Nodalix web browser	Nodalix-webbrowseren
+brujula	The browser of Nodalix.	Nodalix' browser.
+brujula	A fast, private web browser that comes with Nodalix.	En hurtig, privat webbrowser, der følger med Nodalix.
+	Something went wrong: {detail}	Noget gik galt: {detail}
+@msg	GitHub's request limit was reached. Try again later.	GitHubs anmodningsgrænse er nået. Prøv igen senere.
+@msg	GitHub refused the request (HTTP {status})	GitHub afviste anmodningen (HTTP {status})
+@msg	{host} answered HTTP {status}	{host} svarede med HTTP {status}
+@msg	couldn't reach {host} ({e})	kunne ikke nå {host} ({e})
+@msg	unreadable answer from GitHub ({e})	ulæseligt svar fra GitHub ({e})
+@msg	unreadable answer ({e})	ulæseligt svar ({e})
+@msg	the answer is larger than {max} bytes	svaret er større end {max} bytes
+@msg	the download doesn't match its published checksum, so it wasn't installed	downloaden stemmer ikke overens med dens offentliggjorte kontrolsum, så den blev ikke installeret
+@msg	couldn't fetch the release's checksums ({e}). Try again	kunne ikke hente udgivelsens kontrolsummer ({e}). Prøv igen
+@msg	the release publishes no checksum for {name}, so it can't be verified and wasn't installed. Try again later, or report it on GitHub.	udgivelsen offentliggør ingen kontrolsum for {name}, så den kan ikke verificeres og blev ikke installeret. Prøv igen senere, eller meld det på GitHub.
+@msg	The download paused because the connection keeps dropping. Press Resume to continue where it stopped.	Downloaden blev sat på pause, fordi forbindelsen bliver ved med at falde ud. Tryk på Genoptag for at fortsætte, hvor den stoppede.
+@msg	couldn't save the download ({e})	kunne ikke gemme downloaden ({e})
+@msg	{name} isn't installed	{name} er ikke installeret
+@msg	{path} already exists	{path} findes allerede
+@msg	{name} wasn't installed by the launcher. Remove it the way it was added.	{name} blev ikke installeret af launcheren. Fjern den på samme måde, som den blev tilføjet.
+@msg	{name} isn't where it was installed ({path})	{name} er ikke der, hvor den blev installeret ({path})
+@msg	Cannot update {name} to {version}: installed version {installed} is newer	Kan ikke opdatere {name} til {version}: den installerede version {installed} er nyere
+@msg	Going back to an older version of {name} isn't available for this kind of install yet.	At gå tilbage til en ældre version af {name} er endnu ikke muligt for denne type installation.
+@msg	the selected version isn't available yet. Check for updates before installing.	den valgte version er ikke tilgængelig endnu. Søg efter opdateringer, før du installerer.
+@msg	the selected release hasn't been found yet. Check for updates first.	den valgte udgivelse er ikke fundet endnu. Søg først efter opdateringer.
+@msg	the app inside isn't version {version}, so it wasn't installed	appen indeni er ikke version {version}, så den blev ikke installeret
+@msg	the download doesn't contain the app	downloaden indeholder ikke appen
+@msg	the disk image doesn't contain the app	diskaftrykket indeholder ikke appen
+@msg	couldn't open the disk image: {e}	kunne ikke åbne diskaftrykket: {e}
+@msg	couldn't copy the app: {e}	kunne ikke kopiere appen: {e}
+@msg	couldn't put the new copy in place ({e})	kunne ikke lægge den nye kopi på plads ({e})
+@msg	couldn't move the old copy aside ({e})	kunne ikke flytte den gamle kopi til side ({e})
+@msg	the system installer stopped with error {code}	systeminstallationsprogrammet stoppede med fejl {code}
+@msg	the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)	systeminstallationsprogrammet stoppede med fejl 127 (typisk afvist tilladelse eller ingen polkit-godkendelsesagent)
+@msg	the system installer was interrupted	systeminstallationsprogrammet blev afbrudt
+@msg	installing system-wide needs polkit (pkexec), which isn't installed	installation for hele systemet kræver polkit (pkexec), som ikke er installeret
+@msg	the Windows Installer stopped with error {code}	Windows Installer stoppede med fejl {code}
+@msg	the Windows Installer was interrupted	Windows Installer blev afbrudt
+@msg	Windows didn't allow the install (administrator permission is needed)	Windows tillod ikke installationen (der kræves administratortilladelse)
+@msg	another installation is in progress. Wait for it to finish, then try again.	en anden installation er i gang. Vent, til den er færdig, og prøv igen.
+@msg	Flatpak couldn't install the bundle: {e}	Flatpak kunne ikke installere bundlen: {e}
+@msg	Flatpak couldn't install the bundle (it needs the Flathub remote for its runtime)	Flatpak kunne ikke installere bundlen (den har brug for Flathub-remote til sin runtime)
+@msg	Flatpak couldn't update {name}: {e}	Flatpak kunne ikke opdatere {name}: {e}
+@msg	Flatpak couldn't update {name}	Flatpak kunne ikke opdatere {name}
+@msg	{label} isn't supported on this system	{label} understøttes ikke på dette system
+@msg	this copy of Nodalia Launcher can't update itself; download the new version instead	denne kopi af Nodalia Launcher kan ikke opdatere sig selv; download i stedet den nye version
+@msg	Nodalia Launcher is restarting to finish its update. Try again once it's back.	Nodalia Launcher genstarter for at gøre opdateringen færdig. Prøv igen, når den er tilbage.
+@msg	couldn't uninstall {id}	kunne ikke afinstallere {id}
+@msg	{name} can't be removed from here	{name} kan ikke fjernes herfra
+@msg	couldn't create {path} ({e})	kunne ikke oprette {path} ({e})
+@msg	couldn't write {path} ({e})	kunne ikke skrive {path} ({e})
+@msg	Couldn't show it: {e}	Kunne ikke vise det: {e}
+@msg	couldn't start {program} ({e})	kunne ikke starte {program} ({e})
+@msg	{program} didn't finish within {seconds} seconds	{program} blev ikke færdig inden for {seconds} sekunder
+	Office · Creator · Engineering · Enterprise	Office · Creator · Engineering · Enterprise
+orbe	Game engine and editor	Spilmotor og editor
+orbe	Make 2D and 3D games.	Lav 2D- og 3D-spil.
+orbe	Build games from scenes and nodes, script them and export them, from one editor with physics, rendering and audio built in.	Byg spil ud fra scener og noder, skriv scripts til dem og eksporter dem, alt sammen i én editor med indbygget fysik, rendering og lyd.
+circuito	Electronics design and simulation	Elektronikdesign og simulering
+circuito	Electronics, from schematic to simulation.	Elektronik, fra diagram til simulering.
+circuito	Design electronic circuits and see how they behave, in a native app that is part of Nodalia Engineering.	Design elektroniske kredsløb, og se, hvordan de opfører sig, i en indbygget app, der er en del af Nodalia Engineering.
+abaco	Engineering calculation	Ingeniørberegning
+abaco	Engineering calculation, done natively.	Ingeniørberegning, udført indbygget.
+abaco	Work out the numbers behind an engineering project in a fast native app that is part of Nodalia Engineering.	Regn tallene bag et ingeniørprojekt ud i en hurtig indbygget app, der er en del af Nodalia Engineering.
+codigo	Code editor	Kodeeditor
+codigo	A fast, native code editor.	En hurtig, indbygget kodeeditor.
+codigo	Edit code in any language with syntax highlighting, language-server diagnostics, projects and search, all in a native app written in Rust.	Rediger kode i ethvert sprog med syntaksfremhævning, diagnostik fra sprogservere, projekter og søgning, alt sammen i en indbygget app skrevet i Rust.
+letra	Real pages	Rigtige sider
+letra	Headers, footnotes, tables of contents and a faithful print layout.	Sidehoveder, fodnoter, indholdsfortegnelser og et trofast udskriftslayout.
+letra	Tables and equations	Tabeller og ligninger
+letra	Insert tables, images, charts and equations beside the text.	Indsæt tabeller, billeder, diagrammer og ligninger ved siden af teksten.
+letra	Citations and review	Citater og gennemgang
+letra	Spelling, track changes and a source manager for citations.	Stavekontrol, sporede ændringer og en kildestyring til citater.
+	Main window	Hovedvindue
+celdas	Formulas	Formler
+celdas	Hundreds of functions, dynamic arrays, LET and LAMBDA.	Hundredvis af funktioner, dynamiske arrays, LET og LAMBDA.
+celdas	Charts and tables	Diagrammer og tabeller
+celdas	Pivot tables, conditional formatting and seventeen chart types.	Pivottabeller, betinget formatering og sytten diagramtyper.
+celdas	Visual Basic macros	Visual Basic-makroer
+celdas	Record macros and edit them in a modern editor with a debugger.	Optag makroer, og rediger dem i en moderne editor med en debugger.
+	Dashboard	Dashboard
+	Start screen	Startskærm
+lamina	Slides and layouts	Slides og layouts
+lamina	Masters, themes, shapes, tables and charts at hand.	Mastere, temaer, former, tabeller og diagrammer lige ved hånden.
+lamina	Charts from your sheet	Diagrammer fra dit regneark
+lamina	Build a chart from a spreadsheet and refresh it when data changes.	Opbyg et diagram ud fra et regneark, og opdatér det, når data ændres.
+lamina	Present and print	Præsentér og udskriv
+lamina	Transitions, animations, presenter mode and printing.	Overgange, animationer, oplægsholdervisning og udskrivning.
+	Chart from a sheet	Diagram fra et regneark
+	Printing	Udskrivning
+papel	View and annotate	Se og annotér
+papel	Read PDFs, highlight, add notes and draw on any page.	Læs PDF'er, fremhæv, tilføj noter, og tegn på enhver side.
+papel	Fill, merge and sign	Udfyld, flet og underskriv
+papel	Complete forms, combine documents and sign them.	Udfyld formularer, kombinér dokumenter, og underskriv dem.
+buzon	All your accounts	Alle dine konti
+buzon	IMAP, POP3 and JMAP in one unified inbox.	IMAP, POP3 og JMAP i én samlet indbakke.
+buzon	Private by default	Privat som standard
+buzon	Trackers are blocked and passwords stay in the system keyring.	Sporere blokeres, og adgangskoder forbliver i systemets nøglering.
+buzon	Organize without effort	Hold orden uden besvær
+buzon	Filters, tags, search, snoozing and built-in translation.	Filtre, mærker, søgning, udsættelse og indbygget oversættelse.
+lienzo	Layers and masks	Lag og masker
+lienzo	Blend modes, adjustment layers, smart objects and layer styles.	Blandingstilstande, justeringslag, smart-objekter og lagstilarter.
+lienzo	Works with PSD	Fungerer med PSD
+lienzo	Opens and saves PSD files with their layers.	Åbner og gemmer PSD-filer med deres lag.
+lienzo	Templates to start from	Skabeloner at starte fra
+lienzo	A gallery of calm starting points on the start screen.	Et galleri af rolige udgangspunkter på startskærmen.
+	Templates	Skabeloner
+pluma	Paths and shapes	Stier og former
+pluma	Draw with the pen and shapes, and edit every anchor point.	Tegn med pennen og former, og rediger hvert ankerpunkt.
+pluma	SVG and PDF	SVG og PDF
+pluma	Opens and saves SVG and PDF files.	Åbner og gemmer SVG- og PDF-filer.
+pliego	Precise typography	Præcis typografi
+pliego	Text frames, paragraph styles and fine control over type.	Tekstrammer, afsnitsformater og fin kontrol over skrifttypen.
+pliego	Print-ready PDF	Trykklar PDF
+pliego	Export PDFs with bleeds and marks for the printer.	Eksportér PDF'er med beskæringstillæg og mærker til trykkeriet.
+luz	Non-destructive editing	Ikke-destruktiv redigering
+luz	Light, color, curves and local masks; the original is never changed.	Lys, farve, kurver og lokale masker; originalen ændres aldrig.
+luz	No account, no cloud	Ingen konto, ingen sky
+luz	Everything stays on your computer.	Alt bliver på din computer.
+	Library	Bibliotek
+toma	A native timeline	En indbygget tidslinje
+toma	Cut, trim and arrange clips on a fast timeline.	Klip, trim og arrangér klip på en hurtig tidslinje.
+toma	Color and sound	Farve og lyd
+toma	Grade footage and mix audio without leaving the app.	Farvekorriger optagelser og mix lyd uden at forlade appen.
+pulso	Keyframes and expressions	Keyframes og udtryk
+pulso	Animate any property with keyframes, easing and expressions.	Animér enhver egenskab med keyframes, easing og udtryk.
+pulso	Layers and effects	Lag og effekter
+pulso	Compose layers, shapes and text with a library of effects.	Sammensæt lag, former og tekst med et bibliotek af effekter.
+anima	Vector drawing	Vektortegning
+anima	Pen, pencil, brush and shapes with Bézier anchors.	Pen, blyant, pensel og former med Bézier-ankerpunkter.
+anima	Timeline and tweens	Tidslinje og tweens
+anima	Layers, onion skin, keyframes and easing curves.	Lag, løgskind, keyframes og easing-kurver.
+anima	Symbols and bones	Symboler og knogler
+anima	Symbols with their own timeline, motion paths and bones.	Symboler med deres egen tidslinje, bevægelsesstier og knogler.
+trama	Frames and auto layout	Frames og auto layout
+trama	Design frames that rearrange themselves as content changes.	Design frames, der omarrangerer sig selv, når indholdet ændres.
+trama	Components and styles	Komponenter og stilarter
+trama	Reusable components, variants, styles and variables.	Genanvendelige komponenter, varianter, stilarter og variabler.
+trama	Prototypes together	Prototyper sammen
+trama	Link frames into clickable prototypes and design live with others.	Sammenkæd frames til klikbare prototyper, og design live sammen med andre.
+orbe	A scene editor	En sceneeditor
+orbe	A node tree, inspector, 2D and 3D viewports and a debugger.	Et nodetræ, inspektør, 2D- og 3D-visninger og en debugger.
+orbe	Rendering and physics	Rendering og fysik
+orbe	A Vulkan renderer, a physics engine, audio and scripting.	En Vulkan-renderer, en fysikmotor, lyd og scripting.
+orbe	Your projects keep opening	Dine projekter kan stadig åbnes
+orbe	Existing projects and scenes open as they are.	Eksisterende projekter og scener åbnes, som de er.
+	Scene	Scene
+forja	The command line you know	Den kommandolinje, du kender
+forja	Prompts, aliases, coordinates, object snaps and grips.	Prompter, aliasser, koordinater, objektfang og håndtag.
+forja	DWG and DXF	DWG og DXF
+forja	Opens and saves DWG, reads and writes DXF.	Åbner og gemmer DWG, læser og skriver DXF.
+forja	Annotation and plotting	Annotering og plotning
+forja	Dimensions, hatches, blocks, layouts and PDF plotting.	Dimensioner, skraveringer, blokke, layouts og PDF-plotning.
+torno	From sketch to solid	Fra skitse til solid
+torno	Draw constrained sketches and extrude them into solid parts.	Tegn begrænsede skitser, og ekstruder dem til solide dele.
+torno	Feature timeline	Feature-tidslinje
+torno	Every operation stays editable in the history of the part.	Hver operation forbliver redigerbar i delens historik.
+vortia	Set up a case	Opsæt en case
+vortia	Define the geometry, the mesh and the boundary conditions in one place.	Definér geometrien, nettet og randbetingelserne ét sted.
+vortia	Its own solver	Sin egen solver
+vortia	Solves with its own engine, written in Rust.	Løser med sin egen motor, skrevet i Rust.
+vortia	Play the results	Afspil resultaterne
+vortia	Fields and streamlines you can play over time.	Felter og strømlinjer, du kan afspille over tid.
+	Flow around a body	Strømning omkring et legeme
+	Sketch editor	Skitseeditor
+circuito	Schematic editor	Diagrameditor
+circuito	Drag parts onto the sheet and draw wires that snap to pins.	Træk komponenter ind på arket, og tegn ledninger, der klikker fast på benene.
+circuito	The circuit as code	Kredsløbet som kode
+circuito	A short text form of the schematic, in sync with the drawing.	En kort tekstform af diagrammet, der er synkroniseret med tegningen.
+circuito	A simulator of its own	En simulator helt for sig selv
+circuito	Operating point, AC and transient analysis.	Arbejdspunkt samt AC- og transientanalyse.
+	Schematic editor	Diagrameditor
+abaco	Units on every number	Enheder på hvert tal
+abaco	Adding metres to seconds is an error that names both dimensions.	At lægge meter til sekunder er en fejl, der nævner begge dimensioner.
+abaco	A matrix language	Et matrixsprog
+abaco	Scripts, functions and more than 350 built-in functions and plots.	Scripts, funktioner og mere end 350 indbyggede funktioner og plots.
+abaco	Block diagrams	Blokdiagrammer
+abaco	About 60 blocks, stiff solvers and linearization.	Omkring 60 blokke, stive solvere og linearisering.
+	Calculation document	Beregningsdokument
+	Block diagram	Blokdiagram
+	Script	Script
+agora	Channels and messages	Kanaler og beskeder
+agora	Workspaces, threads, reactions and direct messages.	Arbejdsområder, tråde, reaktioner og direkte beskeder.
+agora	End-to-end encryption	End-to-end-kryptering
+agora	The server stores only ciphertext.	Serveren gemmer kun chiffertekst.
+agora	Voice and video calls	Tale- og videoopkald
+agora	Talk with up to twelve people in a channel.	Tal med op til tolv personer i en kanal.
+	Encryption	Kryptering
+hito	Projects and tasks	Projekter og opgaver
+hito	Boards, lists and milestones with assignees, due dates and checklists.	Tavler, lister og milepæle med ansvarlige, forfaldsdatoer og tjeklister.
+hito	Progress at a glance	Fremdrift på et øjeblik
+hito	See what is left in every project and milestone.	Se, hvad der er tilbage i hvert projekt og hver milepæl.
+hito	Your own server	Din egen server
+hito	End-to-end encrypted, on a server you run yourself.	End-to-end-krypteret, på en server, du selv driver.
+vinilo	A native interface	En indbygget brugerflade
+vinilo	Your library, playlists and search in a native interface.	Dit bibliotek, dine playlister og din søgning i en indbygget brugerflade.
+vinilo	Gapless playback	Gapless-afspilning
+vinilo	Albums play through with no gap between tracks.	Albums spilles igennem uden pause mellem numrene.
+	Player	Afspiller
+	Queue	Kø
+brujula	Fast and private	Hurtig og privat
+brujula	A quick browser that keeps your browsing to itself.	En hurtig browser, der holder din browsing for sig selv.
+brujula	Essentials and extensions	Favoritter og udvidelser
+brujula	Your favourite sites on the new tab page, and the extensions you add.	Dine yndlingswebsteder på siden for nyt faneblad og de udvidelser, du tilføjer.
+	Extensions	Udvidelser
+codigo	Built for speed	Bygget til hastighed
+codigo	A file of a million lines opens and scrolls without trouble.	En fil med en million linjer åbnes og ruller uden problemer.
+codigo	Quality and security	Kvalitet og sikkerhed
+codigo	A local analysis that finds secrets and unsafe patterns.	En lokal analyse, der finder hemmeligheder og usikre mønstre.
+codigo	Terminal and servers	Terminal og servere
+codigo	A real terminal, F5 to run, and language servers.	En rigtig terminal, F5 for at køre og sprogservere.
+	Quality report	Kvalitetsrapport
+	Terminal	Terminal
+	All apps	Alle apps
+	Installed apps	Installerede apps
+	Suites	Pakker
+	Updates ready: {count}	Opdateringer klar: {count}

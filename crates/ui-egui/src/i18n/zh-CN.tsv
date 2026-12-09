@@ -525,6 +525,11 @@ codigo	Edit code in any language with syntax highlighting, language-server diagn
 @msg	Couldn't show it: {e}	无法显示：{e}
 @msg	couldn't start {program} ({e})	无法启动 {program}（{e}）
 @msg	{program} didn't finish within {seconds} seconds	{program} 未在 {seconds} 秒内完成
+	Inspired by	灵感来源
+	Couldn't open {name}: {e}	无法打开{name}：{e}
+	Like {name}	类似 {name}
+	Website (coming soon)	网站（即将推出）
+@id	sort.inspired	灵感来源
 letra	Real pages	真正的页面
 letra	Headers, footnotes, tables of contents and a faithful print layout.	页眉、脚注、目录和忠实的打印版式。
 letra	Tables and equations	表格与公式

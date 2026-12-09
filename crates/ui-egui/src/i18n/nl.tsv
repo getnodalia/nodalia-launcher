@@ -1,0 +1,666 @@
+# Dutch (nl) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	Launcher	Launcher
+	Settings	Instellingen
+	Check for updates	Controleren op updates
+	Grid	Raster
+	Table	Tabel
+	Show apps as cards	Apps als kaarten tonen
+	Show apps as a table	Apps als tabel tonen
+	All	Alles
+	Updates	Updates
+	Not installed	Niet geïnstalleerd
+	Search apps	Apps zoeken
+	Sort	Sorteren
+	Suite order	Suite-volgorde
+	Name	Naam
+	Inspired by	Geïnspireerd door
+	Status	Status
+	Installed version	Geïnstalleerde versie
+	Latest version	Nieuwste versie
+	Newest release	Nieuwste release
+	GitHub	GitHub
+	Website	Website
+	Classic apps	Klassieke apps
+	New apps	Nieuwe apps
+	NEW	NIEUW
+	Install	Installeren
+	Update to {v}	Bijwerken naar {v}
+	Open	Openen
+	Open {version}	{version} openen
+	Open {installed} without updating. {latest} stays available.	{installed} openen zonder bij te werken. {latest} blijft beschikbaar.
+	{latest} is out, but Nodalia Launcher can't install it over this copy.	{latest} is uitgebracht, maar Nodalia Launcher kan die niet over deze kopie heen installeren.
+	Nodalia Launcher can't install version {version} over this copy.	Nodalia Launcher kan versie {version} niet over deze kopie heen installeren.
+	Download for {os}	Downloaden voor {os}
+	Download	Downloaden
+	Coming soon	Binnenkort beschikbaar
+	Checking…	Controleren…
+	Not available	Niet beschikbaar
+	Offline	Offline
+	Downloading {done} of {total}	{done} van {total} downloaden
+	Downloading…	Downloaden…
+	Reconnecting…	Opnieuw verbinden…
+	Verifying…	Verifiëren…
+	Installing, then restarting…	Installeren, daarna opnieuw starten…
+	Installing…	Installeren…
+	Removing…	Verwijderen…
+	Pause download	Download onderbreken
+	Cancel download	Download annuleren
+	Resume download	Download hervatten
+	Discard download	Download verwijderen
+	Release notes	Release-opmerkingen
+	Show in Finder	In Finder weergeven
+	Show in Explorer	Weergeven in Verkenner
+	Show in Files	Tonen in Bestanden
+	Reinstall	Opnieuw installeren
+	Add desktop shortcut	Bureaubladsnelkoppeling toevoegen
+	Uninstall…	Deïnstalleren…
+	Launch options…	Startopties…
+	{name} launch options	Startopties voor {name}
+	Flags added each time the app is opened	Opties die elke keer worden toegevoegd wanneer de app wordt geopend
+	Separate flags with spaces. Quote a value that has spaces in it.	Scheid opties met spaties. Zet een waarde met spaties tussen aanhalingstekens.
+	A quote isn't closed.	Een aanhalingsteken is niet gesloten.
+	{name} wasn't opened: a quote in its launch options isn't closed.	{name} is niet geopend: een aanhalingsteken in de startopties is niet gesloten.
+	Save	Opslaan
+	All releases	Alle releases
+	Nodalia Launcher {version} is available.	Nodalia Launcher {version} is beschikbaar.
+	Dismiss	Sluiten
+	Update and restart	Bijwerken en opnieuw starten
+	A new version is available. Would you like to relaunch with the updated version?	Er is een nieuwe versie beschikbaar. Wil je opnieuw starten met de bijgewerkte versie?
+	A new version is available. Download it to replace this version?	Er is een nieuwe versie beschikbaar. Wil je die downloaden om deze versie te vervangen?
+	Later	Later
+	What's new	Wat is er nieuw
+	No notes were published with this release.	Bij deze release zijn geen opmerkingen gepubliceerd.
+	Released {date}	Uitgebracht op {date}
+	Open on GitHub	Openen op GitHub
+	Close	Sluiten
+	Nodalia Launcher {version}	Nodalia Launcher {version}
+	Only when I ask	Alleen als ik erom vraag
+	Automatically download and install updates	Updates automatisch downloaden en installeren
+	Ask for permission once when updating all apps	Eén keer om toestemming vragen bij het bijwerken van alle apps
+	Notify me when an installed app has an update	Mij waarschuwen wanneer er een update is voor een geïnstalleerde app
+	Include pre-releases (betas and release candidates)	Pre-releases opnemen (bèta's en release candidates)
+	Installing on Linux	Installeren op Linux
+	Installing on Windows	Installeren op Windows
+	Install new apps as	Nieuwe apps installeren als
+	System package (recommended)	Systeempakket (aanbevolen)
+	Updates always use the format an app was installed with.	Updates gebruiken altijd het formaat waarmee een app is geïnstalleerd.
+	Running in the background	Op de achtergrond actief
+	Keep running in the tray when the window is closed	In het systeemvak blijven draaien wanneer het venster wordt gesloten
+	Hide Nodalia Launcher from the Dock while in the background	Nodalia Launcher in het Dock verbergen terwijl het op de achtergrond draait
+	Nodalia Launcher is still running	Nodalia Launcher draait nog
+	It's in the tray: open it or quit it from the tray icon, or turn this off in the settings.	Het staat in het systeemvak: open of sluit het via het pictogram daar, of zet dit uit in de instellingen.
+	Show the window on the current desktop	Het venster tonen op het huidige bureaublad
+	Start Nodalia Launcher when I log in	Nodalia Launcher starten wanneer ik inlog
+	Questions, ideas and news from the Nodalia team	Vragen, ideeën en nieuws van het Nodalia-team
+	Appearance	Weergave
+	Quit Nodalia Launcher	Nodalia Launcher afsluiten
+	Done	Gereed
+	Uninstall {name}?	{name} deïnstalleren?
+	The app will be moved to the Trash. Your documents and settings stay.	De app wordt naar de prullenmand verplaatst. Je documenten en instellingen blijven behouden.
+	Windows will remove it like any installed program. Your documents and settings stay.	Windows verwijdert de app zoals elk ander geïnstalleerd programma. Je documenten en instellingen blijven behouden.
+	Your system's package manager will remove it, and may ask for your password. Your documents and settings stay.	Het pakketbeheer van je systeem verwijdert de app en vraagt mogelijk om je wachtwoord. Je documenten en instellingen blijven behouden.
+	The app will be removed. Your documents and settings stay.	De app wordt verwijderd. Je documenten en instellingen blijven behouden.
+	Uninstall	Deïnstalleren
+	Cancel	Annuleren
+	Checked {ago}	Gecontroleerd {ago}
+	just now	zojuist
+	yesterday	gisteren
+	{month} {day}, {year}	{day} {month} {year}
+	Automatically	Automatisch
+	Apps on this computer	Apps op deze computer
+	Installed apps with a newer version	Geïnstalleerde apps met een nieuwere versie
+	Apps you can install	Apps die je kunt installeren
+	Pin to top	Bovenaan vastzetten
+	Unpin	Losmaken
+	Pinned	Vastgezet
+	Pin {name} to top	{name} bovenaan vastzetten
+	Unpin {name}	{name} losmaken
+	Reorder {name}	{name} herschikken
+	Move up	Omhoog verplaatsen
+	Move down	Omlaag verplaatsen
+	Hide App	App verbergen
+	Unhide App	App weer tonen
+	Hidden Apps	Verborgen apps
+	Apps you hid	Apps die je hebt verborgen
+	{a} and {b}	{a} en {b}
+	Learn more	Meer informatie
+	Minimize	Minimaliseren
+	Maximize	Maximaliseren
+	Restore	Herstellen
+	New	Nieuw
+	OK	OK
+	Open link	Link openen
+	Update	Bijwerken
+	{name} icon	Pictogram van {name}
+	Loading Nodalia Launcher…	Nodalia Launcher laden…
+	Cancel update	Update annuleren
+	Stop waiting; the update can be started again later	Stoppen met wachten; je kunt de update later opnieuw starten
+	Download again	Opnieuw downloaden
+	Install cancelled	Installatie geannuleerd
+	Install cancelled. The download is kept for the next try.	Installatie geannuleerd. De download blijft bewaard voor de volgende poging.
+	Update cancelled	Update geannuleerd
+	Uninstall cancelled	Verwijdering geannuleerd
+	Retry install	Installatie opnieuw proberen
+	Retry update	Update opnieuw proberen
+	Retry update to {version}	Update naar {version} opnieuw proberen
+	The download is still here. It's checked again, then installed.	De download is er nog. Hij wordt opnieuw gecontroleerd en daarna geïnstalleerd.
+	Waiting for another app…	Wachten op een andere app…
+	Waiting for another download…	Wachten op een andere download…
+	Simultaneous downloads	Gelijktijdige downloads
+	No limit	Geen limiet
+	Downloads running together share your connection, so each one is slower.	Downloads die tegelijk lopen delen je verbinding, dus elke download gaat langzamer.
+	Waiting for other installs…	Wachten op andere installaties…
+	Installer (.msi)	Installatieprogramma (.msi)
+	Portable (.zip)	Draagbaar (.zip)
+	Disk image (.dmg)	Schijfkopie (.dmg)
+	Debian package (.deb)	Debian-pakket (.deb)
+	RPM package (.rpm)	RPM-pakket (.rpm)
+	Arch package (.pkg.tar.zst)	Arch-pakket (.pkg.tar.zst)
+	Flatpak bundle	Flatpak-bundel
+	Tarball (.tar.gz)	Tarball (.tar.gz)
+month	Jan	jan
+month	Feb	feb
+month	Mar	mrt
+month	Apr	apr
+month	May	mei
+month	Jun	jun
+month	Jul	jul
+month	Aug	aug
+month	Sep	sep
+month	Oct	okt
+month	Nov	nov
+month	Dec	dec
+	Not checked yet	Nog niet gecontroleerd
+	GitHub's hourly limit was reached; full details return in {min} min	De uurlimiet van GitHub is bereikt; volledige details komen over {min} min terug
+	GitHub limit hit; back in {min} min	GitHub-limiet bereikt; over {min} min weer beschikbaar
+	Installing for {platform}	Installeren voor {platform}
+	Downloads for {platform}	Downloads voor {platform}
+	No downloads for this system	Geen downloads voor dit systeem
+	Nodalia on {name}	Nodalia op {name}
+	Couldn't open {name}: {e}	{name} kon niet worden geopend: {e}
+	Download cancelled	Download geannuleerd
+	Available to install	Beschikbaar om te installeren
+	Available	Beschikbaar
+	Installed · up to date	Geïnstalleerd · up-to-date
+	Update available	Update beschikbaar
+	Installed	Geïnstalleerd
+	installed	geïnstalleerd
+	Not available here	Hier niet beschikbaar
+	Updating…	Bijwerken…
+	Update paused	Update gepauzeerd
+	Download paused	Download gepauzeerd
+	{version} installed → {latest} released	{version} geïnstalleerd → {latest} uitgebracht
+	Version {version}	Versie {version}
+	{installed} installed · latest {latest}	{installed} geïnstalleerd · nieuwste {latest}
+	Installed · latest {latest}	Geïnstalleerd · nieuwste {latest}
+	Version {version} installed	Versie {version} geïnstalleerd
+	Version {latest}	Versie {latest}
+	No release published yet	Nog geen release gepubliceerd
+	Nodalia Launcher	Nodalia Launcher
+	App	App
+	Latest	Nieuwste
+	Released	Uitgebracht
+	Auto	Automatisch
+	Language	Taal
+	Ascending	Oplopend
+	Descending	Aflopend
+	Click to reverse the order	Klik om de volgorde om te keren
+	Click to sort by this column	Klik om op deze kolom te sorteren
+	Like {name}	Zoals {name}
+	{done} of {total}	{done} van {total}
+	Downloading	Downloaden
+	Verifying checksum…	Controlesom controleren…
+	Resume	Hervatten
+	{done} of {total} downloaded	{done} van {total} gedownload
+	{done} downloaded	{done} gedownload
+	Checking for updates…	Controleren op updates…
+	Downloads the new version, replaces this one and opens it again	Downloadt de nieuwe versie, vervangt deze en opent hem opnieuw
+	Couldn't check for updates: {f}	Controleren op updates is mislukt: {f}
+	Website (coming soon)	Website (binnenkort)
+	GitHub repository	GitHub-repository
+	Nodalia	Nodalia
+	Update 1 app	1 app bijwerken
+	Update all ({count})	Alles bijwerken ({count})
+	⊞  Grid	⊞  Raster
+	☰  Table	☰  Tabel
+	🔍  Search apps	🔍  Apps zoeken
+	{name} {version}	{name} {version}
+	Match system	Zoals systeem
+	Dark	Donker
+	Light	Licht
+	Full changelog	Volledige wijzigingslog
+	link	link
+	No apps match	Geen overeenkomende apps
+	Open Nodalia Launcher to update.	Open Nodalia Launcher om bij te werken.
+	{name} {v} is available	{name} {v} is beschikbaar
+	{count} updates are available	Er zijn {count} updates beschikbaar
+	These notes weren't fetched (GitHub's request limit was reached). They're on the release page.	Deze notities zijn niet opgehaald (de aanvraaglimiet van GitHub is bereikt). Je vindt ze op de releasepagina.
+	When on, opening the launcher from the menu bar brings its window to the desktop you're on. When off, macOS switches you to the desktop the window was on.	Als dit is ingeschakeld, brengt het openen van de launcher via de menubalk het venster naar het bureaublad waarop je je bevindt. Als dit is uitgeschakeld, schakelt macOS over naar het bureaublad waarop het venster stond.
+	Couldn't change the login item: {e}	Het inlogitem kon niet worden gewijzigd: {e}
+column	App	App
+column	Installed	Geïnstalleerd
+column	Latest	Nieuwste
+column	Released	Uitgebracht
+filter	Installed	Geïnstalleerd
+	App details	App-details
+	More actions for {name}	Meer acties voor {name}
+	Close (Esc)	Sluiten (Esc)
+	Features	Functies
+	Latest release	Nieuwste release
+	Version	Versie
+	Platforms	Platforms
+	Releases	Releases
+	Enlarge picture	Afbeelding vergroten
+	Click to enlarge	Klik om te vergroten
+	Previous picture (←)	Vorige afbeelding (←)
+	Next picture (→)	Volgende afbeelding (→)
+	Loading pictures…	Afbeeldingen laden…
+	Pictures couldn't be loaded. Reopen this page to try again.	De afbeeldingen konden niet worden geladen. Open deze pagina opnieuw om het nog eens te proberen.
+	{name} details	Details van {name}
+@plural	{n} app|{n} apps	{n} app|{n} apps
+@plural	{n} min ago|{n} min ago	{n} min geleden|{n} min geleden
+@plural	{n} h ago|{n} h ago	{n} u geleden|{n} u geleden
+@plural	{n} day ago|{n} days ago	{n} dag geleden|{n} dagen geleden
+@msg	Couldn't open {name}: {e}	{name} kon niet worden geopend: {e}
+@msg	Nodalia Launcher couldn't start its window on {backend}: {e}	Nodalia Launcher kon zijn venster niet starten op {backend}: {e}
+@msg	Download cancelled	Download geannuleerd
+@msg	{name} updated to {version}	{name} is bijgewerkt naar {version}
+@msg	{name} installed: {version}	{name} geïnstalleerd: {version}
+@msg	{name} updated to {version} (this release publishes no checksum, so only its size was checked)	{name} is bijgewerkt naar {version} (deze release publiceert geen controlesom, dus alleen de grootte is gecontroleerd)
+@msg	{name} installed: {version} (this release publishes no checksum, so only its size was checked)	{name} geïnstalleerd: {version} (deze release publiceert geen controlesom, dus alleen de grootte is gecontroleerd)
+@msg	{name} was removed	{name} is verwijderd
+@msg	{name} is running. Quit it, then try again.	{name} is actief. Sluit de app af en probeer het opnieuw.
+@msg	{name} was installed from the {repo} repository or the AUR ({pkg}). Update it with {cmd} or sudo pacman -Syu	{name} is geïnstalleerd vanuit de repository {repo} of de AUR ({pkg}). Werk de app bij met {cmd} of sudo pacman -Syu
+@msg	{name} was installed from the {repo} repository or the AUR ({pkg}). Update it with your AUR helper (for example: yay -S {pkg}) or sudo pacman -Syu	{name} is geïnstalleerd vanuit de repository {repo} of de AUR ({pkg}). Werk de app bij met je AUR-helper (bijvoorbeeld: yay -S {pkg}) of sudo pacman -Syu
+@msg	{name} was installed from the AUR ({pkg}). Update it with {cmd}	{name} is geïnstalleerd vanuit de AUR ({pkg}). Werk de app bij met {cmd}
+@msg	{name} was installed from the AUR ({pkg}). Update it with your AUR helper (for example: yay -S {pkg})	{name} is geïnstalleerd vanuit de AUR ({pkg}). Werk de app bij met je AUR-helper (bijvoorbeeld: yay -S {pkg})
+@id	app.install	Installeren
+@id	app.update	Bijwerken
+@id	app.open	Openen
+@id	app.download	Downloaden
+@id	app.reveal	Tonen in bestandsbeheer
+@id	app.reinstall	Opnieuw installeren
+@id	app.uninstall	Verwijderen
+@id	app.notes	Release-notes
+@id	app.website	Website
+@id	app.github	GitHub
+@id	app.releases	Releases
+@id	launcher.update	Launcher bijwerken
+@id	launcher.download	Launcher downloaden
+@id	launcher.notes	Release-notes van de launcher
+@id	launcher.dismiss	Launcher-update negeren
+@id	settings.open	Instellingen
+@id	settings.quit	Afsluiten
+@id	view.grid	Rasterweergave
+@id	view.table	Tabelweergave
+@id	filter.all	Alles
+@id	filter.installed	Geïnstalleerd
+@id	filter.updates	Updates
+@id	filter.notinstalled	Niet geïnstalleerd
+@id	sort.suite	Volgorde van de suite
+@id	sort.name	Naam
+@id	sort.inspired	Geïnspireerd door
+@id	sort.status	Status
+@id	sort.installed	Geïnstalleerde versie
+@id	sort.latest	Nieuwste versie
+@id	sort.released	Releasedatum
+@id	help.github	GitHub
+@id	help.website	Website
+@id	update.check	Controleren op updates
+@id	update.check_auto	Automatisch controleren op updates
+@id	update.notify	Melden bij updates
+@id	update.prereleases	Pre-releases opnemen
+@id	linux.preferred_kind	Voorkeursformaat op Linux
+@id	tray.close_to_tray	Sluiten naar systeemvak
+@id	tray.show_on_current_desktop	Tonen op huidig bureaublad
+@id	tray.login_item	Starten bij inloggen
+@id	appearance.theme	Uiterlijk
+	Show Nodalia Launcher	Nodalia Launcher tonen
+	Check for Updates	Controleren op updates
+	Visit getnodalia.com	getnodalia.com bezoeken
+	Nodalia on GitHub	Nodalia op GitHub
+@plural	Nodalia Launcher · {n} update available|Nodalia Launcher · {n} updates available	Nodalia Launcher · {n} update beschikbaar|Nodalia Launcher · {n} updates beschikbaar
+	Download size: {size}	Downloadgrootte: {size}
+	Install folder	Installatiemap
+	Default install folder	Standaard installatiemap
+	System default	Systeemstandaard
+	Browse…	Bladeren…
+	Use default	Standaard gebruiken
+	New installs use this folder. Updates stay in their current location.	Nieuwe installaties gebruiken deze map. Updates blijven op hun huidige locatie.
+	Custom folders use AppImage on Linux.	Aangepaste mappen gebruiken AppImage op Linux.
+	On Linux, custom folders use AppImage format.	Op Linux gebruiken aangepaste mappen het AppImage-formaat.
+	The system manages install locations here.	Het systeem beheert hier de installatielocaties.
+@msg	couldn't use install folder {path}: {reason}	kon installatiemap {path} niet gebruiken: {reason}
+@msg	this release has no AppImage for a custom install folder	deze release heeft geen AppImage voor een aangepaste installatiemap
+@msg	custom install folders aren't supported on this system	aangepaste installatiemappen worden op dit systeem niet ondersteund
+@msg	{path} already exists and wasn't installed by Nodalia Launcher	{path} bestaat al en is niet geïnstalleerd door Nodalia Launcher
+@msg	couldn't move {path} to Trash ({reason}). Remove it in Finder instead.	kon {path} niet naar de prullenmand verplaatsen ({reason}). Verwijder het in plaats daarvan in Finder.
+@msg	Desktop shortcut created for {name}	Bureaubladsnelkoppeling gemaakt voor {name}
+@msg	Couldn't create the desktop shortcut: {e}	Kon de bureaubladsnelkoppeling niet maken: {e}
+@msg	A desktop shortcut named {name} already exists	Er bestaat al een bureaubladsnelkoppeling met de naam {name}
+	Apps are placed inside this folder.	Apps worden in deze map geplaatst.
+	Replace what's there?	Bestaande bestanden vervangen?
+	{path} already exists. Installing {name} will overwrite it.	{path} bestaat al. Als je {name} installeert, wordt het overschreven.
+	Replace	Vervangen
+	Recently updated	Onlangs bijgewerkt
+	Name (A–Z)	Naam (A–Z)
+	Name (Z–A)	Naam (Z–A)
+	Frequently used	Vaak gebruikt
+	Next app	Volgende app
+	Previous app	Vorige app
+	Show {n} more changes	{n} meer wijzigingen tonen
+	Last updated: {date}	Laatst bijgewerkt: {date}
+column	Version	Versie
+column	Author	Auteur
+	Choose version	Versie kiezen
+	latest {version}	nieuwste {version}
+	{version} (latest release)	{version} (nieuwste release)
+	Launcher version	Launcher-versie
+	Nightly	Nightly
+	Nightly (none published yet)	Nightly (nog niet gepubliceerd)
+	Install version {version}	Versie {version} installeren
+	Download selected version	Geselecteerde versie downloaden
+	Older launcher versions require a manual reinstall.	Oudere launcher-versies vereisen een handmatige herinstallatie.
+	Your files may not open in older versions.	Je bestanden kunnen mogelijk niet worden geopend in oudere versies.
+	Enable automatic installs in Settings to follow new nightly builds.	Schakel automatische installaties in via Instellingen om nieuwe nightly-builds te volgen.
+	Migrate Flatpak bundles to Nodalia OCI (experimental)	Flatpak-bundels migreren naar Nodalia OCI (experimenteel)
+	On update, switch first party apps when the matching package is available. Otherwise, keep using bundles.	Schakel bij een update over naar first-party apps zodra het bijbehorende pakket beschikbaar is. Anders blijven bundels in gebruik.
+	Version pinned to {version}. Click to unlock.	Versie vastgezet op {version}. Klik om te ontgrendelen.
+	Unlock version?	Versie ontgrendelen?
+	{app} is pinned to {version}. Follow the latest release instead?	{app} is vastgezet op {version}. In plaats daarvan de nieuwste release volgen?
+	Unlock	Ontgrendelen
+	Apps agents can reach: {count}	Apps die agents kunnen bereiken: {count}
+	Added	Toegevoegd
+	Remove	Verwijderen
+	Add	Toevoegen
+	About Nodalia Launcher	Over Nodalia Launcher
+	Close this window	Dit venster sluiten
+	Community	Community
+	Install, update and open the Nodalia apps from one place.	Installeer, update en open de Nodalia-apps vanaf één plek.
+	Keyboard shortcuts	Sneltoetsen
+	Main menu	Hoofdmenu
+	Nodalia apps	Nodalia apps
+	Office · Creator · Engineering	Office · Creator · Engineering
+	Report an issue	Een probleem melden
+	Support	Ondersteuning
+	Support Nodalia	Nodalia steunen
+	Use the desktop's own window controls	Gebruik de eigen vensterknoppen van het bureaublad
+	Zoom in the release notes	Inzoomen op de release-notes
+	Zoom out the release notes	Uitzoomen op de release-notes
+suite	Everyday	Dagelijks
+column	Suite	Suite
+letra	Writing and document design	Schrijven en documentontwerp
+letra	The word processor that stays out of your way.	De tekstverwerker die je niet in de weg zit.
+letra	Letters, reports and books in a fast native editor. It opens and saves DOCX and keeps your layout intact.	Brieven, rapporten en boeken in een snelle native editor. Opent en bewaart DOCX en laat je opmaak intact.
+celdas	Spreadsheets and data	Spreadsheets en gegevens
+celdas	Spreadsheets that open instantly.	Spreadsheets die direct openen.
+celdas	Formulas, charts and large tables in a native app, with XLSX files that round-trip.	Formules, grafieken en grote tabellen in een native app, met XLSX-bestanden die zonder verlies heen en weer gaan.
+lamina	Presentations and slide shows	Presentaties en diavoorstellingen
+lamina	Slides without the weight.	Dia's zonder gewicht.
+lamina	Build and present decks in a fast native app, and open and save PPTX files.	Maak en presenteer presentaties in een snelle native app, en open en bewaar PPTX-bestanden.
+papel	Reading, organizing and protecting PDFs	PDF's lezen, ordenen en beveiligen
+papel	Read, organize and protect your PDFs.	Lees, ordenen en beveilig je PDF's.
+papel	View, annotate, fill, merge and sign PDF files, all on your own computer.	PDF-bestanden bekijken, van aantekeningen voorzien, invullen, samenvoegen en ondertekenen, allemaal op je eigen computer.
+buzon	Mail, calendar and contacts	E-mail, agenda en contacten
+buzon	Your mail, calendar and contacts in one place.	Je e-mail, agenda en contacten op één plek.
+buzon	A native client for IMAP, POP3 and JMAP accounts, with mail rendered safely and your passwords kept in the system keyring.	Een native client voor IMAP-, POP3- en JMAP-accounts, met veilig weergegeven e-mail en je wachtwoorden in de sleutelhanger van het systeem.
+hito	Tasks, milestones and progress	Taken, mijlpalen en voortgang
+hito	Tasks, milestones and progress for your team.	Taken, mijlpalen en voortgang voor je team.
+hito	Plan projects, track tasks and see progress on a server you run yourself, with end-to-end encryption.	Plan projecten, volg taken en zie de voortgang op een server die je zelf beheert, met end-to-end-versleuteling.
+agora	Team chat on your own server	Teamchat op je eigen server
+agora	Team chat on a server you run yourself.	Teamchat op een server die je zelf beheert.
+agora	Workspaces, channels, threads and direct messages with end-to-end encryption, in a native desktop app.	Werkruimten, kanalen, threads en directe berichten met end-to-end-versleuteling, in een native desktop-app.
+lienzo	Image editing	Beeldbewerking
+lienzo	The image editor you already know how to use.	De beeldeditor die je al kunt gebruiken.
+lienzo	Layers, masks, adjustment layers, layer styles, type and brushes in a native app, with PSD files that open and save.	Lagen, maskers, aanpassingslagen, laagstijlen, tekst en penselen in een native app, met PSD-bestanden die je kunt openen en bewaren.
+pluma	Vector illustration	Vectorillustratie
+pluma	Vector illustration, drawn natively.	Vectorillustratie, native getekend.
+pluma	Paths, shapes, type and effects for logos and illustrations, with SVG and PDF in and out.	Paden, vormen, tekst en effecten voor logo's en illustraties, met SVG en PDF als invoer en uitvoer.
+pliego	Page layout and publishing	Paginaopmaak en publiceren
+pliego	Page layout and publishing.	Paginaopmaak en publiceren.
+pliego	Lay out magazines, books and posters with precise typography and print-ready PDF export.	Maak tijdschriften, boeken en posters met nauwkeurige typografie en drukklare PDF-export.
+luz	Photo library and raw development	Fotobibliotheek en raw-ontwikkeling
+luz	Your photo library and raw developer.	Je fotobibliotheek en raw-ontwikkelaar.
+luz	Organize photos and develop raw files without ever touching the originals.	Organiseer foto's en ontwikkel raw-bestanden zonder ooit de originelen aan te raken.
+toma	Video editing, color and sound	Videobewerking, kleur en geluid
+toma	Video editing, color and sound.	Videobewerking, kleur en geluid.
+toma	Cut, grade and mix video on a fast native timeline.	Knip, kleurcorrigeer en mix video op een snelle native tijdlijn.
+pulso	Motion graphics and visual effects	Motion graphics en visuele effecten
+pulso	Motion graphics and visual effects.	Motion graphics en visuele effecten.
+pulso	Animate layers, shapes and text with keyframes, expressions and effects.	Animeer lagen, vormen en tekst met keyframes, expressies en effecten.
+anima	2D animation	2D-animatie
+anima	2D animation, frame by frame.	2D-animatie, beeld voor beeld.
+anima	Draw, tween and animate on a timeline, then export to video, GIF or image sequences.	Teken, tween en animeer op een tijdlijn en exporteer daarna naar video, GIF of beeldreeksen.
+trama	Interface design and prototyping	Interfaceontwerp en prototyping
+trama	Interface design and prototyping.	Interfaceontwerp en prototyping.
+trama	Frames with auto layout, components, styles and clickable prototypes, with live collaboration.	Frames met auto-layout, componenten, stijlen en klikbare prototypes, met live samenwerking.
+forja	Computer-aided design and drafting	Computerondersteund ontwerpen en tekenen
+forja	Computer-aided design and drafting.	Computerondersteund ontwerpen en tekenen.
+forja	Precise 2D drafting and parametric drawing, with DXF and DWG files.	Nauwkeurig 2D-tekenen en parametrisch tekenen, met DXF- en DWG-bestanden.
+torno	Parametric 3D CAD	Parametrische 3D-CAD
+torno	Parametric 3D CAD.	Parametrische 3D-CAD.
+torno	Sketch, constrain and extrude solid parts with a feature timeline and a kernel written in Rust.	Schets, leg vast en extrudeer massieve onderdelen met een featuretijdlijn en een kernel geschreven in Rust.
+vortia	Fluid simulation (CFD)	Stromingssimulatie (CFD)
+vortia	Fluid simulation, from geometry to results.	Stromingssimulatie, van geometrie tot resultaten.
+vortia	Set up, run and inspect CFD simulations in one desktop app with its own solver engine.	Stel CFD-simulaties in, voer ze uit en bekijk ze in één desktop-app met een eigen solver-engine.
+vinilo	Apple Music, natively	Apple Music, native
+vinilo	Apple Music, drawn natively.	Apple Music, native getekend.
+vinilo	A fast native interface for Apple Music with gapless playback and controls in your system's media panel.	Een snelle native interface voor Apple Music met gapless afspelen en bediening in het mediapaneel van je systeem.
+brujula	The Nodalix web browser	De Nodalix-webbrowser
+brujula	The browser of Nodalix.	De browser van Nodalix.
+brujula	A fast, private web browser that comes with Nodalix.	Een snelle, privé webbrowser die bij Nodalix wordt geleverd.
+	Something went wrong: {detail}	Er is iets misgegaan: {detail}
+@msg	GitHub's request limit was reached. Try again later.	de aanvraaglimiet van GitHub is bereikt. Probeer het later opnieuw.
+@msg	GitHub refused the request (HTTP {status})	GitHub heeft de aanvraag geweigerd (HTTP {status})
+@msg	{host} answered HTTP {status}	{host} antwoordde met HTTP {status}
+@msg	couldn't reach {host} ({e})	kon {host} niet bereiken ({e})
+@msg	unreadable answer from GitHub ({e})	onleesbaar antwoord van GitHub ({e})
+@msg	unreadable answer ({e})	onleesbaar antwoord ({e})
+@msg	the answer is larger than {max} bytes	het antwoord is groter dan {max} bytes
+@msg	the download doesn't match its published checksum, so it wasn't installed	de download komt niet overeen met de gepubliceerde controlesom en is daarom niet geïnstalleerd
+@msg	couldn't fetch the release's checksums ({e}). Try again	kon de controlesommen van de release niet ophalen ({e}). Probeer het opnieuw
+@msg	the release publishes no checksum for {name}, so it can't be verified and wasn't installed. Try again later, or report it on GitHub.	de release publiceert geen controlesom voor {name}, dus die kan niet worden gecontroleerd en is niet geïnstalleerd. Probeer het later opnieuw of meld het op GitHub.
+@msg	The download paused because the connection keeps dropping. Press Resume to continue where it stopped.	De download is gepauzeerd omdat de verbinding steeds wegvalt. Druk op Hervatten om verder te gaan waar het gestopt was.
+@msg	couldn't save the download ({e})	kon de download niet opslaan ({e})
+@msg	{name} isn't installed	{name} is niet geïnstalleerd
+@msg	{path} already exists	{path} bestaat al
+@msg	{name} wasn't installed by the launcher. Remove it the way it was added.	{name} is niet door de launcher geïnstalleerd. Verwijder de app op de manier waarop hij is toegevoegd.
+@msg	{name} isn't where it was installed ({path})	{name} staat niet waar hij is geïnstalleerd ({path})
+@msg	Cannot update {name} to {version}: installed version {installed} is newer	Kan {name} niet bijwerken naar {version}: de geïnstalleerde versie {installed} is nieuwer
+@msg	Going back to an older version of {name} isn't available for this kind of install yet.	Teruggaan naar een oudere versie van {name} is voor dit soort installatie nog niet beschikbaar.
+@msg	the selected version isn't available yet. Check for updates before installing.	de geselecteerde versie is nog niet beschikbaar. Controleer op updates voordat je installeert.
+@msg	the selected release hasn't been found yet. Check for updates first.	de geselecteerde release is nog niet gevonden. Controleer eerst op updates.
+@msg	the app inside isn't version {version}, so it wasn't installed	de app erin is niet versie {version}, dus hij is niet geïnstalleerd
+@msg	the download doesn't contain the app	de download bevat de app niet
+@msg	the disk image doesn't contain the app	de schijfkopie bevat de app niet
+@msg	couldn't open the disk image: {e}	kon de schijfkopie niet openen: {e}
+@msg	couldn't copy the app: {e}	kon de app niet kopiëren: {e}
+@msg	couldn't put the new copy in place ({e})	kon de nieuwe kopie niet op zijn plaats zetten ({e})
+@msg	couldn't move the old copy aside ({e})	kon de oude kopie niet aan de kant zetten ({e})
+@msg	the system installer stopped with error {code}	het systeeminstallatieprogramma is gestopt met fout {code}
+@msg	the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)	het systeeminstallatieprogramma is gestopt met fout 127 (meestal geweigerde toestemming of geen polkit-authenticatieagent)
+@msg	the system installer was interrupted	het systeeminstallatieprogramma is onderbroken
+@msg	installing system-wide needs polkit (pkexec), which isn't installed	systeembrede installatie vereist polkit (pkexec), dat niet is geïnstalleerd
+@msg	the Windows Installer stopped with error {code}	Windows Installer is gestopt met fout {code}
+@msg	the Windows Installer was interrupted	Windows Installer is onderbroken
+@msg	Windows didn't allow the install (administrator permission is needed)	Windows heeft de installatie niet toegestaan (beheerdersrechten zijn nodig)
+@msg	another installation is in progress. Wait for it to finish, then try again.	er is al een installatie bezig. Wacht tot die klaar is en probeer het dan opnieuw.
+@msg	Flatpak couldn't install the bundle: {e}	Flatpak kon de bundel niet installeren: {e}
+@msg	Flatpak couldn't install the bundle (it needs the Flathub remote for its runtime)	Flatpak kon de bundel niet installeren (de Flathub-remote is nodig voor de runtime)
+@msg	Flatpak couldn't update {name}: {e}	Flatpak kon {name} niet bijwerken: {e}
+@msg	Flatpak couldn't update {name}	Flatpak kon {name} niet bijwerken
+@msg	{label} isn't supported on this system	{label} wordt op dit systeem niet ondersteund
+@msg	this copy of Nodalia Launcher can't update itself; download the new version instead	deze kopie van Nodalia Launcher kan zichzelf niet bijwerken; download in plaats daarvan de nieuwe versie
+@msg	Nodalia Launcher is restarting to finish its update. Try again once it's back.	Nodalia Launcher wordt opnieuw gestart om de update af te ronden. Probeer het opnieuw zodra hij terug is.
+@msg	couldn't uninstall {id}	kon {id} niet verwijderen
+@msg	{name} can't be removed from here	{name} kan hier niet worden verwijderd
+@msg	couldn't create {path} ({e})	kon {path} niet maken ({e})
+@msg	couldn't write {path} ({e})	kon {path} niet schrijven ({e})
+@msg	Couldn't show it: {e}	Kon het niet tonen: {e}
+@msg	couldn't start {program} ({e})	kon {program} niet starten ({e})
+@msg	{program} didn't finish within {seconds} seconds	{program} is niet binnen {seconds} seconden klaar
+	Office · Creator · Engineering · Enterprise	Office · Creator · Engineering · Enterprise
+orbe	Game engine and editor	Game-engine en editor
+orbe	Make 2D and 3D games.	Maak 2D- en 3D-games.
+orbe	Build games from scenes and nodes, script them and export them, from one editor with physics, rendering and audio built in.	Bouw games op basis van scènes en nodes, schrijf er scripts voor en exporteer ze, vanuit één editor met ingebouwde fysica, rendering en audio.
+circuito	Electronics design and simulation	Elektronica-ontwerp en simulatie
+circuito	Electronics, from schematic to simulation.	Elektronica, van schema tot simulatie.
+circuito	Design electronic circuits and see how they behave, in a native app that is part of Nodalia Engineering.	Ontwerp elektronische schakelingen en zie hoe ze zich gedragen, in een native app die deel uitmaakt van Nodalia Engineering.
+abaco	Engineering calculation	Technische berekeningen
+abaco	Engineering calculation, done natively.	Technische berekeningen, native uitgevoerd.
+abaco	Work out the numbers behind an engineering project in a fast native app that is part of Nodalia Engineering.	Reken de cijfers achter een technisch project door in een snelle native app die deel uitmaakt van Nodalia Engineering.
+codigo	Code editor	Code-editor
+codigo	A fast, native code editor.	Een snelle, native code-editor.
+codigo	Edit code in any language with syntax highlighting, language-server diagnostics, projects and search, all in a native app written in Rust.	Bewerk code in elke taal met syntaxiskleuring, diagnostiek van language servers, projecten en zoeken, allemaal in een native app geschreven in Rust.
+letra	Real pages	Echte pagina's
+letra	Headers, footnotes, tables of contents and a faithful print layout.	Kopteksten, voetnoten, inhoudsopgaven en een getrouwe afdrukopmaak.
+letra	Tables and equations	Tabellen en vergelijkingen
+letra	Insert tables, images, charts and equations beside the text.	Voeg tabellen, afbeeldingen, grafieken en vergelijkingen naast de tekst in.
+letra	Citations and review	Citaten en revisie
+letra	Spelling, track changes and a source manager for citations.	Spellingcontrole, wijzigingen bijhouden en een bronnenbeheer voor citaten.
+	Main window	Hoofdvenster
+celdas	Formulas	Formules
+celdas	Hundreds of functions, dynamic arrays, LET and LAMBDA.	Honderden functies, dynamische matrices, LET en LAMBDA.
+celdas	Charts and tables	Grafieken en tabellen
+celdas	Pivot tables, conditional formatting and seventeen chart types.	Draaitabellen, voorwaardelijke opmaak en zeventien grafiektypen.
+celdas	Visual Basic macros	Visual Basic-macro's
+celdas	Record macros and edit them in a modern editor with a debugger.	Neem macro's op en bewerk ze in een moderne editor met een debugger.
+	Dashboard	Dashboard
+	Start screen	Startscherm
+lamina	Slides and layouts	Dia's en indelingen
+lamina	Masters, themes, shapes, tables and charts at hand.	Dia-masters, thema's, vormen, tabellen en grafieken binnen handbereik.
+lamina	Charts from your sheet	Grafieken uit je werkblad
+lamina	Build a chart from a spreadsheet and refresh it when data changes.	Maak een grafiek van een spreadsheet en ververs die wanneer de gegevens veranderen.
+lamina	Present and print	Presenteren en afdrukken
+lamina	Transitions, animations, presenter mode and printing.	Overgangen, animaties, presentatormodus en afdrukken.
+	Chart from a sheet	Grafiek uit een werkblad
+	Printing	Afdrukken
+papel	View and annotate	Bekijken en annoteren
+papel	Read PDFs, highlight, add notes and draw on any page.	Lees PDF's, markeer, voeg notities toe en teken op elke pagina.
+papel	Fill, merge and sign	Invullen, samenvoegen en ondertekenen
+papel	Complete forms, combine documents and sign them.	Vul formulieren in, combineer documenten en onderteken ze.
+buzon	All your accounts	Al je accounts
+buzon	IMAP, POP3 and JMAP in one unified inbox.	IMAP, POP3 en JMAP in één gecombineerde inbox.
+buzon	Private by default	Standaard privé
+buzon	Trackers are blocked and passwords stay in the system keyring.	Trackers worden geblokkeerd en wachtwoorden blijven in de sleutelhanger van het systeem.
+buzon	Organize without effort	Moeiteloos ordenen
+buzon	Filters, tags, search, snoozing and built-in translation.	Filters, labels, zoeken, uitstellen en ingebouwde vertaling.
+lienzo	Layers and masks	Lagen en maskers
+lienzo	Blend modes, adjustment layers, smart objects and layer styles.	Overvloeimodi, aanpassingslagen, slimme objecten en laagstijlen.
+lienzo	Works with PSD	Werkt met PSD
+lienzo	Opens and saves PSD files with their layers.	Opent en bewaart PSD-bestanden met hun lagen.
+lienzo	Templates to start from	Sjablonen om mee te beginnen
+lienzo	A gallery of calm starting points on the start screen.	Een galerij met rustige beginpunten op het startscherm.
+	Templates	Sjablonen
+pluma	Paths and shapes	Paden en vormen
+pluma	Draw with the pen and shapes, and edit every anchor point.	Teken met de pen en vormen en bewerk elk ankerpunt.
+pluma	SVG and PDF	SVG en PDF
+pluma	Opens and saves SVG and PDF files.	Opent en bewaart SVG- en PDF-bestanden.
+pliego	Precise typography	Nauwkeurige typografie
+pliego	Text frames, paragraph styles and fine control over type.	Tekstkaders, alinea-stijlen en fijne controle over de letterzetting.
+pliego	Print-ready PDF	Drukklare PDF
+pliego	Export PDFs with bleeds and marks for the printer.	Exporteer PDF's met afloop en snijtekens voor de drukker.
+luz	Non-destructive editing	Niet-destructief bewerken
+luz	Light, color, curves and local masks; the original is never changed.	Licht, kleur, curven en lokale maskers; het origineel wordt nooit gewijzigd.
+luz	No account, no cloud	Geen account, geen cloud
+luz	Everything stays on your computer.	Alles blijft op je eigen computer.
+	Library	Bibliotheek
+toma	A native timeline	Een native tijdlijn
+toma	Cut, trim and arrange clips on a fast timeline.	Knip, trim en rangschik clips op een snelle tijdlijn.
+toma	Color and sound	Kleur en geluid
+toma	Grade footage and mix audio without leaving the app.	Kleurcorrigeer beeldmateriaal en mix audio zonder de app te verlaten.
+pulso	Keyframes and expressions	Keyframes en expressies
+pulso	Animate any property with keyframes, easing and expressions.	Animeer elke eigenschap met keyframes, easing en expressies.
+pulso	Layers and effects	Lagen en effecten
+pulso	Compose layers, shapes and text with a library of effects.	Combineer lagen, vormen en tekst met een bibliotheek aan effecten.
+anima	Vector drawing	Vectortekenen
+anima	Pen, pencil, brush and shapes with Bézier anchors.	Pen, potlood, penseel en vormen met Bézier-ankers.
+anima	Timeline and tweens	Tijdlijn en tweens
+anima	Layers, onion skin, keyframes and easing curves.	Lagen, onion skin, keyframes en easingcurven.
+anima	Symbols and bones	Symbolen en botten
+anima	Symbols with their own timeline, motion paths and bones.	Symbolen met een eigen tijdlijn, bewegingspaden en botten.
+trama	Frames and auto layout	Frames en auto-layout
+trama	Design frames that rearrange themselves as content changes.	Ontwerp frames die zichzelf herschikken wanneer de inhoud verandert.
+trama	Components and styles	Componenten en stijlen
+trama	Reusable components, variants, styles and variables.	Herbruikbare componenten, varianten, stijlen en variabelen.
+trama	Prototypes together	Samen prototypes maken
+trama	Link frames into clickable prototypes and design live with others.	Koppel frames aan klikbare prototypes en ontwerp live samen met anderen.
+orbe	A scene editor	Een scène-editor
+orbe	A node tree, inspector, 2D and 3D viewports and a debugger.	Een nodeboom, inspector, 2D- en 3D-viewports en een debugger.
+orbe	Rendering and physics	Rendering en fysica
+orbe	A Vulkan renderer, a physics engine, audio and scripting.	Een Vulkan-renderer, een fysica-engine, audio en scripting.
+orbe	Your projects keep opening	Je projecten blijven openen
+orbe	Existing projects and scenes open as they are.	Bestaande projecten en scènes openen zoals ze zijn.
+	Scene	Scène
+forja	The command line you know	De opdrachtregel die je kent
+forja	Prompts, aliases, coordinates, object snaps and grips.	Prompts, aliassen, coördinaten, objectsnaps en grips.
+forja	DWG and DXF	DWG en DXF
+forja	Opens and saves DWG, reads and writes DXF.	Opent en bewaart DWG, leest en schrijft DXF.
+forja	Annotation and plotting	Annotatie en plotten
+forja	Dimensions, hatches, blocks, layouts and PDF plotting.	Maatvoering, arceringen, blokken, lay-outs en PDF-plots.
+torno	From sketch to solid	Van schets tot volumemodel
+torno	Draw constrained sketches and extrude them into solid parts.	Teken geconstrainde schetsen en extrudeer ze tot massieve onderdelen.
+torno	Feature timeline	Featuretijdlijn
+torno	Every operation stays editable in the history of the part.	Elke bewerking blijft aanpasbaar in de geschiedenis van het onderdeel.
+vortia	Set up a case	Een case opzetten
+vortia	Define the geometry, the mesh and the boundary conditions in one place.	Definieer de geometrie, het grid en de randvoorwaarden op één plek.
+vortia	Its own solver	Een eigen solver
+vortia	Solves with its own engine, written in Rust.	Rekent met een eigen engine, geschreven in Rust.
+vortia	Play the results	De resultaten afspelen
+vortia	Fields and streamlines you can play over time.	Velden en stroomlijnen die je in de tijd kunt afspelen.
+	Flow around a body	Stroming rond een lichaam
+	Sketch editor	Schets-editor
+circuito	Schematic editor	Schema-editor
+circuito	Drag parts onto the sheet and draw wires that snap to pins.	Sleep onderdelen op het blad en teken draden die aan pinnen vastklikken.
+circuito	The circuit as code	De schakeling als code
+circuito	A short text form of the schematic, in sync with the drawing.	Een korte tekstvorm van het schema, synchroon met de tekening.
+circuito	A simulator of its own	Een eigen simulator
+circuito	Operating point, AC and transient analysis.	Werkpuntanalyse, AC- en transiënte analyse.
+	Schematic editor	Schema-editor
+abaco	Units on every number	Eenheden bij elk getal
+abaco	Adding metres to seconds is an error that names both dimensions.	Meters bij seconden optellen is een fout die beide dimensies noemt.
+abaco	A matrix language	Een matrixtaal
+abaco	Scripts, functions and more than 350 built-in functions and plots.	Scripts, functies en meer dan 350 ingebouwde functies en grafieken.
+abaco	Block diagrams	Blokdiagrammen
+abaco	About 60 blocks, stiff solvers and linearization.	Ongeveer 60 blokken, stijve solvers en linearisatie.
+	Calculation document	Rekendocument
+	Block diagram	Blokdiagram
+	Script	Script
+agora	Channels and messages	Kanalen en berichten
+agora	Workspaces, threads, reactions and direct messages.	Werkruimten, threads, reacties en directe berichten.
+agora	End-to-end encryption	End-to-end-versleuteling
+agora	The server stores only ciphertext.	De server slaat alleen versleutelde gegevens op.
+agora	Voice and video calls	Spraak- en videogesprekken
+agora	Talk with up to twelve people in a channel.	Praat met maximaal twaalf mensen in een kanaal.
+	Encryption	Versleuteling
+hito	Projects and tasks	Projecten en taken
+hito	Boards, lists and milestones with assignees, due dates and checklists.	Borden, lijsten en mijlpalen met toegewezen personen, deadlines en checklists.
+hito	Progress at a glance	Voortgang in één oogopslag
+hito	See what is left in every project and milestone.	Zie wat er nog te doen is in elk project en elke mijlpaal.
+hito	Your own server	Je eigen server
+hito	End-to-end encrypted, on a server you run yourself.	End-to-end versleuteld, op een server die je zelf beheert.
+vinilo	A native interface	Een native interface
+vinilo	Your library, playlists and search in a native interface.	Je bibliotheek, afspeellijsten en zoeken in een native interface.
+vinilo	Gapless playback	Gapless afspelen
+vinilo	Albums play through with no gap between tracks.	Albums spelen door zonder pauze tussen de nummers.
+	Player	Speler
+	Queue	Wachtrij
+brujula	Fast and private	Snel en privé
+brujula	A quick browser that keeps your browsing to itself.	Een snelle browser die je surfgedrag voor zichzelf houdt.
+brujula	Essentials and extensions	Favorieten en extensies
+brujula	Your favourite sites on the new tab page, and the extensions you add.	Je favoriete sites op de nieuwe-tabbladpagina en de extensies die je toevoegt.
+	Extensions	Extensies
+codigo	Built for speed	Gebouwd voor snelheid
+codigo	A file of a million lines opens and scrolls without trouble.	Een bestand van een miljoen regels opent en scrolt zonder problemen.
+codigo	Quality and security	Kwaliteit en beveiliging
+codigo	A local analysis that finds secrets and unsafe patterns.	Een lokale analyse die geheimen en onveilige patronen vindt.
+codigo	Terminal and servers	Terminal en servers
+codigo	A real terminal, F5 to run, and language servers.	Een echte terminal, F5 om uit te voeren en language servers.
+	Quality report	Kwaliteitsrapport
+	Terminal	Terminal
+	All apps	Alle apps
+	Installed apps	Geïnstalleerde apps
+	Suites	Suites
+	Updates ready: {count}	Updates beschikbaar: {count}

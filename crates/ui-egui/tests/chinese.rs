@@ -157,8 +157,9 @@ fn simplified_chinese_switches_persists_and_keeps_install_actions() {
     h.run_steps(2);
     // Opening Settings doesn't load the (large) Chinese font: the picker names it in English.
     assert!(!nodalia_launcher_ui_egui::theme::cjk_font_loaded(nodalia_launcher_ui_egui::i18n::Lang::ZH_CN));
-    // The native-name sort puts Chinese last, below the popup's scroll viewport. Scroll the
-    // actual popup with a wheel over its visible first row before the physical pointer click.
+    // The native-name sort puts Chinese among the last entries (only Korean follows), below the
+    // popup's scroll viewport. Scroll the actual popup, to its end, with a wheel over its visible
+    // first row before the physical pointer click.
     let before_scroll = h.get_by_label("Simplified Chinese").rect();
     let first_row = h.get_by_label("Auto").rect();
     let popup_bottom = first_row.top() + h.ctx.global_style().spacing.combo_height;
@@ -174,7 +175,7 @@ fn simplified_chinese_switches_persists_and_keeps_install_actions() {
     h.event(egui::Event::PointerMoved(first_row.center()));
     h.event(egui::Event::MouseWheel {
         unit: egui::MouseWheelUnit::Point,
-        delta: egui::vec2(0.0, -600.0),
+        delta: egui::vec2(0.0, -2400.0),
         phase: egui::TouchPhase::Move,
         source: egui::MouseWheelSource::Wheel,
         modifiers: egui::Modifiers::NONE,

@@ -554,6 +554,7 @@ codigo	Edit code in any language with syntax highlighting, language-server diagn
 @msg	Couldn't show it: {e}	Impossible de l'afficher : {e}
 @msg	couldn't start {program} ({e})	impossible de démarrer {program} ({e})
 @msg	{program} didn't finish within {seconds} seconds	{program} ne s'est pas terminé en {seconds} secondes
+	Website (coming soon)	Site web (bientôt disponible)
 letra	Real pages	De vraies pages
 letra	Headers, footnotes, tables of contents and a faithful print layout.	En-têtes, notes de bas de page, tables des matières et une mise en page fidèle à l’impression.
 letra	Tables and equations	Tableaux et équations

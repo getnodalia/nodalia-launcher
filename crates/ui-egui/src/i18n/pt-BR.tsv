@@ -546,6 +546,7 @@ codigo	Edit code in any language with syntax highlighting, language-server diagn
 @msg	Couldn't show it: {e}	Não foi possível mostrar: {e}
 @msg	couldn't start {program} ({e})	não foi possível iniciar {program} ({e})
 @msg	{program} didn't finish within {seconds} seconds	{program} não terminou em {seconds} segundos
+	Website (coming soon)	Website (em breve)
 letra	Real pages	Páginas de verdade
 letra	Headers, footnotes, tables of contents and a faithful print layout.	Cabeçalhos, notas de rodapé, sumários e um layout de impressão fiel.
 letra	Tables and equations	Tabelas e equações

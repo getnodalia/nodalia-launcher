@@ -297,6 +297,11 @@ fn font_definitions(cjk: Option<Lang>) -> FontDefinitions {
         stack.extend(fallback.iter().cloned());
         fonts.families.insert(family, stack);
     }
+    // Sora, the heading face, lacks the Vietnamese letters with stacked diacritics (ạ ế ệ ử …);
+    // Inter at the same weight draws them, ahead of egui's fallbacks.
+    if let Some(stack) = fonts.families.get_mut(&display()) {
+        stack.insert(1, "Inter-SemiBold".to_owned());
+    }
     // The CJK face, behind everything else, from the system: only when asked for, as the font is
     // large.
     if let Some(lang) = cjk
