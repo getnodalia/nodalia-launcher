@@ -150,11 +150,12 @@ impl LauncherUi {
             if selected { t.accent_ink } else { ink },
         );
         let font = if selected { FontId::new(14.0, theme::semibold()) } else { FontId::new(14.0, theme::medium()) };
-        let text = ui.fonts_mut(|f| f.layout_no_wrap(label.to_string(), font.clone(), ink));
-        p.galley(egui::pos2(rect.left() + 40.0, rect.center().y - text.size().y / 2.0), text, ink);
-        // Updates waiting are the one number that asks for attention.
+        // The number gets its own column on the right; the label takes what is left and is cut
+        // with an ellipsis instead of running underneath it.
         let hot = matches!(dest, Dest::List(Filter::Updates)) && count > 0;
-        if dest != Dest::Discover && (count > 0 || !matches!(dest, Dest::List(Filter::Updates))) {
+        let show_count = dest != Dest::Discover && (count > 0 || !matches!(dest, Dest::List(Filter::Updates)));
+        let mut label_right = rect.right() - 10.0;
+        if show_count {
             let (fill, ink_n) = if hot { (t.accent, t.on_accent) } else { (Color32::TRANSPARENT, t.faint) };
             let number = ui.fonts_mut(|f| f.layout_no_wrap(count.to_string(), FontId::new(12.0, theme::semibold()), ink_n));
             let w = (number.size().x + 14.0).max(22.0);
@@ -163,7 +164,13 @@ impl LauncherUi {
                 p.rect_filled(pill, theme::R_PILL, fill);
             }
             p.galley(pill.center() - number.size() / 2.0, number, ink_n);
+            label_right = pill.left() - 8.0;
         }
+        let max_w = (label_right - (rect.left() + 40.0)).max(0.0);
+        let mut job = egui::text::LayoutJob::simple_singleline(label.to_string(), font, ink);
+        job.wrap = egui::text::TextWrapping { max_width: max_w, max_rows: 1, break_anywhere: true, overflow_character: Some('…') };
+        let text = ui.fonts_mut(|f| f.layout_job(job));
+        ui.painter().galley(egui::pos2(rect.left() + 40.0, rect.center().y - text.size().y / 2.0), text, ink);
         resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::Button, true, selected, label));
         if resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
             self.go(dest);
