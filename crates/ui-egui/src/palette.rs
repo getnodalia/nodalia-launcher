@@ -91,15 +91,16 @@ impl LauncherUi {
             *selected = selected.saturating_sub(1);
         }
         *selected = (*selected).min(last);
-        let field = ui.add(
-            egui::TextEdit::singleline(query)
-                .hint_text(tl!("Search apps and commands"))
-                .desired_width(f32::INFINITY)
-                .min_size(vec2(0.0, theme::CONTROL_H))
-                .align(egui::Align2::LEFT_CENTER)
-                .margin(vec2(10.0, 0.0)),
-        )
-        .accessible_name(tl!("Search apps and commands"));
+        let field = ui
+            .add(
+                egui::TextEdit::singleline(query)
+                    .hint_text(tl!("Search apps and commands"))
+                    .desired_width(f32::INFINITY)
+                    .min_size(vec2(0.0, theme::CONTROL_H))
+                    .align(egui::Align2::LEFT_CENTER)
+                    .margin(vec2(10.0, 0.0)),
+            )
+            .accessible_name(tl!("Search apps and commands"));
         field.request_focus();
         if field.changed() {
             *selected = 0;
