@@ -1046,7 +1046,10 @@ impl LauncherUi {
                 self.in_filter(e, self.settings.filter)
                     && self.suite.is_none_or(|suite| e.app.suite == suite)
                     && self.platform.is_none_or(|p| e.app.runs_on(p.os))
-                    && (needle.is_empty() || fold(e.app.name).contains(&needle) || fold(e.app.tagline).contains(&needle))
+                    && (needle.is_empty()
+                        || fold(e.app.name).contains(&needle)
+                        || fold(e.app.tagline).contains(&needle)
+                        || nodalia_launcher_core::catalog::matches_search_words(e.app.id, &needle))
             })
             .collect();
         let platform = self.platform;
@@ -1323,6 +1326,16 @@ mod tests {
         launcher.configure();
         assert_eq!(last_order(&sent).expect("an order is sent"), launcher.visible_ids());
         assert_eq!(launcher.visible_ids().len(), launcher.entries.len());
+    }
+
+    #[test]
+    /// A search finds an app by what it is for or by the product people know that job by.
+    fn search_finds_apps_by_need_and_by_other_products() {
+        let (mut launcher, _sent, _ctx) = launcher();
+        for (term, id) in [("photoshop", "lienzo"), ("AutoCAD", "forja"), ("matlab", "abaco"), ("hoja de cálculo", "celdas")] {
+            launcher.search = term.into();
+            assert_eq!(launcher.visible_ids(), [id], "{term}");
+        }
     }
 
     #[test]

@@ -235,3 +235,91 @@ mod tests {
         assert!(!SuiteApp::by_id("vinilo").unwrap().runs_on(Os::Windows));
     }
 }
+
+/// Words people type when they know what they need but not the app's name, in English and
+/// Spanish. Other products' names appear only here, as search terms: nothing in the UI says an
+/// app matches or replaces them. The website keeps the same list (`intents` in nodalia-web).
+pub fn search_words(id: &str) -> &'static str {
+    match id {
+        "lienzo" => "photo editor retouch image paint layers editar fotos retoque imagen pintar capas photoshop gimp",
+        "pluma" => "vector illustration logo ilustracion vectorial logotipo illustrator inkscape",
+        "luz" => "photography raw develop catalog photos fotografia revelado catalogo lightroom",
+        "toma" => "video editor editing timeline editar video montaje premiere davinci",
+        "anima" => "animation drawing frame by frame animacion dibujo fotograma",
+        "trama" => "interface design prototype mockups diseno de interfaces prototipo maquetas figma",
+        "pliego" => "page layout magazine book publishing maquetacion revista libro publicacion indesign",
+        "pulso" => "motion graphics effects compositing efectos composicion after effects",
+        "orbe" => "game engine video games motor de juegos videojuegos godot unity 2d 3d",
+        "letra" => "word processor documents letters writing procesador de textos documentos escribir cartas word docx",
+        "celdas" => "spreadsheet tables formulas hoja de calculo tablas excel xlsx",
+        "lamina" => "presentations slides presentaciones diapositivas powerpoint pptx keynote",
+        "papel" => "pdf sign forms firmar documentos formularios acrobat",
+        "torno" => "3d modeling cad mechanical parts modelado piezas mecanicas fusion inventor solidworks",
+        "forja" => "2d drafting technical drawing plans dibujo tecnico planos autocad dwg dxf",
+        "vortia" => "fluid simulation cfd aerodynamics simulacion fluidos aerodinamica fem structures ansys",
+        "circuito" => "electronics schematics pcb spice circuit simulation electronica esquemas circuitos kicad",
+        "abaco" => "mathematics matlab simulink scripts numerical computing calculo matematicas",
+        "agora" => "team chat messaging encrypted chat equipo mensajeria cifrada slack teams",
+        "hito" => "project management tasks planning gestion de proyectos tareas planificacion jira asana",
+        "codigo" => "code editor ide programming programar editor de codigo vscode",
+        "vinilo" => "music player apple music musica reproductor",
+        "buzon" => "email mail client correo gmail outlook thunderbird",
+        "brujula" => "web browser internet navegador",
+        _ => "",
+    }
+}
+
+/// Whether `needle` (already lower-cased and accent-free) names something `id` is for: a search
+/// word it starts, or a phrase the words contain. A single letter never matches a word's middle.
+pub fn matches_search_words(id: &str, needle: &str) -> bool {
+    let words = search_words(id);
+    if needle.contains(' ') { words.contains(needle) } else { words.split(' ').any(|w| w.starts_with(needle)) }
+}
+
+#[cfg(test)]
+mod search_words_tests {
+    use super::*;
+
+    fn finds(term: &str) -> Vec<&'static str> {
+        SUITE.iter().filter(|a| search_words(a.id).split(' ').any(|w| w == term)).map(|a| a.id).collect()
+    }
+
+    #[test]
+    fn other_products_lead_to_the_matching_app() {
+        for (term, id) in [
+            ("photoshop", "lienzo"),
+            ("autocad", "forja"),
+            ("matlab", "abaco"),
+            ("excel", "celdas"),
+            ("cfd", "vortia"),
+            ("jira", "hito"),
+            ("fusion", "torno"),
+        ] {
+            assert_eq!(finds(term), [id], "{term}");
+        }
+    }
+
+    #[test]
+    fn matching_is_by_word_start_or_phrase() {
+        assert!(matches_search_words("lienzo", "photo"));
+        assert!(matches_search_words("torno", "3d mod"));
+        assert!(!matches_search_words("forja", "cad"), "autocad is matched by its start, not its middle");
+        assert!(matches_search_words("forja", "autocad"));
+    }
+
+    #[test]
+    fn every_catalog_app_has_search_words() {
+        for app in SUITE {
+            assert!(!search_words(app.id).is_empty(), "{} has no search words", app.id);
+        }
+    }
+
+    #[test]
+    fn words_are_lowercase_and_accent_free_so_they_fold_like_the_query() {
+        for app in SUITE {
+            let w = search_words(app.id);
+            assert_eq!(w, w.to_lowercase());
+            assert!(w.is_ascii(), "{}", app.id);
+        }
+    }
+}
