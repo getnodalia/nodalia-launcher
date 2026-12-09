@@ -1,0 +1,662 @@
+# Romanian (ro) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	Launcher	Launcher
+	Settings	Setări
+	Check for updates	Căutare actualizări
+	Grid	Grilă
+	Table	Tabel
+	Show apps as cards	Afișează aplicațiile ca fișe
+	Show apps as a table	Afișează aplicațiile ca tabel
+	All	Toate
+	Updates	Actualizări
+	Not installed	Neinstalate
+	Search apps	Căutare aplicații
+	Sort	Sortare
+	Suite order	Ordinea suitei
+	Name	Nume
+	Inspired by	Inspirat de
+	Status	Stare
+	Installed version	Versiune instalată
+	Latest version	Ultima versiune
+	Newest release	Cea mai recentă lansare
+	GitHub	GitHub
+	Website	Site web
+	Classic apps	Aplicații clasice
+	New apps	Aplicații noi
+	NEW	NOU
+	Install	Instalare
+	Update to {v}	Actualizare la {v}
+	Open	Deschidere
+	Open {version}	Deschidere {version}
+	Open {installed} without updating. {latest} stays available.	Deschideți {installed} fără actualizare. {latest} rămâne disponibilă.
+	{latest} is out, but Nodalia Launcher can't install it over this copy.	{latest} a fost lansată, dar Nodalia Launcher nu o poate instala peste această copie.
+	Nodalia Launcher can't install version {version} over this copy.	Nodalia Launcher nu poate instala versiunea {version} peste această copie.
+	Download for {os}	Descarcă pentru {os}
+	Download	Descarcă
+	Coming soon	În curând
+	Checking…	Se verifică…
+	Not available	Indisponibil
+	Offline	Offline
+	Downloading {done} of {total}	Se descarcă {done} din {total}
+	Downloading…	Se descarcă…
+	Reconnecting…	Se reconectează…
+	Verifying…	Se verifică…
+	Installing, then restarting…	Se instalează, apoi se repornește…
+	Installing…	Se instalează…
+	Removing…	Se elimină…
+	Pause download	Întrerupe descărcarea
+	Cancel download	Anulează descărcarea
+	Resume download	Reia descărcarea
+	Discard download	Renunță la descărcare
+	Release notes	Note de versiune
+	Show in Finder	Arată în Finder
+	Show in Explorer	Afișare în Explorer
+	Show in Files	Arată în Fișiere
+	Reinstall	Reinstalează
+	Add desktop shortcut	Adaugă comandă rapidă pe desktop
+	Uninstall…	Dezinstalează…
+	Launch options…	Opțiuni de lansare…
+	{name} launch options	Opțiuni de lansare pentru {name}
+	Flags added each time the app is opened	Argumente adăugate la fiecare deschidere a aplicației
+	Separate flags with spaces. Quote a value that has spaces in it.	Separă argumentele prin spații. Pune între ghilimele o valoare care conține spații.
+	A quote isn't closed.	O ghilimea nu este închisă.
+	{name} wasn't opened: a quote in its launch options isn't closed.	{name} nu a fost deschisă: o ghilimea din opțiunile de lansare nu este închisă.
+	Save	Salvează
+	All releases	Toate versiunile
+	Nodalia Launcher {version} is available.	Nodalia Launcher {version} este disponibil.
+	Dismiss	Închide
+	Update and restart	Actualizează și repornește
+	A new version is available. Would you like to relaunch with the updated version?	Este disponibilă o versiune nouă. Vrei să repornești cu versiunea actualizată?
+	A new version is available. Download it to replace this version?	Este disponibilă o versiune nouă. Vrei să o descarci pentru a înlocui această versiune?
+	Later	Mai târziu
+	What's new	Noutăți
+	No notes were published with this release.	Pentru această versiune nu au fost publicate note.
+	Released {date}	Lansată pe {date}
+	Open on GitHub	Deschide pe GitHub
+	Close	Închide
+	Nodalia Launcher {version}	Nodalia Launcher {version}
+	Only when I ask	Doar la cerere
+	Automatically download and install updates	Descarcă și instalează automat actualizările
+	Ask for permission once when updating all apps	Cere permisiunea o singură dată la actualizarea tuturor aplicațiilor
+	Notify me when an installed app has an update	Notifică-mă când o aplicație instalată are o actualizare
+	Include pre-releases (betas and release candidates)	Include versiunile preliminare (beta și release candidate)
+	Installing on Linux	Instalare pe Linux
+	Installing on Windows	Instalare pe Windows
+	Install new apps as	Instalează aplicațiile noi ca
+	System package (recommended)	Pachet de sistem (recomandat)
+	Updates always use the format an app was installed with.	Actualizările folosesc întotdeauna formatul cu care a fost instalată aplicația.
+	Running in the background	Rulare în fundal
+	Keep running in the tray when the window is closed	Rămâi activ în zona de notificare când fereastra este închisă
+	Hide Nodalia Launcher from the Dock while in the background	Ascunde Nodalia Launcher din Dock cât rulează în fundal
+	Nodalia Launcher is still running	Nodalia Launcher încă rulează
+	It's in the tray: open it or quit it from the tray icon, or turn this off in the settings.	Se află în zona de notificare: deschide-l sau închide-l din pictograma de acolo ori dezactivează această opțiune din setări.
+	Show the window on the current desktop	Arată fereastra pe desktopul curent
+	Start Nodalia Launcher when I log in	Pornește Nodalia Launcher la autentificare
+	Questions, ideas and news from the Nodalia team	Întrebări, idei și noutăți de la echipa Nodalia
+	Appearance	Aspect
+	Quit Nodalia Launcher	Ieși din Nodalia Launcher
+	Done	Gata
+	Uninstall {name}?	Dezinstalezi {name}?
+	The app will be moved to the Trash. Your documents and settings stay.	Aplicația va fi mutată în Coșul de gunoi. Documentele și setările tale rămân.
+	Windows will remove it like any installed program. Your documents and settings stay.	Windows o va elimina ca pe orice program instalat. Documentele și setările tale rămân.
+	Your system's package manager will remove it, and may ask for your password. Your documents and settings stay.	Managerul de pachete al sistemului o va elimina și ți-ar putea cere parola. Documentele și setările tale rămân.
+	The app will be removed. Your documents and settings stay.	Aplicația va fi eliminată. Documentele și setările tale rămân.
+	Uninstall	Dezinstalează
+	Cancel	Anulează
+	Checked {ago}	Verificat {ago}
+	just now	chiar acum
+	yesterday	ieri
+	{month} {day}, {year}	{day} {month} {year}
+	Automatically	Automat
+	Apps on this computer	Aplicații de pe acest computer
+	Installed apps with a newer version	Aplicații instalate cu o versiune mai nouă
+	Apps you can install	Aplicații pe care le poți instala
+	Pin to top	Fixează sus
+	Unpin	Anulează fixarea
+	Pinned	Fixate
+	Pin {name} to top	Fixează {name} sus
+	Unpin {name}	Anulează fixarea pentru {name}
+	Reorder {name}	Reordonează {name}
+	Move up	Mută în sus
+	Move down	Mută în jos
+	Hide App	Ascunde aplicația
+	Unhide App	Afișează aplicația
+	Hidden Apps	Aplicații ascunse
+	Apps you hid	Aplicațiile pe care le-ai ascuns
+	{a} and {b}	{a} și {b}
+	Learn more	Află mai multe
+	Minimize	Minimizează
+	Maximize	Maximizează
+	Restore	Restaurează
+	New	Nou
+	OK	OK
+	Open link	Deschide linkul
+	Update	Actualizează
+	{name} icon	Pictograma {name}
+	Loading Nodalia Launcher…	Se încarcă Nodalia Launcher…
+	Cancel update	Anulează actualizarea
+	Stop waiting; the update can be started again later	Nu mai aștepta; actualizarea poate fi pornită din nou mai târziu
+	Download again	Descarcă din nou
+	Install cancelled	Instalare anulată
+	Install cancelled. The download is kept for the next try.	Instalare anulată. Descărcarea este păstrată pentru următoarea încercare.
+	Update cancelled	Actualizare anulată
+	Uninstall cancelled	Dezinstalare anulată
+	Retry install	Reîncearcă instalarea
+	Retry update	Reîncearcă actualizarea
+	Retry update to {version}	Reîncearcă actualizarea la {version}
+	The download is still here. It's checked again, then installed.	Descărcarea este încă aici. Va fi verificată din nou, apoi instalată.
+	Waiting for another app…	Se așteaptă o altă aplicație…
+	Waiting for another download…	Se așteaptă o altă descărcare…
+	Simultaneous downloads	Descărcări simultane
+	No limit	Fără limită
+	Downloads running together share your connection, so each one is slower.	Descărcările care rulează împreună îți împart conexiunea, deci fiecare este mai lentă.
+	Waiting for other installs…	Se așteaptă alte instalări…
+	Installer (.msi)	Program de instalare (.msi)
+	Portable (.zip)	Portabil (.zip)
+	Disk image (.dmg)	Imagine de disc (.dmg)
+	Debian package (.deb)	Pachet Debian (.deb)
+	RPM package (.rpm)	Pachet RPM (.rpm)
+	Arch package (.pkg.tar.zst)	Pachet Arch (.pkg.tar.zst)
+	Flatpak bundle	Pachet Flatpak
+	Tarball (.tar.gz)	Arhivă tar (.tar.gz)
+month	Jan	ian.
+month	Feb	feb.
+month	Mar	mar.
+month	Apr	apr.
+month	May	mai
+month	Jun	iun.
+month	Jul	iul.
+month	Aug	aug.
+month	Sep	sept.
+month	Oct	oct.
+month	Nov	nov.
+month	Dec	dec.
+	Not checked yet	Încă neverificat
+	GitHub's hourly limit was reached; full details return in {min} min	Limita orară GitHub a fost atinsă; detaliile complete revin în {min} min
+	GitHub limit hit; back in {min} min	Limita GitHub atinsă; revine în {min} min
+	Installing for {platform}	Instalare pentru {platform}
+	Downloads for {platform}	Descărcări pentru {platform}
+	No downloads for this system	Nicio descărcare pentru acest sistem
+	Nodalia on {name}	Nodalia pe {name}
+	Couldn't open {name}: {e}	Nu s-a putut deschide {name}: {e}
+	Download cancelled	Descărcare anulată
+	Available to install	Disponibilă pentru instalare
+	Available	Disponibilă
+	Installed · up to date	Instalată · la zi
+	Update available	Actualizare disponibilă
+	Installed	Instalată
+	installed	instalată
+	Not available here	Indisponibilă aici
+	Updating…	Se actualizează…
+	Update paused	Actualizare întreruptă
+	Download paused	Descărcare întreruptă
+	{version} installed → {latest} released	{version} instalată → {latest} lansată
+	Version {version}	Versiune {version}
+	{installed} installed · latest {latest}	{installed} instalată · ultima {latest}
+	Installed · latest {latest}	Instalată · ultima {latest}
+	Version {version} installed	Versiunea {version} instalată
+	Version {latest}	Versiunea {latest}
+	No release published yet	Nicio versiune publicată încă
+	Nodalia Launcher	Nodalia Launcher
+	App	Aplicație
+	Latest	Ultima
+	Released	Lansată
+	Auto	Auto
+	Language	Limbă
+	Ascending	Crescător
+	Descending	Descrescător
+	Click to reverse the order	Fă clic pentru a inversa ordinea
+	Click to sort by this column	Fă clic pentru a sorta după această coloană
+	Like {name}	Ca {name}
+	{done} of {total}	{done} din {total}
+	Downloading	Se descarcă
+	Verifying checksum…	Se verifică suma de control…
+	Resume	Reia
+	{done} of {total} downloaded	{done} din {total} descărcați
+	{done} downloaded	{done} descărcați
+	Checking for updates…	Se caută actualizări…
+	Downloads the new version, replaces this one and opens it again	Descarcă versiunea nouă, o înlocuiește pe aceasta și o deschide din nou
+	Couldn't check for updates: {f}	Nu s-au putut verifica actualizările: {f}
+	Website (coming soon)	Site web (în curând)
+	GitHub repository	Depozit GitHub
+	Nodalia	Nodalia
+	Update 1 app	Actualizează 1 aplicație
+	Update all ({count})	Actualizează tot ({count})
+	⊞  Grid	⊞  Grilă
+	☰  Table	☰  Tabel
+	🔍  Search apps	🔍  Caută aplicații
+	{name} {version}	{name} {version}
+	Match system	Ca sistemul
+	Dark	Întunecat
+	Light	Luminos
+	Full changelog	Jurnal complet de modificări
+	link	link
+	No apps match	Nicio aplicație nu se potrivește
+	Open Nodalia Launcher to update.	Deschide Nodalia Launcher pentru a actualiza.
+	{name} {v} is available	{name} {v} este disponibilă
+	{count} updates are available	{count} actualizări sunt disponibile
+	These notes weren't fetched (GitHub's request limit was reached). They're on the release page.	Aceste note nu au fost preluate (limita de cereri GitHub a fost atinsă). Le găsești pe pagina versiunii.
+	When on, opening the launcher from the menu bar brings its window to the desktop you're on. When off, macOS switches you to the desktop the window was on.	Când este activat, deschiderea launcherului din bara de meniu aduce fereastra pe desktopul curent. Când este dezactivat, macOS te mută pe desktopul pe care se afla fereastra.
+	Couldn't change the login item: {e}	Nu s-a putut modifica elementul de autentificare: {e}
+column	App	Aplicație
+column	Installed	Instalată
+column	Latest	Ultima
+column	Released	Lansată
+filter	Installed	Instalate
+	App details	Detalii aplicație
+	More actions for {name}	Mai multe acțiuni pentru {name}
+	Close (Esc)	Închide (Esc)
+	Features	Funcții
+	Latest release	Ultima versiune
+	Version	Versiune
+	Platforms	Platforme
+	Releases	Versiuni
+	Enlarge picture	Mărește imaginea
+	Click to enlarge	Fă clic pentru a mări
+	Previous picture (←)	Imaginea anterioară (←)
+	Next picture (→)	Imaginea următoare (→)
+	Loading pictures…	Se încarcă imaginile…
+	Pictures couldn't be loaded. Reopen this page to try again.	Imaginile nu au putut fi încărcate. Redeschide această pagină pentru a încerca din nou.
+	{name} details	Detalii {name}
+@plural	{n} app|{n} apps	{n} aplicație|{n} aplicații|{n} de aplicații
+@plural	{n} min ago|{n} min ago	acum {n} minut|acum {n} minute|acum {n} de minute
+@plural	{n} h ago|{n} h ago	acum {n} h|acum {n} h|acum {n} h
+@plural	{n} day ago|{n} days ago	acum {n} zi|acum {n} zile|acum {n} de zile
+@msg	Couldn't open {name}: {e}	Nu s-a putut deschide {name}: {e}
+@msg	Nodalia Launcher couldn't start its window on {backend}: {e}	Nodalia Launcher nu a putut porni fereastra pe {backend}: {e}
+@msg	Download cancelled	Descărcare anulată
+@msg	{name} updated to {version}	{name} a fost actualizată la {version}
+@msg	{name} installed: {version}	{name} a fost instalată: {version}
+@msg	{name} updated to {version} (this release publishes no checksum, so only its size was checked)	{name} a fost actualizată la {version} (această versiune nu publică o sumă de control, așa că a fost verificată doar dimensiunea)
+@msg	{name} installed: {version} (this release publishes no checksum, so only its size was checked)	{name} a fost instalată: {version} (această versiune nu publică o sumă de control, așa că a fost verificată doar dimensiunea)
+@msg	{name} was removed	{name} a fost eliminată
+@msg	{name} is running. Quit it, then try again.	{name} rulează. Închide-o, apoi încearcă din nou.
+@msg	{name} was installed from the {repo} repository or the AUR ({pkg}). Update it with {cmd} or sudo pacman -Syu	{name} a fost instalată din depozitul {repo} sau din AUR ({pkg}). Actualizeaz-o cu {cmd} sau sudo pacman -Syu
+@msg	{name} was installed from the {repo} repository or the AUR ({pkg}). Update it with your AUR helper (for example: yay -S {pkg}) or sudo pacman -Syu	{name} a fost instalată din depozitul {repo} sau din AUR ({pkg}). Actualizeaz-o cu asistentul tău AUR (de exemplu: yay -S {pkg}) sau sudo pacman -Syu
+@msg	{name} was installed from the AUR ({pkg}). Update it with {cmd}	{name} a fost instalată din AUR ({pkg}). Actualizeaz-o cu {cmd}
+@msg	{name} was installed from the AUR ({pkg}). Update it with your AUR helper (for example: yay -S {pkg})	{name} a fost instalată din AUR ({pkg}). Actualizeaz-o cu asistentul tău AUR (de exemplu: yay -S {pkg})
+@id	app.install	Instalează
+@id	app.update	Actualizează
+@id	app.open	Deschide
+@id	app.download	Descarcă
+@id	app.reveal	Arată în dosar
+@id	app.reinstall	Reinstalează
+@id	app.uninstall	Dezinstalează
+@id	app.notes	Note de versiune
+@id	app.website	Site web
+@id	app.github	GitHub
+@id	app.releases	Versiuni
+@id	launcher.update	Actualizează Launcher
+@id	launcher.download	Descarcă Launcher
+@id	launcher.notes	Note de versiune Launcher
+@id	launcher.dismiss	Închide
+@id	settings.open	Setări
+@id	settings.quit	Ieși
+@id	view.grid	Grilă
+@id	view.table	Tabel
+@id	filter.all	Toate
+@id	filter.installed	Instalate
+@id	filter.updates	Actualizări
+@id	filter.notinstalled	Neinstalate
+@id	sort.suite	Ordinea în suită
+@id	sort.name	Nume
+@id	sort.inspired	Inspirate
+@id	sort.status	Stare
+@id	sort.installed	Instalată
+@id	sort.latest	Ultima
+@id	sort.released	Lansată
+@id	help.github	Nodalia pe GitHub
+@id	help.website	Site web Nodalia
+@id	update.check	Caută actualizări
+@id	update.check_auto	Descarcă și instalează automat actualizările
+@id	update.notify	Notifică-mă despre actualizări
+@id	update.prereleases	Include versiunile preliminare
+@id	linux.preferred_kind	Format preferat pe Linux
+@id	tray.close_to_tray	Rămâi în zona de notificare la închiderea ferestrei
+@id	tray.show_on_current_desktop	Arată fereastra pe desktopul curent
+@id	tray.login_item	Pornește la autentificare
+@id	appearance.theme	Temă
+	Show Nodalia Launcher	Arată Nodalia Launcher
+	Check for Updates	Căutare actualizări
+	Visit getnodalia.com	Vizitează getnodalia.com
+	Nodalia on GitHub	Nodalia pe GitHub
+@plural	Nodalia Launcher · {n} update available|Nodalia Launcher · {n} updates available	Nodalia Launcher · {n} actualizare disponibilă|Nodalia Launcher · {n} actualizări disponibile|Nodalia Launcher · {n} de actualizări disponibile
+	Download size: {size}	Dimensiune descărcare: {size}
+	Install folder	Dosar de instalare
+	Default install folder	Dosar de instalare implicit
+	System default	Implicit al sistemului
+	Browse…	Răsfoiește…
+	Use default	Folosește valoarea implicită
+	New installs use this folder. Updates stay in their current location.	Instalările noi folosesc acest dosar. Actualizările rămân în locația curentă.
+	Custom folders use AppImage on Linux.	Dosarele personalizate folosesc AppImage pe Linux.
+	On Linux, custom folders use AppImage format.	Pe Linux, dosarele personalizate folosesc formatul AppImage.
+	The system manages install locations here.	Sistemul gestionează aici locațiile de instalare.
+@msg	couldn't use install folder {path}: {reason}	nu s-a putut folosi dosarul de instalare {path}: {reason}
+@msg	this release has no AppImage for a custom install folder	această versiune nu are AppImage pentru un dosar de instalare personalizat
+@msg	custom install folders aren't supported on this system	dosarele de instalare personalizate nu sunt acceptate pe acest sistem
+@msg	{path} already exists and wasn't installed by Nodalia Launcher	{path} există deja și nu a fost instalat de Nodalia Launcher
+@msg	couldn't move {path} to Trash ({reason}). Remove it in Finder instead.	nu s-a putut muta {path} în Coșul de gunoi ({reason}). Elimină-l în schimb din Finder.
+@msg	Desktop shortcut created for {name}	Comandă rapidă pe desktop creată pentru {name}
+@msg	Couldn't create the desktop shortcut: {e}	Nu s-a putut crea comanda rapidă pe desktop: {e}
+@msg	A desktop shortcut named {name} already exists	O comandă rapidă pe desktop numită {name} există deja
+	Apps are placed inside this folder.	Aplicațiile sunt plasate în acest dosar.
+	Replace what's there?	Înlocuiești ce se află acolo?
+	{path} already exists. Installing {name} will overwrite it.	{path} există deja. Instalarea {name} îl va suprascrie.
+	Replace	Înlocuiește
+	Recently updated	Actualizate recent
+	Name (A–Z)	Nume (A–Z)
+	Name (Z–A)	Nume (Z–A)
+	Frequently used	Folosite frecvent
+	Next app	Aplicația următoare
+	Previous app	Aplicația anterioară
+	Show {n} more changes	Arată încă {n} modificări
+	Last updated: {date}	Ultima actualizare: {date}
+column	Version	Versiune
+column	Author	Autor
+	Choose version	Alege versiunea
+	latest {version}	ultima {version}
+	{version} (latest release)	{version} (ultima versiune)
+	Launcher version	Versiunea Launcher
+	Nightly	Nightly
+	Nightly (none published yet)	Nightly (încă nepublicată)
+	Install version {version}	Instalează versiunea {version}
+	Download selected version	Descarcă versiunea selectată
+	Older launcher versions require a manual reinstall.	Versiunile mai vechi ale launcherului necesită o reinstalare manuală.
+	Your files may not open in older versions.	Este posibil ca fișierele tale să nu se deschidă în versiunile mai vechi.
+	Enable automatic installs in Settings to follow new nightly builds.	Activează instalările automate în Setări pentru a urmări noile versiuni nightly.
+	Migrate Flatpak bundles to Nodalia OCI (experimental)	Migrează pachetele Flatpak la Nodalia OCI (experimental)
+	On update, switch first party apps when the matching package is available. Otherwise, keep using bundles.	La actualizare, trece aplicațiile proprii la pachetul corespunzător când este disponibil. În caz contrar, continuă să folosească pachete Flatpak.
+	Version pinned to {version}. Click to unlock.	Versiune fixată la {version}. Fă clic pentru a debloca.
+	Unlock version?	Deblochezi versiunea?
+	{app} is pinned to {version}. Follow the latest release instead?	{app} este fixată la {version}. Urmărești în schimb ultima versiune?
+	Unlock	Deblochează
+	Apps agents can reach: {count}	Aplicații accesibile agenților: {count}
+	Added	Adăugată
+	Remove	Elimină
+	Add	Adaugă
+	About Nodalia Launcher	Despre Nodalia Launcher
+	Close this window	Închide această fereastră
+	Community	Comunitate
+	Install, update and open the Nodalia apps from one place.	Instalează, actualizează și deschide aplicațiile Nodalia dintr-un singur loc.
+	Keyboard shortcuts	Comenzi rapide de la tastatură
+	Main menu	Meniu principal
+	Nodalia apps	Nodalia apps
+	Office · Creator · Engineering	Office · Creator · Engineering
+	Report an issue	Raportați o problemă
+	Support	Asistență
+	Support Nodalia	Susține Nodalia
+	Use the desktop's own window controls	Folosește butoanele de fereastră ale desktopului
+	Zoom in the release notes	Mărește textul notelor de versiune
+	Zoom out the release notes	Micșorează textul notelor de versiune
+suite	Everyday	Zilnice
+column	Suite	Suită
+letra	Writing and document design	Scriere și design de documente
+letra	The word processor that stays out of your way.	Procesorul de text care nu te încurcă.
+letra	Letters, reports and books in a fast native editor. It opens and saves DOCX and keeps your layout intact.	Scrisori, rapoarte și cărți într-un editor nativ rapid. Deschide și salvează DOCX și îți păstrează aspectul intact.
+celdas	Spreadsheets and data	Foi de calcul și date
+celdas	Spreadsheets that open instantly.	Foi de calcul care se deschid instant.
+celdas	Formulas, charts and large tables in a native app, with XLSX files that round-trip.	Formule, grafice și tabele mari într-o aplicație nativă, cu fișiere XLSX care se păstrează la dus-întors.
+lamina	Presentations and slide shows	Prezentări și proiecții de diapozitive
+lamina	Slides without the weight.	Diapozitive fără greutate.
+lamina	Build and present decks in a fast native app, and open and save PPTX files.	Creează și prezintă prezentări într-o aplicație nativă rapidă și deschide sau salvează fișiere PPTX.
+papel	Reading, organizing and protecting PDFs	Citirea, organizarea și protejarea PDF-urilor
+papel	Read, organize and protect your PDFs.	Citește, organizează și protejează-ți PDF-urile.
+papel	View, annotate, fill, merge and sign PDF files, all on your own computer.	Vizualizează, adnotează, completează, îmbină și semnează fișiere PDF, totul pe propriul computer.
+buzon	Mail, calendar and contacts	Poștă, calendar și contacte
+buzon	Your mail, calendar and contacts in one place.	Poșta, calendarul și contactele tale într-un singur loc.
+buzon	A native client for IMAP, POP3 and JMAP accounts, with mail rendered safely and your passwords kept in the system keyring.	Un client nativ pentru conturi IMAP, POP3 și JMAP, cu mesaje afișate în siguranță și parole păstrate în keyring-ul sistemului.
+hito	Tasks, milestones and progress	Sarcini, repere și progres
+hito	Tasks, milestones and progress for your team.	Sarcini, repere și progres pentru echipa ta.
+hito	Plan projects, track tasks and see progress on a server you run yourself, with end-to-end encryption.	Planifică proiecte, urmărește sarcini și vezi progresul pe un server administrat de tine, cu criptare end-to-end.
+agora	Team chat on your own server	Chat de echipă pe serverul tău
+agora	Team chat on a server you run yourself.	Chat de echipă pe un server administrat de tine.
+agora	Workspaces, channels, threads and direct messages with end-to-end encryption, in a native desktop app.	Spații de lucru, canale, fire de discuție și mesaje directe cu criptare end-to-end, într-o aplicație desktop nativă.
+lienzo	Image editing	Editare de imagini
+lienzo	The image editor you already know how to use.	Editorul de imagini pe care știi deja să-l folosești.
+lienzo	Layers, masks, adjustment layers, layer styles, type and brushes in a native app, with PSD files that open and save.	Straturi, măști, straturi de reglare, stiluri de strat, text și pensule într-o aplicație nativă, cu fișiere PSD care se deschid și se salvează.
+pluma	Vector illustration	Ilustrație vectorială
+pluma	Vector illustration, drawn natively.	Ilustrație vectorială, desenată nativ.
+pluma	Paths, shapes, type and effects for logos and illustrations, with SVG and PDF in and out.	Trasee, forme, text și efecte pentru sigle și ilustrații, cu SVG și PDF la import și export.
+pliego	Page layout and publishing	Punere în pagină și publicare
+pliego	Page layout and publishing.	Punere în pagină și publicare.
+pliego	Lay out magazines, books and posters with precise typography and print-ready PDF export.	Pune în pagină reviste, cărți și afișe cu o tipografie precisă și export PDF gata de tipar.
+luz	Photo library and raw development	Bibliotecă foto și developare raw
+luz	Your photo library and raw developer.	Biblioteca ta foto și developerul de fișiere raw.
+luz	Organize photos and develop raw files without ever touching the originals.	Organizează fotografii și developează fișiere raw fără să atingi vreodată originalele.
+toma	Video editing, color and sound	Editare video, culoare și sunet
+toma	Video editing, color and sound.	Editare video, culoare și sunet.
+toma	Cut, grade and mix video on a fast native timeline.	Taie, etalonează și mixează video pe o cronologie nativă rapidă.
+pulso	Motion graphics and visual effects	Grafică animată și efecte vizuale
+pulso	Motion graphics and visual effects.	Grafică animată și efecte vizuale.
+pulso	Animate layers, shapes and text with keyframes, expressions and effects.	Animează straturi, forme și text cu cadre cheie, expresii și efecte.
+anima	2D animation	Animație 2D
+anima	2D animation, frame by frame.	Animație 2D, cadru cu cadru.
+anima	Draw, tween and animate on a timeline, then export to video, GIF or image sequences.	Desenează, interpolează și animează pe o linie de timp, apoi exportă în video, GIF sau secvențe de imagini.
+trama	Interface design and prototyping	Design de interfețe și prototipare
+trama	Interface design and prototyping.	Design de interfețe și prototipare.
+trama	Frames with auto layout, components, styles and clickable prototypes, with live collaboration.	Cadre cu aranjare automată, componente, stiluri și prototipuri interactive, cu colaborare în timp real.
+forja	Computer-aided design and drafting	Proiectare și desen asistate de calculator
+forja	Computer-aided design and drafting.	Proiectare și desen asistate de calculator.
+forja	Precise 2D drafting and parametric drawing, with DXF and DWG files.	Desen 2D precis și desen parametric, cu fișiere DXF și DWG.
+torno	Parametric 3D CAD	CAD 3D parametric
+torno	Parametric 3D CAD.	CAD 3D parametric.
+torno	Sketch, constrain and extrude solid parts with a feature timeline and a kernel written in Rust.	Schițează, constrânge și extrudează piese solide cu o cronologie de operații și un nucleu scris în Rust.
+vortia	Fluid simulation (CFD)	Simulare de fluide (CFD)
+vortia	Fluid simulation, from geometry to results.	Simulare de fluide, de la geometrie la rezultate.
+vortia	Set up, run and inspect CFD simulations in one desktop app with its own solver engine.	Configurează, rulează și inspectează simulări CFD într-o singură aplicație desktop, cu propriul motor de calcul.
+vinilo	Apple Music, natively	Apple Music, nativ
+vinilo	Apple Music, drawn natively.	Apple Music, desenat nativ.
+vinilo	A fast native interface for Apple Music with gapless playback and controls in your system's media panel.	O interfață nativă rapidă pentru Apple Music, cu redare fără pauze și comenzi în panoul media al sistemului.
+brujula	The Nodalix web browser	Browserul web Nodalix
+brujula	The browser of Nodalix.	Browserul Nodalix.
+brujula	A fast, private web browser that comes with Nodalix.	Un browser web rapid și privat, care vine cu Nodalix.
+	Something went wrong: {detail}	Ceva nu a mers bine: {detail}
+@msg	GitHub's request limit was reached. Try again later.	Limita de cereri GitHub a fost atinsă. Încearcă din nou mai târziu.
+@msg	GitHub refused the request (HTTP {status})	GitHub a refuzat cererea (HTTP {status})
+@msg	{host} answered HTTP {status}	{host} a răspuns cu HTTP {status}
+@msg	couldn't reach {host} ({e})	nu s-a putut contacta {host} ({e})
+@msg	unreadable answer from GitHub ({e})	răspuns ilizibil de la GitHub ({e})
+@msg	unreadable answer ({e})	răspuns ilizibil ({e})
+@msg	the answer is larger than {max} bytes	răspunsul depășește {max} octeți
+@msg	the download doesn't match its published checksum, so it wasn't installed	descărcarea nu corespunde sumei de control publicate, deci nu a fost instalată
+@msg	couldn't fetch the release's checksums ({e}). Try again	nu s-au putut obține sumele de control ale versiunii ({e}). Încearcă din nou
+@msg	the release publishes no checksum for {name}, so it can't be verified and wasn't installed. Try again later, or report it on GitHub.	versiunea nu publică nicio sumă de control pentru {name}, deci nu poate fi verificată și nu a fost instalată. Încearcă din nou mai târziu sau raportează problema pe GitHub.
+@msg	The download paused because the connection keeps dropping. Press Resume to continue where it stopped.	Descărcarea s-a oprit pentru că se pierde mereu conexiunea. Apasă Reia pentru a continua de unde a rămas.
+@msg	couldn't save the download ({e})	nu s-a putut salva descărcarea ({e})
+@msg	{name} isn't installed	{name} nu este instalată
+@msg	{path} already exists	{path} există deja
+@msg	{name} wasn't installed by the launcher. Remove it the way it was added.	{name} nu a fost instalată de launcher. Elimină-o în modul în care a fost adăugată.
+@msg	{name} isn't where it was installed ({path})	{name} nu se află acolo unde a fost instalată ({path})
+@msg	Cannot update {name} to {version}: installed version {installed} is newer	{name} nu poate fi actualizată la {version}: versiunea instalată {installed} este mai nouă
+@msg	Going back to an older version of {name} isn't available for this kind of install yet.	Revenirea la o versiune mai veche a aplicației {name} nu este încă disponibilă pentru acest tip de instalare.
+@msg	the selected version isn't available yet. Check for updates before installing.	versiunea selectată nu este încă disponibilă. Caută actualizări înainte de instalare.
+@msg	the selected release hasn't been found yet. Check for updates first.	versiunea selectată nu a fost găsită încă. Caută mai întâi actualizări.
+@msg	the app inside isn't version {version}, so it wasn't installed	aplicația din interior nu este versiunea {version}, deci nu a fost instalată
+@msg	the download doesn't contain the app	descărcarea nu conține aplicația
+@msg	the disk image doesn't contain the app	imaginea de disc nu conține aplicația
+@msg	couldn't open the disk image: {e}	nu s-a putut deschide imaginea de disc: {e}
+@msg	couldn't copy the app: {e}	nu s-a putut copia aplicația: {e}
+@msg	couldn't put the new copy in place ({e})	nu s-a putut pune noua copie la locul ei ({e})
+@msg	couldn't move the old copy aside ({e})	nu s-a putut muta la o parte copia veche ({e})
+@msg	the system installer stopped with error {code}	programul de instalare al sistemului s-a oprit cu eroarea {code}
+@msg	the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)	programul de instalare al sistemului s-a oprit cu eroarea 127 (de obicei permisiune refuzată sau lipsa unui agent de autentificare polkit)
+@msg	the system installer was interrupted	programul de instalare al sistemului a fost întrerupt
+@msg	installing system-wide needs polkit (pkexec), which isn't installed	instalarea la nivel de sistem necesită polkit (pkexec), care nu este instalat
+@msg	the Windows Installer stopped with error {code}	Windows Installer s-a oprit cu eroarea {code}
+@msg	the Windows Installer was interrupted	Windows Installer a fost întrerupt
+@msg	Windows didn't allow the install (administrator permission is needed)	Windows nu a permis instalarea (este necesară permisiunea administratorului)
+@msg	another installation is in progress. Wait for it to finish, then try again.	o altă instalare este în curs. Așteaptă să se termine, apoi încearcă din nou.
+@msg	Flatpak couldn't install the bundle: {e}	Flatpak nu a putut instala pachetul: {e}
+@msg	Flatpak couldn't install the bundle (it needs the Flathub remote for its runtime)	Flatpak nu a putut instala pachetul (are nevoie de sursa Flathub pentru runtime)
+@msg	Flatpak couldn't update {name}: {e}	Flatpak nu a putut actualiza {name}: {e}
+@msg	Flatpak couldn't update {name}	Flatpak nu a putut actualiza {name}
+@msg	{label} isn't supported on this system	{label} nu este acceptat pe acest sistem
+@msg	this copy of Nodalia Launcher can't update itself; download the new version instead	această copie a Nodalia Launcher nu se poate actualiza singură; descarcă în schimb noua versiune
+@msg	Nodalia Launcher is restarting to finish its update. Try again once it's back.	Nodalia Launcher repornește pentru a termina actualizarea. Încearcă din nou când revine.
+@msg	couldn't uninstall {id}	nu s-a putut dezinstala {id}
+@msg	{name} can't be removed from here	{name} nu poate fi eliminată de aici
+@msg	couldn't create {path} ({e})	nu s-a putut crea {path} ({e})
+@msg	couldn't write {path} ({e})	nu s-a putut scrie {path} ({e})
+@msg	Couldn't show it: {e}	Nu s-a putut afișa: {e}
+@msg	couldn't start {program} ({e})	nu s-a putut porni {program} ({e})
+@msg	{program} didn't finish within {seconds} seconds	{program} nu s-a terminat în {seconds} secunde
+	Office · Creator · Engineering · Enterprise	Office · Creator · Engineering · Enterprise
+orbe	Game engine and editor	Motor de jocuri și editor
+orbe	Make 2D and 3D games.	Creează jocuri 2D și 3D.
+orbe	Build games from scenes and nodes, script them and export them, from one editor with physics, rendering and audio built in.	Construiește jocuri din scene și noduri, scriptează-le și exportă-le dintr-un singur editor cu fizică, randare și audio integrate.
+circuito	Electronics design and simulation	Proiectare și simulare electronică
+circuito	Electronics, from schematic to simulation.	Electronică, de la schemă la simulare.
+circuito	Design electronic circuits and see how they behave, in a native app that is part of Nodalia Engineering.	Proiectează circuite electronice și vezi cum se comportă, într-o aplicație nativă care face parte din Nodalia Engineering.
+abaco	Engineering calculation	Calcul ingineresc
+abaco	Engineering calculation, done natively.	Calcul ingineresc, făcut nativ.
+abaco	Work out the numbers behind an engineering project in a fast native app that is part of Nodalia Engineering.	Calculează cifrele din spatele unui proiect de inginerie într-o aplicație nativă rapidă, care face parte din Nodalia Engineering.
+codigo	Code editor	Editor de cod
+codigo	A fast, native code editor.	Un editor de cod nativ și rapid.
+codigo	Edit code in any language with syntax highlighting, language-server diagnostics, projects and search, all in a native app written in Rust.	Editează cod în orice limbaj cu evidențierea sintaxei, diagnostice de la serverele de limbaj, proiecte și căutare, totul într-o aplicație nativă scrisă în Rust.
+letra	Real pages	Pagini reale
+letra	Headers, footnotes, tables of contents and a faithful print layout.	Anteturi, note de subsol, cuprinsuri și o aranjare fidelă la tipărire.
+letra	Tables and equations	Tabele și ecuații
+letra	Insert tables, images, charts and equations beside the text.	Inserează tabele, imagini, grafice și ecuații lângă text.
+letra	Citations and review	Citări și revizuire
+letra	Spelling, track changes and a source manager for citations.	Verificare ortografică, urmărirea modificărilor și un manager de surse pentru citări.
+	Main window	Fereastra principală
+celdas	Formulas	Formule
+celdas	Hundreds of functions, dynamic arrays, LET and LAMBDA.	Sute de funcții, matrice dinamice, LET și LAMBDA.
+celdas	Charts and tables	Grafice și tabele
+celdas	Pivot tables, conditional formatting and seventeen chart types.	Tabele pivot, formatare condiționată și șaptesprezece tipuri de grafice.
+celdas	Visual Basic macros	Macrocomenzi Visual Basic
+celdas	Record macros and edit them in a modern editor with a debugger.	Înregistrează macrocomenzi și editează-le într-un editor modern cu depanator.
+	Dashboard	Tablou de bord
+	Start screen	Ecran de start
+lamina	Slides and layouts	Diapozitive și machete
+lamina	Masters, themes, shapes, tables and charts at hand.	Machete master, teme, forme, tabele și grafice la îndemână.
+lamina	Charts from your sheet	Grafice din foaia ta
+lamina	Build a chart from a spreadsheet and refresh it when data changes.	Creează un grafic dintr-o foaie de calcul și actualizează-l când datele se schimbă.
+lamina	Present and print	Prezentare și tipărire
+lamina	Transitions, animations, presenter mode and printing.	Tranziții, animații, modul prezentator și tipărire.
+	Chart from a sheet	Grafic dintr-o foaie
+	Printing	Tipărire
+papel	View and annotate	Vizualizare și adnotare
+papel	Read PDFs, highlight, add notes and draw on any page.	Citește PDF-uri, evidențiază, adaugă note și desenează pe orice pagină.
+papel	Fill, merge and sign	Completare, îmbinare și semnare
+papel	Complete forms, combine documents and sign them.	Completează formulare, combină documente și semnează-le.
+buzon	All your accounts	Toate conturile tale
+buzon	IMAP, POP3 and JMAP in one unified inbox.	IMAP, POP3 și JMAP într-o singură căsuță de e-mail unificată.
+buzon	Private by default	Privat în mod implicit
+buzon	Trackers are blocked and passwords stay in the system keyring.	Elementele de urmărire sunt blocate, iar parolele rămân în keyring-ul sistemului.
+buzon	Organize without effort	Organizare fără efort
+buzon	Filters, tags, search, snoozing and built-in translation.	Filtre, etichete, căutare, amânare și traducere integrată.
+lienzo	Layers and masks	Straturi și măști
+lienzo	Blend modes, adjustment layers, smart objects and layer styles.	Moduri de amestecare, straturi de reglare, obiecte inteligente și stiluri de strat.
+lienzo	Works with PSD	Lucrează cu PSD
+lienzo	Opens and saves PSD files with their layers.	Deschide și salvează fișiere PSD cu straturile lor.
+lienzo	Templates to start from	Șabloane de la care să pornești
+lienzo	A gallery of calm starting points on the start screen.	O galerie de puncte de pornire liniștite pe ecranul de start.
+	Templates	Șabloane
+pluma	Paths and shapes	Trasee și forme
+pluma	Draw with the pen and shapes, and edit every anchor point.	Desenează cu penița și cu forme și editează fiecare punct de ancorare.
+pluma	SVG and PDF	SVG și PDF
+pluma	Opens and saves SVG and PDF files.	Deschide și salvează fișiere SVG și PDF.
+pliego	Precise typography	Tipografie precisă
+pliego	Text frames, paragraph styles and fine control over type.	Cadre de text, stiluri de paragraf și control fin asupra textului.
+pliego	Print-ready PDF	PDF gata de tipar
+pliego	Export PDFs with bleeds and marks for the printer.	Exportă PDF-uri cu margini de tăiere și semne pentru tipografie.
+luz	Non-destructive editing	Editare nedistructivă
+luz	Light, color, curves and local masks; the original is never changed.	Lumină, culoare, curbe și măști locale; originalul nu este niciodată modificat.
+luz	No account, no cloud	Fără cont, fără cloud
+luz	Everything stays on your computer.	Totul rămâne pe computerul tău.
+	Library	Bibliotecă
+toma	A native timeline	O cronologie nativă
+toma	Cut, trim and arrange clips on a fast timeline.	Taie, ajustează și aranjează clipuri pe o cronologie rapidă.
+toma	Color and sound	Culoare și sunet
+toma	Grade footage and mix audio without leaving the app.	Etalonează imaginea și mixează sunetul fără să părăsești aplicația.
+pulso	Keyframes and expressions	Cadre cheie și expresii
+pulso	Animate any property with keyframes, easing and expressions.	Animează orice proprietate cu cadre cheie, curbe de atenuare și expresii.
+pulso	Layers and effects	Straturi și efecte
+pulso	Compose layers, shapes and text with a library of effects.	Compune straturi, forme și text cu o bibliotecă de efecte.
+anima	Vector drawing	Desen vectorial
+anima	Pen, pencil, brush and shapes with Bézier anchors.	Peniță, creion, pensulă și forme cu ancore Bézier.
+anima	Timeline and tweens	Cronologie și interpolări
+anima	Layers, onion skin, keyframes and easing curves.	Straturi, onion skin, cadre cheie și curbe de atenuare.
+anima	Symbols and bones	Simboluri și oase
+anima	Symbols with their own timeline, motion paths and bones.	Simboluri cu propria cronologie, trasee de mișcare și oase.
+trama	Frames and auto layout	Cadre și aranjare automată
+trama	Design frames that rearrange themselves as content changes.	Proiectează cadre care se reorganizează singure când conținutul se schimbă.
+trama	Components and styles	Componente și stiluri
+trama	Reusable components, variants, styles and variables.	Componente reutilizabile, variante, stiluri și variabile.
+trama	Prototypes together	Prototipuri în echipă
+trama	Link frames into clickable prototypes and design live with others.	Leagă cadrele în prototipuri interactive și proiectează în timp real împreună cu alții.
+orbe	A scene editor	Un editor de scene
+orbe	A node tree, inspector, 2D and 3D viewports and a debugger.	Un arbore de noduri, inspector, ferestre de vizualizare 2D și 3D și un depanator.
+orbe	Rendering and physics	Randare și fizică
+orbe	A Vulkan renderer, a physics engine, audio and scripting.	Un randator Vulkan, un motor de fizică, audio și scripting.
+orbe	Your projects keep opening	Proiectele tale se deschid în continuare
+orbe	Existing projects and scenes open as they are.	Proiectele și scenele existente se deschid așa cum sunt.
+	Scene	Scenă
+forja	The command line you know	Linia de comandă pe care o cunoști
+forja	Prompts, aliases, coordinates, object snaps and grips.	Prompturi, alias-uri, coordonate, puncte de agățare a obiectelor și mânere.
+forja	DWG and DXF	DWG și DXF
+forja	Opens and saves DWG, reads and writes DXF.	Deschide și salvează DWG, citește și scrie DXF.
+forja	Annotation and plotting	Adnotare și trasare
+forja	Dimensions, hatches, blocks, layouts and PDF plotting.	Cote, hașuri, blocuri, machete de tipărire și trasare în PDF.
+torno	From sketch to solid	De la schiță la solid
+torno	Draw constrained sketches and extrude them into solid parts.	Desenează schițe cu constrângeri și extrudează-le în piese solide.
+torno	Feature timeline	Cronologia operațiilor
+torno	Every operation stays editable in the history of the part.	Fiecare operație rămâne editabilă în istoricul piesei.
+vortia	Set up a case	Configurarea unui caz
+vortia	Define the geometry, the mesh and the boundary conditions in one place.	Definește geometria, rețeaua de discretizare și condițiile la limită într-un singur loc.
+vortia	Its own solver	Propriul solver
+vortia	Solves with its own engine, written in Rust.	Rezolvă cu propriul motor, scris în Rust.
+vortia	Play the results	Redarea rezultatelor
+vortia	Fields and streamlines you can play over time.	Câmpuri și linii de curent pe care le poți reda în timp.
+	Flow around a body	Curgere în jurul unui corp
+	Sketch editor	Editor de schițe
+circuito	Schematic editor	Editor de scheme
+circuito	Drag parts onto the sheet and draw wires that snap to pins.	Trage componentele pe foaie și desenează fire care se fixează pe pini.
+circuito	The circuit as code	Circuitul ca cod
+circuito	A short text form of the schematic, in sync with the drawing.	O formă text scurtă a schemei, sincronizată cu desenul.
+circuito	A simulator of its own	Un simulator propriu
+circuito	Operating point, AC and transient analysis.	Punct de funcționare, analiză AC și tranzitorie.
+	Schematic editor	Editor de scheme
+abaco	Units on every number	Unități la fiecare număr
+abaco	Adding metres to seconds is an error that names both dimensions.	Adunarea metrilor cu secundele este o eroare care numește ambele dimensiuni.
+abaco	A matrix language	Un limbaj matriceal
+abaco	Scripts, functions and more than 350 built-in functions and plots.	Scripturi, funcții și peste 350 de funcții și grafice integrate.
+abaco	Block diagrams	Diagrame bloc
+abaco	About 60 blocks, stiff solvers and linearization.	Aproximativ 60 de blocuri, solvere pentru sisteme rigide și liniarizare.
+	Calculation document	Document de calcul
+	Block diagram	Diagramă bloc
+	Script	Script
+agora	Channels and messages	Canale și mesaje
+agora	Workspaces, threads, reactions and direct messages.	Spații de lucru, fire de discuție, reacții și mesaje directe.
+agora	End-to-end encryption	Criptare end-to-end
+agora	The server stores only ciphertext.	Serverul stochează doar text cifrat.
+agora	Voice and video calls	Apeluri vocale și video
+agora	Talk with up to twelve people in a channel.	Vorbește cu până la douăsprezece persoane într-un canal.
+	Encryption	Criptare
+hito	Projects and tasks	Proiecte și sarcini
+hito	Boards, lists and milestones with assignees, due dates and checklists.	Panouri, liste și repere cu responsabili, termene limită și liste de verificare.
+hito	Progress at a glance	Progresul dintr-o privire
+hito	See what is left in every project and milestone.	Vezi ce a mai rămas în fiecare proiect și reper.
+hito	Your own server	Propriul tău server
+hito	End-to-end encrypted, on a server you run yourself.	Criptat end-to-end, pe un server administrat de tine.
+vinilo	A native interface	O interfață nativă
+vinilo	Your library, playlists and search in a native interface.	Biblioteca, listele de redare și căutarea ta într-o interfață nativă.
+vinilo	Gapless playback	Redare fără pauze
+vinilo	Albums play through with no gap between tracks.	Albumele se redau fără pauză între piese.
+	Player	Player
+	Queue	Coadă
+brujula	Fast and private	Rapid și privat
+brujula	A quick browser that keeps your browsing to itself.	Un browser rapid, care îți păstrează navigarea doar pentru tine.
+brujula	Essentials and extensions	Esențiale și extensii
+brujula	Your favourite sites on the new tab page, and the extensions you add.	Site-urile tale preferate pe pagina cu filă nouă și extensiile pe care le adaugi.
+	Extensions	Extensii
+codigo	Built for speed	Construit pentru viteză
+codigo	A file of a million lines opens and scrolls without trouble.	Un fișier cu un milion de linii se deschide și derulează fără probleme.
+codigo	Quality and security	Calitate și securitate
+codigo	A local analysis that finds secrets and unsafe patterns.	O analiză locală care găsește secrete și tipare nesigure.
+codigo	Terminal and servers	Terminal și servere
+codigo	A real terminal, F5 to run, and language servers.	Un terminal adevărat, F5 pentru rulare și servere de limbaj.
+	Quality report	Raport de calitate
+	Terminal	Terminal

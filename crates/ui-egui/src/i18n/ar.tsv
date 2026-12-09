@@ -1,0 +1,662 @@
+# Arabic (ar) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	Launcher	Launcher
+	Settings	الإعدادات
+	Check for updates	التحقق من التحديثات
+	Grid	شبكة
+	Table	جدول
+	Show apps as cards	عرض التطبيقات كبطاقات
+	Show apps as a table	عرض التطبيقات في جدول
+	All	الكل
+	Updates	التحديثات
+	Not installed	غير مثبّت
+	Search apps	البحث في التطبيقات
+	Sort	فرز
+	Suite order	ترتيب الحزمة
+	Name	الاسم
+	Inspired by	مستوحى من
+	Status	الحالة
+	Installed version	الإصدار المثبّت
+	Latest version	أحدث إصدار
+	Newest release	أحدث إصدار منشور
+	GitHub	GitHub
+	Website	الموقع الإلكتروني
+	Classic apps	التطبيقات الكلاسيكية
+	New apps	تطبيقات جديدة
+	NEW	جديد
+	Install	تثبيت
+	Update to {v}	التحديث إلى {v}
+	Open	فتح
+	Open {version}	فتح {version}
+	Open {installed} without updating. {latest} stays available.	فتح {installed} دون تحديث. يظل {latest} متاحًا.
+	{latest} is out, but Nodalia Launcher can't install it over this copy.	صدر {latest}، لكن Nodalia Launcher لا يستطيع تثبيته فوق هذه النسخة.
+	Nodalia Launcher can't install version {version} over this copy.	لا يستطيع Nodalia Launcher تثبيت الإصدار {version} فوق هذه النسخة.
+	Download for {os}	تنزيل لنظام {os}
+	Download	تنزيل
+	Coming soon	قريبًا
+	Checking…	جارٍ التحقق…
+	Not available	غير متاح
+	Offline	غير متصل
+	Downloading {done} of {total}	جارٍ تنزيل {done} من {total}
+	Downloading…	جارٍ التنزيل…
+	Reconnecting…	جارٍ إعادة الاتصال…
+	Verifying…	جارٍ التحقق…
+	Installing, then restarting…	جارٍ التثبيت ثم إعادة التشغيل…
+	Installing…	جارٍ التثبيت…
+	Removing…	جارٍ الإزالة…
+	Pause download	إيقاف التنزيل مؤقتًا
+	Cancel download	إلغاء التنزيل
+	Resume download	استئناف التنزيل
+	Discard download	حذف التنزيل
+	Release notes	ملاحظات الإصدار
+	Show in Finder	إظهار في Finder
+	Show in Explorer	إظهار في Explorer
+	Show in Files	إظهار في الملفات
+	Reinstall	إعادة التثبيت
+	Add desktop shortcut	إضافة اختصار على سطح المكتب
+	Uninstall…	إلغاء التثبيت…
+	Launch options…	خيارات التشغيل…
+	{name} launch options	خيارات تشغيل {name}
+	Flags added each time the app is opened	وسائط تُضاف في كل مرة يُفتح فيها التطبيق
+	Separate flags with spaces. Quote a value that has spaces in it.	افصل الوسائط بمسافات. ضع القيمة التي تحتوي على مسافات بين علامتي اقتباس.
+	A quote isn't closed.	علامة اقتباس غير مغلقة.
+	{name} wasn't opened: a quote in its launch options isn't closed.	لم يُفتح {name}: علامة اقتباس في خيارات تشغيله غير مغلقة.
+	Save	حفظ
+	All releases	جميع الإصدارات
+	Nodalia Launcher {version} is available.	Nodalia Launcher {version} متاح.
+	Dismiss	تجاهل
+	Update and restart	التحديث وإعادة التشغيل
+	A new version is available. Would you like to relaunch with the updated version?	يتوفر إصدار جديد. هل تريد إعادة التشغيل بالإصدار المحدَّث؟
+	A new version is available. Download it to replace this version?	يتوفر إصدار جديد. هل تريد تنزيله لاستبدال هذا الإصدار؟
+	Later	لاحقًا
+	What's new	الجديد
+	No notes were published with this release.	لم تُنشر أي ملاحظات مع هذا الإصدار.
+	Released {date}	صدر في {date}
+	Open on GitHub	فتح على GitHub
+	Close	إغلاق
+	Nodalia Launcher {version}	الإصدار {version} من Nodalia Launcher
+	Only when I ask	عند الطلب فقط
+	Automatically download and install updates	تنزيل التحديثات وتثبيتها تلقائيًا
+	Ask for permission once when updating all apps	طلب الإذن مرة واحدة عند تحديث جميع التطبيقات
+	Notify me when an installed app has an update	إشعاري عند توفر تحديث لتطبيق مثبّت
+	Include pre-releases (betas and release candidates)	تضمين الإصدارات السابقة للنشر (بيتا والمرشحة للإصدار)
+	Installing on Linux	التثبيت على Linux
+	Installing on Windows	التثبيت على Windows
+	Install new apps as	تثبيت التطبيقات الجديدة بصيغة
+	System package (recommended)	حزمة النظام (موصى بها)
+	Updates always use the format an app was installed with.	تستخدم التحديثات دائمًا الصيغة التي ثُبّت بها التطبيق.
+	Running in the background	التشغيل في الخلفية
+	Keep running in the tray when the window is closed	الاستمرار في العمل في صينية النظام عند إغلاق النافذة
+	Hide Nodalia Launcher from the Dock while in the background	إخفاء Nodalia Launcher من Dock أثناء العمل في الخلفية
+	Nodalia Launcher is still running	لا يزال Nodalia Launcher قيد التشغيل
+	It's in the tray: open it or quit it from the tray icon, or turn this off in the settings.	إنه في صينية النظام: افتحه أو أنهِه من أيقونة الصينية، أو عطّل هذا الخيار من الإعدادات.
+	Show the window on the current desktop	إظهار النافذة على سطح المكتب الحالي
+	Start Nodalia Launcher when I log in	تشغيل Nodalia Launcher عند تسجيل الدخول
+	Questions, ideas and news from the Nodalia team	أسئلة وأفكار وأخبار من فريق Nodalia
+	Appearance	المظهر
+	Quit Nodalia Launcher	إنهاء Nodalia Launcher
+	Done	تم
+	Uninstall {name}?	إلغاء تثبيت {name}؟
+	The app will be moved to the Trash. Your documents and settings stay.	سيُنقل التطبيق إلى سلة المهملات. تبقى مستنداتك وإعداداتك كما هي.
+	Windows will remove it like any installed program. Your documents and settings stay.	ستزيله Windows كأي برنامج مثبّت. تبقى مستنداتك وإعداداتك كما هي.
+	Your system's package manager will remove it, and may ask for your password. Your documents and settings stay.	سيزيله مدير الحزم في نظامك، وقد يطلب كلمة المرور. تبقى مستنداتك وإعداداتك كما هي.
+	The app will be removed. Your documents and settings stay.	سيُزال التطبيق. تبقى مستنداتك وإعداداتك كما هي.
+	Uninstall	إلغاء التثبيت
+	Cancel	إلغاء
+	Checked {ago}	آخر تحقق: {ago}
+	just now	الآن
+	yesterday	أمس
+	{month} {day}, {year}	{day} {month}، {year}
+	Automatically	تلقائيًا
+	Apps on this computer	التطبيقات على هذا الكمبيوتر
+	Installed apps with a newer version	تطبيقات مثبّتة يتوفر لها إصدار أحدث
+	Apps you can install	تطبيقات يمكنك تثبيتها
+	Pin to top	تثبيت في الأعلى
+	Unpin	إلغاء التثبيت من الأعلى
+	Pinned	المثبّتة
+	Pin {name} to top	تثبيت {name} في الأعلى
+	Unpin {name}	إلغاء تثبيت {name} من الأعلى
+	Reorder {name}	إعادة ترتيب {name}
+	Move up	نقل لأعلى
+	Move down	نقل لأسفل
+	Hide App	إخفاء التطبيق
+	Unhide App	إظهار التطبيق
+	Hidden Apps	التطبيقات المخفية
+	Apps you hid	التطبيقات التي أخفيتها
+	{a} and {b}	{a} و{b}
+	Learn more	اعرف المزيد
+	Minimize	تصغير
+	Maximize	تكبير
+	Restore	استعادة
+	New	جديد
+	OK	موافق
+	Open link	فتح الرابط
+	Update	تحديث
+	{name} icon	أيقونة {name}
+	Loading Nodalia Launcher…	جارٍ تحميل Nodalia Launcher…
+	Cancel update	إلغاء التحديث
+	Stop waiting; the update can be started again later	إيقاف الانتظار؛ يمكن بدء التحديث مرة أخرى لاحقًا
+	Download again	تنزيل مرة أخرى
+	Install cancelled	أُلغي التثبيت
+	Install cancelled. The download is kept for the next try.	أُلغي التثبيت. يُحتفظ بالتنزيل للمحاولة التالية.
+	Update cancelled	أُلغي التحديث
+	Uninstall cancelled	أُلغيت إزالة التثبيت
+	Retry install	إعادة محاولة التثبيت
+	Retry update	إعادة محاولة التحديث
+	Retry update to {version}	إعادة محاولة التحديث إلى {version}
+	The download is still here. It's checked again, then installed.	التنزيل لا يزال موجودًا. سيُتحقق منه مرة أخرى ثم يُثبَّت.
+	Waiting for another app…	في انتظار تطبيق آخر…
+	Waiting for another download…	في انتظار تنزيل آخر…
+	Simultaneous downloads	التنزيلات المتزامنة
+	No limit	بلا حد
+	Downloads running together share your connection, so each one is slower.	التنزيلات الجارية معًا تتشارك اتصالك، لذا يكون كل منها أبطأ.
+	Waiting for other installs…	في انتظار عمليات التثبيت الأخرى…
+	Installer (.msi)	مثبّت (.msi)
+	Portable (.zip)	محمول (.zip)
+	Disk image (.dmg)	صورة قرص (.dmg)
+	Debian package (.deb)	حزمة Debian (.deb)
+	RPM package (.rpm)	حزمة RPM (.rpm)
+	Arch package (.pkg.tar.zst)	حزمة Arch (.pkg.tar.zst)
+	Flatpak bundle	حزمة Flatpak
+	Tarball (.tar.gz)	أرشيف Tarball (.tar.gz)
+month	Jan	يناير
+month	Feb	فبراير
+month	Mar	مارس
+month	Apr	أبريل
+month	May	مايو
+month	Jun	يونيو
+month	Jul	يوليو
+month	Aug	أغسطس
+month	Sep	سبتمبر
+month	Oct	أكتوبر
+month	Nov	نوفمبر
+month	Dec	ديسمبر
+	Not checked yet	لم يُتحقق منها بعد
+	GitHub's hourly limit was reached; full details return in {min} min	بلغ حد GitHub الساعي؛ ستعود التفاصيل الكاملة خلال {min} دقيقة
+	GitHub limit hit; back in {min} min	بلغ حد GitHub؛ يعود خلال {min} دقيقة
+	Installing for {platform}	التثبيت لنظام {platform}
+	Downloads for {platform}	تنزيلات {platform}
+	No downloads for this system	لا توجد تنزيلات لهذا النظام
+	Nodalia on {name}	Nodalia على {name}
+	Couldn't open {name}: {e}	تعذّر فتح {name}: {e}
+	Download cancelled	أُلغي التنزيل
+	Available to install	متاح للتثبيت
+	Available	متاح
+	Installed · up to date	مثبّت · محدَّث
+	Update available	يتوفر تحديث
+	Installed	مثبّت
+	installed	مثبّت
+	Not available here	غير متاح هنا
+	Updating…	جارٍ التحديث…
+	Update paused	التحديث متوقف مؤقتًا
+	Download paused	التنزيل متوقف مؤقتًا
+	{version} installed → {latest} released	{version} مثبّت → صدر {latest}
+	Version {version}	الإصدار {version}
+	{installed} installed · latest {latest}	{installed} مثبّت · الأحدث {latest}
+	Installed · latest {latest}	مثبّت · الأحدث {latest}
+	Version {version} installed	الإصدار {version} مثبّت
+	Version {latest}	الإصدار {latest}
+	No release published yet	لم يُنشر أي إصدار بعد
+	Nodalia Launcher	Nodalia Launcher
+	App	التطبيق
+	Latest	الأحدث
+	Released	تاريخ الإصدار
+	Auto	تلقائي
+	Language	اللغة
+	Ascending	تصاعدي
+	Descending	تنازلي
+	Click to reverse the order	انقر لعكس الترتيب
+	Click to sort by this column	انقر للفرز حسب هذا العمود
+	Like {name}	مثل {name}
+	{done} of {total}	{done} من {total}
+	Downloading	جارٍ التنزيل
+	Verifying checksum…	جارٍ التحقق من المجموع الاختباري…
+	Resume	استئناف
+	{done} of {total} downloaded	تم تنزيل {done} من {total}
+	{done} downloaded	تم تنزيل {done}
+	Checking for updates…	جارٍ التحقق من التحديثات…
+	Downloads the new version, replaces this one and opens it again	ينزّل الإصدار الجديد ويستبدل به هذا الإصدار ثم يفتحه مجددًا
+	Couldn't check for updates: {f}	تعذّر التحقق من التحديثات: {f}
+	Website (coming soon)	الموقع الإلكتروني (قريبًا)
+	GitHub repository	مستودع GitHub
+	Nodalia	Nodalia
+	Update 1 app	تحديث تطبيق واحد
+	Update all ({count})	تحديث الكل ({count})
+	⊞  Grid	⊞  شبكة
+	☰  Table	☰  جدول
+	🔍  Search apps	🔍  البحث في التطبيقات
+	{name} {version}	{name} {version}
+	Match system	مطابقة النظام
+	Dark	داكن
+	Light	فاتح
+	Full changelog	سجل التغييرات الكامل
+	link	رابط
+	No apps match	لا توجد تطبيقات مطابقة
+	Open Nodalia Launcher to update.	افتح Nodalia Launcher للتحديث.
+	{name} {v} is available	{name} {v} متاح
+	{count} updates are available	تتوفر {count} تحديثات
+	These notes weren't fetched (GitHub's request limit was reached). They're on the release page.	لم تُجلب هذه الملاحظات (بلغ حد طلبات GitHub). وهي متاحة في صفحة الإصدار.
+	When on, opening the launcher from the menu bar brings its window to the desktop you're on. When off, macOS switches you to the desktop the window was on.	عند التفعيل، يؤدي فتح المشغّل من شريط القوائم إلى إظهار نافذته على سطح المكتب الذي تعمل عليه. وعند التعطيل، ينقلك macOS إلى سطح المكتب الذي كانت النافذة عليه.
+	Couldn't change the login item: {e}	تعذّر تغيير عنصر تسجيل الدخول: {e}
+column	App	التطبيق
+column	Installed	مثبّت
+column	Latest	الأحدث
+column	Released	تاريخ الإصدار
+filter	Installed	المثبّتة
+	App details	تفاصيل التطبيق
+	More actions for {name}	مزيد من الإجراءات لـ{name}
+	Close (Esc)	إغلاق (Esc)
+	Features	الميزات
+	Latest release	أحدث إصدار
+	Version	الإصدار
+	Platforms	المنصات
+	Releases	الإصدارات
+	Enlarge picture	تكبير الصورة
+	Click to enlarge	انقر للتكبير
+	Previous picture (←)	الصورة السابقة (←)
+	Next picture (→)	الصورة التالية (→)
+	Loading pictures…	جارٍ تحميل الصور…
+	Pictures couldn't be loaded. Reopen this page to try again.	تعذّر تحميل الصور. أعد فتح هذه الصفحة للمحاولة مرة أخرى.
+	{name} details	تفاصيل {name}
+@plural	{n} app|{n} apps	{n} تطبيق|تطبيق واحد|تطبيقان|{n} تطبيقات|{n} تطبيقًا|{n} تطبيق
+@plural	{n} min ago|{n} min ago	قبل {n} دقيقة|قبل دقيقة واحدة|قبل دقيقتين|قبل {n} دقائق|قبل {n} دقيقة|قبل {n} دقيقة
+@plural	{n} h ago|{n} h ago	قبل {n} ساعة|قبل ساعة واحدة|قبل ساعتين|قبل {n} ساعات|قبل {n} ساعة|قبل {n} ساعة
+@plural	{n} day ago|{n} days ago	قبل {n} يوم|قبل يوم واحد|قبل يومين|قبل {n} أيام|قبل {n} يومًا|قبل {n} يوم
+@msg	Couldn't open {name}: {e}	تعذّر فتح {name}: {e}
+@msg	Nodalia Launcher couldn't start its window on {backend}: {e}	تعذّر على Nodalia Launcher بدء نافذته على {backend}: {e}
+@msg	Download cancelled	أُلغي التنزيل
+@msg	{name} updated to {version}	تم تحديث {name} إلى {version}
+@msg	{name} installed: {version}	تم تثبيت {name}: {version}
+@msg	{name} updated to {version} (this release publishes no checksum, so only its size was checked)	تم تحديث {name} إلى {version} (لا يوفّر هذا الإصدار مجموعًا اختباريًا، لذا جرى التحقق من حجمه فقط)
+@msg	{name} installed: {version} (this release publishes no checksum, so only its size was checked)	تم تثبيت {name}: {version} (لا يوفّر هذا الإصدار مجموعًا اختباريًا، لذا جرى التحقق من حجمه فقط)
+@msg	{name} was removed	تمت إزالة {name}
+@msg	{name} is running. Quit it, then try again.	{name} قيد التشغيل. أنهِه ثم حاول مرة أخرى.
+@msg	{name} was installed from the {repo} repository or the AUR ({pkg}). Update it with {cmd} or sudo pacman -Syu	ثُبّت {name} من مستودع {repo} أو من AUR ({pkg}). حدّثه باستخدام {cmd} أو sudo pacman -Syu
+@msg	{name} was installed from the {repo} repository or the AUR ({pkg}). Update it with your AUR helper (for example: yay -S {pkg}) or sudo pacman -Syu	ثُبّت {name} من مستودع {repo} أو من AUR ({pkg}). حدّثه باستخدام مساعد AUR لديك (مثلًا: yay -S {pkg}) أو sudo pacman -Syu
+@msg	{name} was installed from the AUR ({pkg}). Update it with {cmd}	ثُبّت {name} من AUR ({pkg}). حدّثه باستخدام {cmd}
+@msg	{name} was installed from the AUR ({pkg}). Update it with your AUR helper (for example: yay -S {pkg})	ثُبّت {name} من AUR ({pkg}). حدّثه باستخدام مساعد AUR لديك (مثلًا: yay -S {pkg})
+@id	app.install	تثبيت
+@id	app.update	تحديث
+@id	app.open	فتح
+@id	app.download	تنزيل
+@id	app.reveal	إظهار في مدير الملفات
+@id	app.reinstall	إعادة التثبيت
+@id	app.uninstall	إلغاء التثبيت
+@id	app.notes	ملاحظات الإصدار
+@id	app.website	الموقع الإلكتروني
+@id	app.github	GitHub
+@id	app.releases	الإصدارات
+@id	launcher.update	تحديث المشغّل
+@id	launcher.download	تنزيل المشغّل
+@id	launcher.notes	ملاحظات إصدار المشغّل
+@id	launcher.dismiss	تجاهل تحديث المشغّل
+@id	settings.open	الإعدادات
+@id	settings.quit	إنهاء
+@id	view.grid	عرض الشبكة
+@id	view.table	عرض الجدول
+@id	filter.all	الكل
+@id	filter.installed	المثبّتة
+@id	filter.updates	التحديثات
+@id	filter.notinstalled	غير المثبّتة
+@id	sort.suite	ترتيب الحزمة
+@id	sort.name	الاسم
+@id	sort.inspired	مستوحى من
+@id	sort.status	الحالة
+@id	sort.installed	الإصدار المثبّت
+@id	sort.latest	أحدث إصدار
+@id	sort.released	تاريخ الإصدار
+@id	help.github	GitHub
+@id	help.website	الموقع الإلكتروني
+@id	update.check	التحقق من التحديثات
+@id	update.check_auto	التحقق من التحديثات تلقائيًا
+@id	update.notify	إشعار بالتحديثات
+@id	update.prereleases	تضمين الإصدارات السابقة للنشر
+@id	linux.preferred_kind	الصيغة المفضلة على Linux
+@id	tray.close_to_tray	الإغلاق إلى صينية النظام
+@id	tray.show_on_current_desktop	إظهار على سطح المكتب الحالي
+@id	tray.login_item	التشغيل عند تسجيل الدخول
+@id	appearance.theme	المظهر
+	Show Nodalia Launcher	إظهار Nodalia Launcher
+	Check for Updates	التحقق من التحديثات
+	Visit getnodalia.com	زيارة getnodalia.com
+	Nodalia on GitHub	Nodalia على GitHub
+@plural	Nodalia Launcher · {n} update available|Nodalia Launcher · {n} updates available	Nodalia Launcher · يتوفر {n} تحديث|Nodalia Launcher · يتوفر تحديث واحد|Nodalia Launcher · يتوفر تحديثان|Nodalia Launcher · تتوفر {n} تحديثات|Nodalia Launcher · يتوفر {n} تحديثًا|Nodalia Launcher · يتوفر {n} تحديث
+	Download size: {size}	حجم التنزيل: {size}
+	Install folder	مجلد التثبيت
+	Default install folder	مجلد التثبيت الافتراضي
+	System default	افتراضي النظام
+	Browse…	استعراض…
+	Use default	استخدام الافتراضي
+	New installs use this folder. Updates stay in their current location.	تستخدم عمليات التثبيت الجديدة هذا المجلد. تبقى التحديثات في موقعها الحالي.
+	Custom folders use AppImage on Linux.	تستخدم المجلدات المخصصة صيغة AppImage على Linux.
+	On Linux, custom folders use AppImage format.	على Linux، تستخدم المجلدات المخصصة صيغة AppImage.
+	The system manages install locations here.	يدير النظام مواقع التثبيت هنا.
+@msg	couldn't use install folder {path}: {reason}	تعذّر استخدام مجلد التثبيت {path}: {reason}
+@msg	this release has no AppImage for a custom install folder	لا يتضمن هذا الإصدار AppImage لمجلد تثبيت مخصص
+@msg	custom install folders aren't supported on this system	مجلدات التثبيت المخصصة غير مدعومة على هذا النظام
+@msg	{path} already exists and wasn't installed by Nodalia Launcher	{path} موجود بالفعل ولم يثبّته Nodalia Launcher
+@msg	couldn't move {path} to Trash ({reason}). Remove it in Finder instead.	تعذّر نقل {path} إلى سلة المهملات ({reason}). أزله من Finder بدلًا من ذلك.
+@msg	Desktop shortcut created for {name}	تم إنشاء اختصار سطح المكتب لـ{name}
+@msg	Couldn't create the desktop shortcut: {e}	تعذّر إنشاء اختصار سطح المكتب: {e}
+@msg	A desktop shortcut named {name} already exists	يوجد بالفعل اختصار سطح مكتب باسم {name}
+	Apps are placed inside this folder.	توضع التطبيقات داخل هذا المجلد.
+	Replace what's there?	استبدال ما هو موجود؟
+	{path} already exists. Installing {name} will overwrite it.	{path} موجود بالفعل. سيؤدي تثبيت {name} إلى الكتابة فوقه.
+	Replace	استبدال
+	Recently updated	المحدَّثة مؤخرًا
+	Name (A–Z)	الاسم (أ–ي)
+	Name (Z–A)	الاسم (ي–أ)
+	Frequently used	الأكثر استخدامًا
+	Next app	التطبيق التالي
+	Previous app	التطبيق السابق
+	Show {n} more changes	إظهار {n} من التغييرات الأخرى
+	Last updated: {date}	آخر تحديث: {date}
+column	Version	الإصدار
+column	Author	المؤلف
+	Choose version	اختيار الإصدار
+	latest {version}	الأحدث {version}
+	{version} (latest release)	{version} (أحدث إصدار)
+	Launcher version	إصدار المشغّل
+	Nightly	الليلي
+	Nightly (none published yet)	الليلي (لم يُنشر أي إصدار بعد)
+	Install version {version}	تثبيت الإصدار {version}
+	Download selected version	تنزيل الإصدار المحدد
+	Older launcher versions require a manual reinstall.	تتطلب إصدارات المشغّل الأقدم إعادة تثبيت يدوية.
+	Your files may not open in older versions.	قد لا تُفتح ملفاتك في الإصدارات الأقدم.
+	Enable automatic installs in Settings to follow new nightly builds.	فعّل التثبيت التلقائي في الإعدادات لمتابعة الإصدارات الليلية الجديدة.
+	Migrate Flatpak bundles to Nodalia OCI (experimental)	ترحيل حزم Flatpak إلى Nodalia OCI (تجريبي)
+	On update, switch first party apps when the matching package is available. Otherwise, keep using bundles.	عند التحديث، تُبدَّل تطبيقات Nodalia الأصلية إلى الحزمة المطابقة متى توفرت، وإلا يستمر استخدام حزم Flatpak.
+	Version pinned to {version}. Click to unlock.	الإصدار مقفل على {version}. انقر لفتح القفل.
+	Unlock version?	فتح قفل الإصدار؟
+	{app} is pinned to {version}. Follow the latest release instead?	{app} مقفل على {version}. هل تريد اتباع أحدث إصدار بدلًا من ذلك؟
+	Unlock	فتح القفل
+	Apps agents can reach: {count}	التطبيقات التي يمكن للوكلاء الوصول إليها: {count}
+	Added	تمت الإضافة
+	Remove	إزالة
+	Add	إضافة
+	About Nodalia Launcher	حول Nodalia Launcher
+	Close this window	إغلاق هذه النافذة
+	Community	المجتمع
+	Install, update and open the Nodalia apps from one place.	ثبّت تطبيقات Nodalia وحدّثها وافتحها من مكان واحد.
+	Keyboard shortcuts	اختصارات لوحة المفاتيح
+	Main menu	القائمة الرئيسية
+	Nodalia apps	Nodalia apps
+	Office · Creator · Engineering	المكتب · الإبداع · الهندسة
+	Report an issue	الإبلاغ عن مشكلة
+	Support	الدعم
+	Support Nodalia	دعم Nodalia
+	Use the desktop's own window controls	استخدام أزرار النافذة الخاصة بسطح المكتب
+	Zoom in the release notes	تكبير ملاحظات الإصدار
+	Zoom out the release notes	تصغير ملاحظات الإصدار
+suite	Everyday	اليومية
+column	Suite	الحزمة
+letra	Writing and document design	الكتابة وتصميم المستندات
+letra	The word processor that stays out of your way.	معالج النصوص الذي لا يعترض طريقك.
+letra	Letters, reports and books in a fast native editor. It opens and saves DOCX and keeps your layout intact.	رسائل وتقارير وكتب في محرر أصلي سريع. يفتح ملفات DOCX ويحفظها ويحافظ على تنسيقك كما هو.
+celdas	Spreadsheets and data	الجداول الإلكترونية والبيانات
+celdas	Spreadsheets that open instantly.	جداول إلكترونية تُفتح فورًا.
+celdas	Formulas, charts and large tables in a native app, with XLSX files that round-trip.	صيغ ومخططات وجداول كبيرة في تطبيق أصلي، مع ملفات XLSX تُفتح وتُحفظ دون فقدان.
+lamina	Presentations and slide shows	العروض التقديمية وعروض الشرائح
+lamina	Slides without the weight.	شرائح بلا ثِقل.
+lamina	Build and present decks in a fast native app, and open and save PPTX files.	أنشئ العروض التقديمية وقدّمها في تطبيق أصلي سريع، وافتح ملفات PPTX واحفظها.
+papel	Reading, organizing and protecting PDFs	قراءة ملفات PDF وتنظيمها وحمايتها
+papel	Read, organize and protect your PDFs.	اقرأ ملفات PDF ونظّمها واحمِها.
+papel	View, annotate, fill, merge and sign PDF files, all on your own computer.	اعرض ملفات PDF وعلّق عليها واملأها وادمجها ووقّعها، كل ذلك على حاسوبك.
+buzon	Mail, calendar and contacts	البريد والتقويم وجهات الاتصال
+buzon	Your mail, calendar and contacts in one place.	بريدك وتقويمك وجهات اتصالك في مكان واحد.
+buzon	A native client for IMAP, POP3 and JMAP accounts, with mail rendered safely and your passwords kept in the system keyring.	عميل أصلي لحسابات IMAP وPOP3 وJMAP، مع عرض آمن للبريد وحفظ كلمات المرور في سلسلة مفاتيح النظام.
+hito	Tasks, milestones and progress	المهام والمعالم والتقدم
+hito	Tasks, milestones and progress for your team.	المهام والمعالم والتقدم لفريقك.
+hito	Plan projects, track tasks and see progress on a server you run yourself, with end-to-end encryption.	خطّط للمشاريع وتتبّع المهام وراقب التقدم على خادم تديره بنفسك، مع تشفير تام بين الطرفين.
+agora	Team chat on your own server	دردشة الفريق على خادمك الخاص
+agora	Team chat on a server you run yourself.	دردشة الفريق على خادم تديره بنفسك.
+agora	Workspaces, channels, threads and direct messages with end-to-end encryption, in a native desktop app.	مساحات عمل وقنوات ومحادثات فرعية ورسائل مباشرة بتشفير تام بين الطرفين، في تطبيق أصلي لسطح المكتب.
+lienzo	Image editing	تحرير الصور
+lienzo	The image editor you already know how to use.	محرر الصور الذي تعرف كيف تستخدمه بالفعل.
+lienzo	Layers, masks, adjustment layers, layer styles, type and brushes in a native app, with PSD files that open and save.	طبقات وأقنعة وطبقات ضبط وأنماط طبقات ونصوص وفُرش في تطبيق أصلي، مع ملفات PSD تُفتح وتُحفظ.
+pluma	Vector illustration	الرسم التوضيحي المتجهي
+pluma	Vector illustration, drawn natively.	الرسم التوضيحي المتجهي بتطبيق أصلي.
+pluma	Paths, shapes, type and effects for logos and illustrations, with SVG and PDF in and out.	مسارات وأشكال ونصوص وتأثيرات للشعارات والرسوم التوضيحية، مع استيراد SVG وPDF وتصديرهما.
+pliego	Page layout and publishing	تخطيط الصفحات والنشر
+pliego	Page layout and publishing.	تخطيط الصفحات والنشر.
+pliego	Lay out magazines, books and posters with precise typography and print-ready PDF export.	صمّم تخطيط المجلات والكتب والملصقات بطباعة دقيقة وتصدير PDF جاهز للطباعة.
+luz	Photo library and raw development	مكتبة الصور ومعالجة ملفات RAW
+luz	Your photo library and raw developer.	مكتبة صورك ومعالج ملفات RAW.
+luz	Organize photos and develop raw files without ever touching the originals.	نظّم الصور وعالج ملفات RAW دون المساس بالأصول أبدًا.
+toma	Video editing, color and sound	مونتاج الفيديو والألوان والصوت
+toma	Video editing, color and sound.	مونتاج الفيديو والألوان والصوت.
+toma	Cut, grade and mix video on a fast native timeline.	قصّ الفيديو وصحّح ألوانه وامزجه على خط زمني أصلي سريع.
+pulso	Motion graphics and visual effects	الرسوم المتحركة والمؤثرات البصرية
+pulso	Motion graphics and visual effects.	الرسوم المتحركة والمؤثرات البصرية.
+pulso	Animate layers, shapes and text with keyframes, expressions and effects.	حرّك الطبقات والأشكال والنصوص بالإطارات المفتاحية والتعبيرات والتأثيرات.
+anima	2D animation	الرسوم المتحركة ثنائية الأبعاد
+anima	2D animation, frame by frame.	رسوم متحركة ثنائية الأبعاد، إطارًا إطارًا.
+anima	Draw, tween and animate on a timeline, then export to video, GIF or image sequences.	ارسم وأنشئ الحركات البينية وحرّك على خط زمني، ثم صدّر إلى فيديو أو GIF أو تسلسلات صور.
+trama	Interface design and prototyping	تصميم الواجهات والنماذج الأولية
+trama	Interface design and prototyping.	تصميم الواجهات والنماذج الأولية.
+trama	Frames with auto layout, components, styles and clickable prototypes, with live collaboration.	إطارات بتخطيط تلقائي ومكوّنات وأنماط ونماذج أولية قابلة للنقر، مع تعاون مباشر.
+forja	Computer-aided design and drafting	التصميم والرسم بمساعدة الحاسوب
+forja	Computer-aided design and drafting.	التصميم والرسم بمساعدة الحاسوب.
+forja	Precise 2D drafting and parametric drawing, with DXF and DWG files.	رسم ثنائي الأبعاد دقيق ورسم بارامتري، مع ملفات DXF وDWG.
+torno	Parametric 3D CAD	CAD ثلاثي الأبعاد بارامتري
+torno	Parametric 3D CAD.	CAD ثلاثي الأبعاد بارامتري.
+torno	Sketch, constrain and extrude solid parts with a feature timeline and a kernel written in Rust.	ارسم الأجزاء المجسمة وقيّدها وأخرجها بالبثق مع خط زمني للميزات ونواة مكتوبة بلغة Rust.
+vortia	Fluid simulation (CFD)	محاكاة الموائع (CFD)
+vortia	Fluid simulation, from geometry to results.	محاكاة الموائع، من الهندسة إلى النتائج.
+vortia	Set up, run and inspect CFD simulations in one desktop app with its own solver engine.	أعدّ محاكاة CFD وشغّلها وافحصها في تطبيق مكتبي واحد بمحرّك حلّ خاص.
+vinilo	Apple Music, natively	Apple Music بواجهة أصلية
+vinilo	Apple Music, drawn natively.	Apple Music بتصميم أصلي.
+vinilo	A fast native interface for Apple Music with gapless playback and controls in your system's media panel.	واجهة أصلية سريعة لـ Apple Music مع تشغيل متواصل بلا فواصل وعناصر تحكم في لوحة الوسائط بنظامك.
+brujula	The Nodalix web browser	متصفح الويب Nodalix
+brujula	The browser of Nodalix.	متصفح Nodalix.
+brujula	A fast, private web browser that comes with Nodalix.	متصفح ويب سريع وخاص يأتي مع Nodalix.
+	Something went wrong: {detail}	حدث خطأ ما: {detail}
+@msg	GitHub's request limit was reached. Try again later.	تم بلوغ حد الطلبات في GitHub. حاول مرة أخرى لاحقًا.
+@msg	GitHub refused the request (HTTP {status})	رفض GitHub الطلب (HTTP {status})
+@msg	{host} answered HTTP {status}	ردّ {host} بـ HTTP {status}
+@msg	couldn't reach {host} ({e})	تعذّر الوصول إلى {host} ({e})
+@msg	unreadable answer from GitHub ({e})	ردّ غير قابل للقراءة من GitHub ({e})
+@msg	unreadable answer ({e})	ردّ غير قابل للقراءة ({e})
+@msg	the answer is larger than {max} bytes	الردّ أكبر من {max} بايت
+@msg	the download doesn't match its published checksum, so it wasn't installed	التنزيل لا يطابق المجموع الاختباري المنشور، لذا لم يُثبَّت
+@msg	couldn't fetch the release's checksums ({e}). Try again	تعذّر جلب المجاميع الاختبارية للإصدار ({e}). حاول مرة أخرى
+@msg	the release publishes no checksum for {name}, so it can't be verified and wasn't installed. Try again later, or report it on GitHub.	لا ينشر الإصدار مجموعًا اختباريًا لـ {name}، لذا تعذّر التحقق منه ولم يُثبَّت. حاول مرة أخرى لاحقًا أو أبلغ عن ذلك على GitHub.
+@msg	The download paused because the connection keeps dropping. Press Resume to continue where it stopped.	توقف التنزيل مؤقتًا لأن الاتصال ينقطع باستمرار. اضغط استئناف للمتابعة من حيث توقف.
+@msg	couldn't save the download ({e})	تعذّر حفظ التنزيل ({e})
+@msg	{name} isn't installed	{name} غير مثبّت
+@msg	{path} already exists	{path} موجود بالفعل
+@msg	{name} wasn't installed by the launcher. Remove it the way it was added.	لم يثبّت المشغّل {name}. أزله بالطريقة التي أُضيف بها.
+@msg	{name} isn't where it was installed ({path})	{name} ليس في المكان الذي ثُبّت فيه ({path})
+@msg	Cannot update {name} to {version}: installed version {installed} is newer	لا يمكن تحديث {name} إلى {version}: الإصدار المثبّت {installed} أحدث
+@msg	Going back to an older version of {name} isn't available for this kind of install yet.	الرجوع إلى إصدار أقدم من {name} غير متاح لهذا النوع من التثبيت حتى الآن.
+@msg	the selected version isn't available yet. Check for updates before installing.	الإصدار المحدد غير متاح بعد. تحقق من التحديثات قبل التثبيت.
+@msg	the selected release hasn't been found yet. Check for updates first.	لم يُعثر على الإصدار المحدد بعد. تحقق من التحديثات أولًا.
+@msg	the app inside isn't version {version}, so it wasn't installed	التطبيق الموجود بالداخل ليس الإصدار {version}، لذا لم يُثبَّت
+@msg	the download doesn't contain the app	لا يحتوي التنزيل على التطبيق
+@msg	the disk image doesn't contain the app	لا تحتوي صورة القرص على التطبيق
+@msg	couldn't open the disk image: {e}	تعذّر فتح صورة القرص: {e}
+@msg	couldn't copy the app: {e}	تعذّر نسخ التطبيق: {e}
+@msg	couldn't put the new copy in place ({e})	تعذّر وضع النسخة الجديدة في مكانها ({e})
+@msg	couldn't move the old copy aside ({e})	تعذّر نقل النسخة القديمة جانبًا ({e})
+@msg	the system installer stopped with error {code}	توقف مثبّت النظام بالخطأ {code}
+@msg	the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)	توقف مثبّت النظام بالخطأ 127 (غالبًا بسبب رفض الإذن أو عدم وجود وكيل مصادقة polkit)
+@msg	the system installer was interrupted	تمت مقاطعة مثبّت النظام
+@msg	installing system-wide needs polkit (pkexec), which isn't installed	التثبيت على مستوى النظام يتطلب polkit (pkexec)، وهو غير مثبّت
+@msg	the Windows Installer stopped with error {code}	توقف Windows Installer بالخطأ {code}
+@msg	the Windows Installer was interrupted	تمت مقاطعة Windows Installer
+@msg	Windows didn't allow the install (administrator permission is needed)	لم يسمح Windows بالتثبيت (يلزم إذن المسؤول)
+@msg	another installation is in progress. Wait for it to finish, then try again.	هناك عملية تثبيت أخرى جارية. انتظر حتى تنتهي ثم حاول مرة أخرى.
+@msg	Flatpak couldn't install the bundle: {e}	تعذّر على Flatpak تثبيت الحزمة: {e}
+@msg	Flatpak couldn't install the bundle (it needs the Flathub remote for its runtime)	تعذّر على Flatpak تثبيت الحزمة (يحتاج إلى مستودع Flathub البعيد لبيئة التشغيل الخاصة بها)
+@msg	Flatpak couldn't update {name}: {e}	تعذّر على Flatpak تحديث {name}: {e}
+@msg	Flatpak couldn't update {name}	تعذّر على Flatpak تحديث {name}
+@msg	{label} isn't supported on this system	{label} غير مدعوم على هذا النظام
+@msg	this copy of Nodalia Launcher can't update itself; download the new version instead	لا تستطيع هذه النسخة من Nodalia Launcher تحديث نفسها؛ نزّل الإصدار الجديد بدلًا من ذلك
+@msg	Nodalia Launcher is restarting to finish its update. Try again once it's back.	تتم إعادة تشغيل Nodalia Launcher لإكمال تحديثه. حاول مرة أخرى بعد عودته.
+@msg	couldn't uninstall {id}	تعذّر إلغاء تثبيت {id}
+@msg	{name} can't be removed from here	لا يمكن إزالة {name} من هنا
+@msg	couldn't create {path} ({e})	تعذّر إنشاء {path} ({e})
+@msg	couldn't write {path} ({e})	تعذّر كتابة {path} ({e})
+@msg	Couldn't show it: {e}	تعذّر إظهاره: {e}
+@msg	couldn't start {program} ({e})	تعذّر تشغيل {program} ({e})
+@msg	{program} didn't finish within {seconds} seconds	لم ينتهِ {program} خلال {seconds} ثانية
+	Office · Creator · Engineering · Enterprise	المكتب · الإبداع · الهندسة · المؤسسات
+orbe	Game engine and editor	محرك ألعاب ومحرر
+orbe	Make 2D and 3D games.	اصنع ألعابًا ثنائية وثلاثية الأبعاد.
+orbe	Build games from scenes and nodes, script them and export them, from one editor with physics, rendering and audio built in.	ابنِ الألعاب من المشاهد والعُقد، وبرمجها وصدّرها، من محرر واحد يضم الفيزياء والعرض والصوت.
+circuito	Electronics design and simulation	تصميم الإلكترونيات ومحاكاتها
+circuito	Electronics, from schematic to simulation.	الإلكترونيات، من المخطط إلى المحاكاة.
+circuito	Design electronic circuits and see how they behave, in a native app that is part of Nodalia Engineering.	صمّم الدوائر الإلكترونية وراقب سلوكها في تطبيق أصلي ضمن Nodalia Engineering.
+abaco	Engineering calculation	الحسابات الهندسية
+abaco	Engineering calculation, done natively.	الحسابات الهندسية بتطبيق أصلي.
+abaco	Work out the numbers behind an engineering project in a fast native app that is part of Nodalia Engineering.	احسب الأرقام الكامنة وراء مشروعك الهندسي في تطبيق أصلي سريع ضمن Nodalia Engineering.
+codigo	Code editor	محرر الشيفرة
+codigo	A fast, native code editor.	محرر شيفرة أصلي سريع.
+codigo	Edit code in any language with syntax highlighting, language-server diagnostics, projects and search, all in a native app written in Rust.	حرّر الشيفرة بأي لغة مع تمييز بنية الجملة وتشخيصات خوادم اللغة والمشاريع والبحث، كل ذلك في تطبيق أصلي مكتوب بلغة Rust.
+letra	Real pages	صفحات حقيقية
+letra	Headers, footnotes, tables of contents and a faithful print layout.	رؤوس وهوامش سفلية وفهارس محتويات وتخطيط طباعة أمين.
+letra	Tables and equations	الجداول والمعادلات
+letra	Insert tables, images, charts and equations beside the text.	أدرج الجداول والصور والمخططات والمعادلات بجوار النص.
+letra	Citations and review	الاستشهادات والمراجعة
+letra	Spelling, track changes and a source manager for citations.	تدقيق إملائي وتتبّع التغييرات ومدير مصادر للاستشهادات.
+	Main window	النافذة الرئيسية
+celdas	Formulas	الصيغ
+celdas	Hundreds of functions, dynamic arrays, LET and LAMBDA.	مئات الدوال والمصفوفات الديناميكية وLET وLAMBDA.
+celdas	Charts and tables	المخططات والجداول
+celdas	Pivot tables, conditional formatting and seventeen chart types.	جداول محورية وتنسيق شرطي وسبعة عشر نوعًا من المخططات.
+celdas	Visual Basic macros	وحدات ماكرو Visual Basic
+celdas	Record macros and edit them in a modern editor with a debugger.	سجّل وحدات الماكرو وحرّرها في محرر حديث مزوّد بمصحّح أخطاء.
+	Dashboard	لوحة المعلومات
+	Start screen	شاشة البداية
+lamina	Slides and layouts	الشرائح والتخطيطات
+lamina	Masters, themes, shapes, tables and charts at hand.	الشرائح الرئيسية والسمات والأشكال والجداول والمخططات في متناولك.
+lamina	Charts from your sheet	مخططات من جدولك
+lamina	Build a chart from a spreadsheet and refresh it when data changes.	أنشئ مخططًا من جدول بيانات وحدّثه عند تغيّر البيانات.
+lamina	Present and print	العرض والطباعة
+lamina	Transitions, animations, presenter mode and printing.	انتقالات وحركات ووضع مقدّم العرض وطباعة.
+	Chart from a sheet	مخطط من جدول
+	Printing	الطباعة
+papel	View and annotate	العرض والتعليق
+papel	Read PDFs, highlight, add notes and draw on any page.	اقرأ ملفات PDF وظلّل وأضف ملاحظات وارسم على أي صفحة.
+papel	Fill, merge and sign	الملء والدمج والتوقيع
+papel	Complete forms, combine documents and sign them.	أكمل النماذج وادمج المستندات ووقّعها.
+buzon	All your accounts	جميع حساباتك
+buzon	IMAP, POP3 and JMAP in one unified inbox.	IMAP وPOP3 وJMAP في صندوق وارد موحّد.
+buzon	Private by default	خاص افتراضيًا
+buzon	Trackers are blocked and passwords stay in the system keyring.	تُحظر أدوات التتبّع وتبقى كلمات المرور في سلسلة مفاتيح النظام.
+buzon	Organize without effort	نظّم دون عناء
+buzon	Filters, tags, search, snoozing and built-in translation.	عوامل تصفية ووسوم وبحث وتأجيل وترجمة مدمجة.
+lienzo	Layers and masks	الطبقات والأقنعة
+lienzo	Blend modes, adjustment layers, smart objects and layer styles.	أوضاع المزج وطبقات الضبط والكائنات الذكية وأنماط الطبقات.
+lienzo	Works with PSD	يعمل مع PSD
+lienzo	Opens and saves PSD files with their layers.	يفتح ملفات PSD ويحفظها مع طبقاتها.
+lienzo	Templates to start from	قوالب للانطلاق منها
+lienzo	A gallery of calm starting points on the start screen.	معرض من نقاط البداية الهادئة في شاشة البداية.
+	Templates	القوالب
+pluma	Paths and shapes	المسارات والأشكال
+pluma	Draw with the pen and shapes, and edit every anchor point.	ارسم بالقلم والأشكال وعدّل كل نقطة ارتكاز.
+pluma	SVG and PDF	SVG وPDF
+pluma	Opens and saves SVG and PDF files.	يفتح ملفات SVG وPDF ويحفظها.
+pliego	Precise typography	طباعة دقيقة
+pliego	Text frames, paragraph styles and fine control over type.	إطارات نصية وأنماط فقرات وتحكم دقيق في الخطوط.
+pliego	Print-ready PDF	PDF جاهز للطباعة
+pliego	Export PDFs with bleeds and marks for the printer.	صدّر ملفات PDF مع حدود الاقتطاع وعلاماته للمطبعة.
+luz	Non-destructive editing	تحرير غير مدمّر
+luz	Light, color, curves and local masks; the original is never changed.	الضوء واللون والمنحنيات والأقنعة الموضعية؛ ولا يتغيّر الأصل أبدًا.
+luz	No account, no cloud	بلا حساب وبلا سحابة
+luz	Everything stays on your computer.	كل شيء يبقى على حاسوبك.
+	Library	المكتبة
+toma	A native timeline	خط زمني أصلي
+toma	Cut, trim and arrange clips on a fast timeline.	قصّ المقاطع واقتطعها ورتّبها على خط زمني سريع.
+toma	Color and sound	اللون والصوت
+toma	Grade footage and mix audio without leaving the app.	صحّح ألوان اللقطات وامزج الصوت دون مغادرة التطبيق.
+pulso	Keyframes and expressions	الإطارات المفتاحية والتعبيرات
+pulso	Animate any property with keyframes, easing and expressions.	حرّك أي خاصية بالإطارات المفتاحية ومنحنيات التخفيف والتعبيرات.
+pulso	Layers and effects	الطبقات والتأثيرات
+pulso	Compose layers, shapes and text with a library of effects.	ركّب الطبقات والأشكال والنصوص مع مكتبة من التأثيرات.
+anima	Vector drawing	الرسم المتجهي
+anima	Pen, pencil, brush and shapes with Bézier anchors.	القلم وقلم الرصاص والفرشاة والأشكال مع نقاط ارتكاز Bézier.
+anima	Timeline and tweens	الخط الزمني والحركات البينية
+anima	Layers, onion skin, keyframes and easing curves.	الطبقات وتقشير البصل والإطارات المفتاحية ومنحنيات التخفيف.
+anima	Symbols and bones	الرموز والعظام
+anima	Symbols with their own timeline, motion paths and bones.	رموز بخط زمني خاص ومسارات حركة وعظام.
+trama	Frames and auto layout	الإطارات والتخطيط التلقائي
+trama	Design frames that rearrange themselves as content changes.	صمّم إطارات تعيد ترتيب نفسها عند تغيّر المحتوى.
+trama	Components and styles	المكوّنات والأنماط
+trama	Reusable components, variants, styles and variables.	مكوّنات قابلة لإعادة الاستخدام وأصناف وأنماط ومتغيّرات.
+trama	Prototypes together	نماذج أولية بالعمل المشترك
+trama	Link frames into clickable prototypes and design live with others.	اربط الإطارات في نماذج أولية قابلة للنقر وصمّم مباشرةً مع الآخرين.
+orbe	A scene editor	محرر مشاهد
+orbe	A node tree, inspector, 2D and 3D viewports and a debugger.	شجرة عُقد ومفتش خصائص ومنفذا عرض ثنائي وثلاثي الأبعاد ومصحّح أخطاء.
+orbe	Rendering and physics	العرض والفيزياء
+orbe	A Vulkan renderer, a physics engine, audio and scripting.	عارض Vulkan ومحرك فيزياء وصوت وبرمجة.
+orbe	Your projects keep opening	مشاريعك تظل تُفتح
+orbe	Existing projects and scenes open as they are.	المشاريع والمشاهد الحالية تُفتح كما هي.
+	Scene	المشهد
+forja	The command line you know	سطر الأوامر الذي تعرفه
+forja	Prompts, aliases, coordinates, object snaps and grips.	مطالبات واختصارات بديلة وإحداثيات والْتقاط الكائنات ومقابض.
+forja	DWG and DXF	DWG وDXF
+forja	Opens and saves DWG, reads and writes DXF.	يفتح DWG ويحفظه، ويقرأ DXF ويكتبه.
+forja	Annotation and plotting	التوضيح والرسم الطباعي
+forja	Dimensions, hatches, blocks, layouts and PDF plotting.	أبعاد وتهشير وكتل وتخطيطات وطباعة PDF.
+torno	From sketch to solid	من الرسم التخطيطي إلى المجسّم
+torno	Draw constrained sketches and extrude them into solid parts.	ارسم مخططات مقيَّدة وأخرجها بالبثق إلى أجزاء مجسمة.
+torno	Feature timeline	خط زمني للميزات
+torno	Every operation stays editable in the history of the part.	تبقى كل عملية قابلة للتعديل في سجل الجزء.
+vortia	Set up a case	إعداد حالة
+vortia	Define the geometry, the mesh and the boundary conditions in one place.	عرّف الهندسة والشبكة والشروط الحدّية في مكان واحد.
+vortia	Its own solver	حلّال خاص به
+vortia	Solves with its own engine, written in Rust.	يحلّ بمحرّكه الخاص المكتوب بلغة Rust.
+vortia	Play the results	شغّل النتائج
+vortia	Fields and streamlines you can play over time.	حقول وخطوط انسياب يمكنك تشغيلها عبر الزمن.
+	Flow around a body	التدفق حول جسم
+	Sketch editor	محرر الرسم التخطيطي
+circuito	Schematic editor	محرر المخططات التخطيطية
+circuito	Drag parts onto the sheet and draw wires that snap to pins.	اسحب القطع إلى اللوحة وارسم أسلاكًا تلتصق بالأطراف.
+circuito	The circuit as code	الدائرة كشيفرة
+circuito	A short text form of the schematic, in sync with the drawing.	صيغة نصية قصيرة للمخطط، متزامنة مع الرسم.
+circuito	A simulator of its own	محاكي خاص به
+circuito	Operating point, AC and transient analysis.	نقطة التشغيل والتحليل المتناوب والعابر.
+	Schematic editor	محرر المخططات التخطيطية
+abaco	Units on every number	وحدات على كل رقم
+abaco	Adding metres to seconds is an error that names both dimensions.	جمع الأمتار إلى الثواني خطأ يذكر البعدين معًا.
+abaco	A matrix language	لغة مصفوفات
+abaco	Scripts, functions and more than 350 built-in functions and plots.	نصوص برمجية ودوال وأكثر من 350 دالة ورسمًا مدمجًا.
+abaco	Block diagrams	مخططات كتلية
+abaco	About 60 blocks, stiff solvers and linearization.	نحو 60 كتلة وحلّالات للأنظمة الصلبة والتقريب الخطي.
+	Calculation document	مستند حسابات
+	Block diagram	مخطط كتلي
+	Script	نص برمجي
+agora	Channels and messages	القنوات والرسائل
+agora	Workspaces, threads, reactions and direct messages.	مساحات عمل ومحادثات فرعية وتفاعلات ورسائل مباشرة.
+agora	End-to-end encryption	التشفير التام بين الطرفين
+agora	The server stores only ciphertext.	لا يخزّن الخادم سوى النص المشفّر.
+agora	Voice and video calls	مكالمات الصوت والفيديو
+agora	Talk with up to twelve people in a channel.	تحدّث مع ما يصل إلى اثني عشر شخصًا في قناة.
+	Encryption	التشفير
+hito	Projects and tasks	المشاريع والمهام
+hito	Boards, lists and milestones with assignees, due dates and checklists.	لوحات وقوائم ومعالم مع مكلَّفين ومواعيد استحقاق وقوائم تحقق.
+hito	Progress at a glance	التقدم في لمحة
+hito	See what is left in every project and milestone.	اطّلع على ما تبقّى في كل مشروع وكل معلم.
+hito	Your own server	خادمك الخاص
+hito	End-to-end encrypted, on a server you run yourself.	تشفير تام بين الطرفين، على خادم تديره بنفسك.
+vinilo	A native interface	واجهة أصلية
+vinilo	Your library, playlists and search in a native interface.	مكتبتك وقوائم التشغيل والبحث في واجهة أصلية.
+vinilo	Gapless playback	تشغيل متواصل بلا فواصل
+vinilo	Albums play through with no gap between tracks.	تُشغَّل الألبومات كاملة دون فاصل بين المقاطع.
+	Player	المشغّل
+	Queue	قائمة الانتظار
+brujula	Fast and private	سريع وخاص
+brujula	A quick browser that keeps your browsing to itself.	متصفح سريع يُبقي تصفحك لنفسك.
+brujula	Essentials and extensions	المواقع الأساسية والإضافات
+brujula	Your favourite sites on the new tab page, and the extensions you add.	مواقعك المفضلة في صفحة التبويب الجديد، والإضافات التي تثبّتها.
+	Extensions	الإضافات
+codigo	Built for speed	مصمَّم للسرعة
+codigo	A file of a million lines opens and scrolls without trouble.	ملف من مليون سطر يُفتح ويُمرَّر دون أي عناء.
+codigo	Quality and security	الجودة والأمان
+codigo	A local analysis that finds secrets and unsafe patterns.	تحليل محلي يكشف الأسرار والأنماط غير الآمنة.
+codigo	Terminal and servers	الطرفية والخوادم
+codigo	A real terminal, F5 to run, and language servers.	طرفية حقيقية، وF5 للتشغيل، وخوادم اللغة.
+	Quality report	تقرير الجودة
+	Terminal	الطرفية

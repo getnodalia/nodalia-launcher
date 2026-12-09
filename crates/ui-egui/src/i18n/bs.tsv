@@ -1,0 +1,662 @@
+# Bosnian (Latin script) (bs) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	Launcher	Launcher
+	Settings	Postavke
+	Check for updates	Provjeri ažuriranja
+	Grid	Mreža
+	Table	Tabela
+	Show apps as cards	Prikaži aplikacije kao kartice
+	Show apps as a table	Prikaži aplikacije kao tabelu
+	All	Sve
+	Updates	Ažuriranja
+	Not installed	Nije instalirano
+	Search apps	Pretraži aplikacije
+	Sort	Sortiraj
+	Suite order	Redoslijed paketa
+	Name	Naziv
+	Inspired by	Inspirisano
+	Status	Status
+	Installed version	Instalirana verzija
+	Latest version	Najnovija verzija
+	Newest release	Najnovije izdanje
+	GitHub	GitHub
+	Website	Web stranica
+	Classic apps	Klasične aplikacije
+	New apps	Nove aplikacije
+	NEW	NOVO
+	Install	Instaliraj
+	Update to {v}	Ažuriraj na {v}
+	Open	Otvori
+	Open {version}	Otvori {version}
+	Open {installed} without updating. {latest} stays available.	Otvori {installed} bez ažuriranja. {latest} ostaje dostupna.
+	{latest} is out, but Nodalia Launcher can't install it over this copy.	{latest} je objavljena, ali Nodalia Launcher je ne može instalirati preko ove kopije.
+	Nodalia Launcher can't install version {version} over this copy.	Nodalia Launcher ne može instalirati verziju {version} preko ove kopije.
+	Download for {os}	Preuzmi za {os}
+	Download	Preuzmi
+	Coming soon	Uskoro
+	Checking…	Provjera…
+	Not available	Nije dostupno
+	Offline	Van mreže
+	Downloading {done} of {total}	Preuzimanje {done} od {total}
+	Downloading…	Preuzimanje…
+	Reconnecting…	Ponovno povezivanje…
+	Verifying…	Provjera ispravnosti…
+	Installing, then restarting…	Instalacija, zatim ponovno pokretanje…
+	Installing…	Instalacija…
+	Removing…	Uklanjanje…
+	Pause download	Pauziraj preuzimanje
+	Cancel download	Otkaži preuzimanje
+	Resume download	Nastavi preuzimanje
+	Discard download	Odbaci preuzimanje
+	Release notes	Napomene uz izdanje
+	Show in Finder	Prikaži u Finderu
+	Show in Explorer	Prikaži u Exploreru
+	Show in Files	Prikaži u Datotekama
+	Reinstall	Ponovo instaliraj
+	Add desktop shortcut	Dodaj prečicu na radnu površinu
+	Uninstall…	Deinstaliraj…
+	Launch options…	Opcije pokretanja…
+	{name} launch options	Opcije pokretanja za {name}
+	Flags added each time the app is opened	Parametri koji se dodaju pri svakom otvaranju aplikacije
+	Separate flags with spaces. Quote a value that has spaces in it.	Odvojite parametre razmacima. Vrijednost koja sadrži razmake stavite pod navodnike.
+	A quote isn't closed.	Navodnik nije zatvoren.
+	{name} wasn't opened: a quote in its launch options isn't closed.	Aplikacija {name} nije otvorena: navodnik u njenim opcijama pokretanja nije zatvoren.
+	Save	Sačuvaj
+	All releases	Sva izdanja
+	Nodalia Launcher {version} is available.	Nodalia Launcher {version} je dostupan.
+	Dismiss	Odbaci
+	Update and restart	Ažuriraj i ponovo pokreni
+	A new version is available. Would you like to relaunch with the updated version?	Dostupna je nova verzija. Želite li ponovo pokrenuti program s ažuriranom verzijom?
+	A new version is available. Download it to replace this version?	Dostupna je nova verzija. Želite li je preuzeti da zamijeni ovu verziju?
+	Later	Kasnije
+	What's new	Šta je novo
+	No notes were published with this release.	Uz ovo izdanje nisu objavljene napomene.
+	Released {date}	Objavljeno {date}
+	Open on GitHub	Otvori na GitHubu
+	Close	Zatvori
+	Nodalia Launcher {version}	Nodalia Launcher {version}
+	Only when I ask	Samo kad zatražim
+	Automatically download and install updates	Automatski preuzimaj i instaliraj ažuriranja
+	Ask for permission once when updating all apps	Zatraži dozvolu jednom pri ažuriranju svih aplikacija
+	Notify me when an installed app has an update	Obavijesti me kad instalirana aplikacija ima ažuriranje
+	Include pre-releases (betas and release candidates)	Uključi pretizdanja (beta verzije i kandidate za izdanje)
+	Installing on Linux	Instalacija na Linuxu
+	Installing on Windows	Instalacija na Windowsu
+	Install new apps as	Nove aplikacije instaliraj kao
+	System package (recommended)	Sistemski paket (preporučeno)
+	Updates always use the format an app was installed with.	Ažuriranja uvijek koriste format kojim je aplikacija instalirana.
+	Running in the background	Rad u pozadini
+	Keep running in the tray when the window is closed	Nastavi raditi u sistemskoj traci kad se prozor zatvori
+	Hide Nodalia Launcher from the Dock while in the background	Sakrij Nodalia Launcher iz Docka dok radi u pozadini
+	Nodalia Launcher is still running	Nodalia Launcher je još pokrenut
+	It's in the tray: open it or quit it from the tray icon, or turn this off in the settings.	Nalazi se u sistemskoj traci: otvorite ga ili ga zatvorite pomoću ikone u traci, ili isključite ovo u postavkama.
+	Show the window on the current desktop	Prikaži prozor na trenutnoj radnoj površini
+	Start Nodalia Launcher when I log in	Pokreni Nodalia Launcher pri prijavi
+	Questions, ideas and news from the Nodalia team	Pitanja, ideje i novosti od tima Nodalia
+	Appearance	Izgled
+	Quit Nodalia Launcher	Izađi iz programa Nodalia Launcher
+	Done	Gotovo
+	Uninstall {name}?	Deinstalirati {name}?
+	The app will be moved to the Trash. Your documents and settings stay.	Aplikacija će biti premještena u Smeće. Vaši dokumenti i postavke ostaju.
+	Windows will remove it like any installed program. Your documents and settings stay.	Windows će je ukloniti kao svaki instalirani program. Vaši dokumenti i postavke ostaju.
+	Your system's package manager will remove it, and may ask for your password. Your documents and settings stay.	Upravitelj paketa vašeg sistema će je ukloniti i može zatražiti vašu lozinku. Vaši dokumenti i postavke ostaju.
+	The app will be removed. Your documents and settings stay.	Aplikacija će biti uklonjena. Vaši dokumenti i postavke ostaju.
+	Uninstall	Deinstaliraj
+	Cancel	Otkaži
+	Checked {ago}	Provjereno {ago}
+	just now	upravo sada
+	yesterday	jučer
+	{month} {day}, {year}	{day}. {month} {year}.
+	Automatically	Automatski
+	Apps on this computer	Aplikacije na ovom računaru
+	Installed apps with a newer version	Instalirane aplikacije s novijom verzijom
+	Apps you can install	Aplikacije koje možete instalirati
+	Pin to top	Prikvači na vrh
+	Unpin	Otkvači
+	Pinned	Prikvačeno
+	Pin {name} to top	Prikvači {name} na vrh
+	Unpin {name}	Otkvači {name}
+	Reorder {name}	Promijeni redoslijed: {name}
+	Move up	Pomjeri gore
+	Move down	Pomjeri dolje
+	Hide App	Sakrij aplikaciju
+	Unhide App	Prikaži aplikaciju
+	Hidden Apps	Skrivene aplikacije
+	Apps you hid	Aplikacije koje ste sakrili
+	{a} and {b}	{a} i {b}
+	Learn more	Saznaj više
+	Minimize	Minimiziraj
+	Maximize	Maksimiziraj
+	Restore	Vrati
+	New	Novo
+	OK	U redu
+	Open link	Otvori vezu
+	Update	Ažuriraj
+	{name} icon	Ikona: {name}
+	Loading Nodalia Launcher…	Učitavanje programa Nodalia Launcher…
+	Cancel update	Otkaži ažuriranje
+	Stop waiting; the update can be started again later	Prestani čekati; ažuriranje se može ponovo pokrenuti kasnije
+	Download again	Ponovo preuzmi
+	Install cancelled	Instalacija je otkazana
+	Install cancelled. The download is kept for the next try.	Instalacija je otkazana. Preuzeta datoteka se čuva za sljedeći pokušaj.
+	Update cancelled	Ažuriranje je otkazano
+	Uninstall cancelled	Deinstalacija je otkazana
+	Retry install	Ponovi instalaciju
+	Retry update	Ponovi ažuriranje
+	Retry update to {version}	Ponovi ažuriranje na {version}
+	The download is still here. It's checked again, then installed.	Preuzeta datoteka je još ovdje. Ponovo će se provjeriti, a zatim instalirati.
+	Waiting for another app…	Čekanje druge aplikacije…
+	Waiting for another download…	Čekanje drugog preuzimanja…
+	Simultaneous downloads	Istovremena preuzimanja
+	No limit	Bez ograničenja
+	Downloads running together share your connection, so each one is slower.	Preuzimanja koja se izvršavaju istovremeno dijele vašu vezu, pa je svako sporije.
+	Waiting for other installs…	Čekanje drugih instalacija…
+	Installer (.msi)	Instalacijski program (.msi)
+	Portable (.zip)	Prenosiva verzija (.zip)
+	Disk image (.dmg)	Disk slika (.dmg)
+	Debian package (.deb)	Debian paket (.deb)
+	RPM package (.rpm)	RPM paket (.rpm)
+	Arch package (.pkg.tar.zst)	Arch paket (.pkg.tar.zst)
+	Flatpak bundle	Flatpak paket
+	Tarball (.tar.gz)	Tarball (.tar.gz)
+month	Jan	Jan
+month	Feb	Feb
+month	Mar	Mar
+month	Apr	Apr
+month	May	Maj
+month	Jun	Jun
+month	Jul	Jul
+month	Aug	Aug
+month	Sep	Sep
+month	Oct	Okt
+month	Nov	Nov
+month	Dec	Dec
+	Not checked yet	Još nije provjereno
+	GitHub's hourly limit was reached; full details return in {min} min	Dostignuto je GitHubovo ograničenje po satu; potpuni detalji vraćaju se za {min} min
+	GitHub limit hit; back in {min} min	Ograničenje GitHuba dostignuto; vraća se za {min} min
+	Installing for {platform}	Instalacija za {platform}
+	Downloads for {platform}	Preuzimanja za {platform}
+	No downloads for this system	Nema preuzimanja za ovaj sistem
+	Nodalia on {name}	Nodalia na {name}
+	Couldn't open {name}: {e}	Nije moguće otvoriti {name}: {e}
+	Download cancelled	Preuzimanje je otkazano
+	Available to install	Dostupno za instalaciju
+	Available	Dostupno
+	Installed · up to date	Instalirano · ažurno
+	Update available	Dostupno ažuriranje
+	Installed	Instalirano
+	installed	instalirano
+	Not available here	Nije dostupno ovdje
+	Updating…	Ažuriranje…
+	Update paused	Ažuriranje pauzirano
+	Download paused	Preuzimanje pauzirano
+	{version} installed → {latest} released	Instalirano {version} → objavljeno {latest}
+	Version {version}	Verzija {version}
+	{installed} installed · latest {latest}	Instalirano {installed} · najnovije {latest}
+	Installed · latest {latest}	Instalirano · najnovije {latest}
+	Version {version} installed	Instalirana verzija {version}
+	Version {latest}	Verzija {latest}
+	No release published yet	Još nema objavljenog izdanja
+	Nodalia Launcher	Nodalia Launcher
+	App	Aplikacija
+	Latest	Najnovije
+	Released	Objavljeno
+	Auto	Automatski
+	Language	Jezik
+	Ascending	Uzlazno
+	Descending	Silazno
+	Click to reverse the order	Kliknite za obrnuti redoslijed
+	Click to sort by this column	Kliknite za sortiranje po ovoj koloni
+	Like {name}	Slično kao {name}
+	{done} of {total}	{done} od {total}
+	Downloading	Preuzimanje
+	Verifying checksum…	Provjera kontrolne sume…
+	Resume	Nastavi
+	{done} of {total} downloaded	Preuzeto {done} od {total}
+	{done} downloaded	Preuzeto {done}
+	Checking for updates…	Provjera ažuriranja…
+	Downloads the new version, replaces this one and opens it again	Preuzima novu verziju, zamjenjuje ovu i ponovo je otvara
+	Couldn't check for updates: {f}	Provjera ažuriranja nije uspjela: {f}
+	Website (coming soon)	Web stranica (uskoro)
+	GitHub repository	GitHub repozitorij
+	Nodalia	Nodalia
+	Update 1 app	Ažuriraj 1 aplikaciju
+	Update all ({count})	Ažuriraj sve ({count})
+	⊞  Grid	⊞  Mreža
+	☰  Table	☰  Tabela
+	🔍  Search apps	🔍  Pretraži aplikacije
+	{name} {version}	{name} {version}
+	Match system	Prema sistemu
+	Dark	Tamno
+	Light	Svijetlo
+	Full changelog	Cijeli dnevnik promjena
+	link	veza
+	No apps match	Nema odgovarajućih aplikacija
+	Open Nodalia Launcher to update.	Otvorite Nodalia Launcher za ažuriranje.
+	{name} {v} is available	{name} {v} je dostupno
+	{count} updates are available	Dostupna ažuriranja: {count}
+	These notes weren't fetched (GitHub's request limit was reached). They're on the release page.	Ove napomene nisu preuzete (dostignuto je GitHubovo ograničenje zahtjeva). Nalaze se na stranici izdanja.
+	When on, opening the launcher from the menu bar brings its window to the desktop you're on. When off, macOS switches you to the desktop the window was on.	Kad je uključeno, otvaranje launchera iz trake menija prikazuje njegov prozor na radnoj površini na kojoj se nalazite. Kad je isključeno, macOS vas prebacuje na radnu površinu na kojoj je prozor bio.
+	Couldn't change the login item: {e}	Nije moguće promijeniti stavku prijave: {e}
+column	App	Aplikacija
+column	Installed	Instalirano
+column	Latest	Najnovije
+column	Released	Objavljeno
+filter	Installed	Instalirano
+	App details	Detalji aplikacije
+	More actions for {name}	Više radnji za {name}
+	Close (Esc)	Zatvori (Esc)
+	Features	Funkcije
+	Latest release	Najnovije izdanje
+	Version	Verzija
+	Platforms	Platforme
+	Releases	Izdanja
+	Enlarge picture	Uvećaj sliku
+	Click to enlarge	Kliknite za uvećanje
+	Previous picture (←)	Prethodna slika (←)
+	Next picture (→)	Sljedeća slika (→)
+	Loading pictures…	Učitavanje slika…
+	Pictures couldn't be loaded. Reopen this page to try again.	Slike nije moguće učitati. Ponovo otvorite ovu stranicu da pokušate opet.
+	{name} details	Detalji: {name}
+@plural	{n} app|{n} apps	{n} aplikacija|{n} aplikacije|{n} aplikacija
+@plural	{n} min ago|{n} min ago	prije {n} min|prije {n} min|prije {n} min
+@plural	{n} h ago|{n} h ago	prije {n} h|prije {n} h|prije {n} h
+@plural	{n} day ago|{n} days ago	prije {n} dan|prije {n} dana|prije {n} dana
+@msg	Couldn't open {name}: {e}	Nije moguće otvoriti {name}: {e}
+@msg	Nodalia Launcher couldn't start its window on {backend}: {e}	Nodalia Launcher nije mogao pokrenuti svoj prozor na {backend}: {e}
+@msg	Download cancelled	Preuzimanje je otkazano
+@msg	{name} updated to {version}	Aplikacija {name} ažurirana je na {version}
+@msg	{name} installed: {version}	Aplikacija {name} instalirana je: {version}
+@msg	{name} updated to {version} (this release publishes no checksum, so only its size was checked)	Aplikacija {name} ažurirana je na {version} (ovo izdanje ne objavljuje kontrolnu sumu, pa je provjerena samo veličina)
+@msg	{name} installed: {version} (this release publishes no checksum, so only its size was checked)	Aplikacija {name} instalirana je: {version} (ovo izdanje ne objavljuje kontrolnu sumu, pa je provjerena samo veličina)
+@msg	{name} was removed	Aplikacija {name} je uklonjena
+@msg	{name} is running. Quit it, then try again.	Aplikacija {name} je pokrenuta. Zatvorite je, pa pokušajte ponovo.
+@msg	{name} was installed from the {repo} repository or the AUR ({pkg}). Update it with {cmd} or sudo pacman -Syu	Aplikacija {name} instalirana je iz repozitorija {repo} ili AUR-a ({pkg}). Ažurirajte je pomoću {cmd} ili sudo pacman -Syu
+@msg	{name} was installed from the {repo} repository or the AUR ({pkg}). Update it with your AUR helper (for example: yay -S {pkg}) or sudo pacman -Syu	Aplikacija {name} instalirana je iz repozitorija {repo} ili AUR-a ({pkg}). Ažurirajte je pomoću svog AUR pomoćnika (na primjer: yay -S {pkg}) ili sudo pacman -Syu
+@msg	{name} was installed from the AUR ({pkg}). Update it with {cmd}	Aplikacija {name} instalirana je iz AUR-a ({pkg}). Ažurirajte je pomoću {cmd}
+@msg	{name} was installed from the AUR ({pkg}). Update it with your AUR helper (for example: yay -S {pkg})	Aplikacija {name} instalirana je iz AUR-a ({pkg}). Ažurirajte je pomoću svog AUR pomoćnika (na primjer: yay -S {pkg})
+@id	app.install	Instaliraj
+@id	app.update	Ažuriraj
+@id	app.open	Otvori
+@id	app.download	Preuzmi
+@id	app.reveal	Prikaži u upravitelju datoteka
+@id	app.reinstall	Ponovo instaliraj
+@id	app.uninstall	Deinstaliraj…
+@id	app.notes	Napomene uz izdanje
+@id	app.website	Web stranica
+@id	app.github	GitHub repozitorij
+@id	app.releases	Sva izdanja
+@id	launcher.update	Ažuriraj i ponovo pokreni
+@id	launcher.download	Preuzmi
+@id	launcher.notes	Šta je novo
+@id	launcher.dismiss	Odbaci
+@id	settings.open	Postavke
+@id	settings.quit	Izađi iz programa Nodalia Launcher
+@id	view.grid	Mreža
+@id	view.table	Tabela
+@id	filter.all	Sve
+@id	filter.installed	Instalirano
+@id	filter.updates	Ažuriranja
+@id	filter.notinstalled	Nije instalirano
+@id	sort.suite	Redoslijed u paketu
+@id	sort.name	Naziv
+@id	sort.inspired	Inspirisano
+@id	sort.status	Status
+@id	sort.installed	Instalirana verzija
+@id	sort.latest	Najnovija verzija
+@id	sort.released	Najnovije izdanje
+@id	help.github	GitHub
+@id	help.website	Web stranica
+@id	update.check	Provjeri ažuriranja
+@id	update.check_auto	Automatski preuzimaj i instaliraj ažuriranja
+@id	update.notify	Obavijesti me kad instalirana aplikacija ima ažuriranje
+@id	update.prereleases	Uključi pretizdanja
+@id	linux.preferred_kind	Instaliraj nove aplikacije kao
+@id	tray.close_to_tray	Nastavi raditi u sistemskoj traci kad se prozor zatvori
+@id	tray.show_on_current_desktop	Prikaži prozor na trenutnoj radnoj površini
+@id	tray.login_item	Pokreni Nodalia Launcher pri prijavi
+@id	appearance.theme	Izgled
+	Show Nodalia Launcher	Prikaži Nodalia Launcher
+	Check for Updates	Provjeri ažuriranja
+	Visit getnodalia.com	Posjeti getnodalia.com
+	Nodalia on GitHub	Nodalia na GitHubu
+@plural	Nodalia Launcher · {n} update available|Nodalia Launcher · {n} updates available	Nodalia Launcher · {n} dostupno ažuriranje|Nodalia Launcher · {n} dostupna ažuriranja|Nodalia Launcher · {n} dostupnih ažuriranja
+	Download size: {size}	Veličina preuzimanja: {size}
+	Install folder	Folder za instalaciju
+	Default install folder	Zadani folder za instalaciju
+	System default	Zadano u sistemu
+	Browse…	Pregledaj…
+	Use default	Koristi zadano
+	New installs use this folder. Updates stay in their current location.	Nove instalacije koriste ovaj folder. Ažuriranja ostaju na svojoj trenutnoj lokaciji.
+	Custom folders use AppImage on Linux.	Prilagođeni folderi na Linuxu koriste AppImage.
+	On Linux, custom folders use AppImage format.	Na Linuxu prilagođeni folderi koriste AppImage format.
+	The system manages install locations here.	Sistem ovdje upravlja lokacijama instalacije.
+@msg	couldn't use install folder {path}: {reason}	nije moguće koristiti folder za instalaciju {path}: {reason}
+@msg	this release has no AppImage for a custom install folder	ovo izdanje nema AppImage za prilagođeni folder za instalaciju
+@msg	custom install folders aren't supported on this system	prilagođeni folderi za instalaciju nisu podržani na ovom sistemu
+@msg	{path} already exists and wasn't installed by Nodalia Launcher	{path} već postoji i nije instaliran putem aplikacije Nodalia Launcher
+@msg	couldn't move {path} to Trash ({reason}). Remove it in Finder instead.	nije moguće premjestiti {path} u Smeće ({reason}). Umjesto toga ga ukloni u Finderu.
+@msg	Desktop shortcut created for {name}	Prečica na radnoj površini kreirana je za {name}
+@msg	Couldn't create the desktop shortcut: {e}	Nije moguće kreirati prečicu na radnoj površini: {e}
+@msg	A desktop shortcut named {name} already exists	Prečica na radnoj površini pod nazivom {name} već postoji
+	Apps are placed inside this folder.	Aplikacije se smještaju unutar ovog foldera.
+	Replace what's there?	Zamijeniti postojeći sadržaj?
+	{path} already exists. Installing {name} will overwrite it.	{path} već postoji. Instalacija aplikacije {name} prepisat će ga.
+	Replace	Zamijeni
+	Recently updated	Nedavno ažurirano
+	Name (A–Z)	Naziv (A–Z)
+	Name (Z–A)	Naziv (Z–A)
+	Frequently used	Često korišteno
+	Next app	Sljedeća aplikacija
+	Previous app	Prethodna aplikacija
+	Show {n} more changes	Prikaži još {n} promjena
+	Last updated: {date}	Posljednje ažuriranje: {date}
+column	Version	Verzija
+column	Author	Autor
+	Choose version	Odaberi verziju
+	latest {version}	najnovija {version}
+	{version} (latest release)	{version} (najnovije izdanje)
+	Launcher version	Verzija launchera
+	Nightly	Nightly
+	Nightly (none published yet)	Nightly (još nije objavljeno)
+	Install version {version}	Instaliraj verziju {version}
+	Download selected version	Preuzmi odabranu verziju
+	Older launcher versions require a manual reinstall.	Starije verzije launchera zahtijevaju ručnu ponovnu instalaciju.
+	Your files may not open in older versions.	Tvoje datoteke se možda neće otvoriti u starijim verzijama.
+	Enable automatic installs in Settings to follow new nightly builds.	Uključi automatske instalacije u Postavkama da pratiš nove nightly verzije.
+	Migrate Flatpak bundles to Nodalia OCI (experimental)	Migriraj Flatpak pakete na Nodalia OCI (eksperimentalno)
+	On update, switch first party apps when the matching package is available. Otherwise, keep using bundles.	Pri ažuriranju prebaci Nodalijine vlastite aplikacije na odgovarajući paket kada je dostupan. Inače nastavi koristiti pakete.
+	Version pinned to {version}. Click to unlock.	Verzija je zaključana na {version}. Klikni za otključavanje.
+	Unlock version?	Otključati verziju?
+	{app} is pinned to {version}. Follow the latest release instead?	Aplikacija {app} je zaključana na verziju {version}. Želiš li umjesto toga pratiti najnovije izdanje?
+	Unlock	Otključaj
+	Apps agents can reach: {count}	Aplikacije dostupne agentima: {count}
+	Added	Dodano
+	Remove	Ukloni
+	Add	Dodaj
+	About Nodalia Launcher	O aplikaciji Nodalia Launcher
+	Close this window	Zatvori ovaj prozor
+	Community	Zajednica
+	Install, update and open the Nodalia apps from one place.	Instaliraj, ažuriraj i otvaraj Nodalia aplikacije na jednom mjestu.
+	Keyboard shortcuts	Prečice na tastaturi
+	Main menu	Glavni meni
+	Nodalia apps	Nodalia apps
+	Office · Creator · Engineering	Office · Creator · Engineering
+	Report an issue	Prijavi problem
+	Support	Podrška
+	Support Nodalia	Podrži Nodalia
+	Use the desktop's own window controls	Koristi kontrole prozora radnog okruženja
+	Zoom in the release notes	Povećaj bilješke o izdanju
+	Zoom out the release notes	Smanji bilješke o izdanju
+suite	Everyday	Svakodnevno
+column	Suite	Paket
+letra	Writing and document design	Pisanje i oblikovanje dokumenata
+letra	The word processor that stays out of your way.	Program za obradu teksta koji ti ne smeta.
+letra	Letters, reports and books in a fast native editor. It opens and saves DOCX and keeps your layout intact.	Pisma, izvještaji i knjige u brzom nativnom uređivaču. Otvara i čuva DOCX i ostavlja tvoj raspored netaknutim.
+celdas	Spreadsheets and data	Tabele i podaci
+celdas	Spreadsheets that open instantly.	Tabele koje se otvaraju trenutno.
+celdas	Formulas, charts and large tables in a native app, with XLSX files that round-trip.	Formule, grafikoni i velike tabele u nativnoj aplikaciji, uz XLSX datoteke koje se otvaraju i čuvaju bez gubitaka.
+lamina	Presentations and slide shows	Prezentacije i slajdovi
+lamina	Slides without the weight.	Slajdovi bez balasta.
+lamina	Build and present decks in a fast native app, and open and save PPTX files.	Izradi i prikaži prezentacije u brzoj nativnoj aplikaciji te otvaraj i čuvaj PPTX datoteke.
+papel	Reading, organizing and protecting PDFs	Čitanje, organiziranje i zaštita PDF-ova
+papel	Read, organize and protect your PDFs.	Čitaj, organiziraj i zaštiti svoje PDF-ove.
+papel	View, annotate, fill, merge and sign PDF files, all on your own computer.	Pregledaj, komentariraj, popuni, spoji i potpiši PDF datoteke, sve na vlastitom računaru.
+buzon	Mail, calendar and contacts	Pošta, kalendar i kontakti
+buzon	Your mail, calendar and contacts in one place.	Tvoja pošta, kalendar i kontakti na jednom mjestu.
+buzon	A native client for IMAP, POP3 and JMAP accounts, with mail rendered safely and your passwords kept in the system keyring.	Nativni klijent za IMAP, POP3 i JMAP račune, uz siguran prikaz pošte i lozinke pohranjene u sistemskom čuvaru lozinki.
+hito	Tasks, milestones and progress	Zadaci, prekretnice i napredak
+hito	Tasks, milestones and progress for your team.	Zadaci, prekretnice i napredak tvog tima.
+hito	Plan projects, track tasks and see progress on a server you run yourself, with end-to-end encryption.	Planiraj projekte, prati zadatke i vidi napredak na serveru koji sam pokrećeš, uz end-to-end šifriranje.
+agora	Team chat on your own server	Timski chat na vlastitom serveru
+agora	Team chat on a server you run yourself.	Timski chat na serveru koji sam pokrećeš.
+agora	Workspaces, channels, threads and direct messages with end-to-end encryption, in a native desktop app.	Radni prostori, kanali, niti i direktne poruke uz end-to-end šifriranje, u nativnoj desktop aplikaciji.
+lienzo	Image editing	Uređivanje slika
+lienzo	The image editor you already know how to use.	Uređivač slika koji već znaš koristiti.
+lienzo	Layers, masks, adjustment layers, layer styles, type and brushes in a native app, with PSD files that open and save.	Slojevi, maske, slojevi za podešavanje, stilovi slojeva, tekst i četkice u nativnoj aplikaciji, uz PSD datoteke koje se otvaraju i čuvaju.
+pluma	Vector illustration	Vektorska ilustracija
+pluma	Vector illustration, drawn natively.	Vektorska ilustracija, nativno nacrtana.
+pluma	Paths, shapes, type and effects for logos and illustrations, with SVG and PDF in and out.	Putanje, oblici, tekst i efekti za logotipe i ilustracije, uz uvoz i izvoz SVG-a i PDF-a.
+pliego	Page layout and publishing	Prijelom stranica i izdavaštvo
+pliego	Page layout and publishing.	Prijelom stranica i izdavaštvo.
+pliego	Lay out magazines, books and posters with precise typography and print-ready PDF export.	Oblikuj časopise, knjige i plakate uz preciznu tipografiju i izvoz PDF-a spremnog za štampu.
+luz	Photo library and raw development	Biblioteka fotografija i razvijanje raw datoteka
+luz	Your photo library and raw developer.	Tvoja biblioteka fotografija i razvijač raw datoteka.
+luz	Organize photos and develop raw files without ever touching the originals.	Organiziraj fotografije i razvijaj raw datoteke bez diranja originala.
+toma	Video editing, color and sound	Montaža videa, boje i zvuka
+toma	Video editing, color and sound.	Montaža videa, boje i zvuka.
+toma	Cut, grade and mix video on a fast native timeline.	Montiraj, koloriraj i miksaj video na brzoj nativnoj vremenskoj liniji.
+pulso	Motion graphics and visual effects	Pokretna grafika i vizualni efekti
+pulso	Motion graphics and visual effects.	Pokretna grafika i vizualni efekti.
+pulso	Animate layers, shapes and text with keyframes, expressions and effects.	Animiraj slojeve, oblike i tekst pomoću ključnih kadrova, izraza i efekata.
+anima	2D animation	2D animacija
+anima	2D animation, frame by frame.	2D animacija, kadar po kadar.
+anima	Draw, tween and animate on a timeline, then export to video, GIF or image sequences.	Crtaj, interpoliraj i animiraj na vremenskoj liniji, a zatim izvezi u video, GIF ili nizove slika.
+trama	Interface design and prototyping	Dizajn interfejsa i prototipiranje
+trama	Interface design and prototyping.	Dizajn interfejsa i prototipiranje.
+trama	Frames with auto layout, components, styles and clickable prototypes, with live collaboration.	Okviri s automatskim rasporedom, komponente, stilovi i prototipi na koje se može kliknuti, uz saradnju uživo.
+forja	Computer-aided design and drafting	Računarom podržano projektovanje i crtanje
+forja	Computer-aided design and drafting.	Računarom podržano projektovanje i crtanje.
+forja	Precise 2D drafting and parametric drawing, with DXF and DWG files.	Precizno 2D crtanje i parametarsko crtanje, uz DXF i DWG datoteke.
+torno	Parametric 3D CAD	Parametarski 3D CAD
+torno	Parametric 3D CAD.	Parametarski 3D CAD.
+torno	Sketch, constrain and extrude solid parts with a feature timeline and a kernel written in Rust.	Skiciraj, ograniči i izvuci čvrste dijelove uz vremensku liniju operacija i jezgro napisano u Rustu.
+vortia	Fluid simulation (CFD)	Simulacija fluida (CFD)
+vortia	Fluid simulation, from geometry to results.	Simulacija fluida, od geometrije do rezultata.
+vortia	Set up, run and inspect CFD simulations in one desktop app with its own solver engine.	Postavi, pokreni i pregledaj CFD simulacije u jednoj desktop aplikaciji s vlastitim rješavačem.
+vinilo	Apple Music, natively	Apple Music, nativno
+vinilo	Apple Music, drawn natively.	Apple Music, nativno nacrtan.
+vinilo	A fast native interface for Apple Music with gapless playback and controls in your system's media panel.	Brz nativni interfejs za Apple Music s kontinuiranom reprodukcijom bez pauza i kontrolama u medijskom panelu tvog sistema.
+brujula	The Nodalix web browser	Web preglednik Nodalix
+brujula	The browser of Nodalix.	Preglednik za Nodalix.
+brujula	A fast, private web browser that comes with Nodalix.	Brz, privatan web preglednik koji dolazi uz Nodalix.
+	Something went wrong: {detail}	Nešto je pošlo po zlu: {detail}
+@msg	GitHub's request limit was reached. Try again later.	Dostignut je GitHubov limit zahtjeva. Pokušaj ponovo kasnije.
+@msg	GitHub refused the request (HTTP {status})	GitHub je odbio zahtjev (HTTP {status})
+@msg	{host} answered HTTP {status}	{host} je odgovorio s HTTP {status}
+@msg	couldn't reach {host} ({e})	nije moguće povezati se s {host} ({e})
+@msg	unreadable answer from GitHub ({e})	nečitljiv odgovor od GitHuba ({e})
+@msg	unreadable answer ({e})	nečitljiv odgovor ({e})
+@msg	the answer is larger than {max} bytes	odgovor je veći od {max} bajtova
+@msg	the download doesn't match its published checksum, so it wasn't installed	preuzimanje se ne podudara s objavljenom kontrolnom sumom, pa nije instalirano
+@msg	couldn't fetch the release's checksums ({e}). Try again	nije moguće dohvatiti kontrolne sume izdanja ({e}). Pokušaj ponovo
+@msg	the release publishes no checksum for {name}, so it can't be verified and wasn't installed. Try again later, or report it on GitHub.	izdanje ne objavljuje kontrolnu sumu za {name}, pa se ne može provjeriti i nije instalirano. Pokušaj ponovo kasnije ili to prijavi na GitHubu.
+@msg	The download paused because the connection keeps dropping. Press Resume to continue where it stopped.	Preuzimanje je pauzirano jer se veza stalno prekida. Pritisni Nastavi da nastaviš gdje je stalo.
+@msg	couldn't save the download ({e})	nije moguće sačuvati preuzetu datoteku ({e})
+@msg	{name} isn't installed	{name} nije instaliran
+@msg	{path} already exists	{path} već postoji
+@msg	{name} wasn't installed by the launcher. Remove it the way it was added.	{name} nije instaliran putem launchera. Ukloni ga na isti način na koji je dodan.
+@msg	{name} isn't where it was installed ({path})	{name} se ne nalazi tamo gdje je instaliran ({path})
+@msg	Cannot update {name} to {version}: installed version {installed} is newer	Nije moguće ažurirati {name} na {version}: instalirana verzija {installed} je novija
+@msg	Going back to an older version of {name} isn't available for this kind of install yet.	Vraćanje na stariju verziju aplikacije {name} još nije dostupno za ovu vrstu instalacije.
+@msg	the selected version isn't available yet. Check for updates before installing.	odabrana verzija još nije dostupna. Provjeri ažuriranja prije instalacije.
+@msg	the selected release hasn't been found yet. Check for updates first.	odabrano izdanje još nije pronađeno. Prvo provjeri ažuriranja.
+@msg	the app inside isn't version {version}, so it wasn't installed	aplikacija unutra nije verzija {version}, pa nije instalirana
+@msg	the download doesn't contain the app	preuzeta datoteka ne sadrži aplikaciju
+@msg	the disk image doesn't contain the app	slika diska ne sadrži aplikaciju
+@msg	couldn't open the disk image: {e}	nije moguće otvoriti sliku diska: {e}
+@msg	couldn't copy the app: {e}	nije moguće kopirati aplikaciju: {e}
+@msg	couldn't put the new copy in place ({e})	nije moguće postaviti novu kopiju na mjesto ({e})
+@msg	couldn't move the old copy aside ({e})	nije moguće premjestiti staru kopiju u stranu ({e})
+@msg	the system installer stopped with error {code}	sistemski instalater je zaustavljen s greškom {code}
+@msg	the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)	sistemski instalater je zaustavljen s greškom 127 (obično odbijena dozvola ili nedostaje polkit agent za autentifikaciju)
+@msg	the system installer was interrupted	sistemski instalater je prekinut
+@msg	installing system-wide needs polkit (pkexec), which isn't installed	instalacija na nivou sistema zahtijeva polkit (pkexec), koji nije instaliran
+@msg	the Windows Installer stopped with error {code}	Windows Installer je zaustavljen s greškom {code}
+@msg	the Windows Installer was interrupted	Windows Installer je prekinut
+@msg	Windows didn't allow the install (administrator permission is needed)	Windows nije dozvolio instalaciju (potrebna je administratorska dozvola)
+@msg	another installation is in progress. Wait for it to finish, then try again.	druga instalacija je u toku. Sačekaj da završi, pa pokušaj ponovo.
+@msg	Flatpak couldn't install the bundle: {e}	Flatpak nije mogao instalirati paket: {e}
+@msg	Flatpak couldn't install the bundle (it needs the Flathub remote for its runtime)	Flatpak nije mogao instalirati paket (potreban mu je Flathub remote za njegov runtime)
+@msg	Flatpak couldn't update {name}: {e}	Flatpak nije mogao ažurirati {name}: {e}
+@msg	Flatpak couldn't update {name}	Flatpak nije mogao ažurirati {name}
+@msg	{label} isn't supported on this system	{label} nije podržan na ovom sistemu
+@msg	this copy of Nodalia Launcher can't update itself; download the new version instead	ova kopija aplikacije Nodalia Launcher ne može sama sebe ažurirati; umjesto toga preuzmi novu verziju
+@msg	Nodalia Launcher is restarting to finish its update. Try again once it's back.	Nodalia Launcher se ponovo pokreće da bi završio ažuriranje. Pokušaj ponovo kad se vrati.
+@msg	couldn't uninstall {id}	nije moguće deinstalirati {id}
+@msg	{name} can't be removed from here	{name} se ne može ukloniti odavde
+@msg	couldn't create {path} ({e})	nije moguće kreirati {path} ({e})
+@msg	couldn't write {path} ({e})	nije moguće upisati {path} ({e})
+@msg	Couldn't show it: {e}	Nije moguće prikazati: {e}
+@msg	couldn't start {program} ({e})	nije moguće pokrenuti {program} ({e})
+@msg	{program} didn't finish within {seconds} seconds	{program} nije završio u roku od {seconds} sekundi
+	Office · Creator · Engineering · Enterprise	Office · Creator · Engineering · Enterprise
+orbe	Game engine and editor	Pokretač igara i uređivač
+orbe	Make 2D and 3D games.	Pravi 2D i 3D igre.
+orbe	Build games from scenes and nodes, script them and export them, from one editor with physics, rendering and audio built in.	Izradi igre od scena i čvorova, napiši im skripte i izvezi ih, iz jednog uređivača s ugrađenom fizikom, renderiranjem i zvukom.
+circuito	Electronics design and simulation	Projektovanje i simulacija elektronike
+circuito	Electronics, from schematic to simulation.	Elektronika, od sheme do simulacije.
+circuito	Design electronic circuits and see how they behave, in a native app that is part of Nodalia Engineering.	Projektuj elektronska kola i vidi kako se ponašaju, u nativnoj aplikaciji koja je dio paketa Nodalia Engineering.
+abaco	Engineering calculation	Inženjerski proračuni
+abaco	Engineering calculation, done natively.	Inženjerski proračuni, urađeni nativno.
+abaco	Work out the numbers behind an engineering project in a fast native app that is part of Nodalia Engineering.	Izračunaj brojke iza inženjerskog projekta u brzoj nativnoj aplikaciji koja je dio paketa Nodalia Engineering.
+codigo	Code editor	Uređivač koda
+codigo	A fast, native code editor.	Brz, nativni uređivač koda.
+codigo	Edit code in any language with syntax highlighting, language-server diagnostics, projects and search, all in a native app written in Rust.	Uređuj kod u bilo kojem jeziku uz isticanje sintakse, dijagnostiku jezičnih servera, projekte i pretragu, sve u nativnoj aplikaciji napisanoj u Rustu.
+letra	Real pages	Prave stranice
+letra	Headers, footnotes, tables of contents and a faithful print layout.	Zaglavlja, fusnote, sadržaji i vjeran raspored za štampu.
+letra	Tables and equations	Tabele i jednačine
+letra	Insert tables, images, charts and equations beside the text.	Umetni tabele, slike, grafikone i jednačine pored teksta.
+letra	Citations and review	Citati i recenzija
+letra	Spelling, track changes and a source manager for citations.	Provjera pravopisa, praćenje promjena i upravitelj izvora za citate.
+	Main window	Glavni prozor
+celdas	Formulas	Formule
+celdas	Hundreds of functions, dynamic arrays, LET and LAMBDA.	Stotine funkcija, dinamički nizovi, LET i LAMBDA.
+celdas	Charts and tables	Grafikoni i tabele
+celdas	Pivot tables, conditional formatting and seventeen chart types.	Zaokretne tabele, uslovno formatiranje i sedamnaest vrsta grafikona.
+celdas	Visual Basic macros	Visual Basic makroi
+celdas	Record macros and edit them in a modern editor with a debugger.	Snimi makroe i uređuj ih u modernom uređivaču s debagerom.
+	Dashboard	Kontrolna tabla
+	Start screen	Početni ekran
+lamina	Slides and layouts	Slajdovi i rasporedi
+lamina	Masters, themes, shapes, tables and charts at hand.	Uzorci slajdova, teme, oblici, tabele i grafikoni pri ruci.
+lamina	Charts from your sheet	Grafikoni iz tvoje tabele
+lamina	Build a chart from a spreadsheet and refresh it when data changes.	Napravi grafikon iz tabele i osvježi ga kad se podaci promijene.
+lamina	Present and print	Prikaži i štampaj
+lamina	Transitions, animations, presenter mode and printing.	Prijelazi, animacije, prezenterski način rada i štampanje.
+	Chart from a sheet	Grafikon iz tabele
+	Printing	Štampanje
+papel	View and annotate	Pregled i komentarisanje
+papel	Read PDFs, highlight, add notes and draw on any page.	Čitaj PDF-ove, označavaj, dodaj bilješke i crtaj na bilo kojoj stranici.
+papel	Fill, merge and sign	Popuni, spoji i potpiši
+papel	Complete forms, combine documents and sign them.	Popuni obrasce, spoji dokumente i potpiši ih.
+buzon	All your accounts	Svi tvoji računi
+buzon	IMAP, POP3 and JMAP in one unified inbox.	IMAP, POP3 i JMAP u jednom zajedničkom sandučetu.
+buzon	Private by default	Privatno po zadanim postavkama
+buzon	Trackers are blocked and passwords stay in the system keyring.	Alati za praćenje su blokirani, a lozinke ostaju u sistemskom čuvaru lozinki.
+buzon	Organize without effort	Organiziraj bez napora
+buzon	Filters, tags, search, snoozing and built-in translation.	Filteri, oznake, pretraga, odgađanje poruka i ugrađeno prevođenje.
+lienzo	Layers and masks	Slojevi i maske
+lienzo	Blend modes, adjustment layers, smart objects and layer styles.	Načini miješanja, slojevi za podešavanje, pametni objekti i stilovi slojeva.
+lienzo	Works with PSD	Radi s PSD-om
+lienzo	Opens and saves PSD files with their layers.	Otvara i čuva PSD datoteke zajedno s njihovim slojevima.
+lienzo	Templates to start from	Šabloni za početak
+lienzo	A gallery of calm starting points on the start screen.	Galerija mirnih polazišta na početnom ekranu.
+	Templates	Šabloni
+pluma	Paths and shapes	Putanje i oblici
+pluma	Draw with the pen and shapes, and edit every anchor point.	Crtaj perom i oblicima i uređuj svaku sidrenu tačku.
+pluma	SVG and PDF	SVG i PDF
+pluma	Opens and saves SVG and PDF files.	Otvara i čuva SVG i PDF datoteke.
+pliego	Precise typography	Precizna tipografija
+pliego	Text frames, paragraph styles and fine control over type.	Tekstualni okviri, stilovi pasusa i fina kontrola nad slovima.
+pliego	Print-ready PDF	PDF spreman za štampu
+pliego	Export PDFs with bleeds and marks for the printer.	Izvezi PDF-ove s izlivom i oznakama za štampariju.
+luz	Non-destructive editing	Nedestruktivno uređivanje
+luz	Light, color, curves and local masks; the original is never changed.	Svjetlo, boje, krive i lokalne maske; original se nikad ne mijenja.
+luz	No account, no cloud	Bez računa, bez oblaka
+luz	Everything stays on your computer.	Sve ostaje na tvom računaru.
+	Library	Biblioteka
+toma	A native timeline	Nativna vremenska linija
+toma	Cut, trim and arrange clips on a fast timeline.	Reži, skraćuj i slaži klipove na brzoj vremenskoj liniji.
+toma	Color and sound	Boja i zvuk
+toma	Grade footage and mix audio without leaving the app.	Koloriraj snimke i miksaj zvuk bez napuštanja aplikacije.
+pulso	Keyframes and expressions	Ključni kadrovi i izrazi
+pulso	Animate any property with keyframes, easing and expressions.	Animiraj bilo koje svojstvo pomoću ključnih kadrova, ublažavanja i izraza.
+pulso	Layers and effects	Slojevi i efekti
+pulso	Compose layers, shapes and text with a library of effects.	Komponuj slojeve, oblike i tekst uz biblioteku efekata.
+anima	Vector drawing	Vektorsko crtanje
+anima	Pen, pencil, brush and shapes with Bézier anchors.	Pero, olovka, četkica i oblici s Bézierovim sidrima.
+anima	Timeline and tweens	Vremenska linija i interpolacije
+anima	Layers, onion skin, keyframes and easing curves.	Slojevi, onion skin, ključni kadrovi i krive ublažavanja.
+anima	Symbols and bones	Simboli i kosti
+anima	Symbols with their own timeline, motion paths and bones.	Simboli s vlastitom vremenskom linijom, putanje kretanja i kosti.
+trama	Frames and auto layout	Okviri i automatski raspored
+trama	Design frames that rearrange themselves as content changes.	Oblikuj okvire koji se sami preslažu kad se sadržaj mijenja.
+trama	Components and styles	Komponente i stilovi
+trama	Reusable components, variants, styles and variables.	Komponente za višekratnu upotrebu, varijante, stilovi i varijable.
+trama	Prototypes together	Zajednički prototipovi
+trama	Link frames into clickable prototypes and design live with others.	Poveži okvire u prototipove na koje se može kliknuti i dizajniraj uživo s drugima.
+orbe	A scene editor	Uređivač scena
+orbe	A node tree, inspector, 2D and 3D viewports and a debugger.	Stablo čvorova, inspektor, 2D i 3D prikazi i debager.
+orbe	Rendering and physics	Renderiranje i fizika
+orbe	A Vulkan renderer, a physics engine, audio and scripting.	Vulkan renderer, fizički pokretač, zvuk i skriptiranje.
+orbe	Your projects keep opening	Tvoji projekti se i dalje otvaraju
+orbe	Existing projects and scenes open as they are.	Postojeći projekti i scene otvaraju se onakvi kakvi jesu.
+	Scene	Scena
+forja	The command line you know	Komandna linija koju već poznaješ
+forja	Prompts, aliases, coordinates, object snaps and grips.	Upiti, aliasi, koordinate, hvatišta objekata i hvataljke.
+forja	DWG and DXF	DWG i DXF
+forja	Opens and saves DWG, reads and writes DXF.	Otvara i čuva DWG, čita i piše DXF.
+forja	Annotation and plotting	Kotiranje i plotiranje
+forja	Dimensions, hatches, blocks, layouts and PDF plotting.	Kote, šrafure, blokovi, rasporedi i PDF plotiranje.
+torno	From sketch to solid	Od skice do tijela
+torno	Draw constrained sketches and extrude them into solid parts.	Crtaj skice s ograničenjima i izvlači ih u čvrste dijelove.
+torno	Feature timeline	Vremenska linija operacija
+torno	Every operation stays editable in the history of the part.	Svaka operacija ostaje uređiva u historiji dijela.
+vortia	Set up a case	Postavi slučaj
+vortia	Define the geometry, the mesh and the boundary conditions in one place.	Definiši geometriju, mrežu i granične uslove na jednom mjestu.
+vortia	Its own solver	Vlastiti rješavač
+vortia	Solves with its own engine, written in Rust.	Rješava vlastitim pokretačem napisanim u Rustu.
+vortia	Play the results	Reproduciraj rezultate
+vortia	Fields and streamlines you can play over time.	Polja i strujnice koje možeš reproducirati kroz vrijeme.
+	Flow around a body	Strujanje oko tijela
+	Sketch editor	Uređivač skica
+circuito	Schematic editor	Uređivač shema
+circuito	Drag parts onto the sheet and draw wires that snap to pins.	Prevuci dijelove na list i crtaj veze koje se hvataju za pinove.
+circuito	The circuit as code	Kolo kao kod
+circuito	A short text form of the schematic, in sync with the drawing.	Kratak tekstualni oblik sheme, usklađen s crtežom.
+circuito	A simulator of its own	Vlastiti simulator
+circuito	Operating point, AC and transient analysis.	Radna tačka, AC i tranzijentna analiza.
+	Schematic editor	Uređivač shema
+abaco	Units on every number	Jedinice uz svaki broj
+abaco	Adding metres to seconds is an error that names both dimensions.	Sabiranje metara i sekundi je greška koja imenuje obje dimenzije.
+abaco	A matrix language	Matrični jezik
+abaco	Scripts, functions and more than 350 built-in functions and plots.	Skripte, funkcije te više od 350 ugrađenih funkcija i grafikona.
+abaco	Block diagrams	Blok dijagrami
+abaco	About 60 blocks, stiff solvers and linearization.	Oko 60 blokova, kruti rješavači i linearizacija.
+	Calculation document	Dokument s proračunima
+	Block diagram	Blok dijagram
+	Script	Skripta
+agora	Channels and messages	Kanali i poruke
+agora	Workspaces, threads, reactions and direct messages.	Radni prostori, niti, reakcije i direktne poruke.
+agora	End-to-end encryption	End-to-end šifriranje
+agora	The server stores only ciphertext.	Server pohranjuje samo šifrirani tekst.
+agora	Voice and video calls	Glasovni i video pozivi
+agora	Talk with up to twelve people in a channel.	Razgovaraj s do dvanaest osoba u kanalu.
+	Encryption	Šifriranje
+hito	Projects and tasks	Projekti i zadaci
+hito	Boards, lists and milestones with assignees, due dates and checklists.	Table, liste i prekretnice s izvršiocima, rokovima i kontrolnim listama.
+hito	Progress at a glance	Napredak na prvi pogled
+hito	See what is left in every project and milestone.	Vidi šta je ostalo u svakom projektu i na svakoj prekretnici.
+hito	Your own server	Tvoj vlastiti server
+hito	End-to-end encrypted, on a server you run yourself.	End-to-end šifrirano, na serveru koji sam pokrećeš.
+vinilo	A native interface	Nativni interfejs
+vinilo	Your library, playlists and search in a native interface.	Tvoja biblioteka, plejliste i pretraga u nativnom interfejsu.
+vinilo	Gapless playback	Reprodukcija bez pauza
+vinilo	Albums play through with no gap between tracks.	Albumi se reproduciraju bez pauze između numera.
+	Player	Reproduktor
+	Queue	Red čekanja
+brujula	Fast and private	Brz i privatan
+brujula	A quick browser that keeps your browsing to itself.	Brz preglednik koji tvoje pregledavanje zadržava za sebe.
+brujula	Essentials and extensions	Osnovne stavke i proširenja
+brujula	Your favourite sites on the new tab page, and the extensions you add.	Tvoje omiljene stranice na stranici nove kartice i proširenja koja dodaš.
+	Extensions	Proširenja
+codigo	Built for speed	Napravljen za brzinu
+codigo	A file of a million lines opens and scrolls without trouble.	Datoteka od milion redova otvara se i listanje ide bez problema.
+codigo	Quality and security	Kvalitet i sigurnost
+codigo	A local analysis that finds secrets and unsafe patterns.	Lokalna analiza koja pronalazi tajne podatke i nesigurne obrasce.
+codigo	Terminal and servers	Terminal i serveri
+codigo	A real terminal, F5 to run, and language servers.	Pravi terminal, F5 za pokretanje i jezički serveri.
+	Quality report	Izvještaj o kvalitetu
+	Terminal	Terminal

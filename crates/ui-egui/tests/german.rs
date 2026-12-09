@@ -157,7 +157,9 @@ fn german_switches_persists_and_keeps_install_actions() {
     h.run_steps(3);
     h.get_by_value("English").click();
     h.run_steps(2);
-    h.get_by_label("Deutsch").click();
+    // Deutsch sits below the popup's first rows now that the picker lists 30 languages; the
+    // accessibility action scrolls it into view, as in the Georgian test.
+    h.get_by_label("Deutsch").click_accesskit();
     h.run_steps(3);
     h.get_by_value("Deutsch");
     h.get_by_label("Benachrichtigen, wenn es für eine installierte App ein Update gibt");

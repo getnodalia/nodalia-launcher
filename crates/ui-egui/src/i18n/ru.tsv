@@ -548,6 +548,10 @@ codigo	Edit code in any language with syntax highlighting, language-server diagn
 @msg	Couldn't show it: {e}	Не удалось показать: {e}
 @msg	couldn't start {program} ({e})	не удалось запустить {program} ({e})
 @msg	{program} didn't finish within {seconds} seconds	{program} не завершился за {seconds} с
+	Inspired by	По мотивам
+	Like {name}	Как {name}
+	Website (coming soon)	Сайт (скоро)
+@id	sort.inspired	По мотивам
 letra	Real pages	Настоящие страницы
 letra	Headers, footnotes, tables of contents and a faithful print layout.	Колонтитулы, сноски, оглавления и точная вёрстка для печати.
 letra	Tables and equations	Таблицы и формулы

@@ -4,7 +4,7 @@
 use std::collections::{BTreeSet, HashSet};
 
 use super::catalog::{Catalog, unescape};
-use super::lang::{name_sort_key, plural_czech, plural_east_slavic, plural_polish};
+use super::lang::{Script, name_sort_key, plural_arabic, plural_czech, plural_east_slavic, plural_hebrew, plural_polish, plural_romanian};
 use super::{LANGUAGES, Lang, LangInfo, fmt, lang_from_tag, message, tr, trn};
 
 #[test]
@@ -102,7 +102,7 @@ fn plural_forms_count_matches_language() {
             }
         }
         // The plural rule never asks for a form the catalog doesn't have.
-        for n in 0..200 {
+        for n in (0..2_000).chain([10_000, 123_456, u64::from(u32::MAX), u64::MAX]) {
             assert!((lang.plural)(n) < lang.plural_forms, "{}: {n}", lang.code);
         }
     }
@@ -566,6 +566,270 @@ fn system_font_covers_georgian_in_every_ui_family() {
     }
 }
 
+/// Every language the Launcher targets, by code, is registered once, and English is the fallback
+/// ahead of all of them.
+#[test]
+fn all_target_languages_are_registered() {
+    const TARGETS: [&str; 29] = [
+        "ar", "bg", "bs", "cs", "da", "de", "es", "fi", "fr", "he", "hu", "id", "it", "ja", "ka", "ko", "nb", "nl", "pl", "pt-BR", "ro", "ru", "sr",
+        "sv", "tr", "uk", "vi", "zh-CN", "zh-TW",
+    ];
+    assert_eq!(LANGUAGES.len(), TARGETS.len() + 1);
+    assert_eq!(LANGUAGES[0].code, "en");
+    for code in TARGETS {
+        assert_eq!(LANGUAGES.iter().filter(|l| l.code == code).count(), 1, "{code}");
+        let lang = Lang::from_code(code).unwrap_or_else(|| panic!("{code} registered"));
+        assert!(lang.complete_menus(), "{code}");
+        assert!(!lang.0.source.is_empty(), "{code} has a catalog");
+        assert_eq!(Lang::from_code(&code.to_ascii_uppercase()), Some(lang), "{code} matches regardless of case");
+    }
+    // Only the scripts the bundled faces can't draw ask for a system font.
+    for (code, script) in [
+        ("ar", Some(Script::Arabic)),
+        ("he", Some(Script::Hebrew)),
+        ("ko", Some(Script::Korean)),
+        ("ka", Some(Script::Georgian)),
+        ("ja", Some(Script::Japanese)),
+        ("zh-CN", Some(Script::Chinese)),
+        ("zh-TW", Some(Script::TraditionalChinese)),
+        ("sr", None),
+        ("bg", None),
+        ("vi", None),
+        ("ru", None),
+    ] {
+        assert_eq!(Lang::from_code(code).and_then(Lang::script), script, "{code}");
+    }
+    // Every script is somebody's script.
+    for script in Script::ALL {
+        assert!(LANGUAGES.iter().any(|l| l.script == Some(script)), "{script:?}");
+    }
+}
+
+#[test]
+fn arabic_plural_rule_works() {
+    assert_eq!(plural_arabic(0), 0);
+    assert_eq!(plural_arabic(1), 1);
+    assert_eq!(plural_arabic(2), 2);
+    for n in [3, 4, 10, 103, 110, 203] {
+        assert_eq!(plural_arabic(n), 3, "{n}");
+    }
+    for n in [11, 12, 26, 99, 111, 199, 1011] {
+        assert_eq!(plural_arabic(n), 4, "{n}");
+    }
+    for n in [100, 101, 102, 200, 201, 202, 1000, 1001, 1002] {
+        assert_eq!(plural_arabic(n), 5, "{n}");
+    }
+    for n in [0, 1, 2, 3, 11, 100, u64::MAX] {
+        assert!(plural_arabic(n) < 6, "{n}");
+    }
+    assert_eq!(trn(Lang::AR, 1, "{n} app", "{n} apps"), "تطبيق واحد");
+    assert_eq!(trn(Lang::AR, 2, "{n} app", "{n} apps"), "تطبيقان");
+    assert_eq!(trn(Lang::AR, 5, "{n} app", "{n} apps"), "5 تطبيقات");
+    assert_eq!(trn(Lang::AR, 11, "{n} app", "{n} apps"), "11 تطبيقًا");
+    assert_eq!(trn(Lang::AR, 100, "{n} app", "{n} apps"), "100 تطبيق");
+    // A key the Arabic catalog doesn't carry falls back to the English forms.
+    assert_eq!(trn(Lang::AR, 3, "{n} unknown item", "{n} unknown items"), "3 unknown items");
+}
+
+#[test]
+fn hebrew_plural_rule_works() {
+    assert_eq!(plural_hebrew(1), 0);
+    assert_eq!(plural_hebrew(2), 1);
+    for n in [0, 3, 10, 11, 21, 22, 100, u64::MAX] {
+        assert_eq!(plural_hebrew(n), 2, "{n}");
+    }
+    assert_eq!(trn(Lang::HE, 1, "{n} app", "{n} apps"), "1 אפליקציה");
+    assert_eq!(trn(Lang::HE, 3, "{n} app", "{n} apps"), "3 אפליקציות");
+}
+
+#[test]
+fn romanian_plural_rule_works() {
+    assert_eq!(plural_romanian(1), 0);
+    for n in [0, 2, 3, 19, 102, 119, 1002] {
+        assert_eq!(plural_romanian(n), 1, "{n}");
+    }
+    // 101 ends in 01, which is not in 2–19: "101 aplicații" takes the plain plural like 100 does.
+    for n in [20, 21, 99, 100, 101, 120, 200, 1000, 1001, 1020] {
+        assert_eq!(plural_romanian(n), 2, "{n}");
+    }
+    assert_eq!(trn(Lang::RO, 1, "{n} app", "{n} apps"), "1 aplicație");
+    assert_eq!(trn(Lang::RO, 3, "{n} app", "{n} apps"), "3 aplicații");
+    assert_eq!(trn(Lang::RO, 20, "{n} app", "{n} apps"), "20 de aplicații");
+}
+
+/// Bosnian and Serbian count like Russian: 1 (not 11) is one, 2–4 (not 12–14) few, the rest other.
+#[test]
+fn bosnian_and_serbian_plural_rules_work() {
+    for lang in [Lang::BS, Lang::SR] {
+        assert_eq!((lang.0.plural)(1), 0);
+        assert_eq!((lang.0.plural)(21), 0);
+        assert_eq!((lang.0.plural)(3), 1);
+        assert_eq!((lang.0.plural)(22), 1);
+        for n in [0, 5, 11, 12, 14, 25, 100] {
+            assert_eq!((lang.0.plural)(n), 2, "{} {n}", lang.code());
+        }
+    }
+    assert_eq!(trn(Lang::BS, 3, "{n} app", "{n} apps"), "3 aplikacije");
+    assert_eq!(trn(Lang::SR, 3, "{n} app", "{n} apps"), "3 апликације");
+    assert_eq!(trn(Lang::SR, 5, "{n} min ago", "{n} min ago"), "пре 5 минута");
+}
+
+/// The languages whose nouns take two forms (one, other) and the ones with a single form.
+#[test]
+fn simple_plural_rules_work() {
+    for lang in [Lang::BG, Lang::DA, Lang::FI, Lang::IT, Lang::NB, Lang::NL, Lang::SV, Lang::TR] {
+        assert_eq!(lang.0.plural_forms, 2, "{}", lang.code());
+        assert_eq!((lang.0.plural)(1), 0, "{}", lang.code());
+        for n in [0, 2, 5, 21, 100] {
+            assert_eq!((lang.0.plural)(n), 1, "{} {n}", lang.code());
+        }
+    }
+    for lang in [Lang::ID, Lang::KO, Lang::VI] {
+        assert_eq!(lang.0.plural_forms, 1, "{}", lang.code());
+        for n in [0, 1, 2, 21, 100] {
+            assert_eq!((lang.0.plural)(n), 0, "{} {n}", lang.code());
+        }
+    }
+    assert_eq!(trn(Lang::KO, 2, "{n} unknown item", "{n} unknown items"), "2 unknown items");
+    assert_eq!(trn(Lang::IT, 1, "{n} unknown item", "{n} unknown items"), "1 unknown item");
+}
+
+#[test]
+fn locale_tags_of_the_newer_languages_resolve() {
+    for (lang, tags) in [
+        (Lang::AR, &["ar", "ar-SA", "ar_EG.UTF-8", "ar-AE", "AR_ma"][..]),
+        (Lang::BG, &["bg", "bg-BG", "bg_BG.UTF-8"]),
+        (Lang::BS, &["bs", "bs-BA", "bs_BA.UTF-8", "bs-Latn-BA", "bs-Cyrl-BA"]),
+        (Lang::DA, &["da", "da-DK", "da_DK.UTF-8"]),
+        (Lang::FI, &["fi", "fi-FI", "fi_FI.UTF-8"]),
+        (Lang::HE, &["he", "he-IL", "he_IL.UTF-8", "iw", "iw-IL", "IW_il"]),
+        (Lang::ID, &["id", "id-ID", "id_ID.UTF-8", "in", "in-ID", "IN_id"]),
+        (Lang::IT, &["it", "it-IT", "it_IT.UTF-8", "it-CH"]),
+        (Lang::KO, &["ko", "ko-KR", "ko_KR.UTF-8", "KO_kr"]),
+        (Lang::NB, &["nb", "nb-NO", "nb_NO.UTF-8", "no", "no-NO", "no_NO.UTF-8", "nn", "nn-NO", "nn_NO.UTF-8", "NO_no"]),
+        (Lang::NL, &["nl", "nl-NL", "nl_NL.UTF-8", "nl-BE"]),
+        (Lang::RO, &["ro", "ro-RO", "ro_RO.UTF-8", "ro-MD"]),
+        // Only the Cyrillic Serbian is translated, so any script of `sr` lands on it.
+        (Lang::SR, &["sr", "sr-RS", "sr_RS.UTF-8", "sr-Cyrl", "sr-Cyrl-RS", "sr-Latn", "sr-Latn-RS", "sr_RS@latin"]),
+        (Lang::SV, &["sv", "sv-SE", "sv_SE.UTF-8", "sv-FI"]),
+        (Lang::TR, &["tr", "tr-TR", "tr_TR.UTF-8"]),
+        (Lang::VI, &["vi", "vi-VN", "vi_VN.UTF-8"]),
+    ] {
+        for tag in tags {
+            assert_eq!(lang_from_tag(tag), Some(lang), "{tag}");
+        }
+    }
+    assert_eq!(super::detect::first_supported(["xx-XX", "nb-NO", "en-US"]), Some(Lang::NB));
+    assert_eq!(super::detect::first_supported(["xx-XX", "iw-IL", "en-US"]), Some(Lang::HE));
+    assert_eq!(super::detect::first_supported(["fil-PH", "id-ID", "en-US"]), Some(Lang::ID));
+    // Close relatives that have no catalog stay unsupported rather than landing on a neighbour.
+    for tag in ["hr", "hr-HR", "sl", "mk", "fa", "ur", "th", "ms", "is", "ca", "el"] {
+        assert_eq!(lang_from_tag(tag), None, "{tag}");
+    }
+}
+
+/// Counts, dates and messages in a few of the newer languages, from their catalogs.
+#[test]
+fn newer_languages_translate_counts_and_messages() {
+    assert_eq!(trn(Lang::NL, 1, "{n} app", "{n} apps"), "1 app");
+    assert_eq!(trn(Lang::IT, 1, "{n} app", "{n} apps"), "1 app");
+    for lang in [
+        Lang::AR,
+        Lang::BG,
+        Lang::BS,
+        Lang::DA,
+        Lang::FI,
+        Lang::HE,
+        Lang::ID,
+        Lang::IT,
+        Lang::KO,
+        Lang::NB,
+        Lang::NL,
+        Lang::RO,
+        Lang::SR,
+        Lang::SV,
+        Lang::TR,
+        Lang::VI,
+    ] {
+        for n in [0, 1, 2, 5, 11, 21, 100] {
+            // "apps" is the same word in several of these languages, so ask for a count that isn't.
+            let counted = trn(lang, n, "{n} app", "{n} apps");
+            assert!(counted.contains(&n.to_string()) || n == 1 || n == 2, "{}: {counted}", lang.code());
+            let ago = trn(lang, n, "{n} day ago", "{n} days ago");
+            assert_ne!(ago, format!("{n} days ago"), "{}: not translated", lang.code());
+            assert_ne!(ago, format!("{n} day ago"), "{}: not translated", lang.code());
+        }
+        let updated = message(lang, "Lienzo updated to 0.5.0");
+        assert_ne!(updated, "Lienzo updated to 0.5.0", "{}", lang.code());
+        assert!(updated.contains("Lienzo") && updated.contains("0.5.0"), "{}: {updated}", lang.code());
+        assert_eq!(tr(lang, "Untranslated diagnostic"), "Untranslated diagnostic", "{}", lang.code());
+    }
+}
+
+/// The characters a catalog's own translations use outside ASCII, within `keep`.
+fn catalog_text(lang: Lang, keep: impl Fn(char) -> bool) -> String {
+    lang.0.source.lines().filter_map(|line| line.split('\t').nth(2)).flat_map(str::chars).filter(|c| keep(*c)).collect()
+}
+
+/// With a system font for Arabic, Hebrew or Korean installed, every UI family can draw the whole
+/// catalog. Machines without one (the web, minimal Linux installs) skip the language.
+#[test]
+fn system_fonts_cover_arabic_hebrew_and_korean_in_every_ui_family() {
+    use egui::{FontFamily, FontId};
+    let ranges: [(Lang, &[(char, char)]); 3] = [
+        (Lang::AR, &[('\u{0600}', '\u{06ff}'), ('\u{0750}', '\u{077f}'), ('\u{fb50}', '\u{fdff}'), ('\u{fe70}', '\u{feff}')]),
+        (Lang::HE, &[('\u{0590}', '\u{05ff}')]),
+        (Lang::KO, &[('\u{1100}', '\u{11ff}'), ('\u{3130}', '\u{318f}'), ('\u{ac00}', '\u{d7af}')]),
+    ];
+    for (lang, ranges) in ranges {
+        if !crate::theme::cjk_font_available(lang) {
+            continue;
+        }
+        let ctx = egui::Context::default();
+        crate::theme::install_fonts(&ctx, Some(lang));
+        let mut output = ctx.run_ui(egui::RawInput::default(), |_| {});
+        output.textures_delta.clear();
+        let text = catalog_text(lang, |c| ranges.iter().any(|(from, to)| (*from..=*to).contains(&c)));
+        assert!(text.chars().count() > 500, "{}: {}", lang.code(), text.chars().count());
+        for family in [FontFamily::Proportional, FontFamily::Monospace, crate::theme::medium(), crate::theme::semibold(), crate::theme::display()] {
+            ctx.fonts_mut(|fonts| {
+                assert!(fonts.has_glyphs(&FontId::new(14.0, family.clone()), &text), "{}: missing glyph in {family:?}", lang.code());
+            });
+        }
+    }
+}
+
+/// Vietnamese and Serbian (Cyrillic), among the other Latin and Cyrillic languages, need no system
+/// font: the bundled faces draw every character of their catalogs in each family that carries
+/// interface text. Fails if a language is registered that the bundle can't draw.
+#[test]
+fn bundled_fonts_draw_the_latin_and_cyrillic_catalogs() {
+    use egui::{FontFamily, FontId};
+    let ctx = egui::Context::default();
+    crate::theme::install_fonts(&ctx, None);
+    let mut output = ctx.run_ui(egui::RawInput::default(), |_| {});
+    output.textures_delta.clear();
+    let mut checked = 0;
+    for lang in Lang::all().filter(|l| !l.needs_cjk_font() && !l.0.source.is_empty()) {
+        let text = catalog_text(lang, |c| !c.is_ascii() && c.is_alphabetic());
+        for family in [FontFamily::Proportional, crate::theme::medium(), crate::theme::semibold(), crate::theme::display()] {
+            ctx.fonts_mut(|fonts| {
+                let font_id = FontId::new(14.0, family.clone());
+                let missing: String =
+                    text.chars().filter(|c| !fonts.has_glyphs(&font_id, &c.to_string())).collect::<BTreeSet<_>>().into_iter().collect();
+                assert!(missing.is_empty(), "{}: no glyph for {missing:?} in {family:?}", lang.code());
+            });
+        }
+        checked += 1;
+    }
+    assert!(checked >= 22, "only {checked} languages checked");
+    // Vietnamese stacks several diacritics on one letter; make sure those are really in the text.
+    let vi = catalog_text(Lang::VI, |c| !c.is_ascii());
+    for c in ['ế', 'ệ', 'ơ', 'ư', 'ạ', 'ả', 'ờ', 'đ'] {
+        assert!(vi.contains(c), "vi.tsv never uses {c}");
+    }
+}
+
 #[test]
 fn language_labels_come_from_the_registry() {
     use crate::settings::Settings;
@@ -582,6 +846,16 @@ fn language_labels_come_from_the_registry() {
     assert_eq!(Settings::language_label(Lang::JA.code(), Some(Lang::JA)), "Japanese (日本語)");
     assert_eq!(Settings::language_label(Lang::KA.code(), None), "Georgian");
     assert_eq!(Settings::language_label(Lang::KA.code(), Some(Lang::KA)), "Georgian (ქართული)");
+    // Arabic, Hebrew and Korean follow the same rule as Georgian: named in English until their face
+    // is the one in the font stack.
+    for (lang, english, own) in [(Lang::AR, "Arabic", "العربية"), (Lang::HE, "Hebrew", "עברית"), (Lang::KO, "Korean", "한국어")] {
+        assert_eq!(Settings::language_label(lang.code(), None), english);
+        assert_eq!(Settings::language_label(lang.code(), Some(Lang::KA)), english);
+        assert_eq!(Settings::language_label(lang.code(), Some(lang)), format!("{english} ({own})"));
+    }
+    // Serbian is Cyrillic and Vietnamese Latin: both are drawn by the bundled faces, by their own name.
+    assert_eq!(Settings::language_label(Lang::SR.code(), None), "Српски");
+    assert_eq!(Settings::language_label(Lang::VI.code(), None), "Tiếng Việt");
     assert_eq!(Settings::language_label(Settings::LANGUAGE_AUTO, None), "Auto");
     assert_eq!(Settings::language_label("xx", None), "Auto");
 }
@@ -692,4 +966,19 @@ fn picker_lists_english_first_then_names_alphabetically() {
     assert!(pos("pt-BR") < pos("ru"), "Latin names come before Cyrillic");
     assert!(pos("ru") < pos("ja"), "Cyrillic names come before CJK");
     assert_eq!(name_sort_key("Čeština"), "cestina");
+    // The new Latin names fold their accents and sit among the others, not after the other scripts.
+    assert_eq!(name_sort_key("Tiếng Việt"), "tieng viet");
+    assert_eq!(name_sort_key("Türkçe"), "turkce");
+    assert_eq!(name_sort_key("Română"), "romana");
+    assert_eq!(name_sort_key("Norsk bokmål"), "norsk bokmal");
+    assert!(pos("id") < pos("bs"), "Bahasa Indonesia and Bosanski both sort under B");
+    assert!(pos("bs") < pos("cs") && pos("cs") < pos("da") && pos("da") < pos("de"), "Bosanski, Čeština, Dansk, Deutsch");
+    assert!(pos("nl") < pos("nb") && pos("nb") < pos("pl"), "Nederlands, Norsk, Polski by folded name");
+    assert!(pos("vi") < pos("tr") && pos("tr") < pos("bg"), "Tiếng Việt and Türkçe are Latin, Български is Cyrillic");
+    assert!(pos("sr") < pos("he"), "Cyrillic names come before Hebrew");
+    assert!(pos("he") < pos("ar"), "Hebrew names come before Arabic");
+    assert!(pos("ar") < pos("ka"), "Arabic names come before Georgian");
+    assert!(pos("ka") < pos("ja"), "Georgian names come before CJK");
+    assert!(pos("ja") < pos("ko"), "Japanese before Korean, by code point");
+    assert!(pos("zh-TW") < pos("ko"), "Hangul names come last");
 }

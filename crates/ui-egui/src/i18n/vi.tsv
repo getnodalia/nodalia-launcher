@@ -1,0 +1,662 @@
+# Vietnamese (vi) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	Launcher	Launcher
+	Settings	Cài đặt
+	Check for updates	Kiểm tra cập nhật
+	Grid	Lưới
+	Table	Bảng
+	Show apps as cards	Hiển thị ứng dụng dạng thẻ
+	Show apps as a table	Hiển thị ứng dụng dạng bảng
+	All	Tất cả
+	Updates	Cập nhật
+	Not installed	Chưa cài đặt
+	Search apps	Tìm ứng dụng
+	Sort	Sắp xếp
+	Suite order	Thứ tự bộ ứng dụng
+	Name	Tên
+	Inspired by	Lấy cảm hứng từ
+	Status	Trạng thái
+	Installed version	Phiên bản đã cài
+	Latest version	Phiên bản mới nhất
+	Newest release	Bản phát hành mới nhất
+	GitHub	GitHub
+	Website	Trang web
+	Classic apps	Ứng dụng cổ điển
+	New apps	Ứng dụng mới
+	NEW	MỚI
+	Install	Cài đặt
+	Update to {v}	Cập nhật lên {v}
+	Open	Mở
+	Open {version}	Mở {version}
+	Open {installed} without updating. {latest} stays available.	Mở {installed} mà không cập nhật. {latest} vẫn khả dụng.
+	{latest} is out, but Nodalia Launcher can't install it over this copy.	{latest} đã ra mắt, nhưng Nodalia Launcher không thể cài đè lên bản sao này.
+	Nodalia Launcher can't install version {version} over this copy.	Nodalia Launcher không thể cài phiên bản {version} đè lên bản sao này.
+	Download for {os}	Tải xuống cho {os}
+	Download	Tải xuống
+	Coming soon	Sắp ra mắt
+	Checking…	Đang kiểm tra…
+	Not available	Không khả dụng
+	Offline	Ngoại tuyến
+	Downloading {done} of {total}	Đang tải xuống {done}/{total}
+	Downloading…	Đang tải xuống…
+	Reconnecting…	Đang kết nối lại…
+	Verifying…	Đang xác minh…
+	Installing, then restarting…	Đang cài đặt, sau đó khởi động lại…
+	Installing…	Đang cài đặt…
+	Removing…	Đang gỡ bỏ…
+	Pause download	Tạm dừng tải xuống
+	Cancel download	Hủy tải xuống
+	Resume download	Tiếp tục tải xuống
+	Discard download	Bỏ bản tải xuống
+	Release notes	Ghi chú phát hành
+	Show in Finder	Hiện trong Finder
+	Show in Explorer	Hiện trong Explorer
+	Show in Files	Hiện trong Files
+	Reinstall	Cài đặt lại
+	Add desktop shortcut	Thêm lối tắt trên màn hình nền
+	Uninstall…	Gỡ cài đặt…
+	Launch options…	Tùy chọn khởi chạy…
+	{name} launch options	Tùy chọn khởi chạy của {name}
+	Flags added each time the app is opened	Các cờ được thêm mỗi lần mở ứng dụng
+	Separate flags with spaces. Quote a value that has spaces in it.	Phân tách các cờ bằng dấu cách. Đặt giá trị có dấu cách trong dấu ngoặc kép.
+	A quote isn't closed.	Có dấu ngoặc kép chưa được đóng.
+	{name} wasn't opened: a quote in its launch options isn't closed.	{name} chưa được mở: có dấu ngoặc kép chưa đóng trong tùy chọn khởi chạy.
+	Save	Lưu
+	All releases	Tất cả bản phát hành
+	Nodalia Launcher {version} is available.	Nodalia Launcher {version} đã có sẵn.
+	Dismiss	Bỏ qua
+	Update and restart	Cập nhật và khởi động lại
+	A new version is available. Would you like to relaunch with the updated version?	Đã có phiên bản mới. Bạn có muốn khởi chạy lại với phiên bản đã cập nhật không?
+	A new version is available. Download it to replace this version?	Đã có phiên bản mới. Tải xuống để thay thế phiên bản này?
+	Later	Để sau
+	What's new	Có gì mới
+	No notes were published with this release.	Không có ghi chú nào được đăng kèm bản phát hành này.
+	Released {date}	Phát hành {date}
+	Open on GitHub	Mở trên GitHub
+	Close	Đóng
+	Nodalia Launcher {version}	Nodalia Launcher {version}
+	Only when I ask	Chỉ khi tôi yêu cầu
+	Automatically download and install updates	Tự động tải xuống và cài đặt bản cập nhật
+	Ask for permission once when updating all apps	Chỉ hỏi quyền một lần khi cập nhật tất cả ứng dụng
+	Notify me when an installed app has an update	Thông báo cho tôi khi ứng dụng đã cài có bản cập nhật
+	Include pre-releases (betas and release candidates)	Bao gồm bản phát hành trước (bản beta và bản ứng viên phát hành)
+	Installing on Linux	Cài đặt trên Linux
+	Installing on Windows	Cài đặt trên Windows
+	Install new apps as	Cài đặt ứng dụng mới dưới dạng
+	System package (recommended)	Gói hệ thống (khuyến nghị)
+	Updates always use the format an app was installed with.	Bản cập nhật luôn dùng định dạng mà ứng dụng đã được cài đặt.
+	Running in the background	Chạy nền
+	Keep running in the tray when the window is closed	Tiếp tục chạy trong khay hệ thống khi đóng cửa sổ
+	Hide Nodalia Launcher from the Dock while in the background	Ẩn Nodalia Launcher khỏi Dock khi chạy nền
+	Nodalia Launcher is still running	Nodalia Launcher vẫn đang chạy
+	It's in the tray: open it or quit it from the tray icon, or turn this off in the settings.	Ứng dụng đang ở khay hệ thống: mở hoặc thoát từ biểu tượng ở khay, hoặc tắt tùy chọn này trong cài đặt.
+	Show the window on the current desktop	Hiện cửa sổ trên không gian làm việc hiện tại
+	Start Nodalia Launcher when I log in	Khởi động Nodalia Launcher khi tôi đăng nhập
+	Questions, ideas and news from the Nodalia team	Câu hỏi, ý tưởng và tin tức từ nhóm Nodalia
+	Appearance	Giao diện
+	Quit Nodalia Launcher	Thoát Nodalia Launcher
+	Done	Xong
+	Uninstall {name}?	Gỡ cài đặt {name}?
+	The app will be moved to the Trash. Your documents and settings stay.	Ứng dụng sẽ được chuyển vào Thùng rác. Tài liệu và cài đặt của bạn vẫn được giữ lại.
+	Windows will remove it like any installed program. Your documents and settings stay.	Windows sẽ gỡ ứng dụng như mọi chương trình đã cài. Tài liệu và cài đặt của bạn vẫn được giữ lại.
+	Your system's package manager will remove it, and may ask for your password. Your documents and settings stay.	Trình quản lý gói của hệ thống sẽ gỡ ứng dụng và có thể yêu cầu mật khẩu của bạn. Tài liệu và cài đặt của bạn vẫn được giữ lại.
+	The app will be removed. Your documents and settings stay.	Ứng dụng sẽ bị gỡ bỏ. Tài liệu và cài đặt của bạn vẫn được giữ lại.
+	Uninstall	Gỡ cài đặt
+	Cancel	Hủy
+	Checked {ago}	Đã kiểm tra {ago}
+	just now	vừa xong
+	yesterday	hôm qua
+	{month} {day}, {year}	{day} {month}, {year}
+	Automatically	Tự động
+	Apps on this computer	Ứng dụng trên máy tính này
+	Installed apps with a newer version	Ứng dụng đã cài có phiên bản mới hơn
+	Apps you can install	Ứng dụng bạn có thể cài đặt
+	Pin to top	Ghim lên đầu
+	Unpin	Bỏ ghim
+	Pinned	Đã ghim
+	Pin {name} to top	Ghim {name} lên đầu
+	Unpin {name}	Bỏ ghim {name}
+	Reorder {name}	Sắp xếp lại {name}
+	Move up	Di chuyển lên
+	Move down	Di chuyển xuống
+	Hide App	Ẩn ứng dụng
+	Unhide App	Hiện ứng dụng
+	Hidden Apps	Ứng dụng đã ẩn
+	Apps you hid	Ứng dụng bạn đã ẩn
+	{a} and {b}	{a} và {b}
+	Learn more	Tìm hiểu thêm
+	Minimize	Thu nhỏ
+	Maximize	Phóng to
+	Restore	Khôi phục
+	New	Mới
+	OK	OK
+	Open link	Mở liên kết
+	Update	Cập nhật
+	{name} icon	Biểu tượng {name}
+	Loading Nodalia Launcher…	Đang tải Nodalia Launcher…
+	Cancel update	Hủy cập nhật
+	Stop waiting; the update can be started again later	Ngừng chờ; có thể bắt đầu lại bản cập nhật sau
+	Download again	Tải xuống lại
+	Install cancelled	Đã hủy cài đặt
+	Install cancelled. The download is kept for the next try.	Đã hủy cài đặt. Bản tải xuống được giữ lại cho lần thử tiếp theo.
+	Update cancelled	Đã hủy cập nhật
+	Uninstall cancelled	Đã hủy gỡ cài đặt
+	Retry install	Thử cài đặt lại
+	Retry update	Thử cập nhật lại
+	Retry update to {version}	Thử cập nhật lên {version} lại
+	The download is still here. It's checked again, then installed.	Bản tải xuống vẫn còn. Nó sẽ được kiểm tra lại, rồi cài đặt.
+	Waiting for another app…	Đang chờ ứng dụng khác…
+	Waiting for another download…	Đang chờ bản tải xuống khác…
+	Simultaneous downloads	Số lượt tải xuống đồng thời
+	No limit	Không giới hạn
+	Downloads running together share your connection, so each one is slower.	Các bản tải xuống chạy cùng lúc dùng chung kết nối của bạn nên mỗi bản sẽ chậm hơn.
+	Waiting for other installs…	Đang chờ các lần cài đặt khác…
+	Installer (.msi)	Trình cài đặt (.msi)
+	Portable (.zip)	Bản di động (.zip)
+	Disk image (.dmg)	Ảnh đĩa (.dmg)
+	Debian package (.deb)	Gói Debian (.deb)
+	RPM package (.rpm)	Gói RPM (.rpm)
+	Arch package (.pkg.tar.zst)	Gói Arch (.pkg.tar.zst)
+	Flatpak bundle	Gói Flatpak
+	Tarball (.tar.gz)	Tarball (.tar.gz)
+month	Jan	Th1
+month	Feb	Th2
+month	Mar	Th3
+month	Apr	Th4
+month	May	Th5
+month	Jun	Th6
+month	Jul	Th7
+month	Aug	Th8
+month	Sep	Th9
+month	Oct	Th10
+month	Nov	Th11
+month	Dec	Th12
+	Not checked yet	Chưa kiểm tra
+	GitHub's hourly limit was reached; full details return in {min} min	Đã đạt giới hạn theo giờ của GitHub; thông tin đầy đủ sẽ trở lại sau {min} phút
+	GitHub limit hit; back in {min} min	Đã đạt giới hạn GitHub; quay lại sau {min} phút
+	Installing for {platform}	Đang cài đặt cho {platform}
+	Downloads for {platform}	Bản tải xuống cho {platform}
+	No downloads for this system	Không có bản tải xuống cho hệ thống này
+	Nodalia on {name}	Nodalia trên {name}
+	Couldn't open {name}: {e}	Không thể mở {name}: {e}
+	Download cancelled	Đã hủy tải xuống
+	Available to install	Có thể cài đặt
+	Available	Khả dụng
+	Installed · up to date	Đã cài đặt · đã cập nhật
+	Update available	Có bản cập nhật
+	Installed	Đã cài đặt
+	installed	đã cài đặt
+	Not available here	Không khả dụng tại đây
+	Updating…	Đang cập nhật…
+	Update paused	Cập nhật bị tạm dừng
+	Download paused	Tải xuống bị tạm dừng
+	{version} installed → {latest} released	Đã cài {version} → đã phát hành {latest}
+	Version {version}	Phiên bản {version}
+	{installed} installed · latest {latest}	Đã cài {installed} · mới nhất {latest}
+	Installed · latest {latest}	Đã cài đặt · mới nhất {latest}
+	Version {version} installed	Đã cài phiên bản {version}
+	Version {latest}	Phiên bản {latest}
+	No release published yet	Chưa có bản phát hành nào
+	Nodalia Launcher	Nodalia Launcher
+	App	Ứng dụng
+	Latest	Mới nhất
+	Released	Phát hành
+	Auto	Tự động
+	Language	Ngôn ngữ
+	Ascending	Tăng dần
+	Descending	Giảm dần
+	Click to reverse the order	Nhấp để đảo ngược thứ tự
+	Click to sort by this column	Nhấp để sắp xếp theo cột này
+	Like {name}	Giống {name}
+	{done} of {total}	{done}/{total}
+	Downloading	Đang tải xuống
+	Verifying checksum…	Đang xác minh mã kiểm tra…
+	Resume	Tiếp tục
+	{done} of {total} downloaded	Đã tải {done}/{total}
+	{done} downloaded	Đã tải {done}
+	Checking for updates…	Đang kiểm tra cập nhật…
+	Downloads the new version, replaces this one and opens it again	Tải xuống phiên bản mới, thay thế bản này và mở lại
+	Couldn't check for updates: {f}	Không thể kiểm tra cập nhật: {f}
+	Website (coming soon)	Trang web (sắp ra mắt)
+	GitHub repository	Kho GitHub
+	Nodalia	Nodalia
+	Update 1 app	Cập nhật 1 ứng dụng
+	Update all ({count})	Cập nhật tất cả ({count})
+	⊞  Grid	⊞  Lưới
+	☰  Table	☰  Bảng
+	🔍  Search apps	🔍  Tìm ứng dụng
+	{name} {version}	{name} {version}
+	Match system	Theo hệ thống
+	Dark	Tối
+	Light	Sáng
+	Full changelog	Nhật ký thay đổi đầy đủ
+	link	liên kết
+	No apps match	Không có ứng dụng phù hợp
+	Open Nodalia Launcher to update.	Mở Nodalia Launcher để cập nhật.
+	{name} {v} is available	{name} {v} đã có sẵn
+	{count} updates are available	Có {count} bản cập nhật
+	These notes weren't fetched (GitHub's request limit was reached). They're on the release page.	Không tải được các ghi chú này (đã đạt giới hạn yêu cầu của GitHub). Bạn có thể xem chúng trên trang phát hành.
+	When on, opening the launcher from the menu bar brings its window to the desktop you're on. When off, macOS switches you to the desktop the window was on.	Khi bật, mở launcher từ thanh menu sẽ đưa cửa sổ của nó đến không gian làm việc bạn đang dùng. Khi tắt, macOS chuyển bạn đến không gian làm việc nơi cửa sổ đang ở.
+	Couldn't change the login item: {e}	Không thể thay đổi mục đăng nhập: {e}
+column	App	Ứng dụng
+column	Installed	Đã cài
+column	Latest	Mới nhất
+column	Released	Phát hành
+filter	Installed	Đã cài đặt
+	App details	Chi tiết ứng dụng
+	More actions for {name}	Thêm thao tác cho {name}
+	Close (Esc)	Đóng (Esc)
+	Features	Tính năng
+	Latest release	Bản phát hành mới nhất
+	Version	Phiên bản
+	Platforms	Nền tảng
+	Releases	Bản phát hành
+	Enlarge picture	Phóng to hình ảnh
+	Click to enlarge	Nhấp để phóng to
+	Previous picture (←)	Hình trước (←)
+	Next picture (→)	Hình tiếp theo (→)
+	Loading pictures…	Đang tải hình ảnh…
+	Pictures couldn't be loaded. Reopen this page to try again.	Không thể tải hình ảnh. Hãy mở lại trang này để thử lại.
+	{name} details	Chi tiết {name}
+@plural	{n} app|{n} apps	{n} ứng dụng
+@plural	{n} min ago|{n} min ago	{n} phút trước
+@plural	{n} h ago|{n} h ago	{n} giờ trước
+@plural	{n} day ago|{n} days ago	{n} ngày trước
+@msg	Couldn't open {name}: {e}	Không thể mở {name}: {e}
+@msg	Nodalia Launcher couldn't start its window on {backend}: {e}	Nodalia Launcher không thể khởi động cửa sổ của nó trên {backend}: {e}
+@msg	Download cancelled	Đã hủy tải xuống
+@msg	{name} updated to {version}	{name} đã được cập nhật lên {version}
+@msg	{name} installed: {version}	{name} đã được cài đặt: {version}
+@msg	{name} updated to {version} (this release publishes no checksum, so only its size was checked)	{name} đã được cập nhật lên {version} (bản phát hành này không công bố mã kiểm tra nên chỉ kiểm tra kích thước)
+@msg	{name} installed: {version} (this release publishes no checksum, so only its size was checked)	{name} đã được cài đặt: {version} (bản phát hành này không công bố mã kiểm tra nên chỉ kiểm tra kích thước)
+@msg	{name} was removed	{name} đã được gỡ bỏ
+@msg	{name} is running. Quit it, then try again.	{name} đang chạy. Hãy thoát nó rồi thử lại.
+@msg	{name} was installed from the {repo} repository or the AUR ({pkg}). Update it with {cmd} or sudo pacman -Syu	{name} được cài từ kho {repo} hoặc AUR ({pkg}). Cập nhật bằng {cmd} hoặc sudo pacman -Syu
+@msg	{name} was installed from the {repo} repository or the AUR ({pkg}). Update it with your AUR helper (for example: yay -S {pkg}) or sudo pacman -Syu	{name} được cài từ kho {repo} hoặc AUR ({pkg}). Cập nhật bằng trình trợ giúp AUR của bạn (ví dụ: yay -S {pkg}) hoặc sudo pacman -Syu
+@msg	{name} was installed from the AUR ({pkg}). Update it with {cmd}	{name} được cài từ AUR ({pkg}). Cập nhật bằng {cmd}
+@msg	{name} was installed from the AUR ({pkg}). Update it with your AUR helper (for example: yay -S {pkg})	{name} được cài từ AUR ({pkg}). Cập nhật bằng trình trợ giúp AUR của bạn (ví dụ: yay -S {pkg})
+@id	app.install	Cài đặt
+@id	app.update	Cập nhật
+@id	app.open	Mở
+@id	app.download	Tải xuống
+@id	app.reveal	Hiện trong thư mục
+@id	app.reinstall	Cài đặt lại
+@id	app.uninstall	Gỡ cài đặt
+@id	app.notes	Ghi chú phát hành
+@id	app.website	Trang web
+@id	app.github	GitHub
+@id	app.releases	Bản phát hành
+@id	launcher.update	Cập nhật Launcher
+@id	launcher.download	Tải xuống Launcher
+@id	launcher.notes	Ghi chú phát hành của Launcher
+@id	launcher.dismiss	Bỏ qua
+@id	settings.open	Cài đặt
+@id	settings.quit	Thoát
+@id	view.grid	Lưới
+@id	view.table	Bảng
+@id	filter.all	Tất cả
+@id	filter.installed	Đã cài đặt
+@id	filter.updates	Cập nhật
+@id	filter.notinstalled	Chưa cài đặt
+@id	sort.suite	Thứ tự bộ ứng dụng
+@id	sort.name	Tên
+@id	sort.inspired	Lấy cảm hứng từ
+@id	sort.status	Trạng thái
+@id	sort.installed	Đã cài đặt
+@id	sort.latest	Mới nhất
+@id	sort.released	Phát hành
+@id	help.github	Nodalia trên GitHub
+@id	help.website	Trang web Nodalia
+@id	update.check	Kiểm tra cập nhật
+@id	update.check_auto	Tự động tải xuống và cài đặt bản cập nhật
+@id	update.notify	Thông báo cho tôi về bản cập nhật
+@id	update.prereleases	Bao gồm bản phát hành trước
+@id	linux.preferred_kind	Định dạng ưu tiên trên Linux
+@id	tray.close_to_tray	Tiếp tục chạy trong khay hệ thống khi đóng cửa sổ
+@id	tray.show_on_current_desktop	Hiện cửa sổ trên không gian làm việc hiện tại
+@id	tray.login_item	Khởi động khi đăng nhập
+@id	appearance.theme	Chủ đề
+	Show Nodalia Launcher	Hiện Nodalia Launcher
+	Check for Updates	Kiểm tra bản cập nhật
+	Visit getnodalia.com	Truy cập getnodalia.com
+	Nodalia on GitHub	Nodalia trên GitHub
+@plural	Nodalia Launcher · {n} update available|Nodalia Launcher · {n} updates available	Nodalia Launcher · {n} bản cập nhật khả dụng
+	Download size: {size}	Dung lượng tải xuống: {size}
+	Install folder	Thư mục cài đặt
+	Default install folder	Thư mục cài đặt mặc định
+	System default	Mặc định hệ thống
+	Browse…	Duyệt…
+	Use default	Dùng mặc định
+	New installs use this folder. Updates stay in their current location.	Các lần cài mới dùng thư mục này. Bản cập nhật giữ nguyên vị trí hiện tại.
+	Custom folders use AppImage on Linux.	Thư mục tùy chỉnh dùng AppImage trên Linux.
+	On Linux, custom folders use AppImage format.	Trên Linux, thư mục tùy chỉnh dùng định dạng AppImage.
+	The system manages install locations here.	Hệ thống quản lý vị trí cài đặt tại đây.
+@msg	couldn't use install folder {path}: {reason}	không thể dùng thư mục cài đặt {path}: {reason}
+@msg	this release has no AppImage for a custom install folder	bản phát hành này không có AppImage cho thư mục cài đặt tùy chỉnh
+@msg	custom install folders aren't supported on this system	thư mục cài đặt tùy chỉnh không được hỗ trợ trên hệ thống này
+@msg	{path} already exists and wasn't installed by Nodalia Launcher	{path} đã tồn tại và không do Nodalia Launcher cài đặt
+@msg	couldn't move {path} to Trash ({reason}). Remove it in Finder instead.	không thể chuyển {path} vào Thùng rác ({reason}). Hãy gỡ nó trong Finder.
+@msg	Desktop shortcut created for {name}	Đã tạo lối tắt trên màn hình nền cho {name}
+@msg	Couldn't create the desktop shortcut: {e}	Không thể tạo lối tắt trên màn hình nền: {e}
+@msg	A desktop shortcut named {name} already exists	Đã có lối tắt trên màn hình nền tên {name}
+	Apps are placed inside this folder.	Các ứng dụng được đặt bên trong thư mục này.
+	Replace what's there?	Thay thế nội dung hiện có?
+	{path} already exists. Installing {name} will overwrite it.	{path} đã tồn tại. Việc cài đặt {name} sẽ ghi đè lên nó.
+	Replace	Thay thế
+	Recently updated	Mới cập nhật gần đây
+	Name (A–Z)	Tên (A–Z)
+	Name (Z–A)	Tên (Z–A)
+	Frequently used	Dùng thường xuyên
+	Next app	Ứng dụng tiếp theo
+	Previous app	Ứng dụng trước
+	Show {n} more changes	Hiện thêm {n} thay đổi
+	Last updated: {date}	Cập nhật lần cuối: {date}
+column	Version	Phiên bản
+column	Author	Tác giả
+	Choose version	Chọn phiên bản
+	latest {version}	mới nhất {version}
+	{version} (latest release)	{version} (bản phát hành mới nhất)
+	Launcher version	Phiên bản Launcher
+	Nightly	Nightly
+	Nightly (none published yet)	Nightly (chưa có bản nào được phát hành)
+	Install version {version}	Cài đặt phiên bản {version}
+	Download selected version	Tải xuống phiên bản đã chọn
+	Older launcher versions require a manual reinstall.	Các phiên bản Launcher cũ hơn yêu cầu cài đặt lại thủ công.
+	Your files may not open in older versions.	Tệp của bạn có thể không mở được trong các phiên bản cũ hơn.
+	Enable automatic installs in Settings to follow new nightly builds.	Bật cài đặt tự động trong Cài đặt để theo dõi các bản nightly mới.
+	Migrate Flatpak bundles to Nodalia OCI (experimental)	Chuyển các gói Flatpak sang Nodalia OCI (thử nghiệm)
+	On update, switch first party apps when the matching package is available. Otherwise, keep using bundles.	Khi cập nhật, chuyển sang ứng dụng chính thức của Nodalia nếu có gói tương ứng. Nếu không, tiếp tục dùng các gói hiện tại.
+	Version pinned to {version}. Click to unlock.	Phiên bản được ghim ở {version}. Nhấp để mở khóa.
+	Unlock version?	Mở khóa phiên bản?
+	{app} is pinned to {version}. Follow the latest release instead?	{app} đang được ghim ở {version}. Theo dõi bản phát hành mới nhất thay thế?
+	Unlock	Mở khóa
+	Apps agents can reach: {count}	Ứng dụng mà tác nhân có thể truy cập: {count}
+	Added	Đã thêm
+	Remove	Gỡ bỏ
+	Add	Thêm
+	About Nodalia Launcher	Giới thiệu Nodalia Launcher
+	Close this window	Đóng cửa sổ này
+	Community	Cộng đồng
+	Install, update and open the Nodalia apps from one place.	Cài đặt, cập nhật và mở các ứng dụng Nodalia từ một nơi.
+	Keyboard shortcuts	Phím tắt
+	Main menu	Menu chính
+	Nodalia apps	Nodalia apps
+	Office · Creator · Engineering	Office · Creator · Engineering
+	Report an issue	Báo cáo sự cố
+	Support	Hỗ trợ
+	Support Nodalia	Ủng hộ Nodalia
+	Use the desktop's own window controls	Dùng nút điều khiển cửa sổ riêng của môi trường desktop
+	Zoom in the release notes	Phóng to ghi chú phát hành
+	Zoom out the release notes	Thu nhỏ ghi chú phát hành
+suite	Everyday	Hằng ngày
+column	Suite	Bộ ứng dụng
+letra	Writing and document design	Soạn thảo và thiết kế tài liệu
+letra	The word processor that stays out of your way.	Trình soạn thảo văn bản không làm phiền bạn.
+letra	Letters, reports and books in a fast native editor. It opens and saves DOCX and keeps your layout intact.	Thư, báo cáo và sách trong một trình soạn thảo gốc nhanh. Mở và lưu DOCX, giữ nguyên bố cục của bạn.
+celdas	Spreadsheets and data	Bảng tính và dữ liệu
+celdas	Spreadsheets that open instantly.	Bảng tính mở ra tức thì.
+celdas	Formulas, charts and large tables in a native app, with XLSX files that round-trip.	Công thức, biểu đồ và bảng lớn trong một ứng dụng gốc, với tệp XLSX mở và lưu không mất dữ liệu.
+lamina	Presentations and slide shows	Bài thuyết trình và trình chiếu
+lamina	Slides without the weight.	Trang chiếu không nặng nề.
+lamina	Build and present decks in a fast native app, and open and save PPTX files.	Tạo và trình bày bài thuyết trình trong một ứng dụng gốc nhanh, đồng thời mở và lưu tệp PPTX.
+papel	Reading, organizing and protecting PDFs	Đọc, sắp xếp và bảo vệ PDF
+papel	Read, organize and protect your PDFs.	Đọc, sắp xếp và bảo vệ các tệp PDF của bạn.
+papel	View, annotate, fill, merge and sign PDF files, all on your own computer.	Xem, chú thích, điền, gộp và ký tệp PDF, tất cả ngay trên máy tính của bạn.
+buzon	Mail, calendar and contacts	Thư, lịch và danh bạ
+buzon	Your mail, calendar and contacts in one place.	Thư, lịch và danh bạ của bạn ở cùng một nơi.
+buzon	A native client for IMAP, POP3 and JMAP accounts, with mail rendered safely and your passwords kept in the system keyring.	Ứng dụng khách gốc cho tài khoản IMAP, POP3 và JMAP, hiển thị thư an toàn và lưu mật khẩu của bạn trong chuỗi khóa hệ thống.
+hito	Tasks, milestones and progress	Nhiệm vụ, cột mốc và tiến độ
+hito	Tasks, milestones and progress for your team.	Nhiệm vụ, cột mốc và tiến độ cho nhóm của bạn.
+hito	Plan projects, track tasks and see progress on a server you run yourself, with end-to-end encryption.	Lập kế hoạch dự án, theo dõi nhiệm vụ và xem tiến độ trên máy chủ do bạn tự vận hành, với mã hóa đầu cuối.
+agora	Team chat on your own server	Trò chuyện nhóm trên máy chủ của riêng bạn
+agora	Team chat on a server you run yourself.	Trò chuyện nhóm trên máy chủ do bạn tự vận hành.
+agora	Workspaces, channels, threads and direct messages with end-to-end encryption, in a native desktop app.	Không gian làm việc, kênh, luồng và tin nhắn trực tiếp với mã hóa đầu cuối, trong một ứng dụng máy tính gốc.
+lienzo	Image editing	Chỉnh sửa ảnh
+lienzo	The image editor you already know how to use.	Trình chỉnh sửa ảnh mà bạn đã biết cách dùng.
+lienzo	Layers, masks, adjustment layers, layer styles, type and brushes in a native app, with PSD files that open and save.	Lớp, mặt nạ, lớp điều chỉnh, kiểu lớp, văn bản và cọ trong một ứng dụng gốc, với tệp PSD mở và lưu được.
+pluma	Vector illustration	Minh họa vector
+pluma	Vector illustration, drawn natively.	Minh họa vector, được vẽ bằng công nghệ gốc.
+pluma	Paths, shapes, type and effects for logos and illustrations, with SVG and PDF in and out.	Đường dẫn, hình dạng, văn bản và hiệu ứng cho logo và minh họa, với SVG và PDF vào và ra.
+pliego	Page layout and publishing	Dàn trang và xuất bản
+pliego	Page layout and publishing.	Dàn trang và xuất bản.
+pliego	Lay out magazines, books and posters with precise typography and print-ready PDF export.	Dàn trang tạp chí, sách và áp phích với kiểu chữ chính xác và xuất PDF sẵn sàng để in.
+luz	Photo library and raw development	Thư viện ảnh và xử lý ảnh RAW
+luz	Your photo library and raw developer.	Thư viện ảnh và trình xử lý ảnh RAW của bạn.
+luz	Organize photos and develop raw files without ever touching the originals.	Sắp xếp ảnh và xử lý tệp RAW mà không bao giờ động đến bản gốc.
+toma	Video editing, color and sound	Dựng video, màu sắc và âm thanh
+toma	Video editing, color and sound.	Dựng video, màu sắc và âm thanh.
+toma	Cut, grade and mix video on a fast native timeline.	Cắt, chỉnh màu và trộn video trên dòng thời gian gốc nhanh.
+pulso	Motion graphics and visual effects	Đồ họa chuyển động và hiệu ứng hình ảnh
+pulso	Motion graphics and visual effects.	Đồ họa chuyển động và hiệu ứng hình ảnh.
+pulso	Animate layers, shapes and text with keyframes, expressions and effects.	Tạo hoạt ảnh cho lớp, hình dạng và văn bản bằng khung hình chính, biểu thức và hiệu ứng.
+anima	2D animation	Hoạt hình 2D
+anima	2D animation, frame by frame.	Hoạt hình 2D, từng khung hình một.
+anima	Draw, tween and animate on a timeline, then export to video, GIF or image sequences.	Vẽ, nội suy và tạo hoạt ảnh trên dòng thời gian, rồi xuất sang video, GIF hoặc chuỗi ảnh.
+trama	Interface design and prototyping	Thiết kế giao diện và tạo nguyên mẫu
+trama	Interface design and prototyping.	Thiết kế giao diện và tạo nguyên mẫu.
+trama	Frames with auto layout, components, styles and clickable prototypes, with live collaboration.	Khung với bố cục tự động, thành phần, kiểu và nguyên mẫu có thể nhấp, với cộng tác trực tiếp.
+forja	Computer-aided design and drafting	Thiết kế và vẽ kỹ thuật có máy tính hỗ trợ
+forja	Computer-aided design and drafting.	Thiết kế và vẽ kỹ thuật có máy tính hỗ trợ.
+forja	Precise 2D drafting and parametric drawing, with DXF and DWG files.	Vẽ 2D chính xác và vẽ tham số, với tệp DXF và DWG.
+torno	Parametric 3D CAD	CAD 3D tham số
+torno	Parametric 3D CAD.	CAD 3D tham số.
+torno	Sketch, constrain and extrude solid parts with a feature timeline and a kernel written in Rust.	Phác thảo, ràng buộc và đùn các chi tiết khối đặc với dòng thời gian tính năng và lõi viết bằng Rust.
+vortia	Fluid simulation (CFD)	Mô phỏng chất lưu (CFD)
+vortia	Fluid simulation, from geometry to results.	Mô phỏng chất lưu, từ hình học đến kết quả.
+vortia	Set up, run and inspect CFD simulations in one desktop app with its own solver engine.	Thiết lập, chạy và kiểm tra mô phỏng CFD trong một ứng dụng máy tính với bộ giải riêng.
+vinilo	Apple Music, natively	Apple Music, bản gốc
+vinilo	Apple Music, drawn natively.	Apple Music, được vẽ bằng công nghệ gốc.
+vinilo	A fast native interface for Apple Music with gapless playback and controls in your system's media panel.	Giao diện gốc nhanh cho Apple Music với phát liền mạch và các điều khiển trong bảng phương tiện của hệ thống.
+brujula	The Nodalix web browser	Trình duyệt web Nodalix
+brujula	The browser of Nodalix.	Trình duyệt của Nodalix.
+brujula	A fast, private web browser that comes with Nodalix.	Trình duyệt web nhanh, riêng tư đi kèm với Nodalix.
+	Something went wrong: {detail}	Đã xảy ra lỗi: {detail}
+@msg	GitHub's request limit was reached. Try again later.	Đã đạt giới hạn yêu cầu của GitHub. Hãy thử lại sau.
+@msg	GitHub refused the request (HTTP {status})	GitHub đã từ chối yêu cầu (HTTP {status})
+@msg	{host} answered HTTP {status}	{host} trả lời HTTP {status}
+@msg	couldn't reach {host} ({e})	không thể kết nối tới {host} ({e})
+@msg	unreadable answer from GitHub ({e})	phản hồi từ GitHub không đọc được ({e})
+@msg	unreadable answer ({e})	phản hồi không đọc được ({e})
+@msg	the answer is larger than {max} bytes	phản hồi lớn hơn {max} byte
+@msg	the download doesn't match its published checksum, so it wasn't installed	bản tải xuống không khớp với mã kiểm tra đã công bố nên chưa được cài đặt
+@msg	couldn't fetch the release's checksums ({e}). Try again	không thể lấy mã kiểm tra của bản phát hành ({e}). Hãy thử lại
+@msg	the release publishes no checksum for {name}, so it can't be verified and wasn't installed. Try again later, or report it on GitHub.	bản phát hành không công bố mã kiểm tra cho {name} nên không thể xác minh và chưa được cài đặt. Hãy thử lại sau hoặc báo cáo trên GitHub.
+@msg	The download paused because the connection keeps dropping. Press Resume to continue where it stopped.	Quá trình tải xuống bị tạm dừng vì kết nối liên tục bị ngắt. Nhấn Tiếp tục để tiếp tục từ chỗ đã dừng.
+@msg	couldn't save the download ({e})	không thể lưu bản tải xuống ({e})
+@msg	{name} isn't installed	{name} chưa được cài đặt
+@msg	{path} already exists	{path} đã tồn tại
+@msg	{name} wasn't installed by the launcher. Remove it the way it was added.	{name} không do launcher cài đặt. Hãy gỡ nó theo cách đã dùng để thêm vào.
+@msg	{name} isn't where it was installed ({path})	{name} không nằm ở nơi đã được cài đặt ({path})
+@msg	Cannot update {name} to {version}: installed version {installed} is newer	Không thể cập nhật {name} lên {version}: phiên bản đã cài {installed} mới hơn
+@msg	Going back to an older version of {name} isn't available for this kind of install yet.	Quay lại phiên bản cũ hơn của {name} chưa khả dụng cho kiểu cài đặt này.
+@msg	the selected version isn't available yet. Check for updates before installing.	phiên bản đã chọn chưa khả dụng. Hãy kiểm tra cập nhật trước khi cài đặt.
+@msg	the selected release hasn't been found yet. Check for updates first.	chưa tìm thấy bản phát hành đã chọn. Hãy kiểm tra cập nhật trước.
+@msg	the app inside isn't version {version}, so it wasn't installed	ứng dụng bên trong không phải phiên bản {version} nên chưa được cài đặt
+@msg	the download doesn't contain the app	bản tải xuống không chứa ứng dụng
+@msg	the disk image doesn't contain the app	ảnh đĩa không chứa ứng dụng
+@msg	couldn't open the disk image: {e}	không thể mở ảnh đĩa: {e}
+@msg	couldn't copy the app: {e}	không thể sao chép ứng dụng: {e}
+@msg	couldn't put the new copy in place ({e})	không thể đặt bản sao mới vào đúng chỗ ({e})
+@msg	couldn't move the old copy aside ({e})	không thể dời bản sao cũ sang một bên ({e})
+@msg	the system installer stopped with error {code}	trình cài đặt hệ thống đã dừng với lỗi {code}
+@msg	the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)	trình cài đặt hệ thống đã dừng với lỗi 127 (thường là bị từ chối quyền hoặc không có tác nhân xác thực polkit)
+@msg	the system installer was interrupted	trình cài đặt hệ thống đã bị gián đoạn
+@msg	installing system-wide needs polkit (pkexec), which isn't installed	cài đặt trên toàn hệ thống cần polkit (pkexec), nhưng chưa được cài
+@msg	the Windows Installer stopped with error {code}	Windows Installer đã dừng với lỗi {code}
+@msg	the Windows Installer was interrupted	Windows Installer đã bị gián đoạn
+@msg	Windows didn't allow the install (administrator permission is needed)	Windows không cho phép cài đặt (cần quyền quản trị viên)
+@msg	another installation is in progress. Wait for it to finish, then try again.	một lần cài đặt khác đang diễn ra. Hãy đợi nó hoàn tất rồi thử lại.
+@msg	Flatpak couldn't install the bundle: {e}	Flatpak không thể cài đặt gói: {e}
+@msg	Flatpak couldn't install the bundle (it needs the Flathub remote for its runtime)	Flatpak không thể cài đặt gói (cần kho Flathub cho runtime của nó)
+@msg	Flatpak couldn't update {name}: {e}	Flatpak không thể cập nhật {name}: {e}
+@msg	Flatpak couldn't update {name}	Flatpak không thể cập nhật {name}
+@msg	{label} isn't supported on this system	{label} không được hỗ trợ trên hệ thống này
+@msg	this copy of Nodalia Launcher can't update itself; download the new version instead	bản sao Nodalia Launcher này không thể tự cập nhật; hãy tải xuống phiên bản mới
+@msg	Nodalia Launcher is restarting to finish its update. Try again once it's back.	Nodalia Launcher đang khởi động lại để hoàn tất bản cập nhật. Hãy thử lại khi nó đã trở lại.
+@msg	couldn't uninstall {id}	không thể gỡ cài đặt {id}
+@msg	{name} can't be removed from here	không thể gỡ {name} từ đây
+@msg	couldn't create {path} ({e})	không thể tạo {path} ({e})
+@msg	couldn't write {path} ({e})	không thể ghi {path} ({e})
+@msg	Couldn't show it: {e}	Không thể hiển thị: {e}
+@msg	couldn't start {program} ({e})	không thể khởi động {program} ({e})
+@msg	{program} didn't finish within {seconds} seconds	{program} chưa hoàn tất trong {seconds} giây
+	Office · Creator · Engineering · Enterprise	Văn phòng · Sáng tạo · Kỹ thuật · Doanh nghiệp
+orbe	Game engine and editor	Công cụ và trình soạn game
+orbe	Make 2D and 3D games.	Làm game 2D và 3D.
+orbe	Build games from scenes and nodes, script them and export them, from one editor with physics, rendering and audio built in.	Xây dựng game từ các cảnh và nút, viết tập lệnh và xuất bản chúng, từ một trình soạn thảo với vật lý, kết xuất và âm thanh tích hợp sẵn.
+circuito	Electronics design and simulation	Thiết kế và mô phỏng điện tử
+circuito	Electronics, from schematic to simulation.	Điện tử, từ sơ đồ mạch đến mô phỏng.
+circuito	Design electronic circuits and see how they behave, in a native app that is part of Nodalia Engineering.	Thiết kế mạch điện tử và xem chúng hoạt động ra sao, trong một ứng dụng gốc thuộc Nodalia Engineering.
+abaco	Engineering calculation	Tính toán kỹ thuật
+abaco	Engineering calculation, done natively.	Tính toán kỹ thuật, bằng công nghệ gốc.
+abaco	Work out the numbers behind an engineering project in a fast native app that is part of Nodalia Engineering.	Tính các con số đằng sau một dự án kỹ thuật trong một ứng dụng gốc nhanh thuộc Nodalia Engineering.
+codigo	Code editor	Trình soạn thảo mã
+codigo	A fast, native code editor.	Trình soạn thảo mã gốc, nhanh.
+codigo	Edit code in any language with syntax highlighting, language-server diagnostics, projects and search, all in a native app written in Rust.	Soạn mã ở mọi ngôn ngữ với tô sáng cú pháp, chẩn đoán từ máy chủ ngôn ngữ, dự án và tìm kiếm, tất cả trong một ứng dụng gốc viết bằng Rust.
+letra	Real pages	Trang thật
+letra	Headers, footnotes, tables of contents and a faithful print layout.	Đầu trang, chú thích cuối trang, mục lục và bố cục in trung thực.
+letra	Tables and equations	Bảng và phương trình
+letra	Insert tables, images, charts and equations beside the text.	Chèn bảng, hình ảnh, biểu đồ và phương trình bên cạnh văn bản.
+letra	Citations and review	Trích dẫn và rà soát
+letra	Spelling, track changes and a source manager for citations.	Kiểm tra chính tả, theo dõi thay đổi và trình quản lý nguồn cho trích dẫn.
+	Main window	Cửa sổ chính
+celdas	Formulas	Công thức
+celdas	Hundreds of functions, dynamic arrays, LET and LAMBDA.	Hàng trăm hàm, mảng động, LET và LAMBDA.
+celdas	Charts and tables	Biểu đồ và bảng
+celdas	Pivot tables, conditional formatting and seventeen chart types.	Bảng tổng hợp, định dạng có điều kiện và mười bảy loại biểu đồ.
+celdas	Visual Basic macros	Macro Visual Basic
+celdas	Record macros and edit them in a modern editor with a debugger.	Ghi macro và chỉnh sửa trong một trình soạn thảo hiện đại có trình gỡ lỗi.
+	Dashboard	Bảng điều khiển
+	Start screen	Màn hình bắt đầu
+lamina	Slides and layouts	Trang chiếu và bố cục
+lamina	Masters, themes, shapes, tables and charts at hand.	Trang chiếu mẫu, chủ đề, hình dạng, bảng và biểu đồ trong tầm tay.
+lamina	Charts from your sheet	Biểu đồ từ bảng tính của bạn
+lamina	Build a chart from a spreadsheet and refresh it when data changes.	Tạo biểu đồ từ bảng tính và làm mới khi dữ liệu thay đổi.
+lamina	Present and print	Trình chiếu và in
+lamina	Transitions, animations, presenter mode and printing.	Hiệu ứng chuyển trang, hoạt ảnh, chế độ người trình bày và in ấn.
+	Chart from a sheet	Biểu đồ từ bảng tính
+	Printing	In
+papel	View and annotate	Xem và chú thích
+papel	Read PDFs, highlight, add notes and draw on any page.	Đọc PDF, tô sáng, thêm ghi chú và vẽ trên mọi trang.
+papel	Fill, merge and sign	Điền, gộp và ký
+papel	Complete forms, combine documents and sign them.	Hoàn thành biểu mẫu, kết hợp tài liệu và ký tên.
+buzon	All your accounts	Mọi tài khoản của bạn
+buzon	IMAP, POP3 and JMAP in one unified inbox.	IMAP, POP3 và JMAP trong một hộp thư đến hợp nhất.
+buzon	Private by default	Riêng tư theo mặc định
+buzon	Trackers are blocked and passwords stay in the system keyring.	Trình theo dõi bị chặn và mật khẩu được lưu trong chuỗi khóa hệ thống.
+buzon	Organize without effort	Sắp xếp không tốn sức
+buzon	Filters, tags, search, snoozing and built-in translation.	Bộ lọc, thẻ, tìm kiếm, tạm hoãn và dịch tích hợp sẵn.
+lienzo	Layers and masks	Lớp và mặt nạ
+lienzo	Blend modes, adjustment layers, smart objects and layer styles.	Chế độ hòa trộn, lớp điều chỉnh, đối tượng thông minh và kiểu lớp.
+lienzo	Works with PSD	Làm việc với PSD
+lienzo	Opens and saves PSD files with their layers.	Mở và lưu tệp PSD cùng các lớp của chúng.
+lienzo	Templates to start from	Mẫu để bắt đầu
+lienzo	A gallery of calm starting points on the start screen.	Một bộ sưu tập các điểm khởi đầu nhẹ nhàng trên màn hình bắt đầu.
+	Templates	Mẫu
+pluma	Paths and shapes	Đường dẫn và hình dạng
+pluma	Draw with the pen and shapes, and edit every anchor point.	Vẽ bằng bút và các hình dạng, và chỉnh sửa từng điểm neo.
+pluma	SVG and PDF	SVG và PDF
+pluma	Opens and saves SVG and PDF files.	Mở và lưu tệp SVG và PDF.
+pliego	Precise typography	Kiểu chữ chính xác
+pliego	Text frames, paragraph styles and fine control over type.	Khung văn bản, kiểu đoạn văn và khả năng kiểm soát chi tiết kiểu chữ.
+pliego	Print-ready PDF	PDF sẵn sàng để in
+pliego	Export PDFs with bleeds and marks for the printer.	Xuất PDF có vùng tràn lề và dấu cắt cho nhà in.
+luz	Non-destructive editing	Chỉnh sửa không phá hủy
+luz	Light, color, curves and local masks; the original is never changed.	Ánh sáng, màu sắc, đường cong và mặt nạ cục bộ; bản gốc không bao giờ bị thay đổi.
+luz	No account, no cloud	Không tài khoản, không đám mây
+luz	Everything stays on your computer.	Mọi thứ nằm lại trên máy tính của bạn.
+	Library	Thư viện
+toma	A native timeline	Dòng thời gian gốc
+toma	Cut, trim and arrange clips on a fast timeline.	Cắt, tỉa và sắp xếp các đoạn phim trên một dòng thời gian nhanh.
+toma	Color and sound	Màu sắc và âm thanh
+toma	Grade footage and mix audio without leaving the app.	Chỉnh màu cảnh quay và trộn âm thanh mà không cần rời khỏi ứng dụng.
+pulso	Keyframes and expressions	Khung hình chính và biểu thức
+pulso	Animate any property with keyframes, easing and expressions.	Tạo hoạt ảnh cho mọi thuộc tính bằng khung hình chính, đường cong làm mượt và biểu thức.
+pulso	Layers and effects	Lớp và hiệu ứng
+pulso	Compose layers, shapes and text with a library of effects.	Kết hợp lớp, hình dạng và văn bản với thư viện hiệu ứng.
+anima	Vector drawing	Vẽ vector
+anima	Pen, pencil, brush and shapes with Bézier anchors.	Bút, bút chì, cọ và hình dạng với điểm neo Bézier.
+anima	Timeline and tweens	Dòng thời gian và nội suy
+anima	Layers, onion skin, keyframes and easing curves.	Lớp, onion skin, khung hình chính và đường cong làm mượt.
+anima	Symbols and bones	Biểu tượng và xương
+anima	Symbols with their own timeline, motion paths and bones.	Biểu tượng có dòng thời gian riêng, đường chuyển động và xương.
+trama	Frames and auto layout	Khung và bố cục tự động
+trama	Design frames that rearrange themselves as content changes.	Thiết kế các khung tự sắp xếp lại khi nội dung thay đổi.
+trama	Components and styles	Thành phần và kiểu
+trama	Reusable components, variants, styles and variables.	Thành phần tái sử dụng, biến thể, kiểu và biến.
+trama	Prototypes together	Cùng làm nguyên mẫu
+trama	Link frames into clickable prototypes and design live with others.	Liên kết các khung thành nguyên mẫu có thể nhấp và thiết kế trực tiếp cùng người khác.
+orbe	A scene editor	Trình soạn thảo cảnh
+orbe	A node tree, inspector, 2D and 3D viewports and a debugger.	Cây nút, bảng thuộc tính, khung nhìn 2D và 3D và trình gỡ lỗi.
+orbe	Rendering and physics	Kết xuất và vật lý
+orbe	A Vulkan renderer, a physics engine, audio and scripting.	Bộ kết xuất Vulkan, công cụ vật lý, âm thanh và tập lệnh.
+orbe	Your projects keep opening	Dự án của bạn vẫn mở được
+orbe	Existing projects and scenes open as they are.	Các dự án và cảnh hiện có được mở nguyên trạng.
+	Scene	Cảnh
+forja	The command line you know	Dòng lệnh bạn đã quen
+forja	Prompts, aliases, coordinates, object snaps and grips.	Lời nhắc, bí danh, tọa độ, điểm bắt đối tượng và tay nắm.
+forja	DWG and DXF	DWG và DXF
+forja	Opens and saves DWG, reads and writes DXF.	Mở và lưu DWG, đọc và ghi DXF.
+forja	Annotation and plotting	Chú thích và in vẽ
+forja	Dimensions, hatches, blocks, layouts and PDF plotting.	Kích thước, mẫu tô, khối, bố cục và in PDF.
+torno	From sketch to solid	Từ bản phác đến khối đặc
+torno	Draw constrained sketches and extrude them into solid parts.	Vẽ bản phác có ràng buộc và đùn thành các chi tiết khối đặc.
+torno	Feature timeline	Dòng thời gian tính năng
+torno	Every operation stays editable in the history of the part.	Mọi thao tác vẫn có thể chỉnh sửa trong lịch sử của chi tiết.
+vortia	Set up a case	Thiết lập một ca tính toán
+vortia	Define the geometry, the mesh and the boundary conditions in one place.	Xác định hình học, lưới và điều kiện biên ở cùng một nơi.
+vortia	Its own solver	Bộ giải riêng
+vortia	Solves with its own engine, written in Rust.	Giải bằng công cụ riêng, viết bằng Rust.
+vortia	Play the results	Phát lại kết quả
+vortia	Fields and streamlines you can play over time.	Trường và đường dòng bạn có thể phát lại theo thời gian.
+	Flow around a body	Dòng chảy quanh một vật thể
+	Sketch editor	Trình soạn thảo bản phác
+circuito	Schematic editor	Trình soạn thảo sơ đồ mạch
+circuito	Drag parts onto the sheet and draw wires that snap to pins.	Kéo linh kiện vào trang và vẽ dây tự bắt vào chân.
+circuito	The circuit as code	Mạch dưới dạng mã
+circuito	A short text form of the schematic, in sync with the drawing.	Dạng văn bản ngắn của sơ đồ mạch, đồng bộ với bản vẽ.
+circuito	A simulator of its own	Bộ mô phỏng riêng
+circuito	Operating point, AC and transient analysis.	Phân tích điểm làm việc, AC và quá độ.
+	Schematic editor	Trình soạn thảo sơ đồ mạch
+abaco	Units on every number	Đơn vị trên mọi con số
+abaco	Adding metres to seconds is an error that names both dimensions.	Cộng mét với giây là một lỗi nêu rõ cả hai thứ nguyên.
+abaco	A matrix language	Ngôn ngữ ma trận
+abaco	Scripts, functions and more than 350 built-in functions and plots.	Tập lệnh, hàm và hơn 350 hàm và đồ thị tích hợp sẵn.
+abaco	Block diagrams	Sơ đồ khối
+abaco	About 60 blocks, stiff solvers and linearization.	Khoảng 60 khối, bộ giải cứng và tuyến tính hóa.
+	Calculation document	Tài liệu tính toán
+	Block diagram	Sơ đồ khối
+	Script	Tập lệnh
+agora	Channels and messages	Kênh và tin nhắn
+agora	Workspaces, threads, reactions and direct messages.	Không gian làm việc, luồng, biểu cảm và tin nhắn trực tiếp.
+agora	End-to-end encryption	Mã hóa đầu cuối
+agora	The server stores only ciphertext.	Máy chủ chỉ lưu bản mã.
+agora	Voice and video calls	Cuộc gọi thoại và video
+agora	Talk with up to twelve people in a channel.	Trò chuyện với tối đa mười hai người trong một kênh.
+	Encryption	Mã hóa
+hito	Projects and tasks	Dự án và nhiệm vụ
+hito	Boards, lists and milestones with assignees, due dates and checklists.	Bảng, danh sách và cột mốc với người được giao, hạn chót và danh sách kiểm.
+hito	Progress at a glance	Tiến độ trong tầm mắt
+hito	See what is left in every project and milestone.	Xem còn lại gì trong mỗi dự án và cột mốc.
+hito	Your own server	Máy chủ của riêng bạn
+hito	End-to-end encrypted, on a server you run yourself.	Mã hóa đầu cuối, trên máy chủ do bạn tự vận hành.
+vinilo	A native interface	Giao diện gốc
+vinilo	Your library, playlists and search in a native interface.	Thư viện, danh sách phát và tìm kiếm của bạn trong một giao diện gốc.
+vinilo	Gapless playback	Phát liền mạch
+vinilo	Albums play through with no gap between tracks.	Album phát trọn vẹn, không có khoảng lặng giữa các bài.
+	Player	Trình phát
+	Queue	Hàng đợi
+brujula	Fast and private	Nhanh và riêng tư
+brujula	A quick browser that keeps your browsing to itself.	Trình duyệt nhanh, giữ việc duyệt web của bạn cho riêng bạn.
+brujula	Essentials and extensions	Trang web thiết yếu và tiện ích mở rộng
+brujula	Your favourite sites on the new tab page, and the extensions you add.	Các trang web yêu thích ngay trên trang thẻ mới, cùng các tiện ích mở rộng bạn thêm vào.
+	Extensions	Tiện ích mở rộng
+codigo	Built for speed	Được xây dựng cho tốc độ
+codigo	A file of a million lines opens and scrolls without trouble.	Tệp một triệu dòng mở ra và cuộn mượt mà.
+codigo	Quality and security	Chất lượng và bảo mật
+codigo	A local analysis that finds secrets and unsafe patterns.	Phân tích cục bộ tìm ra bí mật và các mẫu không an toàn.
+codigo	Terminal and servers	Terminal và máy chủ
+codigo	A real terminal, F5 to run, and language servers.	Một terminal thật, F5 để chạy, và máy chủ ngôn ngữ.
+	Quality report	Báo cáo chất lượng
+	Terminal	Terminal

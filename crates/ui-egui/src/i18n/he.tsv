@@ -1,0 +1,662 @@
+# Hebrew (he) catalog. Format: context<TAB>source<TAB>translation (see es.tsv in this folder).
+# Original translations written from the meaning of the English source; product and technology names stay as they are.
+#
+	Launcher	Launcher
+	Settings	הגדרות
+	Check for updates	בדוק עדכונים
+	Grid	רשת
+	Table	טבלה
+	Show apps as cards	הצג יישומים ככרטיסים
+	Show apps as a table	הצג יישומים כטבלה
+	All	הכול
+	Updates	עדכונים
+	Not installed	לא מותקן
+	Search apps	חיפוש יישומים
+	Sort	מיון
+	Suite order	סדר החבילה
+	Name	שם
+	Inspired by	בהשראת
+	Status	מצב
+	Installed version	גרסה מותקנת
+	Latest version	הגרסה האחרונה
+	Newest release	המהדורה החדשה ביותר
+	GitHub	GitHub
+	Website	אתר אינטרנט
+	Classic apps	יישומים קלאסיים
+	New apps	יישומים חדשים
+	NEW	חדש
+	Install	התקן
+	Update to {v}	עדכן ל-{v}
+	Open	פתח
+	Open {version}	פתח את {version}
+	Open {installed} without updating. {latest} stays available.	פתח את {installed} ללא עדכון. {latest} נשארת זמינה.
+	{latest} is out, but Nodalia Launcher can't install it over this copy.	{latest} שוחררה, אך Nodalia Launcher אינו יכול להתקין אותה מעל עותק זה.
+	Nodalia Launcher can't install version {version} over this copy.	Nodalia Launcher אינו יכול להתקין את גרסה {version} מעל עותק זה.
+	Download for {os}	הורד עבור {os}
+	Download	הורד
+	Coming soon	בקרוב
+	Checking…	בודק…
+	Not available	לא זמין
+	Offline	לא מקוון
+	Downloading {done} of {total}	מוריד {done} מתוך {total}
+	Downloading…	מוריד…
+	Reconnecting…	מתחבר מחדש…
+	Verifying…	מאמת…
+	Installing, then restarting…	מתקין, ולאחר מכן מפעיל מחדש…
+	Installing…	מתקין…
+	Removing…	מסיר…
+	Pause download	השהה הורדה
+	Cancel download	בטל הורדה
+	Resume download	המשך הורדה
+	Discard download	מחק הורדה
+	Release notes	הערות מהדורה
+	Show in Finder	הצג ב-Finder
+	Show in Explorer	הצג ב-Explorer
+	Show in Files	הצג ב-Files
+	Reinstall	התקן מחדש
+	Add desktop shortcut	הוסף קיצור דרך לשולחן העבודה
+	Uninstall…	הסר התקנה…
+	Launch options…	אפשרויות הפעלה…
+	{name} launch options	אפשרויות ההפעלה של {name}
+	Flags added each time the app is opened	דגלים שמתווספים בכל פתיחה של האפליקציה
+	Separate flags with spaces. Quote a value that has spaces in it.	הפרד בין דגלים ברווחים. הקף במירכאות ערך שמכיל רווחים.
+	A quote isn't closed.	מירכאות לא נסגרו.
+	{name} wasn't opened: a quote in its launch options isn't closed.	לא ניתן היה לפתוח את {name}: מירכאות באפשרויות ההפעלה לא נסגרו.
+	Save	שמור
+	All releases	כל הגרסאות
+	Nodalia Launcher {version} is available.	Nodalia Launcher {version} זמין.
+	Dismiss	התעלם
+	Update and restart	עדכן והפעל מחדש
+	A new version is available. Would you like to relaunch with the updated version?	גרסה חדשה זמינה. להפעיל מחדש עם הגרסה המעודכנת?
+	A new version is available. Download it to replace this version?	גרסה חדשה זמינה. להוריד אותה כדי להחליף את הגרסה הזו?
+	Later	מאוחר יותר
+	What's new	מה חדש
+	No notes were published with this release.	לא פורסמו הערות עם גרסה זו.
+	Released {date}	פורסמה ב-{date}
+	Open on GitHub	פתח ב-GitHub
+	Close	סגור
+	Nodalia Launcher {version}	Nodalia Launcher {version}
+	Only when I ask	רק כשאבקש
+	Automatically download and install updates	הורד והתקן עדכונים אוטומטית
+	Ask for permission once when updating all apps	בקש אישור פעם אחת בעת עדכון כל האפליקציות
+	Notify me when an installed app has an update	הודע לי כשיש עדכון לאפליקציה מותקנת
+	Include pre-releases (betas and release candidates)	כלול גרסאות מקדימות (בטא ומועמדות להפצה)
+	Installing on Linux	התקנה ב-Linux
+	Installing on Windows	התקנה ב-Windows
+	Install new apps as	התקן אפליקציות חדשות בתור
+	System package (recommended)	חבילת מערכת (מומלץ)
+	Updates always use the format an app was installed with.	עדכונים תמיד משתמשים בפורמט שבו האפליקציה הותקנה.
+	Running in the background	הפעלה ברקע
+	Keep running in the tray when the window is closed	המשך לפעול במגש המערכת כשהחלון נסגר
+	Hide Nodalia Launcher from the Dock while in the background	הסתר את Nodalia Launcher מה-Dock בזמן שהוא פועל ברקע
+	Nodalia Launcher is still running	Nodalia Launcher עדיין פועל
+	It's in the tray: open it or quit it from the tray icon, or turn this off in the settings.	הוא נמצא במגש המערכת: אפשר לפתוח אותו או לצאת ממנו דרך הסמל במגש, או לכבות זאת בהגדרות.
+	Show the window on the current desktop	הצג את החלון בשולחן העבודה הנוכחי
+	Start Nodalia Launcher when I log in	הפעל את Nodalia Launcher בעת כניסה למערכת
+	Questions, ideas and news from the Nodalia team	שאלות, רעיונות וחדשות מצוות Nodalia
+	Appearance	מראה
+	Quit Nodalia Launcher	צא מ-Nodalia Launcher
+	Done	סיום
+	Uninstall {name}?	להסיר את ההתקנה של {name}?
+	The app will be moved to the Trash. Your documents and settings stay.	האפליקציה תועבר לאשפה. המסמכים וההגדרות שלך יישארו.
+	Windows will remove it like any installed program. Your documents and settings stay.	Windows תסיר אותה כמו כל תוכנה מותקנת. המסמכים וההגדרות שלך יישארו.
+	Your system's package manager will remove it, and may ask for your password. Your documents and settings stay.	מנהל החבילות של המערכת יסיר אותה, ועשוי לבקש את הסיסמה שלך. המסמכים וההגדרות שלך יישארו.
+	The app will be removed. Your documents and settings stay.	האפליקציה תוסר. המסמכים וההגדרות שלך יישארו.
+	Uninstall	הסר התקנה
+	Cancel	ביטול
+	Checked {ago}	נבדק {ago}
+	just now	זה עתה
+	yesterday	אתמול
+	{month} {day}, {year}	{day} ב{month} {year}
+	Automatically	אוטומטית
+	Apps on this computer	אפליקציות במחשב זה
+	Installed apps with a newer version	אפליקציות מותקנות עם גרסה חדשה יותר
+	Apps you can install	אפליקציות שניתן להתקין
+	Pin to top	הצמד לראש
+	Unpin	בטל הצמדה
+	Pinned	מוצמד
+	Pin {name} to top	הצמד את {name} לראש
+	Unpin {name}	בטל את ההצמדה של {name}
+	Reorder {name}	שנה את סדר {name}
+	Move up	הזז למעלה
+	Move down	הזז למטה
+	Hide App	הסתר אפליקציה
+	Unhide App	בטל הסתרת אפליקציה
+	Hidden Apps	אפליקציות מוסתרות
+	Apps you hid	אפליקציות שהסתרת
+	{a} and {b}	{a} ו-{b}
+	Learn more	למידע נוסף
+	Minimize	מזער
+	Maximize	הגדל
+	Restore	שחזר
+	New	חדש
+	OK	אישור
+	Open link	פתח קישור
+	Update	עדכן
+	{name} icon	הסמל של {name}
+	Loading Nodalia Launcher…	Nodalia Launcher נטען…
+	Cancel update	בטל עדכון
+	Stop waiting; the update can be started again later	הפסק להמתין; אפשר להתחיל את העדכון שוב מאוחר יותר
+	Download again	הורד שוב
+	Install cancelled	ההתקנה בוטלה
+	Install cancelled. The download is kept for the next try.	ההתקנה בוטלה. ההורדה נשמרת לניסיון הבא.
+	Update cancelled	העדכון בוטל
+	Uninstall cancelled	הסרת ההתקנה בוטלה
+	Retry install	נסה להתקין שוב
+	Retry update	נסה לעדכן שוב
+	Retry update to {version}	נסה לעדכן שוב ל-{version}
+	The download is still here. It's checked again, then installed.	ההורדה עדיין קיימת. היא תיבדק שוב ואז תותקן.
+	Waiting for another app…	ממתין לאפליקציה אחרת…
+	Waiting for another download…	ממתין להורדה אחרת…
+	Simultaneous downloads	הורדות בו-זמנית
+	No limit	ללא הגבלה
+	Downloads running together share your connection, so each one is slower.	הורדות שרצות יחד חולקות את החיבור שלך, ולכן כל אחת איטית יותר.
+	Waiting for other installs…	ממתין להתקנות אחרות…
+	Installer (.msi)	מתקין (.msi)
+	Portable (.zip)	נייד (.zip)
+	Disk image (.dmg)	תמונת דיסק (.dmg)
+	Debian package (.deb)	חבילת Debian (.deb)
+	RPM package (.rpm)	חבילת RPM (.rpm)
+	Arch package (.pkg.tar.zst)	חבילת Arch (.pkg.tar.zst)
+	Flatpak bundle	חבילת Flatpak
+	Tarball (.tar.gz)	ארכיון Tarball (.tar.gz)
+month	Jan	ינו׳
+month	Feb	פבר׳
+month	Mar	מרץ
+month	Apr	אפר׳
+month	May	מאי
+month	Jun	יוני
+month	Jul	יולי
+month	Aug	אוג׳
+month	Sep	ספט׳
+month	Oct	אוק׳
+month	Nov	נוב׳
+month	Dec	דצמ׳
+	Not checked yet	טרם נבדק
+	GitHub's hourly limit was reached; full details return in {min} min	הגעת למגבלה השעתית של GitHub; הפרטים המלאים יחזרו בעוד {min} דק׳
+	GitHub limit hit; back in {min} min	מגבלת GitHub הושגה; חוזר בעוד {min} דק׳
+	Installing for {platform}	מתקין עבור {platform}
+	Downloads for {platform}	הורדות עבור {platform}
+	No downloads for this system	אין הורדות למערכת זו
+	Nodalia on {name}	Nodalia ב-{name}
+	Couldn't open {name}: {e}	לא ניתן היה לפתוח את {name}: {e}
+	Download cancelled	ההורדה בוטלה
+	Available to install	זמין להתקנה
+	Available	זמין
+	Installed · up to date	מותקן · מעודכן
+	Update available	עדכון זמין
+	Installed	מותקן
+	installed	מותקן
+	Not available here	לא זמין כאן
+	Updating…	מעדכן…
+	Update paused	העדכון הושהה
+	Download paused	ההורדה הושהתה
+	{version} installed → {latest} released	הותקנה {version} → פורסמה {latest}
+	Version {version}	גרסה {version}
+	{installed} installed · latest {latest}	הותקנה {installed} · האחרונה {latest}
+	Installed · latest {latest}	מותקן · האחרונה {latest}
+	Version {version} installed	גרסה {version} מותקנת
+	Version {latest}	גרסה {latest}
+	No release published yet	טרם פורסמה גרסה
+	Nodalia Launcher	Nodalia Launcher
+	App	אפליקציה
+	Latest	אחרונה
+	Released	פורסמה
+	Auto	אוטומטי
+	Language	שפה
+	Ascending	עולה
+	Descending	יורד
+	Click to reverse the order	לחץ כדי להפוך את הסדר
+	Click to sort by this column	לחץ כדי למיין לפי עמודה זו
+	Like {name}	כמו {name}
+	{done} of {total}	{done} מתוך {total}
+	Downloading	מוריד
+	Verifying checksum…	מאמת סכום ביקורת…
+	Resume	המשך
+	{done} of {total} downloaded	{done} מתוך {total} הורדו
+	{done} downloaded	{done} הורדו
+	Checking for updates…	בודק עדכונים…
+	Downloads the new version, replaces this one and opens it again	מוריד את הגרסה החדשה, מחליף את הגרסה הזו ופותח אותה שוב
+	Couldn't check for updates: {f}	לא ניתן היה לבדוק עדכונים: {f}
+	Website (coming soon)	אתר אינטרנט (בקרוב)
+	GitHub repository	מאגר GitHub
+	Nodalia	Nodalia
+	Update 1 app	עדכן אפליקציה אחת
+	Update all ({count})	עדכן הכול ({count})
+	⊞  Grid	⊞  רשת
+	☰  Table	☰  טבלה
+	🔍  Search apps	🔍  חיפוש אפליקציות
+	{name} {version}	{name} {version}
+	Match system	התאם למערכת
+	Dark	כהה
+	Light	בהיר
+	Full changelog	יומן שינויים מלא
+	link	קישור
+	No apps match	אין אפליקציות תואמות
+	Open Nodalia Launcher to update.	פתח את Nodalia Launcher כדי לעדכן.
+	{name} {v} is available	{name} {v} זמין
+	{count} updates are available	{count} עדכונים זמינים
+	These notes weren't fetched (GitHub's request limit was reached). They're on the release page.	ההערות האלה לא נשלפו (מגבלת הבקשות של GitHub הושגה). הן נמצאות בדף הגרסה.
+	When on, opening the launcher from the menu bar brings its window to the desktop you're on. When off, macOS switches you to the desktop the window was on.	כשהאפשרות פועלת, פתיחת המפעיל מסרגל התפריטים מביאה את החלון לשולחן העבודה שבו אתה נמצא. כשהיא כבויה, macOS מעבירה אותך לשולחן העבודה שבו היה החלון.
+	Couldn't change the login item: {e}	לא ניתן היה לשנות את פריט ההפעלה בעת כניסה למערכת: {e}
+column	App	אפליקציה
+column	Installed	מותקנת
+column	Latest	אחרונה
+column	Released	פורסמה
+filter	Installed	מותקנות
+	App details	פרטי האפליקציה
+	More actions for {name}	פעולות נוספות עבור {name}
+	Close (Esc)	סגור (Esc)
+	Features	תכונות
+	Latest release	הגרסה האחרונה
+	Version	גרסה
+	Platforms	פלטפורמות
+	Releases	גרסאות
+	Enlarge picture	הגדל תמונה
+	Click to enlarge	לחץ כדי להגדיל
+	Previous picture (←)	התמונה הקודמת (←)
+	Next picture (→)	התמונה הבאה (→)
+	Loading pictures…	טוען תמונות…
+	Pictures couldn't be loaded. Reopen this page to try again.	לא ניתן היה לטעון את התמונות. פתח את הדף שוב כדי לנסות שוב.
+	{name} details	פרטי {name}
+@plural	{n} app|{n} apps	{n} אפליקציה|{n} אפליקציות|{n} אפליקציות
+@plural	{n} min ago|{n} min ago	לפני {n} דק׳|לפני {n} דק׳|לפני {n} דק׳
+@plural	{n} h ago|{n} h ago	לפני {n} שע׳|לפני {n} שע׳|לפני {n} שע׳
+@plural	{n} day ago|{n} days ago	לפני {n} יום|לפני {n} ימים|לפני {n} ימים
+@msg	Couldn't open {name}: {e}	לא ניתן היה לפתוח את {name}: {e}
+@msg	Nodalia Launcher couldn't start its window on {backend}: {e}	Nodalia Launcher לא הצליח להפעיל את החלון שלו ב-{backend}: {e}
+@msg	Download cancelled	ההורדה בוטלה
+@msg	{name} updated to {version}	{name} עודכן ל-{version}
+@msg	{name} installed: {version}	{name} הותקן: {version}
+@msg	{name} updated to {version} (this release publishes no checksum, so only its size was checked)	{name} עודכן ל-{version} (גרסה זו לא מפרסמת סכום ביקורת, ולכן נבדק רק הגודל)
+@msg	{name} installed: {version} (this release publishes no checksum, so only its size was checked)	{name} הותקן: {version} (גרסה זו לא מפרסמת סכום ביקורת, ולכן נבדק רק הגודל)
+@msg	{name} was removed	{name} הוסר
+@msg	{name} is running. Quit it, then try again.	{name} פועל. צא ממנו ונסה שוב.
+@msg	{name} was installed from the {repo} repository or the AUR ({pkg}). Update it with {cmd} or sudo pacman -Syu	{name} הותקן ממאגר {repo} או מ-AUR ({pkg}). עדכן אותו באמצעות {cmd} או sudo pacman -Syu
+@msg	{name} was installed from the {repo} repository or the AUR ({pkg}). Update it with your AUR helper (for example: yay -S {pkg}) or sudo pacman -Syu	{name} הותקן ממאגר {repo} או מ-AUR ({pkg}). עדכן אותו באמצעות עוזר ה-AUR שלך (לדוגמה: yay -S {pkg}) או sudo pacman -Syu
+@msg	{name} was installed from the AUR ({pkg}). Update it with {cmd}	{name} הותקן מ-AUR ({pkg}). עדכן אותו באמצעות {cmd}
+@msg	{name} was installed from the AUR ({pkg}). Update it with your AUR helper (for example: yay -S {pkg})	{name} הותקן מ-AUR ({pkg}). עדכן אותו באמצעות עוזר ה-AUR שלך (לדוגמה: yay -S {pkg})
+@id	app.install	התקן
+@id	app.update	עדכן
+@id	app.open	פתח
+@id	app.download	הורד
+@id	app.reveal	הצג במנהל הקבצים
+@id	app.reinstall	התקן מחדש
+@id	app.uninstall	הסר התקנה
+@id	app.notes	הערות גרסה
+@id	app.website	אתר אינטרנט
+@id	app.github	מאגר GitHub
+@id	app.releases	כל הגרסאות
+@id	launcher.update	עדכן והפעל מחדש
+@id	launcher.download	הורד
+@id	launcher.notes	מה חדש
+@id	launcher.dismiss	התעלם
+@id	settings.open	הגדרות
+@id	settings.quit	צא מ-Nodalia Launcher
+@id	view.grid	רשת
+@id	view.table	טבלה
+@id	filter.all	הכול
+@id	filter.installed	מותקנות
+@id	filter.updates	עדכונים
+@id	filter.notinstalled	לא מותקנות
+@id	sort.suite	סדר המכלול
+@id	sort.name	שם
+@id	sort.inspired	בהשראת
+@id	sort.status	מצב
+@id	sort.installed	גרסה מותקנת
+@id	sort.latest	הגרסה האחרונה
+@id	sort.released	תאריך פרסום
+@id	help.github	GitHub
+@id	help.website	אתר אינטרנט
+@id	update.check	בדוק עדכונים
+@id	update.check_auto	הורד והתקן עדכונים אוטומטית
+@id	update.notify	הודע לי על עדכונים
+@id	update.prereleases	כלול גרסאות מקדימות
+@id	linux.preferred_kind	התקן אפליקציות חדשות בתור
+@id	tray.close_to_tray	המשך לפעול במגש המערכת
+@id	tray.show_on_current_desktop	הצג את החלון בשולחן העבודה הנוכחי
+@id	tray.login_item	הפעל בעת כניסה למערכת
+@id	appearance.theme	מראה
+	Show Nodalia Launcher	הצג את Nodalia Launcher
+	Check for Updates	בדוק עדכונים
+	Visit getnodalia.com	בקר ב-getnodalia.com
+	Nodalia on GitHub	Nodalia ב-GitHub
+@plural	Nodalia Launcher · {n} update available|Nodalia Launcher · {n} updates available	Nodalia Launcher · {n} עדכון זמין|Nodalia Launcher · {n} עדכונים זמינים|Nodalia Launcher · {n} עדכונים זמינים
+	Download size: {size}	גודל ההורדה: {size}
+	Install folder	תיקיית התקנה
+	Default install folder	תיקיית ההתקנה המוגדרת כברירת מחדל
+	System default	ברירת המחדל של המערכת
+	Browse…	עיון…
+	Use default	השתמש בברירת המחדל
+	New installs use this folder. Updates stay in their current location.	התקנות חדשות משתמשות בתיקייה זו. עדכונים נשארים במיקומם הנוכחי.
+	Custom folders use AppImage on Linux.	תיקיות מותאמות אישית משתמשות ב-AppImage ב-Linux.
+	On Linux, custom folders use AppImage format.	ב-Linux, תיקיות מותאמות אישית משתמשות בפורמט AppImage.
+	The system manages install locations here.	המערכת מנהלת כאן את מיקומי ההתקנה.
+@msg	couldn't use install folder {path}: {reason}	לא ניתן היה להשתמש בתיקיית ההתקנה {path}: {reason}
+@msg	this release has no AppImage for a custom install folder	לגרסה זו אין AppImage עבור תיקיית התקנה מותאמת אישית
+@msg	custom install folders aren't supported on this system	תיקיות התקנה מותאמות אישית אינן נתמכות במערכת זו
+@msg	{path} already exists and wasn't installed by Nodalia Launcher	{path} כבר קיים ולא הותקן על ידי Nodalia Launcher
+@msg	couldn't move {path} to Trash ({reason}). Remove it in Finder instead.	לא ניתן היה להעביר את {path} לאשפה ({reason}). הסר אותו ב-Finder במקום זאת.
+@msg	Desktop shortcut created for {name}	נוצר קיצור דרך בשולחן העבודה עבור {name}
+@msg	Couldn't create the desktop shortcut: {e}	לא ניתן היה ליצור את קיצור הדרך בשולחן העבודה: {e}
+@msg	A desktop shortcut named {name} already exists	כבר קיים קיצור דרך בשולחן העבודה בשם {name}
+	Apps are placed inside this folder.	האפליקציות ממוקמות בתוך תיקייה זו.
+	Replace what's there?	להחליף את מה שקיים שם?
+	{path} already exists. Installing {name} will overwrite it.	{path} כבר קיים. התקנת {name} תדרוס אותו.
+	Replace	החלף
+	Recently updated	עודכנו לאחרונה
+	Name (A–Z)	שם (א–ת)
+	Name (Z–A)	שם (ת–א)
+	Frequently used	בשימוש תדיר
+	Next app	האפליקציה הבאה
+	Previous app	האפליקציה הקודמת
+	Show {n} more changes	הצג עוד {n} שינויים
+	Last updated: {date}	עודכן לאחרונה: {date}
+column	Version	גרסה
+column	Author	מחבר
+	Choose version	בחר גרסה
+	latest {version}	אחרונה {version}
+	{version} (latest release)	{version} (הגרסה האחרונה)
+	Launcher version	גרסת המפעיל
+	Nightly	גרסה לילית
+	Nightly (none published yet)	גרסה לילית (טרם פורסמה)
+	Install version {version}	התקן גרסה {version}
+	Download selected version	הורד את הגרסה שנבחרה
+	Older launcher versions require a manual reinstall.	גרסאות ישנות של המפעיל מחייבות התקנה מחדש ידנית.
+	Your files may not open in older versions.	ייתכן שהקבצים שלך לא ייפתחו בגרסאות ישנות.
+	Enable automatic installs in Settings to follow new nightly builds.	הפעל התקנות אוטומטיות בהגדרות כדי לעקוב אחר גרסאות לילה חדשות.
+	Migrate Flatpak bundles to Nodalia OCI (experimental)	העבר חבילות Flatpak אל Nodalia OCI (ניסיוני)
+	On update, switch first party apps when the matching package is available. Otherwise, keep using bundles.	בעת עדכון, החלף אפליקציות מקוריות של Nodalia כשהחבילה המתאימה זמינה. אחרת, המשך להשתמש בחבילות Flatpak.
+	Version pinned to {version}. Click to unlock.	הגרסה מוצמדת ל-{version}. לחץ כדי לבטל נעילה.
+	Unlock version?	לבטל את נעילת הגרסה?
+	{app} is pinned to {version}. Follow the latest release instead?	{app} מוצמד ל-{version}. לעקוב במקום זאת אחר הגרסה האחרונה?
+	Unlock	בטל נעילה
+	Apps agents can reach: {count}	אפליקציות שסוכנים יכולים לגשת אליהן: {count}
+	Added	נוסף
+	Remove	הסר
+	Add	הוסף
+	About Nodalia Launcher	אודות Nodalia Launcher
+	Close this window	סגור חלון זה
+	Community	קהילה
+	Install, update and open the Nodalia apps from one place.	התקן, עדכן ופתח את אפליקציות Nodalia ממקום אחד.
+	Keyboard shortcuts	קיצורי מקלדת
+	Main menu	תפריט ראשי
+	Nodalia apps	Nodalia apps
+	Office · Creator · Engineering	משרד · יצירה · הנדסה
+	Report an issue	דווח על בעיה
+	Support	תמיכה
+	Support Nodalia	תמוך ב-Nodalia
+	Use the desktop's own window controls	השתמש בבקרות החלון של שולחן העבודה
+	Zoom in the release notes	הגדל את הערות הגרסה
+	Zoom out the release notes	הקטן את הערות הגרסה
+suite	Everyday	יומיומי
+column	Suite	מכלול
+letra	Writing and document design	כתיבה ועיצוב מסמכים
+letra	The word processor that stays out of your way.	מעבד התמלילים שלא מפריע לך.
+letra	Letters, reports and books in a fast native editor. It opens and saves DOCX and keeps your layout intact.	מכתבים, דוחות וספרים בעורך מהיר ומקורי. הוא פותח ושומר קובצי DOCX ומשאיר את העימוד שלך שלם.
+celdas	Spreadsheets and data	גיליונות אלקטרוניים ונתונים
+celdas	Spreadsheets that open instantly.	גיליונות אלקטרוניים שנפתחים מיד.
+celdas	Formulas, charts and large tables in a native app, with XLSX files that round-trip.	נוסחאות, תרשימים וטבלאות גדולות באפליקציה מקורית, עם קובצי XLSX שנשמרים ונפתחים ללא אובדן.
+lamina	Presentations and slide shows	מצגות והצגות שקופיות
+lamina	Slides without the weight.	שקופיות בלי העומס.
+lamina	Build and present decks in a fast native app, and open and save PPTX files.	בנה והצג מצגות באפליקציה מהירה ומקורית, ופתח ושמור קובצי PPTX.
+papel	Reading, organizing and protecting PDFs	קריאה, ארגון והגנה על קובצי PDF
+papel	Read, organize and protect your PDFs.	קרא, ארגן והגן על קובצי ה-PDF שלך.
+papel	View, annotate, fill, merge and sign PDF files, all on your own computer.	הצג, הוסף הערות, מלא, מזג וחתום על קובצי PDF, הכול במחשב שלך.
+buzon	Mail, calendar and contacts	דואר, יומן ואנשי קשר
+buzon	Your mail, calendar and contacts in one place.	הדואר, היומן ואנשי הקשר שלך במקום אחד.
+buzon	A native client for IMAP, POP3 and JMAP accounts, with mail rendered safely and your passwords kept in the system keyring.	לקוח מקורי לחשבונות IMAP, POP3 ו-JMAP, עם הצגה בטוחה של דואר וסיסמאות השמורות בצרור המפתחות של המערכת.
+hito	Tasks, milestones and progress	משימות, אבני דרך והתקדמות
+hito	Tasks, milestones and progress for your team.	משימות, אבני דרך והתקדמות לצוות שלך.
+hito	Plan projects, track tasks and see progress on a server you run yourself, with end-to-end encryption.	תכנן פרויקטים, עקוב אחר משימות וצפה בהתקדמות בשרת שאתה מפעיל בעצמך, עם הצפנה מקצה לקצה.
+agora	Team chat on your own server	צ׳אט צוות בשרת משלך
+agora	Team chat on a server you run yourself.	צ׳אט צוות בשרת שאתה מפעיל בעצמך.
+agora	Workspaces, channels, threads and direct messages with end-to-end encryption, in a native desktop app.	סביבות עבודה, ערוצים, שרשורים והודעות ישירות עם הצפנה מקצה לקצה, באפליקציית שולחן עבודה מקורית.
+lienzo	Image editing	עריכת תמונות
+lienzo	The image editor you already know how to use.	עורך התמונות שאתה כבר יודע להשתמש בו.
+lienzo	Layers, masks, adjustment layers, layer styles, type and brushes in a native app, with PSD files that open and save.	שכבות, מסכות, שכבות כוונון, סגנונות שכבה, טקסט ומברשות באפליקציה מקורית, עם קובצי PSD שנפתחים ונשמרים.
+pluma	Vector illustration	איור וקטורי
+pluma	Vector illustration, drawn natively.	איור וקטורי, מצויר באופן מקורי.
+pluma	Paths, shapes, type and effects for logos and illustrations, with SVG and PDF in and out.	נתיבים, צורות, טקסט ואפקטים ללוגואים ולאיורים, עם ייבוא וייצוא של SVG ו-PDF.
+pliego	Page layout and publishing	עימוד והוצאה לאור
+pliego	Page layout and publishing.	עימוד והוצאה לאור.
+pliego	Lay out magazines, books and posters with precise typography and print-ready PDF export.	עמד מגזינים, ספרים וכרזות עם טיפוגרפיה מדויקת וייצוא PDF מוכן להדפסה.
+luz	Photo library and raw development	ספריית תמונות ופיתוח RAW
+luz	Your photo library and raw developer.	ספריית התמונות והמפתח של קובצי RAW שלך.
+luz	Organize photos and develop raw files without ever touching the originals.	ארגן תמונות ופתח קובצי RAW בלי לגעת במקור לעולם.
+toma	Video editing, color and sound	עריכת וידאו, צבע וסאונד
+toma	Video editing, color and sound.	עריכת וידאו, צבע וסאונד.
+toma	Cut, grade and mix video on a fast native timeline.	חתוך, דרג צבע ומקס סאונד על ציר זמן מהיר ומקורי.
+pulso	Motion graphics and visual effects	גרפיקת תנועה ואפקטים חזותיים
+pulso	Motion graphics and visual effects.	גרפיקת תנועה ואפקטים חזותיים.
+pulso	Animate layers, shapes and text with keyframes, expressions and effects.	הנפש שכבות, צורות וטקסט עם מסגרות מפתח, ביטויים ואפקטים.
+anima	2D animation	אנימציה דו-ממדית
+anima	2D animation, frame by frame.	אנימציה דו-ממדית, פריים אחר פריים.
+anima	Draw, tween and animate on a timeline, then export to video, GIF or image sequences.	צייר, צור תנועה בין מצבים והנפש על ציר זמן, ואז ייצא לוידאו, GIF או רצפי תמונות.
+trama	Interface design and prototyping	עיצוב ממשקים ויצירת אבות-טיפוס
+trama	Interface design and prototyping.	עיצוב ממשקים ויצירת אבות-טיפוס.
+trama	Frames with auto layout, components, styles and clickable prototypes, with live collaboration.	מסגרות עם פריסה אוטומטית, רכיבים, סגנונות ואבות-טיפוס לחיצים, עם שיתוף פעולה בזמן אמת.
+forja	Computer-aided design and drafting	תכנון ושרטוט בעזרת מחשב
+forja	Computer-aided design and drafting.	תכנון ושרטוט בעזרת מחשב.
+forja	Precise 2D drafting and parametric drawing, with DXF and DWG files.	שרטוט דו-ממדי מדויק ושרטוט פרמטרי, עם קובצי DXF ו-DWG.
+torno	Parametric 3D CAD	CAD תלת-ממדי פרמטרי
+torno	Parametric 3D CAD.	CAD תלת-ממדי פרמטרי.
+torno	Sketch, constrain and extrude solid parts with a feature timeline and a kernel written in Rust.	שרטט, הגבל והבלט חלקים מוצקים עם ציר זמן של תכונות וליבה שנכתבה ב-Rust.
+vortia	Fluid simulation (CFD)	הדמיית זורמים (CFD)
+vortia	Fluid simulation, from geometry to results.	הדמיית זורמים, מהגיאומטריה ועד התוצאות.
+vortia	Set up, run and inspect CFD simulations in one desktop app with its own solver engine.	הגדר, הרץ ובדוק הדמיות CFD באפליקציית שולחן עבודה אחת עם מנוע פתרון משלה.
+vinilo	Apple Music, natively	Apple Music, באופן מקורי
+vinilo	Apple Music, drawn natively.	Apple Music, מצויר באופן מקורי.
+vinilo	A fast native interface for Apple Music with gapless playback and controls in your system's media panel.	ממשק מהיר ומקורי ל-Apple Music עם השמעה ללא הפסקות ובקרים בלוח המדיה של המערכת.
+brujula	The Nodalix web browser	דפדפן האינטרנט של Nodalix
+brujula	The browser of Nodalix.	הדפדפן של Nodalix.
+brujula	A fast, private web browser that comes with Nodalix.	דפדפן אינטרנט מהיר ופרטי שמגיע עם Nodalix.
+	Something went wrong: {detail}	משהו השתבש: {detail}
+@msg	GitHub's request limit was reached. Try again later.	מגבלת הבקשות של GitHub הושגה. נסה שוב מאוחר יותר.
+@msg	GitHub refused the request (HTTP {status})	GitHub דחה את הבקשה (HTTP {status})
+@msg	{host} answered HTTP {status}	{host} השיב HTTP {status}
+@msg	couldn't reach {host} ({e})	לא ניתן היה להגיע אל {host} ({e})
+@msg	unreadable answer from GitHub ({e})	תשובה בלתי קריאה מ-GitHub ({e})
+@msg	unreadable answer ({e})	תשובה בלתי קריאה ({e})
+@msg	the answer is larger than {max} bytes	התשובה גדולה מ-{max} בייטים
+@msg	the download doesn't match its published checksum, so it wasn't installed	ההורדה אינה תואמת לסכום הביקורת שפורסם שלה, ולכן לא הותקנה
+@msg	couldn't fetch the release's checksums ({e}). Try again	לא ניתן היה להביא את סכומי הביקורת של הגרסה ({e}). נסה שוב
+@msg	the release publishes no checksum for {name}, so it can't be verified and wasn't installed. Try again later, or report it on GitHub.	המהדורה אינה מפרסמת סכום ביקורת עבור {name}, ולכן לא ניתן לאמת אותו והוא לא הותקן. נסה שוב מאוחר יותר או דווח על כך ב-GitHub.
+@msg	The download paused because the connection keeps dropping. Press Resume to continue where it stopped.	ההורדה הושהתה מכיוון שהחיבור מתנתק שוב ושוב. לחץ על המשך כדי להמשיך מהמקום שבו היא נעצרה.
+@msg	couldn't save the download ({e})	לא ניתן לשמור את ההורדה ({e})
+@msg	{name} isn't installed	{name} אינו מותקן
+@msg	{path} already exists	{path} כבר קיים
+@msg	{name} wasn't installed by the launcher. Remove it the way it was added.	{name} לא הותקן על ידי המפעיל. הסר אותו באותה דרך שבה נוסף.
+@msg	{name} isn't where it was installed ({path})	{name} אינו נמצא במקום שבו הותקן ({path})
+@msg	Cannot update {name} to {version}: installed version {installed} is newer	לא ניתן לעדכן את {name} לגרסה {version}: הגרסה המותקנת {installed} חדשה יותר
+@msg	Going back to an older version of {name} isn't available for this kind of install yet.	חזרה לגרסה ישנה יותר של {name} עדיין אינה זמינה בסוג התקנה זה.
+@msg	the selected version isn't available yet. Check for updates before installing.	הגרסה שנבחרה עדיין אינה זמינה. בדוק אם יש עדכונים לפני ההתקנה.
+@msg	the selected release hasn't been found yet. Check for updates first.	המהדורה שנבחרה עדיין לא נמצאה. בדוק תחילה אם יש עדכונים.
+@msg	the app inside isn't version {version}, so it wasn't installed	היישום שבפנים אינו בגרסה {version}, ולכן לא הותקן
+@msg	the download doesn't contain the app	ההורדה אינה מכילה את היישום
+@msg	the disk image doesn't contain the app	קובץ תמונת הדיסק אינו מכיל את היישום
+@msg	couldn't open the disk image: {e}	לא ניתן לפתוח את תמונת הדיסק: {e}
+@msg	couldn't copy the app: {e}	לא ניתן להעתיק את היישום: {e}
+@msg	couldn't put the new copy in place ({e})	לא ניתן למקם את העותק החדש ({e})
+@msg	couldn't move the old copy aside ({e})	לא ניתן להזיז הצידה את העותק הישן ({e})
+@msg	the system installer stopped with error {code}	מתקין המערכת נעצר עם שגיאה {code}
+@msg	the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)	מתקין המערכת נעצר עם שגיאה 127 (בדרך כלל ההרשאה נדחתה או שאין סוכן אימות polkit)
+@msg	the system installer was interrupted	מתקין המערכת הופסק
+@msg	installing system-wide needs polkit (pkexec), which isn't installed	התקנה ברמת המערכת דורשת polkit (pkexec), שאינו מותקן
+@msg	the Windows Installer stopped with error {code}	Windows Installer נעצר עם שגיאה {code}
+@msg	the Windows Installer was interrupted	Windows Installer הופסק
+@msg	Windows didn't allow the install (administrator permission is needed)	Windows לא אפשר את ההתקנה (נדרשת הרשאת מנהל מערכת)
+@msg	another installation is in progress. Wait for it to finish, then try again.	התקנה אחרת מתבצעת כעת. המתן לסיומה ונסה שוב.
+@msg	Flatpak couldn't install the bundle: {e}	Flatpak לא הצליח להתקין את החבילה: {e}
+@msg	Flatpak couldn't install the bundle (it needs the Flathub remote for its runtime)	Flatpak לא הצליח להתקין את החבילה (נדרש מאגר Flathub עבור סביבת ההרצה שלה)
+@msg	Flatpak couldn't update {name}: {e}	Flatpak לא הצליח לעדכן את {name}: {e}
+@msg	Flatpak couldn't update {name}	Flatpak לא הצליח לעדכן את {name}
+@msg	{label} isn't supported on this system	{label} אינו נתמך במערכת זו
+@msg	this copy of Nodalia Launcher can't update itself; download the new version instead	עותק זה של Nodalia Launcher אינו יכול לעדכן את עצמו; הורד במקום זאת את הגרסה החדשה
+@msg	Nodalia Launcher is restarting to finish its update. Try again once it's back.	Nodalia Launcher מופעל מחדש כדי להשלים את העדכון. נסה שוב לאחר שיחזור.
+@msg	couldn't uninstall {id}	לא ניתן להסיר את {id}
+@msg	{name} can't be removed from here	לא ניתן להסיר את {name} מכאן
+@msg	couldn't create {path} ({e})	לא ניתן ליצור את {path} ({e})
+@msg	couldn't write {path} ({e})	לא ניתן לכתוב אל {path} ({e})
+@msg	Couldn't show it: {e}	לא ניתן להציג זאת: {e}
+@msg	couldn't start {program} ({e})	לא ניתן להפעיל את {program} ({e})
+@msg	{program} didn't finish within {seconds} seconds	{program} לא הסתיים תוך {seconds} שניות
+	Office · Creator · Engineering · Enterprise	משרד · יצירה · הנדסה · ארגוני
+orbe	Game engine and editor	מנוע משחקים ועורך
+orbe	Make 2D and 3D games.	צור משחקים דו-ממדיים ותלת-ממדיים.
+orbe	Build games from scenes and nodes, script them and export them, from one editor with physics, rendering and audio built in.	בנה משחקים מסצנות וצמתים, כתוב להם סקריפטים וייצא אותם, מעורך אחד עם פיזיקה, רינדור ואודיו מובנים.
+circuito	Electronics design and simulation	תכנון והדמיה של אלקטרוניקה
+circuito	Electronics, from schematic to simulation.	אלקטרוניקה, מהסכמה ועד ההדמיה.
+circuito	Design electronic circuits and see how they behave, in a native app that is part of Nodalia Engineering.	תכנן מעגלים אלקטרוניים וראה כיצד הם מתנהגים, באפליקציה מקורית שהיא חלק מ-Nodalia Engineering.
+abaco	Engineering calculation	חישובים הנדסיים
+abaco	Engineering calculation, done natively.	חישובים הנדסיים, באופן מקורי.
+abaco	Work out the numbers behind an engineering project in a fast native app that is part of Nodalia Engineering.	חשב את המספרים שמאחורי פרויקט הנדסי באפליקציה מהירה ומקורית שהיא חלק מ-Nodalia Engineering.
+codigo	Code editor	עורך קוד
+codigo	A fast, native code editor.	עורך קוד מהיר ומקורי.
+codigo	Edit code in any language with syntax highlighting, language-server diagnostics, projects and search, all in a native app written in Rust.	ערוך קוד בכל שפה עם הדגשת תחביר, אבחוני שרת שפה, פרויקטים וחיפוש, הכול באפליקציה מקורית שנכתבה ב-Rust.
+letra	Real pages	עמודים אמיתיים
+letra	Headers, footnotes, tables of contents and a faithful print layout.	כותרות עליונות, הערות שוליים, תוכני עניינים ופריסת הדפסה נאמנה.
+letra	Tables and equations	טבלאות ומשוואות
+letra	Insert tables, images, charts and equations beside the text.	הוסף טבלאות, תמונות, תרשימים ומשוואות לצד הטקסט.
+letra	Citations and review	ציטוטים וסקירה
+letra	Spelling, track changes and a source manager for citations.	בדיקת איות, מעקב שינויים ומנהל מקורות לציטוטים.
+	Main window	חלון ראשי
+celdas	Formulas	נוסחאות
+celdas	Hundreds of functions, dynamic arrays, LET and LAMBDA.	מאות פונקציות, מערכים דינמיים, LET ו-LAMBDA.
+celdas	Charts and tables	תרשימים וטבלאות
+celdas	Pivot tables, conditional formatting and seventeen chart types.	טבלאות ציר, עיצוב מותנה ושבעה עשר סוגי תרשימים.
+celdas	Visual Basic macros	פקודות מאקרו של Visual Basic
+celdas	Record macros and edit them in a modern editor with a debugger.	הקלט פקודות מאקרו וערוך אותן בעורך מודרני עם מנפה שגיאות.
+	Dashboard	לוח בקרה
+	Start screen	מסך פתיחה
+lamina	Slides and layouts	שקופיות ופריסות
+lamina	Masters, themes, shapes, tables and charts at hand.	תבניות אב, ערכות נושא, צורות, טבלאות ותרשימים בהישג יד.
+lamina	Charts from your sheet	תרשימים מהגיליון שלך
+lamina	Build a chart from a spreadsheet and refresh it when data changes.	בנה תרשים מגיליון אלקטרוני ורענן אותו כשהנתונים משתנים.
+lamina	Present and print	הצגה והדפסה
+lamina	Transitions, animations, presenter mode and printing.	מעברים, הנפשות, מצב מציג והדפסה.
+	Chart from a sheet	תרשים מגיליון
+	Printing	הדפסה
+papel	View and annotate	הצגה והוספת הערות
+papel	Read PDFs, highlight, add notes and draw on any page.	קרא קובצי PDF, הדגש, הוסף הערות וצייר בכל עמוד.
+papel	Fill, merge and sign	מילוי, מיזוג וחתימה
+papel	Complete forms, combine documents and sign them.	מלא טפסים, אחד מסמכים וחתום עליהם.
+buzon	All your accounts	כל החשבונות שלך
+buzon	IMAP, POP3 and JMAP in one unified inbox.	IMAP, POP3 ו-JMAP בתיבת דואר נכנס מאוחדת אחת.
+buzon	Private by default	פרטי כברירת מחדל
+buzon	Trackers are blocked and passwords stay in the system keyring.	מעקבים נחסמים והסיסמאות נשארות בצרור המפתחות של המערכת.
+buzon	Organize without effort	ארגון ללא מאמץ
+buzon	Filters, tags, search, snoozing and built-in translation.	מסננים, תגיות, חיפוש, דחיית הודעות ותרגום מובנה.
+lienzo	Layers and masks	שכבות ומסכות
+lienzo	Blend modes, adjustment layers, smart objects and layer styles.	מצבי מיזוג, שכבות כוונון, אובייקטים חכמים וסגנונות שכבה.
+lienzo	Works with PSD	עובד עם PSD
+lienzo	Opens and saves PSD files with their layers.	פותח ושומר קובצי PSD יחד עם השכבות שלהם.
+lienzo	Templates to start from	תבניות להתחלה
+lienzo	A gallery of calm starting points on the start screen.	גלריה של נקודות פתיחה רגועות במסך הפתיחה.
+	Templates	תבניות
+pluma	Paths and shapes	נתיבים וצורות
+pluma	Draw with the pen and shapes, and edit every anchor point.	צייר עם עט וצורות, וערוך כל נקודת עיגון.
+pluma	SVG and PDF	SVG ו-PDF
+pluma	Opens and saves SVG and PDF files.	פותח ושומר קובצי SVG ו-PDF.
+pliego	Precise typography	טיפוגרפיה מדויקת
+pliego	Text frames, paragraph styles and fine control over type.	מסגרות טקסט, סגנונות פסקה ושליטה עדינה בטיפוגרפיה.
+pliego	Print-ready PDF	PDF מוכן להדפסה
+pliego	Export PDFs with bleeds and marks for the printer.	ייצא קובצי PDF עם שוליים לחיתוך וסימנים עבור בית הדפוס.
+luz	Non-destructive editing	עריכה לא הרסנית
+luz	Light, color, curves and local masks; the original is never changed.	אור, צבע, עקומות ומסכות מקומיות; המקור לעולם אינו משתנה.
+luz	No account, no cloud	ללא חשבון, ללא ענן
+luz	Everything stays on your computer.	הכול נשאר במחשב שלך.
+	Library	ספרייה
+toma	A native timeline	ציר זמן מקורי
+toma	Cut, trim and arrange clips on a fast timeline.	חתוך, קצץ וסדר קטעים על ציר זמן מהיר.
+toma	Color and sound	צבע וסאונד
+toma	Grade footage and mix audio without leaving the app.	דרג צבע בצילומים ומקס אודיו בלי לצאת מהאפליקציה.
+pulso	Keyframes and expressions	מסגרות מפתח וביטויים
+pulso	Animate any property with keyframes, easing and expressions.	הנפש כל מאפיין עם מסגרות מפתח, האצה והאטה וביטויים.
+pulso	Layers and effects	שכבות ואפקטים
+pulso	Compose layers, shapes and text with a library of effects.	צור קומפוזיציה משכבות, צורות וטקסט עם ספרייה של אפקטים.
+anima	Vector drawing	ציור וקטורי
+anima	Pen, pencil, brush and shapes with Bézier anchors.	עט, עיפרון, מכחול וצורות עם נקודות עיגון של בזייה.
+anima	Timeline and tweens	ציר זמן ותנועה בין מצבים
+anima	Layers, onion skin, keyframes and easing curves.	שכבות, עור בצל, מסגרות מפתח ועקומות האצה והאטה.
+anima	Symbols and bones	סמלים ועצמות
+anima	Symbols with their own timeline, motion paths and bones.	סמלים עם ציר זמן משלהם, נתיבי תנועה ועצמות.
+trama	Frames and auto layout	מסגרות ופריסה אוטומטית
+trama	Design frames that rearrange themselves as content changes.	עצב מסגרות שמסדרות את עצמן מחדש כשהתוכן משתנה.
+trama	Components and styles	רכיבים וסגנונות
+trama	Reusable components, variants, styles and variables.	רכיבים לשימוש חוזר, וריאנטים, סגנונות ומשתנים.
+trama	Prototypes together	אבות-טיפוס ביחד
+trama	Link frames into clickable prototypes and design live with others.	קשר מסגרות לאבות-טיפוס לחיצים ועצב בזמן אמת עם אחרים.
+orbe	A scene editor	עורך סצנות
+orbe	A node tree, inspector, 2D and 3D viewports and a debugger.	עץ צמתים, חלון מאפיינים, חלונות תצוגה דו-ממדיים ותלת-ממדיים ומנפה שגיאות.
+orbe	Rendering and physics	רינדור ופיזיקה
+orbe	A Vulkan renderer, a physics engine, audio and scripting.	מנוע רינדור מבוסס Vulkan, מנוע פיזיקה, אודיו וסקריפטים.
+orbe	Your projects keep opening	הפרויקטים שלך ממשיכים להיפתח
+orbe	Existing projects and scenes open as they are.	פרויקטים וסצנות קיימים נפתחים כמות שהם.
+	Scene	סצנה
+forja	The command line you know	שורת הפקודה שאתה מכיר
+forja	Prompts, aliases, coordinates, object snaps and grips.	הנחיות, כינויים, קואורדינטות, נקודות הצמדה לאובייקטים ונקודות אחיזה.
+forja	DWG and DXF	DWG ו-DXF
+forja	Opens and saves DWG, reads and writes DXF.	פותח ושומר DWG, קורא וכותב DXF.
+forja	Annotation and plotting	הערות והדפסה
+forja	Dimensions, hatches, blocks, layouts and PDF plotting.	מידות, קווי מילוי, בלוקים, פריסות והדפסת PDF.
+torno	From sketch to solid	מסקיצה ועד גוף מוצק
+torno	Draw constrained sketches and extrude them into solid parts.	צייר סקיצות מוגבלות והבלט אותן לחלקים מוצקים.
+torno	Feature timeline	ציר זמן של תכונות
+torno	Every operation stays editable in the history of the part.	כל פעולה נשארת ניתנת לעריכה בהיסטוריית החלק.
+vortia	Set up a case	הגדרת מקרה
+vortia	Define the geometry, the mesh and the boundary conditions in one place.	הגדר את הגיאומטריה, הרשת ותנאי הגבול במקום אחד.
+vortia	Its own solver	פותר משלו
+vortia	Solves with its own engine, written in Rust.	פותר באמצעות מנוע משלו, שנכתב ב-Rust.
+vortia	Play the results	הצגת התוצאות
+vortia	Fields and streamlines you can play over time.	שדות וקווי זרימה שאפשר להשמיע לאורך זמן.
+	Flow around a body	זרימה סביב גוף
+	Sketch editor	עורך סקיצות
+circuito	Schematic editor	עורך סכמות
+circuito	Drag parts onto the sheet and draw wires that snap to pins.	גרור רכיבים אל הגיליון וצייר חוטים שנצמדים לפינים.
+circuito	The circuit as code	המעגל כקוד
+circuito	A short text form of the schematic, in sync with the drawing.	צורת טקסט קצרה של הסכמה, מסונכרנת עם הציור.
+circuito	A simulator of its own	סימולטור משלו
+circuito	Operating point, AC and transient analysis.	נקודת עבודה, ניתוח AC וניתוח מעברי.
+	Schematic editor	עורך סכמות
+abaco	Units on every number	יחידות בכל מספר
+abaco	Adding metres to seconds is an error that names both dimensions.	חיבור מטרים לשניות הוא שגיאה שמציינת את שני הממדים.
+abaco	A matrix language	שפת מטריצות
+abaco	Scripts, functions and more than 350 built-in functions and plots.	סקריפטים, פונקציות ויותר מ-350 פונקציות ותרשימים מובנים.
+abaco	Block diagrams	דיאגרמות בלוקים
+abaco	About 60 blocks, stiff solvers and linearization.	כ-60 בלוקים, פותרים לבעיות קשיחות וליניאריזציה.
+	Calculation document	מסמך חישוב
+	Block diagram	דיאגרמת בלוקים
+	Script	סקריפט
+agora	Channels and messages	ערוצים והודעות
+agora	Workspaces, threads, reactions and direct messages.	סביבות עבודה, שרשורים, תגובות והודעות ישירות.
+agora	End-to-end encryption	הצפנה מקצה לקצה
+agora	The server stores only ciphertext.	השרת שומר רק טקסט מוצפן.
+agora	Voice and video calls	שיחות קוליות ושיחות וידאו
+agora	Talk with up to twelve people in a channel.	שוחח עם עד שנים עשר אנשים בערוץ.
+	Encryption	הצפנה
+hito	Projects and tasks	פרויקטים ומשימות
+hito	Boards, lists and milestones with assignees, due dates and checklists.	לוחות, רשימות ואבני דרך עם אחראים, תאריכי יעד ורשימות משימות.
+hito	Progress at a glance	התקדמות במבט אחד
+hito	See what is left in every project and milestone.	ראה מה נשאר בכל פרויקט ובכל אבן דרך.
+hito	Your own server	שרת משלך
+hito	End-to-end encrypted, on a server you run yourself.	מוצפן מקצה לקצה, בשרת שאתה מפעיל בעצמך.
+vinilo	A native interface	ממשק מקורי
+vinilo	Your library, playlists and search in a native interface.	הספרייה, רשימות ההשמעה והחיפוש שלך בממשק מקורי.
+vinilo	Gapless playback	השמעה ללא הפסקות
+vinilo	Albums play through with no gap between tracks.	אלבומים מושמעים ברצף, בלי הפסקה בין השירים.
+	Player	נגן
+	Queue	תור
+brujula	Fast and private	מהיר ופרטי
+brujula	A quick browser that keeps your browsing to itself.	דפדפן מהיר ששומר את הגלישה שלך לעצמך.
+brujula	Essentials and extensions	אתרים חיוניים ותוספים
+brujula	Your favourite sites on the new tab page, and the extensions you add.	האתרים המועדפים עליך בדף הלשונית החדשה, והתוספים שתוסיף.
+	Extensions	תוספים
+codigo	Built for speed	נבנה למהירות
+codigo	A file of a million lines opens and scrolls without trouble.	קובץ של מיליון שורות נפתח וגולל בלי בעיה.
+codigo	Quality and security	איכות ואבטחה
+codigo	A local analysis that finds secrets and unsafe patterns.	ניתוח מקומי שמוצא סודות ודפוסים לא בטוחים.
+codigo	Terminal and servers	מסוף ושרתים
+codigo	A real terminal, F5 to run, and language servers.	מסוף אמיתי, F5 להרצה ושרתי שפה.
+	Quality report	דוח איכות
+	Terminal	מסוף

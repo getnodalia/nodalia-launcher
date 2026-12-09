@@ -2,7 +2,8 @@
 //! no CJK glyphs, and a CJK font is too large to ship (10 MB or more), so the desktop build
 //! borrows the one every system that can show them already has. Desktop only.
 //!
-//! Georgian, which the bundled faces don't draw either, borrows its system face the same way.
+//! Georgian, Arabic, Hebrew and Korean (Hangul), which the bundled faces don't draw either,
+//! borrow their system face the same way.
 
 use std::path::{Path, PathBuf};
 
@@ -47,6 +48,9 @@ fn script_name(script: Script) -> &'static str {
         Script::TraditionalChinese => "Traditional Chinese",
         Script::Japanese => "Japanese",
         Script::Georgian => "Georgian",
+        Script::Arabic => "Arabic",
+        Script::Hebrew => "Hebrew",
+        Script::Korean => "Korean",
     }
 }
 
@@ -57,6 +61,9 @@ fn script_families(script: Script) -> &'static str {
         Script::TraditionalChinese => "Noto Sans CJK TC, Noto Sans TC, PingFang TC, Heiti TC, Microsoft JhengHei and MingLiU",
         Script::Japanese => "Hiragino Sans, Yu Gothic, Meiryo, MS Gothic, Noto Sans CJK JP, Noto Sans JP, IPAGothic and TakaoGothic",
         Script::Georgian => "SF Georgian, Arial Unicode MS, Sylfaen, Noto Sans Georgian and DejaVu Sans",
+        Script::Arabic => "SF Arabic, Geeza Pro, Segoe UI, Tahoma, Arial, Noto Sans Arabic, Noto Naskh Arabic and DejaVu Sans",
+        Script::Hebrew => "SF Hebrew, Arial Hebrew, Segoe UI, Tahoma, Arial, Noto Sans Hebrew and DejaVu Sans",
+        Script::Korean => "Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, Noto Sans KR, NanumGothic and Nanum Gothic",
     }
 }
 
@@ -148,6 +155,9 @@ fn candidates(script: Script) -> Vec<Candidate> {
         Script::TraditionalChinese => traditional_chinese_candidates(),
         Script::Japanese => japanese_candidates(),
         Script::Georgian => georgian_candidates(),
+        Script::Arabic => arabic_candidates(),
+        Script::Hebrew => hebrew_candidates(),
+        Script::Korean => korean_candidates(),
     };
     let mut out = Vec::with_capacity(found.len() * 2);
     for candidate in found {
@@ -454,14 +464,179 @@ fn georgian_candidates() -> Vec<Candidate> {
             add(dir.join("NotoSansGeorgian-Regular.ttf"), "Noto Sans Georgian");
         }
         // DejaVu Sans draws Georgian too, and most desktops have it.
-        for path in [
-            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-            "/usr/share/fonts/TTF/DejaVuSans.ttf",
-            "/usr/share/fonts/dejavu-sans-fonts/DejaVuSans.ttf",
-            "/usr/share/fonts/dejavu/DejaVuSans.ttf",
-            "/usr/local/share/fonts/dejavu/DejaVuSans.ttf",
-        ] {
+        for path in DEJAVU_SANS {
             add(path.into(), "DejaVu Sans");
+        }
+    }
+    out
+}
+
+/// The DejaVu Sans file locations on Linux and the BSDs: it draws Arabic, Hebrew and Georgian, and
+/// most desktops have it.
+#[cfg(all(unix, not(target_os = "macos")))]
+const DEJAVU_SANS: [&str; 5] = [
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "/usr/share/fonts/TTF/DejaVuSans.ttf",
+    "/usr/share/fonts/dejavu-sans-fonts/DejaVuSans.ttf",
+    "/usr/share/fonts/dejavu/DejaVuSans.ttf",
+    "/usr/local/share/fonts/dejavu/DejaVuSans.ttf",
+];
+
+/// Where Debian/Ubuntu, Arch, Fedora (static and variable), openSUSE and FreeBSD's ports put a
+/// Noto face that is a single file per script (Noto Sans Arabic, Hebrew…).
+#[cfg(all(unix, not(target_os = "macos")))]
+const NOTO_SCRIPT_DIRS: [&str; 7] = [
+    "/usr/share/fonts/truetype/noto",
+    "/usr/share/fonts/truetype",
+    "/usr/share/fonts/noto",
+    "/usr/share/fonts/google-noto",
+    "/usr/share/fonts/google-noto-vf",
+    "/usr/share/fonts/opentype/noto",
+    "/usr/local/share/fonts/noto",
+];
+
+/// Where each system keeps an Arabic font, best first. Arabic is written right to left and joins
+/// its letters, so a face with the Arabic shaping tables (all of these) is needed, not just glyphs.
+fn arabic_candidates() -> Vec<Candidate> {
+    let mut out = Vec::new();
+    let mut add = |path: PathBuf, family: &'static str| out.push(Candidate { path, family });
+    #[cfg(target_os = "macos")]
+    {
+        // SF Arabic is the system UI face (its family name starts with a dot, like SF Georgian);
+        // Geeza Pro is the classic one, and Arial Unicode MS covers Arabic too.
+        add("/System/Library/Fonts/SFArabic.ttf".into(), ".SF Arabic");
+        add("/System/Library/Fonts/GeezaPro.ttc".into(), "Geeza Pro");
+        add("/System/Library/Fonts/Supplemental/Arial Unicode.ttf".into(), "Arial Unicode MS");
+        add("/Library/Fonts/Arial Unicode.ttf".into(), "Arial Unicode MS");
+    }
+    #[cfg(target_os = "windows")]
+    {
+        let root = std::env::var_os("SystemRoot").map_or_else(|| PathBuf::from(r"C:\Windows"), PathBuf::from);
+        add(root.join("Fonts").join("segoeui.ttf"), "Segoe UI");
+        add(root.join("Fonts").join("tahoma.ttf"), "Tahoma");
+        add(root.join("Fonts").join("arial.ttf"), "Arial");
+    }
+    #[cfg(all(unix, not(target_os = "macos")))]
+    {
+        for dir in NOTO_SCRIPT_DIRS {
+            for (file, family) in [
+                ("NotoSansArabic-Regular.ttf", "Noto Sans Arabic"),
+                ("NotoSansArabic[wdth,wght].ttf", "Noto Sans Arabic"),
+                ("NotoSansArabicUI-Regular.ttf", "Noto Sans Arabic UI"),
+                ("NotoNaskhArabic-Regular.ttf", "Noto Naskh Arabic"),
+            ] {
+                add(Path::new(dir).join(file), family);
+            }
+        }
+        // A face the user installed by hand.
+        for dir in user_font_dirs() {
+            add(dir.join("NotoSansArabic-Regular.ttf"), "Noto Sans Arabic");
+        }
+        // DejaVu Sans draws Arabic (with its joining forms) and most desktops have it.
+        for path in DEJAVU_SANS {
+            add(path.into(), "DejaVu Sans");
+        }
+    }
+    out
+}
+
+/// Where each system keeps a Hebrew font, best first.
+fn hebrew_candidates() -> Vec<Candidate> {
+    let mut out = Vec::new();
+    let mut add = |path: PathBuf, family: &'static str| out.push(Candidate { path, family });
+    #[cfg(target_os = "macos")]
+    {
+        add("/System/Library/Fonts/SFHebrew.ttf".into(), ".SF Hebrew");
+        add("/System/Library/Fonts/ArialHB.ttc".into(), "Arial Hebrew");
+        add("/System/Library/Fonts/Supplemental/Arial Hebrew.ttc".into(), "Arial Hebrew");
+        add("/System/Library/Fonts/Supplemental/Arial Unicode.ttf".into(), "Arial Unicode MS");
+        add("/Library/Fonts/Arial Unicode.ttf".into(), "Arial Unicode MS");
+    }
+    #[cfg(target_os = "windows")]
+    {
+        let root = std::env::var_os("SystemRoot").map_or_else(|| PathBuf::from(r"C:\Windows"), PathBuf::from);
+        add(root.join("Fonts").join("segoeui.ttf"), "Segoe UI");
+        add(root.join("Fonts").join("tahoma.ttf"), "Tahoma");
+        add(root.join("Fonts").join("arial.ttf"), "Arial");
+    }
+    #[cfg(all(unix, not(target_os = "macos")))]
+    {
+        for dir in NOTO_SCRIPT_DIRS {
+            for (file, family) in [
+                ("NotoSansHebrew-Regular.ttf", "Noto Sans Hebrew"),
+                ("NotoSansHebrew[wdth,wght].ttf", "Noto Sans Hebrew"),
+                ("NotoSerifHebrew-Regular.ttf", "Noto Serif Hebrew"),
+            ] {
+                add(Path::new(dir).join(file), family);
+            }
+        }
+        for dir in user_font_dirs() {
+            add(dir.join("NotoSansHebrew-Regular.ttf"), "Noto Sans Hebrew");
+        }
+        for path in DEJAVU_SANS {
+            add(path.into(), "DejaVu Sans");
+        }
+    }
+    out
+}
+
+/// Where each system keeps a Korean (Hangul) font, best first. Korean borrows the CJK faces:
+/// the merged Noto Sans CJK collection holds a KR face beside its JP, SC and TC ones.
+fn korean_candidates() -> Vec<Candidate> {
+    let mut out = Vec::new();
+    let mut add = |path: PathBuf, family: &'static str| out.push(Candidate { path, family });
+    #[cfg(target_os = "macos")]
+    {
+        add("/System/Library/Fonts/AppleSDGothicNeo.ttc".into(), "Apple SD Gothic Neo");
+        for path in mac_font_assets("AppleSDGothicNeo.ttc") {
+            add(path, "Apple SD Gothic Neo");
+        }
+        add("/System/Library/Fonts/Supplemental/AppleGothic.ttf".into(), "AppleGothic");
+    }
+    #[cfg(target_os = "windows")]
+    {
+        let root = std::env::var_os("SystemRoot").map_or_else(|| PathBuf::from(r"C:\Windows"), PathBuf::from);
+        add(root.join("Fonts").join("malgun.ttf"), "Malgun Gothic");
+        add(root.join("Fonts").join("gulim.ttc"), "Gulim");
+    }
+    #[cfg(all(unix, not(target_os = "macos")))]
+    {
+        // Debian/Ubuntu, Arch, Fedora (static and variable) and FreeBSD's ports.
+        const NOTO_DIRS: [&str; 8] = [
+            "/usr/share/fonts/opentype/noto",
+            "/usr/share/fonts/noto-cjk",
+            "/usr/share/fonts/google-noto-cjk",
+            "/usr/share/fonts/google-noto-sans-cjk-fonts",
+            "/usr/share/fonts/google-noto-sans-cjk-vf-fonts",
+            "/usr/share/fonts/noto",
+            "/usr/local/share/fonts/noto",
+            "/usr/local/share/fonts/noto-cjk",
+        ];
+        for file in ["NotoSansCJK-Regular.ttc", "NotoSansCJKkr-Regular.otf", "NotoSansCJK-VF.ttc"] {
+            for dir in NOTO_DIRS {
+                add(Path::new(dir).join(file), "Noto Sans CJK KR");
+            }
+        }
+        // Standalone Noto Sans KR, and the Nanum faces (fonts-nanum on Debian, Arch and Fedora).
+        const KR_DIRS: [&str; 8] = [
+            "/usr/share/fonts/opentype/noto",
+            "/usr/share/fonts/truetype/noto",
+            "/usr/share/fonts/noto",
+            "/usr/share/fonts/truetype/nanum",
+            "/usr/share/fonts/nanum",
+            "/usr/share/fonts/NanumFont",
+            "/usr/share/fonts/TTF",
+            "/usr/local/share/fonts",
+        ];
+        for file in ["NotoSansKR-Regular.otf", "NotoSansKR-VF.ttf"] {
+            for dir in KR_DIRS {
+                add(Path::new(dir).join(file), "Noto Sans KR");
+            }
+        }
+        for (file, family) in [("NanumGothic.ttf", "NanumGothic"), ("NanumBarunGothic.ttf", "NanumBarunGothic")] {
+            for dir in KR_DIRS {
+                add(Path::new(dir).join(file), family);
+            }
         }
     }
     out
@@ -644,6 +819,40 @@ mod tests {
         let inter: &[u8] = include_bytes!("../../../assets/fonts/Inter-Variable.ttf");
         assert_eq!(face_index(inter, "Inter"), Some(0));
         assert_eq!(face_index(inter, "PingFang SC"), None);
+    }
+
+    /// Every script has somewhere to look, a name and a list for the log line, and the paths are
+    /// absolute so a stray relative one can't pick up a font from the working directory.
+    #[test]
+    fn every_script_has_candidates() {
+        for script in Script::ALL {
+            let found = candidates(script);
+            assert!(!found.is_empty(), "{script:?}");
+            let relative: Vec<_> = found.iter().filter(|c| !c.path.is_absolute() || c.family.is_empty()).map(|c| &c.path).collect();
+            assert!(relative.is_empty(), "{script:?}: {relative:?}");
+            assert!(!script_name(script).is_empty() && !script_families(script).is_empty(), "{script:?}");
+        }
+    }
+
+    /// Arabic, Hebrew and Korean look where Linux distributions put their fonts: the Noto face of
+    /// the script, then DejaVu Sans for the first two and the Nanum faces for Korean.
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn arabic_hebrew_and_korean_search_the_usual_linux_font_dirs() {
+        let has = |script: Script, path: &str, family: &str| candidates(script).iter().any(|c| c.path == Path::new(path) && c.family == family);
+        assert!(has(Script::Arabic, "/usr/share/fonts/truetype/noto/NotoSansArabic-Regular.ttf", "Noto Sans Arabic"));
+        assert!(has(Script::Arabic, "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "DejaVu Sans"));
+        assert!(has(Script::Hebrew, "/usr/share/fonts/truetype/noto/NotoSansHebrew-Regular.ttf", "Noto Sans Hebrew"));
+        assert!(has(Script::Hebrew, "/usr/share/fonts/TTF/DejaVuSans.ttf", "DejaVu Sans"));
+        assert!(has(Script::Korean, "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", "Noto Sans CJK KR"));
+        assert!(has(Script::Korean, "/usr/share/fonts/truetype/nanum/NanumGothic.ttf", "NanumGothic"));
+        // The Noto face comes before the general-purpose DejaVu Sans.
+        let found = candidates(Script::Arabic);
+        let noto = found.iter().position(|c| c.family == "Noto Sans Arabic").expect("a Noto Sans Arabic candidate");
+        let dejavu = found.iter().position(|c| c.family == "DejaVu Sans").expect("a DejaVu Sans candidate");
+        assert!(noto < dejavu);
+        // Inside Flatpak the host's copies of the same fonts follow each path.
+        assert!(has(Script::Korean, "/run/host/fonts/opentype/noto/NotoSansCJK-Regular.ttc", "Noto Sans CJK KR"));
     }
 
     /// Whatever this machine has loads without panicking, and a found face really is the family's.
