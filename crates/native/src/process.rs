@@ -1,6 +1,5 @@
 //! Starting programs: the Nodalia apps themselves, the file manager, and helper tools.
 
-use std::ffi::OsStr;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
@@ -604,25 +603,85 @@ mod desktop_shortcut_tests {
     }
 }
 
-/// Whether a process started from inside `path` (an exe, an AppImage, or a `.app`) is running.
+/// Whether a process whose own executable is `path` (an exe, an AppImage, or the inside of a
+/// `.app` bundle or install folder) is running. Only the executable counts: a process that
+/// merely mentions the path in its arguments (an editor, a shell, a `torno-cli mcp` server given
+/// a project inside the folder) or whose executable has a longer name (`torno-cli` next to
+/// `torno`) is not the app.
 pub fn is_running(path: &Path) -> bool {
+    running_executables().iter().any(|exe| executable_is_inside(exe, path))
+}
+
+/// Whether `exe`, the executable of a process, is `location` itself or a file inside it. The
+/// comparison is by whole path components, so `/opt/torno-cli` is not inside `/opt/torno`.
+fn executable_is_inside(exe: &Path, location: &Path) -> bool {
+    let exe = strip_deleted(exe);
+    let eq = |a: &Path, b: &Path| if cfg!(windows) { a.to_string_lossy().eq_ignore_ascii_case(&b.to_string_lossy()) } else { a == b };
+    if eq(&exe, location) {
+        return true;
+    }
+    let mut parent = exe.parent();
+    while let Some(dir) = parent {
+        if eq(dir, location) {
+            return true;
+        }
+        parent = dir.parent();
+    }
+    false
+}
+
+/// Linux marks the executable of a process whose file was replaced or removed with a suffix.
+fn strip_deleted(exe: &Path) -> PathBuf {
+    match exe.to_str().and_then(|s| s.strip_suffix(" (deleted)")) {
+        Some(clean) => PathBuf::from(clean),
+        None => exe.to_path_buf(),
+    }
+}
+
+/// The executable of every process this person can see.
+fn running_executables() -> Vec<PathBuf> {
     if cfg!(windows) {
-        let Some(name) = path.file_name().and_then(OsStr::to_str) else { return false };
-        let filter = format!("IMAGENAME eq {name}");
-        let Ok(tasklist) = windows_system_program(r"System32\tasklist.exe") else { return false };
-        let mut cmd = command(tasklist);
-        cmd.args(["/FI", &filter, "/NH", "/FO", "CSV"]);
-        run_command(cmd, "tasklist", Duration::from_secs(5)).ok().is_some_and(|out| out.to_ascii_lowercase().contains(&name.to_ascii_lowercase()))
-    } else {
-        let Some(p) = path.to_str() else { return false };
-        let pattern = pgrep_pattern(p);
-        // pgrep exits 0 when something matches; it never matches itself.
+        let Ok(powershell) = windows_system_program(r"System32\WindowsPowerShell\v1.0\powershell.exe") else { return Vec::new() };
+        let mut cmd = command(powershell);
+        cmd.args(["-NoProfile", "-NonInteractive", "-Command", "Get-CimInstance Win32_Process | ForEach-Object { $_.ExecutablePath }"]);
+        run_command(cmd, "powershell", Duration::from_secs(15)).ok().map(|out| lines_as_paths(&out)).unwrap_or_default()
+    } else if cfg!(target_os = "linux") {
         if in_sandbox() {
-            capture("flatpak-spawn", &["--host", "pgrep", "-f", "--", &pattern], Duration::from_secs(5)).is_some()
+            let script = "for p in /proc/[0-9]*; do readlink \"$p/exe\"; done 2>/dev/null";
+            capture("flatpak-spawn", &["--host", "sh", "-c", script], Duration::from_secs(10)).map(|out| lines_as_paths(&out)).unwrap_or_default()
         } else {
-            capture("pgrep", &["-f", "--", &pattern], Duration::from_secs(5)).is_some()
+            linux_executables()
+        }
+    } else {
+        // `comm=` is the full path of the executable on macOS and the BSDs, never its arguments.
+        capture("/bin/ps", &["-axo", "comm="], Duration::from_secs(10)).map(|out| lines_as_paths(&out)).unwrap_or_default()
+    }
+}
+
+fn lines_as_paths(out: &str) -> Vec<PathBuf> {
+    out.lines().map(str::trim).filter(|l| !l.is_empty()).map(PathBuf::from).collect()
+}
+
+/// Reads each process's executable from `/proc`. An AppImage runs from a temporary mount, so its
+/// own file is read from the `APPIMAGE` variable it was started with.
+fn linux_executables() -> Vec<PathBuf> {
+    let Ok(entries) = std::fs::read_dir("/proc") else { return Vec::new() };
+    let mut found = Vec::new();
+    for entry in entries.flatten() {
+        if !entry.file_name().to_string_lossy().bytes().all(|b| b.is_ascii_digit()) {
+            continue;
+        }
+        if let Ok(exe) = std::fs::read_link(entry.path().join("exe")) {
+            found.push(exe);
+        }
+        if let Ok(env) = std::fs::read(entry.path().join("environ")) {
+            let appimage = env.split(|b| *b == 0).find_map(|var| var.strip_prefix(b"APPIMAGE="));
+            if let Some(path) = appimage.and_then(|v| std::str::from_utf8(v).ok()).filter(|v| !v.is_empty()) {
+                found.push(PathBuf::from(path));
+            }
         }
     }
+    found
 }
 
 fn windows_system_program(relative: &str) -> Result<PathBuf, String> {
@@ -634,18 +693,6 @@ fn windows_system_program(relative: &str) -> Result<PathBuf, String> {
         return Err("Windows provided a non-absolute system folder".into());
     }
     Ok(root.join(relative))
-}
-
-/// Quote the path's metacharacters for pgrep's extended regular expression.
-fn pgrep_pattern(path: &str) -> String {
-    let mut pattern = String::with_capacity(path.len());
-    for c in path.chars() {
-        if matches!(c, '.' | '^' | '$' | '*' | '+' | '?' | '(' | ')' | '[' | ']' | '{' | '}' | '|' | '\\') {
-            pattern.push('\\');
-        }
-        pattern.push(c);
-    }
-    pattern
 }
 
 #[cfg(test)]
@@ -664,7 +711,6 @@ mod env_tests {
 #[cfg(test)]
 #[cfg(unix)]
 mod tests {
-    use std::io::{BufRead, BufReader};
     use std::process::Child;
 
     use super::*;
@@ -687,47 +733,102 @@ mod tests {
         assert_eq!(which_in(&path, Some(dir.path()), "missing"), None);
     }
 
-    struct RunningProbe(Child);
+    /// Starts a copy of `sleep` that really is the executable at `exe`, optionally with an
+    /// argument that names some other path.
+    struct Probe(Child);
 
-    impl RunningProbe {
-        fn start(path: &str) -> Self {
-            let child = command("/bin/sh")
-                .args(["-c", "printf 'ready\\n'; read line", path])
-                .stdin(Stdio::piped())
-                .stdout(Stdio::piped())
-                .stderr(Stdio::null())
-                .spawn()
-                .unwrap();
-            let mut probe = Self(child);
-            let mut ready = String::new();
-            BufReader::new(probe.0.stdout.take().unwrap()).read_line(&mut ready).unwrap();
-            assert_eq!(ready, "ready\n");
-            probe
+    impl Probe {
+        fn start(exe: &Path) -> Self {
+            std::fs::create_dir_all(exe.parent().unwrap()).unwrap();
+            std::fs::copy("/bin/sleep", exe).unwrap();
+            Self(command(exe.to_str().unwrap()).arg("30").stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).spawn().unwrap())
+        }
+
+        /// A shell whose arguments mention `mention` but whose executable is the shell.
+        fn mentioning(mention: &Path) -> Self {
+            Self(
+                command("/bin/sh")
+                    .args(["-c", "sleep 30", mention.to_str().unwrap()])
+                    .stdin(Stdio::null())
+                    .stdout(Stdio::null())
+                    .stderr(Stdio::null())
+                    .spawn()
+                    .unwrap(),
+            )
         }
     }
 
-    impl Drop for RunningProbe {
+    impl Drop for Probe {
         fn drop(&mut self) {
             let _ = self.0.kill();
             let _ = self.0.wait();
         }
     }
 
+    fn root(name: &str) -> PathBuf {
+        std::env::temp_dir().join(format!("nodalia-launcher-{name}-{}", std::process::id()))
+    }
+
     #[test]
-    fn running_paths_are_matched_literally() {
-        let root = format!("/tmp/nodalia-launcher-process-{}", std::process::id());
-        for (actual, requested, expected) in [
-            ("plain/Lienzo.app", "plain/Lienzo.app", true),
-            ("Apps (work)/Lienzo.app", "Apps (work)/Lienzo.app", true),
-            ("Apps [work]/Lienzo.app", "Apps [work]/Lienzo.app", true),
-            ("other/LienzoXapp", "other/Lienzo.app", false),
-            ("symbols/应用.^$*+?()[]{}|\\.app", "symbols/应用.^$*+?()[]{}|\\.app", true),
-        ] {
-            let actual = format!("{root}/{actual}");
-            let requested = format!("{root}/{requested}");
-            let _probe = RunningProbe::start(&actual);
-            assert_eq!(is_running(Path::new(&requested)), expected, "{requested}");
-        }
+    fn the_app_is_running_when_its_own_executable_is() {
+        let dir = root("own");
+        let torno = dir.join("torno");
+        let _probe = Probe::start(&torno);
+        assert!(is_running(&torno));
+        assert!(!is_running(&dir.join("torno-other")));
+    }
+
+    #[test]
+    fn a_sibling_cli_or_mcp_server_is_not_the_app() {
+        let dir = root("cli");
+        let _cli = Probe::start(&dir.join("torno-cli"));
+        assert!(!is_running(&dir.join("torno")), "torno-cli must not count as torno");
+        assert!(!is_running(&dir.join("tor")));
+    }
+
+    #[test]
+    fn a_process_that_only_mentions_the_path_is_not_the_app() {
+        let dir = root("mention");
+        let torno = dir.join("Apps (work)").join("Torno.app");
+        let _probe = Probe::mentioning(&torno);
+        assert!(!is_running(&torno));
+    }
+
+    #[test]
+    fn a_bundle_or_folder_is_running_when_an_executable_inside_it_is() {
+        let dir = root("bundle");
+        let app = dir.join("Torno.app");
+        let _probe = Probe::start(&app.join("Contents").join("MacOS").join("Torno"));
+        assert!(is_running(&app));
+        assert!(!is_running(&dir.join("Torno.app.bak")));
+        assert!(!is_running(&dir.join("Torn")));
+    }
+
+    #[test]
+    fn matching_is_by_whole_path_components() {
+        let exe = Path::new("/opt/torno-cli/bin/torno-cli");
+        assert!(!executable_is_inside(exe, Path::new("/opt/torno")));
+        assert!(executable_is_inside(exe, Path::new("/opt/torno-cli")));
+        assert!(executable_is_inside(Path::new("/opt/torno (deleted)"), Path::new("/opt/torno")));
+        assert!(!executable_is_inside(Path::new("/opt/torno-cli"), Path::new("/opt/torno")));
+    }
+
+    #[test]
+    fn an_appimage_is_found_through_the_variable_it_was_started_with() {
+        let dir = root("appimage");
+        std::fs::create_dir_all(&dir).unwrap();
+        let image = dir.join("Torno-1.0-x86_64.AppImage");
+        let child = command("/bin/sh")
+            .args(["-c", "sleep 30"])
+            .env("APPIMAGE", &image)
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .spawn()
+            .unwrap();
+        let _probe = Probe(child);
+        assert!(is_running(&image));
+        assert!(!is_running(&dir.join("Torno-2.0-x86_64.AppImage")));
     }
 }
 
