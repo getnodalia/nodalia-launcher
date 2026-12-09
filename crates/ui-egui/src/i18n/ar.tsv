@@ -660,3 +660,7 @@ codigo	Terminal and servers	الطرفية والخوادم
 codigo	A real terminal, F5 to run, and language servers.	طرفية حقيقية، وF5 للتشغيل، وخوادم اللغة.
 	Quality report	تقرير الجودة
 	Terminal	الطرفية
+	All apps	كل التطبيقات
+	Installed apps	التطبيقات المثبّتة
+	Suites	المجموعات
+	Updates ready: {count}	تحديثات جاهزة: {count}

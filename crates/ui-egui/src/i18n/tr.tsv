@@ -660,3 +660,7 @@ codigo	Terminal and servers	Terminal ve sunucular
 codigo	A real terminal, F5 to run, and language servers.	Gerçek bir terminal, çalıştırmak için F5 ve dil sunucuları.
 	Quality report	Kalite raporu
 	Terminal	Terminal
+	All apps	Tüm uygulamalar
+	Installed apps	Yüklü uygulamalar
+	Suites	Paketler
+	Updates ready: {count}	Hazır güncellemeler: {count}

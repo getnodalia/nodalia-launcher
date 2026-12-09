@@ -660,3 +660,7 @@ codigo	Terminal and servers	Terminal dan server
 codigo	A real terminal, F5 to run, and language servers.	Terminal sungguhan, F5 untuk menjalankan, dan language server.
 	Quality report	Laporan kualitas
 	Terminal	Terminal
+	All apps	Semua aplikasi
+	Installed apps	Aplikasi terpasang
+	Suites	Paket
+	Updates ready: {count}	Pembaruan siap: {count}

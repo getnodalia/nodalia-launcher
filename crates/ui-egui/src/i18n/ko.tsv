@@ -660,3 +660,7 @@ codigo	Terminal and servers	터미널과 서버
 codigo	A real terminal, F5 to run, and language servers.	진짜 터미널, F5로 실행, 그리고 언어 서버.
 	Quality report	품질 보고서
 	Terminal	터미널
+	All apps	모든 앱
+	Installed apps	설치된 앱
+	Suites	제품군
+	Updates ready: {count}	업데이트 준비됨: {count}

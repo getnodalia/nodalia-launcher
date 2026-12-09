@@ -1694,16 +1694,14 @@ fn grid_shows_every_status_and_installs_on_click() {
     snapshot(&mut h, "grid-dark");
     // Statuses the user asked for: available, installed and up to date, update with version.
     assert!(h.query_all_by_label("Available to install").count() >= 3);
-    assert_eq!(h.query_all_by_label("Installed · up to date").count(), 0, "an installed app carries no badge");
+    assert_eq!(h.query_all_by_label("Installed · up to date").count(), 2, "an installed, current app says so on its card");
     h.get_by_label("Update to 0.5.0");
     h.get_by_label("Update to 0.6.0");
-    // The version sits in the card's top strip, and the date under the description.
+    // The state, the version and (for an update) the size are the card's status line.
     h.get_by_label("0.4.1 → 0.5.0");
     assert!(h.query_all_by_label("v0.4.0").count() >= 2);
-    // Written like every other date ("Oct 7, 2026"); the day itself depends on the zone the test runs in.
-    let updated: Vec<String> = h.query_all_by_label_contains("Last updated: ").filter_map(|n| n.accesskit_node().value()).collect();
-    assert!(updated.len() >= 2, "{updated:?}");
-    assert!(updated.iter().all(|l| l.starts_with("Last updated: Oct ") && l.ends_with(", 2026")), "{updated:?}");
+    // The date of a release is on the app's page, not on its card.
+    assert_eq!(h.query_all_by_label_contains("Last updated: ").count(), 0);
     // The window has no title bar of its own here (the web build, and the tests).
     assert!(h.query_by_label("Close").is_none());
     assert!(h.query_all_by_label("Support").count() >= 1); // the footer's donation link
@@ -2181,7 +2179,7 @@ fn hiding_an_app_removes_it_until_it_is_unhidden() {
     h.run_steps(4);
     assert!(h.query_by_role_and_label(egui::accesskit::Role::Label, "Lienzo").is_none());
     assert!(h.state().as_ref().unwrap().settings.hidden.contains("lienzo"));
-    h.get_by_label("Hidden Apps 1").click();
+    h.get_by_label("Hidden Apps").click();
     h.run_steps(4);
     h.get_by_role_and_label(egui::accesskit::Role::Label, "Lienzo");
     assert!(h.query_by_role_and_label(egui::accesskit::Role::Label, "Letra").is_none());
@@ -2191,7 +2189,7 @@ fn hiding_an_app_removes_it_until_it_is_unhidden() {
     h.get_by_label("Unhide App").click();
     h.run_steps(4);
     h.get_by_role_and_label(egui::accesskit::Role::Label, "Lienzo");
-    assert!(h.query_by_label("Hidden Apps 1").is_none());
+    assert!(h.query_by_label("Hidden Apps").is_none(), "the way back to hidden apps goes once none is hidden");
     assert!(h.state().as_ref().unwrap().settings.hidden.is_empty());
     assert_eq!(h.state().as_ref().unwrap().settings.filter, nodalia_launcher_ui_egui::settings::Filter::All);
 }
@@ -2425,11 +2423,9 @@ fn links_to_the_website_github_and_each_apps_pages() {
     for label in ["Website", "GitHub", "Report an issue", "Support"] {
         assert!(h.query_all_by_label(label).count() >= 1, "{label}");
     }
-    // Cards: every app links to its repo and to its own page on getnodalia.com (plus the footer's).
-    let shown_cards = h.query_all_by_label("GitHub").count() - 1;
-    let shown_sites = h.query_all_by_label("Website").count() - 1;
-    assert!(shown_cards >= 13, "{shown_cards}");
-    assert_eq!(shown_sites, 0, "the cards only link to GitHub; the website is the footer's icon");
+    // Cards keep their links in the … menu: only the footer's two are on the page itself.
+    assert_eq!(h.query_all_by_label("GitHub").count(), 1, "the footer's link alone");
+    assert_eq!(h.query_all_by_label("Website").count(), 1, "the footer's link alone");
     // The table's … menu has the app's website and GitHub repo.
     let (mut h, _) = harness(ViewMode::Table, egui::Theme::Dark, true);
     h.run_steps(6);
@@ -2477,7 +2473,6 @@ fn links_open_the_right_pages() {
     assert_eq!(click_opens(&mut h, "Support").as_deref(), Some("https://buymeacoffee.com/danielmigueltejedor"));
     let github = all_opened(&mut h, "GitHub");
     assert!(github.contains(&"https://github.com/getnodalia".to_string()), "{github:?}");
-    assert!(github.contains(&"https://github.com/getnodalia/lienzo".to_string()), "{github:?}");
     let sites = all_opened(&mut h, "Website");
     assert_eq!(sites, vec!["https://getnodalia.com".to_string()], "{sites:?}");
     // The … menu.
@@ -3160,8 +3155,8 @@ fn clicking_a_card_opens_its_details_drawer() {
     // Esc closes it and the page is gone once it has slid out.
     h.key_press(egui::Key::Escape);
     h.run_steps(10);
-    // Only the card's own line is left once the page has slid out.
-    assert_eq!(h.query_all_by_label_contains("The image editor you already know").count(), 1);
+    // The cards carry no headline of their own: nothing is left once the page has slid out.
+    assert_eq!(h.query_all_by_label_contains("The image editor you already know").count(), 0);
 }
 
 #[test]
@@ -3941,7 +3936,8 @@ fn an_apps_page_is_a_card_in_the_middle_with_next_and_previous_arrows_and_closes
     let (mut h, _) = harness(ViewMode::Grid, egui::Theme::Dark, true);
     h.run_steps(6);
     let headline = |id: &str| AppDetails::by_id(id).unwrap().headline;
-    let showing = |h: &Harness<'_, Option<LauncherUi>>, id: &str| h.query_all_by_label_contains(headline(id)).count() >= 2;
+    // The cards no longer repeat the headline, so the open page is its only appearance.
+    let showing = |h: &Harness<'_, Option<LauncherUi>>, id: &str| h.query_all_by_label_contains(headline(id)).count() >= 1;
     h.get_by_label("Lienzo details").click();
     h.run_steps(12);
     assert!(showing(&h, "lienzo"));
@@ -4066,4 +4062,35 @@ fn launcher_version_padlock_confirms_and_returns_to_settings() {
     assert_eq!(h.state().as_ref().unwrap().settings.launcher_version, VersionTrack::Stable);
     h.get_by_label("Launcher version");
     assert!(sent.borrow().iter().any(|c| matches!(c, Command::Configure(options) if options.launcher_version == VersionTrack::Stable)));
+}
+
+/// The redesigned shell, saved as pictures for review: the side bar and cards in both themes, the
+/// list, a suite page, the chips that replace the side bar in a narrow window, and an app's page.
+#[test]
+fn the_redesigned_shell_in_both_themes() {
+    for (theme, name) in [(egui::Theme::Dark, "dark"), (egui::Theme::Light, "light")] {
+        let (mut h, _sent) = harness(ViewMode::Grid, theme, true);
+        h.set_size(egui::vec2(1180.0, 800.0));
+        h.run_steps(8);
+        snapshot(&mut h, &format!("shell-grid-{name}"));
+        h.get_by_label("Creator").click();
+        h.run_steps(4);
+        snapshot(&mut h, &format!("shell-creator-{name}"));
+        h.get_by_label("Updates").click();
+        h.run_steps(4);
+        snapshot(&mut h, &format!("shell-updates-{name}"));
+        h.get_by_label("Lienzo details").click();
+        h.run_steps(10);
+        snapshot(&mut h, &format!("shell-details-{name}"));
+        h.key_press(egui::Key::Escape);
+        h.run_steps(10);
+        h.set_size(egui::vec2(780.0, 800.0));
+        h.run_steps(6);
+        snapshot(&mut h, &format!("shell-narrow-{name}"));
+
+        let (mut h, _sent) = harness(ViewMode::Table, theme, true);
+        h.set_size(egui::vec2(1180.0, 800.0));
+        h.run_steps(8);
+        snapshot(&mut h, &format!("shell-table-{name}"));
+    }
 }

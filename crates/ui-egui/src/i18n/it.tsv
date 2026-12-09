@@ -660,3 +660,7 @@ codigo	Terminal and servers	Terminale e server
 codigo	A real terminal, F5 to run, and language servers.	Un vero terminale, F5 per eseguire e language server.
 	Quality report	Report sulla qualità
 	Terminal	Terminale
+	All apps	Tutte le app
+	Installed apps	App installate
+	Suites	Suite
+	Updates ready: {count}	Aggiornamenti pronti: {count}

@@ -660,3 +660,7 @@ codigo	Terminal and servers	Pääte ja palvelimet
 codigo	A real terminal, F5 to run, and language servers.	Oikea pääte, F5 suorittaa ja kielipalvelimet.
 	Quality report	Laaturaportti
 	Terminal	Pääte
+	All apps	Kaikki sovellukset
+	Installed apps	Asennetut sovellukset
+	Suites	Paketit
+	Updates ready: {count}	Päivityksiä valmiina: {count}

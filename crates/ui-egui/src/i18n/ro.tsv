@@ -660,3 +660,7 @@ codigo	Terminal and servers	Terminal și servere
 codigo	A real terminal, F5 to run, and language servers.	Un terminal adevărat, F5 pentru rulare și servere de limbaj.
 	Quality report	Raport de calitate
 	Terminal	Terminal
+	All apps	Toate aplicațiile
+	Installed apps	Aplicații instalate
+	Suites	Pachete
+	Updates ready: {count}	Actualizări gata: {count}

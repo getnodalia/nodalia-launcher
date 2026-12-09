@@ -660,3 +660,7 @@ codigo	Terminal and servers	Terminal och servrar
 codigo	A real terminal, F5 to run, and language servers.	En riktig terminal, F5 för att köra, och språkservrar.
 	Quality report	Kvalitetsrapport
 	Terminal	Terminal
+	All apps	Alla appar
+	Installed apps	Installerade appar
+	Suites	Paket
+	Updates ready: {count}	Uppdateringar redo: {count}

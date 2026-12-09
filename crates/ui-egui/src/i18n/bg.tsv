@@ -660,3 +660,7 @@ codigo	Terminal and servers	Терминал и сървъри
 codigo	A real terminal, F5 to run, and language servers.	Истински терминал, F5 за изпълнение и езикови сървъри.
 	Quality report	Отчет за качеството
 	Terminal	Терминал
+	All apps	Всички приложения
+	Installed apps	Инсталирани приложения
+	Suites	Пакети
+	Updates ready: {count}	Готови актуализации: {count}

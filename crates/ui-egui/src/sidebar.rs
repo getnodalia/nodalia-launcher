@@ -1,0 +1,246 @@
+//! The side bar: the lists the launcher can show (every app, the installed ones, the updates, the
+//! ones not installed, the hidden ones) and the suites the apps belong to. In a window too narrow
+//! for it the same destinations become a row of chips above the list.
+//!
+//! Invariants: one destination is selected at a time; choosing a list leaves the suite filter and
+//! choosing a suite shows all of its apps; every number is the count the list would show.
+
+use egui::{Color32, CornerRadius, FontId, Pos2, Rect, RichText, Sense, Stroke, Ui, vec2};
+use nodalia_launcher_core::Suite;
+
+use crate::app::LauncherUi;
+use crate::settings::Filter;
+use crate::theme::{self, Tokens};
+
+/// The side bar's width, margins included.
+pub(crate) const SIDEBAR_W: f32 = 240.0;
+/// Below this window width the side bar gives way to chips.
+pub(crate) const NARROW_BELOW: f32 = 880.0;
+const ROW_H: f32 = 38.0;
+
+/// Where a side-bar row leads.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Dest {
+    List(Filter),
+    Suite(Suite),
+}
+
+/// The drawn symbol before a row (shapes, so no font has to carry them).
+#[derive(Clone, Copy)]
+enum Icon {
+    Apps,
+    Installed,
+    Updates,
+    Download,
+    Hidden,
+    Dot,
+}
+
+/// One sidebar row: where it goes and its icon.
+type Row = (Dest, Icon);
+
+impl LauncherUi {
+    /// The destination the page shows now.
+    pub(crate) fn dest(&self) -> Dest {
+        match self.suite {
+            Some(suite) => Dest::Suite(suite),
+            None => Dest::List(self.settings.filter),
+        }
+    }
+
+    /// Shows `dest`: a list clears the suite, a suite shows all of its apps.
+    pub(crate) fn go(&mut self, dest: Dest) {
+        match dest {
+            Dest::List(filter) => {
+                self.suite = None;
+                self.settings.filter = filter;
+            }
+            Dest::Suite(suite) => {
+                self.suite = Some(suite);
+                self.settings.filter = Filter::All;
+            }
+        }
+    }
+
+    /// The row's label, already translated.
+    pub(crate) fn dest_label(dest: Dest) -> &'static str {
+        match dest {
+            Dest::List(Filter::All) => tl!("All apps"),
+            Dest::List(Filter::Installed) => tl!("Installed apps"),
+            Dest::List(Filter::Updates) => tl!("Updates"),
+            Dest::List(Filter::NotInstalled) => tl!("Not installed"),
+            Dest::List(Filter::Hidden) => tl!("Hidden Apps"),
+            Dest::Suite(suite) => crate::i18n::tr_ctx(crate::i18n::current(), "suite", suite.label()),
+        }
+    }
+
+    fn dest_count(&self, dest: Dest) -> usize {
+        match dest {
+            Dest::List(filter) => self.count(filter),
+            Dest::Suite(suite) => self.count_suite(suite),
+        }
+    }
+
+    /// Every row in order: the lists, then the suites. The hidden list is there only while an
+    /// app is hidden, since it is the way back to it.
+    fn destinations(&self) -> (Vec<Row>, Vec<Row>) {
+        let mut lists = vec![
+            (Dest::List(Filter::All), Icon::Apps),
+            (Dest::List(Filter::Installed), Icon::Installed),
+            (Dest::List(Filter::Updates), Icon::Updates),
+            (Dest::List(Filter::NotInstalled), Icon::Download),
+        ];
+        if !self.settings.hidden.is_empty() {
+            lists.push((Dest::List(Filter::Hidden), Icon::Hidden));
+        }
+        let suites = Suite::ALL.into_iter().filter(|s| self.count_suite(*s) > 0).map(|s| (Dest::Suite(s), Icon::Dot)).collect();
+        (lists, suites)
+    }
+
+    /// The side bar's contents, inside its island.
+    pub(crate) fn sidebar(&mut self, ui: &mut Ui) {
+        let t = Tokens::get(ui.ctx());
+        ui.spacing_mut().item_spacing.y = 2.0;
+        let (lists, suites) = self.destinations();
+        for (dest, icon) in lists {
+            self.sidebar_row(ui, dest, icon, &t);
+        }
+        if !suites.is_empty() {
+            ui.add_space(16.0);
+            ui.horizontal(|ui| {
+                ui.add_space(10.0);
+                crate::widgets::caption(ui, tl!("Suites"), t.faint);
+            });
+            ui.add_space(4.0);
+            for (dest, icon) in suites {
+                self.sidebar_row(ui, dest, icon, &t);
+            }
+        }
+    }
+
+    fn sidebar_row(&mut self, ui: &mut Ui, dest: Dest, icon: Icon, t: &Tokens) {
+        let label = Self::dest_label(dest);
+        let count = self.dest_count(dest);
+        let selected = self.dest() == dest;
+        let (rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), ROW_H), Sense::click());
+        let p = ui.painter();
+        if selected {
+            p.rect_filled(rect, theme::R_CONTROL, t.sunken);
+            // The accent marks where you are: a short bar on the row's edge.
+            p.rect_filled(Rect::from_center_size(egui::pos2(rect.left() + 2.0, rect.center().y), vec2(3.0, 16.0)), CornerRadius::same(2), t.accent);
+        } else if resp.hovered() {
+            p.rect_filled(rect, theme::R_CONTROL, t.sunken.gamma_multiply(0.6));
+        }
+        let ink = if selected { t.ink_strong } else { t.muted };
+        paint_icon(
+            p,
+            Rect::from_center_size(egui::pos2(rect.left() + 22.0, rect.center().y), vec2(18.0, 18.0)),
+            icon,
+            if selected { t.accent_ink } else { ink },
+        );
+        let font = if selected { FontId::new(14.0, theme::semibold()) } else { FontId::new(14.0, theme::medium()) };
+        let text = ui.fonts_mut(|f| f.layout_no_wrap(label.to_string(), font.clone(), ink));
+        p.galley(egui::pos2(rect.left() + 40.0, rect.center().y - text.size().y / 2.0), text, ink);
+        // Updates waiting are the one number that asks for attention.
+        let hot = matches!(dest, Dest::List(Filter::Updates)) && count > 0;
+        if count > 0 || !matches!(dest, Dest::List(Filter::Updates)) {
+            let (fill, ink_n) = if hot { (t.accent, t.on_accent) } else { (Color32::TRANSPARENT, t.faint) };
+            let number = ui.fonts_mut(|f| f.layout_no_wrap(count.to_string(), FontId::new(12.0, theme::semibold()), ink_n));
+            let w = (number.size().x + 14.0).max(22.0);
+            let pill = Rect::from_center_size(egui::pos2(rect.right() - 10.0 - w / 2.0, rect.center().y), vec2(w, 20.0));
+            if hot {
+                p.rect_filled(pill, theme::R_PILL, fill);
+            }
+            p.galley(pill.center() - number.size() / 2.0, number, ink_n);
+        }
+        resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::Button, true, selected, label));
+        if resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
+            self.go(dest);
+        }
+    }
+
+    /// The same destinations as a row of chips, for a window too narrow for the side bar.
+    pub(crate) fn chips(&mut self, ui: &mut Ui) {
+        let t = Tokens::get(ui.ctx());
+        let (lists, suites) = self.destinations();
+        egui::ScrollArea::horizontal().id_salt("chips").scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden).show(ui, |ui| {
+            ui.horizontal(|ui| {
+                ui.spacing_mut().item_spacing.x = 6.0;
+                for (dest, _) in lists.into_iter().chain(suites) {
+                    let selected = self.dest() == dest;
+                    let label = Self::dest_label(dest);
+                    let count = self.dest_count(dest);
+                    let text = format!("{label}  {count}");
+                    let galley = ui.fonts_mut(|f| f.layout_no_wrap(text, FontId::new(13.0, theme::medium()), t.ink));
+                    let (rect, resp) = ui.allocate_exact_size(vec2(galley.size().x + 24.0, 30.0), Sense::click());
+                    let (fill, stroke, ink) = if selected {
+                        (t.invert_bg, Stroke::NONE, t.invert_fg)
+                    } else if resp.hovered() {
+                        (t.sunken, t.hairline(), t.ink)
+                    } else {
+                        (Color32::TRANSPARENT, t.hairline(), t.muted)
+                    };
+                    ui.painter().rect(rect, theme::R_PILL, fill, stroke, egui::StrokeKind::Inside);
+                    let galley = ui.fonts_mut(|f| f.layout_no_wrap(format!("{label}  {count}"), FontId::new(13.0, theme::medium()), ink));
+                    ui.painter().galley(rect.center() - galley.size() / 2.0, galley, ink);
+                    resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::Button, true, selected, label));
+                    if resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
+                        self.go(dest);
+                    }
+                }
+            });
+        });
+    }
+
+    /// The page's heading: the destination's name and how many apps it shows.
+    pub(crate) fn page_title(&self, ui: &mut Ui, t: &Tokens, shown: usize) {
+        ui.horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = 10.0;
+            ui.label(RichText::new(Self::dest_label(self.dest())).font(FontId::new(24.0, theme::display())).color(t.ink_strong));
+            ui.label(RichText::new(shown.to_string()).size(14.0).color(t.faint));
+        });
+    }
+}
+
+/// Paints `icon` centred in `rect`.
+fn paint_icon(p: &egui::Painter, rect: Rect, icon: Icon, color: Color32) {
+    let m = rect.center();
+    let stroke = Stroke::new(1.6, color);
+    match icon {
+        Icon::Apps => {
+            for (dx, dy) in [(-4.2, -4.2), (4.2, -4.2), (-4.2, 4.2), (4.2, 4.2)] {
+                p.rect_filled(Rect::from_center_size(m + vec2(dx, dy), vec2(6.0, 6.0)), CornerRadius::same(2), color);
+            }
+        }
+        Icon::Installed => {
+            p.circle_stroke(m, 7.5, stroke);
+            p.add(egui::Shape::line(vec![m + vec2(-3.4, 0.2), m + vec2(-0.8, 2.8), m + vec2(3.6, -2.6)], stroke));
+        }
+        Icon::Updates => {
+            p.circle_stroke(m, 7.5, stroke);
+            p.add(egui::Shape::line(vec![m + vec2(-3.2, -0.4), m + vec2(0.0, -3.6), m + vec2(3.2, -0.4)], stroke));
+            p.line_segment([m + vec2(0.0, -3.4), m + vec2(0.0, 3.8)], stroke);
+        }
+        Icon::Download => {
+            p.add(egui::Shape::line(vec![m + vec2(-7.0, 1.0), m + vec2(-7.0, 6.0), m + vec2(7.0, 6.0), m + vec2(7.0, 1.0)], stroke));
+            p.add(egui::Shape::line(vec![m + vec2(-3.4, -1.6), m + vec2(0.0, 2.0), m + vec2(3.4, -1.6)], stroke));
+            p.line_segment([m + vec2(0.0, -7.0), m + vec2(0.0, 1.6)], stroke);
+        }
+        Icon::Hidden => {
+            let eye: Vec<Pos2> = (0..=16)
+                .map(|i| {
+                    let x = -8.0 + 16.0 * i as f32 / 16.0;
+                    let y = -4.2 * (1.0 - (x / 8.0) * (x / 8.0));
+                    m + vec2(x, y)
+                })
+                .collect();
+            let lower: Vec<Pos2> = eye.iter().map(|q| egui::pos2(q.x, 2.0 * m.y - q.y)).collect();
+            p.add(egui::Shape::line(eye, stroke));
+            p.add(egui::Shape::line(lower, stroke));
+            p.line_segment([m + vec2(-6.0, 6.0), m + vec2(6.0, -6.0)], stroke);
+        }
+        Icon::Dot => {
+            p.circle_filled(m, 3.6, color);
+        }
+    }
+}

@@ -660,3 +660,7 @@ codigo	Terminal and servers	מסוף ושרתים
 codigo	A real terminal, F5 to run, and language servers.	מסוף אמיתי, F5 להרצה ושרתי שפה.
 	Quality report	דוח איכות
 	Terminal	מסוף
+	All apps	כל היישומים
+	Installed apps	יישומים מותקנים
+	Suites	חבילות
+	Updates ready: {count}	עדכונים מוכנים: {count}

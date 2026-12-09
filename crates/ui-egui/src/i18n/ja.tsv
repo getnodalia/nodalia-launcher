@@ -30,6 +30,10 @@
 	Updates	更新
 	Not installed	未インストール
 	Search apps	アプリを検索
+	All apps	すべてのアプリ
+	Installed apps	インストール済みのアプリ
+	Suites	スイート
+	Updates ready: {count}	更新の準備完了：{count}
 	Sort	並べ替え
 	Suite order	スイート順
 	Name	名前

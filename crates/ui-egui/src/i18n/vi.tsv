@@ -660,3 +660,7 @@ codigo	Terminal and servers	Terminal và máy chủ
 codigo	A real terminal, F5 to run, and language servers.	Một terminal thật, F5 để chạy, và máy chủ ngôn ngữ.
 	Quality report	Báo cáo chất lượng
 	Terminal	Terminal
+	All apps	Tất cả ứng dụng
+	Installed apps	Ứng dụng đã cài đặt
+	Suites	Bộ ứng dụng
+	Updates ready: {count}	Cập nhật sẵn sàng: {count}
