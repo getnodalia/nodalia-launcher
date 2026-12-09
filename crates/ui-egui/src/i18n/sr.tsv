@@ -389,6 +389,10 @@ column	Author	Аутор
 	Use the desktop's own window controls	Користи сопствене контроле прозора радног окружења
 	Zoom in the release notes	Увећај текст напомена уз издање
 	Zoom out the release notes	Умањи текст напомена уз издање
+	Stage	Фаза
+	Early versions	Ране верзије
+	Actively developed	Активно се развија
+suite	Development	Развој
 suite	Everyday	Свакодневне
 column	Suite	Пакет
 letra	Writing and document design	Писање и дизајн докумената

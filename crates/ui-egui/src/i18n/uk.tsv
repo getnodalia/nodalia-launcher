@@ -421,6 +421,10 @@ filter	Installed	Встановлені
 	Use the desktop's own window controls	Використовувати власні кнопки вікна робочого столу
 	Zoom in the release notes	Збільшити нотатки до випуску
 	Zoom out the release notes	Зменшити нотатки до випуску
+	Stage	Етап
+	Early versions	Ранні версії
+	Actively developed	Активно розробляється
+suite	Development	Розробка
 suite	Everyday	Щоденні
 column	Suite	Набір
 letra	Writing and document design	Написання текстів та оформлення документів

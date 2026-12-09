@@ -433,6 +433,10 @@ column	Author	ავტორი
 	Use the desktop's own window controls	დესკტოპის საკუთარი ფანჯრის მართვის ელემენტების გამოყენება
 	Zoom in the release notes	გამოშვების შენიშვნების გადიდება
 	Zoom out the release notes	გამოშვების შენიშვნების დაპატარავება
+	Stage	ეტაპი
+	Early versions	ადრეული ვერსიები
+	Actively developed	აქტიურად ვითარდება
+suite	Development	დეველოპმენტი
 suite	Everyday	ყოველდღიური
 column	Suite	კრებული
 letra	Writing and document design	წერა და დოკუმენტების დიზაინი

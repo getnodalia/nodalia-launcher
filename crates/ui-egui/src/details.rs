@@ -426,10 +426,13 @@ impl LauncherUi {
             (tl!("Released"), r.published_at.map(date_text)),
             (tl!("Download"), size),
             (tl!("Platforms"), Some(platforms_text(entry.app))),
+            (tl!("Stage"), Some(stage_text(entry.app.stage).to_string())),
         ]
         .into_iter()
         .filter_map(|(label, value)| value.map(|v| (label, v)))
         .collect();
+        // Spread the cells evenly over the rows they need, so a fifth fact doesn't sit alone.
+        let per_row = facts.len().div_ceil(facts.len().div_ceil(per_row.max(1)).max(1)).max(1);
         for pair in facts.chunks(per_row) {
             ui.columns(per_row, |cols| {
                 for (col, (label, value)) in cols.iter_mut().zip(pair) {
@@ -665,4 +668,12 @@ fn arrow_button(ui: &mut Ui, rect: Rect, id: Id, left: bool, tip: &str, t: &Toke
 fn platforms_text(app: &SuiteApp) -> String {
     let systems: Vec<Os> = if app.systems.is_empty() { vec![Os::Windows, Os::MacOs, Os::Linux, Os::FreeBsd] } else { app.systems.to_vec() };
     systems.iter().map(|os| os.label()).collect::<Vec<_>>().join(", ")
+}
+
+/// What an app's development stage means, in words the person reads.
+fn stage_text(stage: nodalia_launcher_core::Stage) -> &'static str {
+    match stage {
+        nodalia_launcher_core::Stage::Early => tl!("Early versions"),
+        nodalia_launcher_core::Stage::Active => tl!("Actively developed"),
+    }
 }

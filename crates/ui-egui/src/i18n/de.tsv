@@ -432,6 +432,10 @@ column	Author	Autor
 	Use the desktop's own window controls	Fensterschaltflächen des Desktops verwenden
 	Zoom in the release notes	Versionshinweise vergrößern
 	Zoom out the release notes	Versionshinweise verkleinern
+	Stage	Stand
+	Early versions	Frühe Versionen
+	Actively developed	Aktiv weiterentwickelt
+suite	Development	Entwicklung
 suite	Everyday	Alltag
 column	Suite	Suite
 letra	Writing and document design	Schreiben und Dokumentgestaltung

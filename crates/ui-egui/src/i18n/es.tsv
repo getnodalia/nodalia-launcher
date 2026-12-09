@@ -412,6 +412,10 @@ column	Author	Autor
 	Use the desktop's own window controls	Usar los controles de ventana del escritorio
 	Zoom in the release notes	Acercar las notas de la versión
 	Zoom out the release notes	Alejar las notas de la versión
+	Stage	Etapa
+	Early versions	Primeras versiones
+	Actively developed	Desarrollo activo
+suite	Development	Desarrollo
 suite	Everyday	Día a día
 column	Suite	Suite
 letra	Writing and document design	Escritura y diseño de documentos

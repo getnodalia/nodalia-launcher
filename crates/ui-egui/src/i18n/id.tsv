@@ -389,6 +389,10 @@ column	Author	Penulis
 	Use the desktop's own window controls	Gunakan kontrol jendela bawaan desktop
 	Zoom in the release notes	Perbesar catatan rilis
 	Zoom out the release notes	Perkecil catatan rilis
+	Stage	Tahap
+	Early versions	Versi awal
+	Actively developed	Aktif dikembangkan
+suite	Development	Pengembangan
 suite	Everyday	Sehari-hari
 column	Suite	Suite
 letra	Writing and document design	Penulisan dan desain dokumen

@@ -394,6 +394,10 @@ column	Version	版本
 	Use the desktop's own window controls	使用桌面自帶的視窗控制項
 	Zoom in the release notes	放大版本說明
 	Zoom out the release notes	縮小版本說明
+	Stage	階段
+	Early versions	早期版本
+	Actively developed	積極開發中
+suite	Development	開發
 suite	Everyday	日常
 column	Suite	套件
 letra	Writing and document design	寫作與文件設計

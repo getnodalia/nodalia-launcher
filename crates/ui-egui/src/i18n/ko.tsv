@@ -389,6 +389,10 @@ column	Author	작성자
 	Use the desktop's own window controls	데스크톱 기본 창 컨트롤 사용
 	Zoom in the release notes	릴리스 노트 확대
 	Zoom out the release notes	릴리스 노트 축소
+	Stage	단계
+	Early versions	초기 버전
+	Actively developed	활발히 개발 중
+suite	Development	개발
 suite	Everyday	일상
 column	Suite	제품군
 letra	Writing and document design	글쓰기와 문서 디자인
