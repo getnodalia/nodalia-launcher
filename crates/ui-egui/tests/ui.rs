@@ -4115,3 +4115,11 @@ fn discover_lists_continue_new_releases_and_suites_and_opens_a_suite() {
         h.get_by_label("Search apps");
     }
 }
+
+#[test]
+fn sidebar_renders_at_a_large_text_scale() {
+    // A big text scale squeezes the sidebar: labels are cut with an ellipsis before their counts.
+    let (mut h, _sent) = harness_at(ViewMode::Grid, egui::Theme::Dark, false, 1.6);
+    h.run_steps(6);
+    snapshot(&mut h, "sidebar-large-text");
+}
