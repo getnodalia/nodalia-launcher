@@ -389,6 +389,10 @@ column	Author	Tác giả
 	Use the desktop's own window controls	Dùng nút điều khiển cửa sổ riêng của môi trường desktop
 	Zoom in the release notes	Phóng to ghi chú phát hành
 	Zoom out the release notes	Thu nhỏ ghi chú phát hành
+	Stage	Giai đoạn
+	Early versions	Phiên bản đầu
+	Actively developed	Đang phát triển tích cực
+suite	Development	Phát triển
 suite	Everyday	Hằng ngày
 column	Suite	Bộ ứng dụng
 letra	Writing and document design	Soạn thảo và thiết kế tài liệu

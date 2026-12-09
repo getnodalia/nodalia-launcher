@@ -435,6 +435,10 @@ column	Author	作者
 	Use the desktop's own window controls	デスクトップ標準のウィンドウコントロールを使う
 	Zoom in the release notes	リリースノートを拡大
 	Zoom out the release notes	リリースノートを縮小
+	Stage	開発段階
+	Early versions	初期バージョン
+	Actively developed	活発に開発中
+suite	Development	開発
 suite	Everyday	日常使い
 column	Suite	スイート
 letra	Writing and document design	文書作成とデザイン

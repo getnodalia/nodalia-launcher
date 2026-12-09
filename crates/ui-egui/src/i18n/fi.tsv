@@ -389,6 +389,10 @@ column	Author	Tekijä
 	Use the desktop's own window controls	Käytä työpöydän omia ikkunanhallintapainikkeita
 	Zoom in the release notes	Lähennä julkaisutietoja
 	Zoom out the release notes	Loitonna julkaisutietoja
+	Stage	Vaihe
+	Early versions	Varhaiset versiot
+	Actively developed	Aktiivisessa kehityksessä
+suite	Development	Kehitys
 suite	Everyday	Arki
 column	Suite	Sarja
 letra	Writing and document design	Kirjoittaminen ja asiakirjojen suunnittelu

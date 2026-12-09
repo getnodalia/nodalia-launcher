@@ -433,6 +433,10 @@ column	Author	Szerző
 	Use the desktop's own window controls	Az asztal saját ablakvezérlőinek használata
 	Zoom in the release notes	Kiadási megjegyzések nagyítása
 	Zoom out the release notes	Kiadási megjegyzések kicsinyítése
+	Stage	Állapot
+	Early versions	Korai verziók
+	Actively developed	Aktívan fejlesztett
+suite	Development	Fejlesztés
 suite	Everyday	Mindennapok
 column	Suite	Csomag
 letra	Writing and document design	Írás és dokumentumtervezés

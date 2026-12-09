@@ -428,6 +428,10 @@ column	Author	Автор
 	Use the desktop's own window controls	Использовать собственные кнопки окна рабочего стола
 	Zoom in the release notes	Увеличить примечания к выпуску
 	Zoom out the release notes	Уменьшить примечания к выпуску
+	Stage	Этап
+	Early versions	Ранние версии
+	Actively developed	Активно развивается
+suite	Development	Разработка
 suite	Everyday	Повседневные
 column	Suite	Набор
 letra	Writing and document design	Тексты и оформление документов

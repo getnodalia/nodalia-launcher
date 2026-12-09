@@ -402,6 +402,10 @@ column	Author	Autor
 	Use the desktop's own window controls	Použít vlastní ovládací prvky okna systému
 	Zoom in the release notes	Zvětšit poznámky k vydání
 	Zoom out the release notes	Zmenšit poznámky k vydání
+	Stage	Fáze
+	Early versions	Rané verze
+	Actively developed	Aktivně vyvíjeno
+suite	Development	Vývoj
 suite	Everyday	Každý den
 column	Suite	Sada
 letra	Writing and document design	Psaní a návrh dokumentů

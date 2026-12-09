@@ -21,6 +21,8 @@ struct App {
     mac_bundle_name: String,
     #[serde(default)]
     systems: Vec<String>,
+    #[serde(default)]
+    stage: String,
     details: Option<Details>,
 }
 #[derive(Deserialize)]
@@ -84,13 +86,19 @@ fn main() -> Result<(), Box<dyn Error>> {
             "creator" => "Creator",
             "engineering" => "Engineering",
             "enterprise" => "Enterprise",
+            "development" => "Development",
             "everyday" => "Everyday",
             _ => return Err(format!("unknown suite for {}", app.id).into()),
+        };
+        let stage = match app.stage.as_str() {
+            "" | "early" => "Early",
+            "active" => "Active",
+            _ => return Err(format!("unknown stage for {}", app.id).into()),
         };
         let systems = app.systems.iter().map(|s| system(s)).collect::<Result<Vec<_>, _>>()?.join(", ");
         writeln!(
             apps,
-            "SuiteApp {{ id: {:?}, name: {:?}, suite: Suite::{suite}, tagline: {:?}, color: {:?}, ink_light: {:?}, ink_dark: {:?}, repo: {:?}, bundle: {:?}, mac_bundle_name: {:?}, systems: &[{systems}] }},",
+            "SuiteApp {{ id: {:?}, name: {:?}, suite: Suite::{suite}, tagline: {:?}, color: {:?}, ink_light: {:?}, ink_dark: {:?}, repo: {:?}, bundle: {:?}, mac_bundle_name: {:?}, stage: Stage::{stage}, systems: &[{systems}] }},",
             app.id, app.name, app.tagline, app.color, app.ink_light, app.ink_dark, app.repo, app.bundle, app.mac_bundle_name
         )?;
         if let Some(d) = &app.details {

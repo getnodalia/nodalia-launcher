@@ -389,6 +389,10 @@ column	Author	מחבר
 	Use the desktop's own window controls	השתמש בבקרות החלון של שולחן העבודה
 	Zoom in the release notes	הגדל את הערות הגרסה
 	Zoom out the release notes	הקטן את הערות הגרסה
+	Stage	שלב
+	Early versions	גרסאות ראשונות
+	Actively developed	בפיתוח פעיל
+suite	Development	פיתוח
 suite	Everyday	יומיומי
 column	Suite	מכלול
 letra	Writing and document design	כתיבה ועיצוב מסמכים

@@ -389,6 +389,10 @@ column	Author	Yazar
 	Use the desktop's own window controls	Masaüstünün kendi pencere denetimlerini kullan
 	Zoom in the release notes	Sürüm notlarını büyüt
 	Zoom out the release notes	Sürüm notlarını küçült
+	Stage	Aşama
+	Early versions	Erken sürümler
+	Actively developed	Aktif olarak geliştiriliyor
+suite	Development	Geliştirme
 suite	Everyday	Günlük
 column	Suite	Paket
 letra	Writing and document design	Yazı ve belge tasarımı

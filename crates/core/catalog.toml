@@ -653,6 +653,7 @@ caption = "Start screen"
 id = "vinilo"
 name = "Vinilo"
 suite = "everyday"
+stage = "active"
 tagline = "Apple Music, natively"
 color = [119, 93, 240]
 ink_light = [101, 47, 236]
@@ -714,7 +715,7 @@ caption = "Extensions"
 [[apps]]
 id = "codigo"
 name = "Código"
-suite = "engineering"
+suite = "development"
 tagline = "Code editor"
 color = [8, 133, 110]
 ink_light = [7, 105, 87]

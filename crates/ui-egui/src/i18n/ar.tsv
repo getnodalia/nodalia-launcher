@@ -389,6 +389,10 @@ column	Author	المؤلف
 	Use the desktop's own window controls	استخدام أزرار النافذة الخاصة بسطح المكتب
 	Zoom in the release notes	تكبير ملاحظات الإصدار
 	Zoom out the release notes	تصغير ملاحظات الإصدار
+	Stage	المرحلة
+	Early versions	إصدارات مبكرة
+	Actively developed	قيد التطوير النشط
+suite	Development	التطوير
 suite	Everyday	اليومية
 column	Suite	الحزمة
 letra	Writing and document design	الكتابة وتصميم المستندات

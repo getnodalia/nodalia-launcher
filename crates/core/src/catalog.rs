@@ -15,12 +15,14 @@ pub enum Suite {
     Engineering,
     /// Business apps: team chat, work tracking and the tools to come for customers, resources and finance.
     Enterprise,
+    /// Code editors and tools for building software.
+    Development,
     /// Everyday apps that belong to none of the work suites.
     Everyday,
 }
 
 impl Suite {
-    pub const ALL: [Suite; 5] = [Self::Office, Self::Creator, Self::Engineering, Self::Enterprise, Self::Everyday];
+    pub const ALL: [Suite; 6] = [Self::Office, Self::Creator, Self::Engineering, Self::Enterprise, Self::Development, Self::Everyday];
 
     /// English name; the UI translates it.
     pub fn label(self) -> &'static str {
@@ -29,9 +31,19 @@ impl Suite {
             Self::Creator => "Creator",
             Self::Engineering => "Engineering",
             Self::Enterprise => "Enterprise",
+            Self::Development => "Development",
             Self::Everyday => "Everyday",
         }
     }
+}
+
+/// How far along an app is, as the website's status says it. Never a promise of what comes next.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Stage {
+    /// Early versions: they can be downloaded and tried, but features are missing and bugs likely.
+    Early,
+    /// Published often and used every day.
+    Active,
 }
 
 /// One app in the suite.
@@ -56,6 +68,8 @@ pub struct SuiteApp {
     pub bundle: &'static str,
     /// The `.app` bundle stem on macOS (`Lamina`, `Vinilo Nodalia`).
     pub mac_bundle_name: &'static str,
+    /// How far along the app is.
+    pub stage: Stage,
     /// The systems it is built for; empty means all of them.
     pub systems: &'static [Os],
 }
@@ -119,7 +133,7 @@ impl SuiteApp {
     }
 }
 
-// The bundled suite, in display order: Office, Creator, Engineering, Enterprise, Everyday.
+// The bundled suite, in display order: Office, Creator, Engineering, Enterprise, Development, Everyday.
 include!(concat!(env!("OUT_DIR"), "/catalog.rs"));
 
 /// The name every Nodalia installer registers as its publisher (the Windows Installer's
@@ -161,6 +175,7 @@ pub const LAUNCHER: SuiteApp = SuiteApp {
     repo: "getnodalia/nodalia-launcher",
     bundle: "dev.danielmiguelt.NodaliaLauncher",
     mac_bundle_name: "Nodalia Launcher",
+    stage: Stage::Early,
     systems: &[],
 };
 
@@ -185,6 +200,12 @@ mod tests {
     }
 
     #[test]
+    fn only_vinilo_is_marked_active() {
+        let active: Vec<_> = SUITE.iter().filter(|a| a.stage == Stage::Active).map(|a| a.id).collect();
+        assert_eq!(active, ["vinilo"]);
+    }
+
+    #[test]
     fn suite_has_twenty_four_apps_with_unique_ids() {
         assert_eq!(SUITE.len(), 24);
         let mut ids: Vec<_> = SUITE.iter().map(|a| a.id).collect();
@@ -201,8 +222,9 @@ mod tests {
     #[test]
     fn the_suites_group_the_apps() {
         let in_suite = |suite| SUITE.iter().filter(|a| a.suite == suite).map(|a| a.id).collect::<Vec<_>>();
-        assert_eq!(in_suite(Suite::Engineering), ["forja", "torno", "vortia", "circuito", "abaco", "codigo"]);
+        assert_eq!(in_suite(Suite::Engineering), ["forja", "torno", "vortia", "circuito", "abaco"]);
         assert_eq!(in_suite(Suite::Enterprise), ["agora", "hito"]);
+        assert_eq!(in_suite(Suite::Development), ["codigo"]);
         assert_eq!(in_suite(Suite::Everyday), ["vinilo", "brujula"]);
         assert_eq!(SUITE.iter().filter(|a| a.suite == Suite::Office).count(), 5);
         assert_eq!(SUITE.iter().filter(|a| a.suite == Suite::Creator).count(), 9);

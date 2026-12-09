@@ -389,6 +389,10 @@ column	Author	Forfatter
 	Use the desktop's own window controls	Brug skrivebordets egne vinduesknapper
 	Zoom in the release notes	Zoom ind på udgivelsesnoterne
 	Zoom out the release notes	Zoom ud på udgivelsesnoterne
+	Stage	Fase
+	Early versions	Tidlige versioner
+	Actively developed	Under aktiv udvikling
+suite	Development	Udvikling
 suite	Everyday	Hverdag
 column	Suite	Suite
 letra	Writing and document design	Tekstbehandling og dokumentdesign

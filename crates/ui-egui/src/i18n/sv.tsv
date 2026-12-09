@@ -389,6 +389,10 @@ column	Author	Författare
 	Use the desktop's own window controls	Använd skrivbordets egna fönsterkontroller
 	Zoom in the release notes	Förstora texten i versionsanteckningarna
 	Zoom out the release notes	Förminska texten i versionsanteckningarna
+	Stage	Fas
+	Early versions	Tidiga versioner
+	Actively developed	Aktivt utvecklad
+suite	Development	Utveckling
 suite	Everyday	Vardag
 column	Suite	Svit
 letra	Writing and document design	Skrivande och dokumentdesign
