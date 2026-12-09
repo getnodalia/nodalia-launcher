@@ -107,15 +107,32 @@ pub(crate) enum UiAction {
 pub(crate) enum Dialog {
     Notes(String),
     ConfirmUninstall(String),
-    UnlockVersion { app: String, tag: String },
-    Install { app: String, folder: String },
-    Replace { app: String, path: String },
+    UnlockVersion {
+        app: String,
+        tag: String,
+    },
+    Install {
+        app: String,
+        folder: String,
+    },
+    Replace {
+        app: String,
+        path: String,
+    },
     Settings,
     LauncherUpdate(nodalia_launcher_core::Release),
     Versions(String),
-    LaunchFlags { app: String, flags: String },
+    LaunchFlags {
+        app: String,
+        flags: String,
+    },
     About,
     Shortcuts,
+    /// The command palette: what was typed and which result is highlighted.
+    Palette {
+        query: String,
+        selected: usize,
+    },
 }
 
 impl Dialog {
@@ -134,6 +151,7 @@ impl Dialog {
             Dialog::LaunchFlags { app, .. } => ("launch-flags", app),
             Dialog::About => ("about", ""),
             Dialog::Shortcuts => ("shortcuts", ""),
+            Dialog::Palette { .. } => ("palette", ""),
         }
     }
 }
@@ -867,14 +885,22 @@ impl LauncherUi {
     /// read while a dialog other than the shortcuts list has the focus of the window.
     fn shortcut_input(&mut self, ctx: &egui::Context, host: &mut dyn Host) {
         use egui::{Key, Modifiers};
-        let (settings, check, shortcuts, quit) = ctx.input_mut(|i| {
+        let (settings, check, shortcuts, quit, palette) = ctx.input_mut(|i| {
             (
                 i.consume_key(Modifiers::COMMAND, Key::Comma),
                 i.consume_key(Modifiers::COMMAND, Key::R),
                 i.consume_key(Modifiers::COMMAND, Key::Slash),
                 i.consume_key(Modifiers::COMMAND, Key::Q),
+                i.consume_key(Modifiers::COMMAND, Key::K),
             )
         });
+        if palette {
+            match self.dialog {
+                None => self.dialog = Some(Dialog::Palette { query: String::new(), selected: 0 }),
+                Some(Dialog::Palette { .. }) => self.dialog = None,
+                Some(_) => {}
+            }
+        }
         if self.dialog.is_none() {
             if settings {
                 self.dialog = Some(Dialog::Settings);
@@ -1699,5 +1725,38 @@ mod tests {
         assert!(update_check_due(Some(NOW + 60), NOW, EVERY));
         assert!(update_check_due(Some(i64::MAX), NOW, EVERY));
         assert!(update_check_due(Some(i64::MIN), NOW, EVERY));
+    }
+
+    #[test]
+    fn a_product_people_know_finds_the_nodalia_app() {
+        let (l, _sent, _ctx) = launcher();
+        for (term, id) in [("photoshop", "lienzo"), ("autocad", "forja"), ("matlab", "abaco"), ("excel", "celdas")] {
+            let items = l.palette_items(term);
+            assert!(items.iter().any(|(item, _)| *item == crate::palette::Item::App(id)), "{term} should find {id}: {items:?}");
+        }
+    }
+
+    #[test]
+    fn a_name_comes_before_other_matches() {
+        let (l, _sent, _ctx) = launcher();
+        assert_eq!(l.palette_items("lienzo").first().map(|(i, _)| *i), Some(crate::palette::Item::App("lienzo")));
+    }
+
+    #[test]
+    fn nothing_typed_lists_places_then_apps_within_the_cap() {
+        let (l, _sent, _ctx) = launcher();
+        let items = l.palette_items("");
+        assert!(items.len() <= 8);
+        assert_eq!(items.first().map(|(i, _)| *i), Some(crate::palette::Item::Go(crate::sidebar::Dest::Discover)));
+    }
+
+    #[test]
+    fn a_place_is_found_by_its_name() {
+        let (l, _sent, _ctx) = launcher();
+        assert!(
+            l.palette_items("updates")
+                .iter()
+                .any(|(i, _)| *i == crate::palette::Item::Go(crate::sidebar::Dest::List(crate::settings::Filter::Updates)))
+        );
     }
 }
