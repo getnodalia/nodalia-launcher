@@ -4140,3 +4140,15 @@ fn the_command_palette_opens_with_ctrl_k_and_finds_apps_by_other_products() {
         assert!(h.query_by_label("No matches").is_none());
     }
 }
+
+#[test]
+fn whats_new_lists_the_latest_releases() {
+    for (theme, name) in [(egui::Theme::Dark, "news-dark"), (egui::Theme::Light, "news-light")] {
+        let (mut h, _sent) = harness(ViewMode::Grid, theme, false);
+        h.run_steps(6);
+        h.get_by_label("What's new").click();
+        h.run_steps(6);
+        snapshot(&mut h, name);
+        assert!(h.query_by_label("Lienzo").is_some(), "the newest releases list their apps");
+    }
+}

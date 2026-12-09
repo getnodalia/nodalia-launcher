@@ -34,6 +34,7 @@ impl LauncherUi {
             (Item::Go(Dest::List(Filter::All)), Self::dest_label(Dest::List(Filter::All)).to_string()),
             (Item::Go(Dest::List(Filter::Installed)), Self::dest_label(Dest::List(Filter::Installed)).to_string()),
             (Item::Go(Dest::List(Filter::Updates)), Self::dest_label(Dest::List(Filter::Updates)).to_string()),
+            (Item::Go(Dest::News), Self::dest_label(Dest::News).to_string()),
             (Item::Go(Dest::List(Filter::NotInstalled)), Self::dest_label(Dest::List(Filter::NotInstalled)).to_string()),
             (Item::Settings, tl!("Settings").to_string()),
         ];

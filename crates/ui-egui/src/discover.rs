@@ -15,6 +15,8 @@ use crate::theme::{self, Tokens};
 
 const ROW_H: f32 = 56.0;
 const ICON: f32 = 36.0;
+/// A release row: the name and version above, the first change below.
+const NEWS_ROW_H: f32 = 64.0;
 /// How many apps the "New releases" section lists.
 const NEWEST: usize = 5;
 /// The Roman numerals that number the sections, as on the website.
@@ -79,6 +81,71 @@ impl LauncherUi {
             }
         }
         ui.add_space(24.0);
+    }
+
+    /// The What's new page: the latest release of every app, newest first, each with the first
+    /// line of what changed in the reader's language.
+    pub(crate) fn news_page(&mut self, ui: &mut Ui) {
+        let t = Tokens::get(ui.ctx());
+        ui.add_space(4.0);
+        ui.label(RichText::new(Self::dest_label(crate::sidebar::Dest::News)).font(FontId::new(30.0, theme::display())).color(t.ink_strong));
+        ui.add_space(12.0);
+        let ids = self.newest_releases(usize::MAX);
+        if ids.is_empty() {
+            ui.label(RichText::new(tl!("No release published yet")).color(t.muted));
+            return;
+        }
+        let code = crate::i18n::current().code();
+        for id in ids {
+            let Some(r) = self.entry(id).and_then(|e| e.release()) else { continue };
+            let version = r.version.as_ref().map_or_else(|| r.tag.clone(), |v| v.to_string());
+            let detail = match r.published_at {
+                Some(at) => format!("{version} · {}", crate::views::date_text(at)),
+                None => version,
+            };
+            let excerpt = excerpt(&crate::notes::normalise(&r.notes, code));
+            self.news_row(ui, &t, id, detail, excerpt);
+        }
+        ui.add_space(24.0);
+    }
+
+    /// One release: the app's icon and name, its version and date, and what changed.
+    fn news_row(&mut self, ui: &mut Ui, t: &Tokens, id: &'static str, detail: String, excerpt: String) {
+        let Some(app) = self.entry(id).map(|e| e.app) else { return };
+        let (rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), NEWS_ROW_H), Sense::click());
+        self.row_chrome(ui, t, rect, &resp);
+        let icon = Rect::from_center_size(egui::pos2(rect.left() + 12.0 + ICON / 2.0, rect.center().y), vec2(ICON, ICON));
+        if let Some(image) = crate::icons::app_image(ui.ctx(), id, true) {
+            image.paint_at(ui, icon);
+        }
+        let left = icon.right() + 14.0;
+        let version = ui.painter().layout_no_wrap(detail, FontId::new(13.0, theme::medium()), t.muted);
+        let version_w = version.size().x;
+        ui.painter().galley(egui::pos2(rect.right() - 12.0 - version_w, rect.top() + 12.0), version, t.muted);
+        let mut name = egui::text::LayoutJob::simple_singleline(app.name.to_string(), FontId::new(15.0, theme::semibold()), t.ink_strong);
+        name.wrap = egui::text::TextWrapping {
+            max_width: (rect.right() - 24.0 - version_w - left).max(0.0),
+            max_rows: 1,
+            break_anywhere: true,
+            overflow_character: Some('…'),
+        };
+        let name = ui.fonts_mut(|f| f.layout_job(name));
+        ui.painter().galley(egui::pos2(left, rect.top() + 10.0), name, t.ink_strong);
+        if !excerpt.is_empty() {
+            let mut job = egui::text::LayoutJob::simple_singleline(excerpt, FontId::new(13.0, theme::medium()), t.muted);
+            job.wrap = egui::text::TextWrapping {
+                max_width: (rect.right() - 12.0 - left).max(0.0),
+                max_rows: 1,
+                break_anywhere: true,
+                overflow_character: Some('…'),
+            };
+            let galley = ui.fonts_mut(|f| f.layout_job(job));
+            ui.painter().galley(egui::pos2(left, rect.top() + 34.0), galley, t.muted);
+        }
+        resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, app.name));
+        if resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
+            self.detail = Some(id.to_string());
+        }
     }
 
     /// A section's heading: its numeral, its name and a hairline under them.
@@ -150,5 +217,28 @@ impl LauncherUi {
             ui.painter().rect_filled(rect, theme::R_CONTROL, t.sunken.gamma_multiply(0.6));
         }
         ui.painter().hline(rect.x_range(), rect.bottom(), egui::Stroke::new(1.0, t.line));
+    }
+}
+
+/// The first line of what changed: the first line of the notes that is not a heading, with the
+/// list bullet and the Markdown marks taken off.
+fn excerpt(notes: &str) -> String {
+    notes
+        .lines()
+        .map(str::trim)
+        .find(|l| !l.is_empty() && !l.starts_with('#') && !l.starts_with('|') && !l.starts_with("Sumas"))
+        .map(|l| l.trim_start_matches(['-', '*', ' ']).replace(['*', '`'], ""))
+        .unwrap_or_default()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::excerpt;
+
+    #[test]
+    fn the_excerpt_skips_headings_and_marks() {
+        assert_eq!(excerpt("### Fixes\n\n- **False \"running\".** The launcher `now` counts."), "False \"running\". The launcher now counts.");
+        assert_eq!(excerpt(""), "");
+        assert_eq!(excerpt("## Only a heading"), "");
     }
 }
