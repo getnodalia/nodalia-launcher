@@ -2642,7 +2642,7 @@ fn launcher_update_prompts_to_relaunch_with_updated_version() {
         "the update title is announced once, not once by the icon and once by the heading"
     );
     h.get_by_label("A new version is available. Would you like to relaunch with the updated version?");
-    h.get_by_label("What's new");
+    assert_eq!(h.get_all_by_label("What's new").count(), 2, "the sidebar page and the dialog's button");
     // Clicking "Later" dismisses the modal dialog
     h.get_by_label("Later").click();
     h.run_steps(3);
