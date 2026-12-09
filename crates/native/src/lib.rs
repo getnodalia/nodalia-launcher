@@ -9,6 +9,7 @@
 pub mod backend;
 pub mod desktop_entry;
 pub mod detect;
+pub mod disk;
 pub mod downloads;
 pub mod http;
 pub mod install;

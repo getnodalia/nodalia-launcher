@@ -25,11 +25,13 @@ pub struct AppEntry {
     /// `None` where it gives none (the web build), and then [`Self::has_download`] decides. Only
     /// read while a copy is installed.
     pub installable: Option<bool>,
+    /// Bytes the installed copy takes, when it is measured (a copy of its own, not a package).
+    pub disk: Option<u64>,
 }
 
 impl AppEntry {
     pub fn new(app: &'static SuiteApp) -> Self {
-        Self { app, latest: None, installed: None, detected: false, job: None, paused: None, ready: false, installable: None }
+        Self { app, latest: None, installed: None, detected: false, job: None, paused: None, ready: false, installable: None, disk: None }
     }
 
     pub fn release(&self) -> Option<&Release> {

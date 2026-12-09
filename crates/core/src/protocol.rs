@@ -205,6 +205,12 @@ pub enum Event {
         app: String,
         result: Result<Vec<Release>, String>,
     },
+    /// How much room the installed copy of `app` takes, when it can be measured (`None` for a
+    /// copy a package manager owns, or one that cannot be read).
+    DiskUse {
+        app: String,
+        bytes: Option<u64>,
+    },
     /// The latest Nodalia Launcher release, when it's newer than this one.
     LauncherUpdate(Release),
     /// The new launcher is in place (or will be, once this one exits): quit now so it can start.

@@ -317,6 +317,7 @@ impl NativeBackend {
             let manifest = shared.manifest.lock().unwrap_or_else(PoisonError::into_inner).clone();
             for app in SUITE.iter().filter(|a| platform.is_none_or(|p| a.runs_on(p.os))) {
                 let found = crate::detect::detect(app, &manifest, &snapshot);
+                report_disk_use(app, found.as_ref(), &shared);
                 publish_detected(app, found, &shared, platform);
             }
             // Downloads paused (or cut off by quitting) in an earlier run.
@@ -480,6 +481,7 @@ impl NativeBackend {
                 };
                 // The manifest may change the package plan even when detection finds the same copy.
                 shared.invalidate_download_size(app.id);
+                report_disk_use(app, found.as_ref(), &shared);
                 publish_detected(app, found, &shared, platform);
                 report_partial(app, &shared, &paths, platform);
                 drop(job);
@@ -1047,6 +1049,22 @@ fn publish_detected(app: &SuiteApp, found: Option<Installed>, shared: &Shared, p
     shared.store_detected(app.id, found.as_ref());
     let installable = installable_event(app, shared, platform, system);
     shared.emit_all(installable.into_iter().chain([Event::Detected { app: app.id.to_string(), installed: found }]));
+}
+
+/// Measures the installed copy of `app` off the polling thread (a bundle can hold many thousands
+/// of files) and reports it as [`Event::DiskUse`]. Only copies of their own are measured.
+fn report_disk_use(app: &SuiteApp, found: Option<&Installed>, shared: &Arc<Shared>) {
+    let Some(found) = found.filter(|i| {
+        matches!(i.source, nodalia_launcher_core::status::InstallSource::AppImage | nodalia_launcher_core::status::InstallSource::MacApp)
+    }) else {
+        return;
+    };
+    let (source, location) = (found.source, std::path::PathBuf::from(&found.location));
+    let (shared, id) = (shared.clone(), app.id.to_string());
+    std::thread::spawn(move || {
+        let bytes = crate::disk::installed_size(source, &location);
+        shared.emit(Event::DiskUse { app: id, bytes });
+    });
 }
 
 /// Tells the UI whether `app` has a paused download waiting, or a finished one to install, and

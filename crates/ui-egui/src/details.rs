@@ -427,6 +427,7 @@ impl LauncherUi {
             (tl!("Download"), size),
             (tl!("Platforms"), Some(platforms_text(entry.app))),
             (tl!("Stage"), Some(stage_text(entry.app.stage).to_string())),
+            (tl!("On disk"), entry.disk.map(widgets::human_bytes)),
         ]
         .into_iter()
         .filter_map(|(label, value)| value.map(|v| (label, v)))
