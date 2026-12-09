@@ -2642,7 +2642,7 @@ fn launcher_update_prompts_to_relaunch_with_updated_version() {
         "the update title is announced once, not once by the icon and once by the heading"
     );
     h.get_by_label("A new version is available. Would you like to relaunch with the updated version?");
-    h.get_by_label("What's new");
+    assert_eq!(h.get_all_by_label("What's new").count(), 2, "the sidebar page and the dialog's button");
     // Clicking "Later" dismisses the modal dialog
     h.get_by_label("Later").click();
     h.run_steps(3);
@@ -4138,5 +4138,17 @@ fn the_command_palette_opens_with_ctrl_k_and_finds_apps_by_other_products() {
         h.key_press(egui::Key::Escape);
         h.run_steps(4);
         assert!(h.query_by_label("No matches").is_none());
+    }
+}
+
+#[test]
+fn whats_new_lists_the_latest_releases() {
+    for (theme, name) in [(egui::Theme::Dark, "news-dark"), (egui::Theme::Light, "news-light")] {
+        let (mut h, _sent) = harness(ViewMode::Grid, theme, false);
+        h.run_steps(6);
+        h.get_by_label("What's new").click();
+        h.run_steps(6);
+        snapshot(&mut h, name);
+        assert!(h.query_by_label("Lienzo").is_some(), "the newest releases list their apps");
     }
 }

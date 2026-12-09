@@ -188,6 +188,8 @@ pub struct LauncherUi {
     pub(crate) detail: Option<String>,
     /// Whether the Discover page is showing instead of a list.
     pub(crate) home: bool,
+    /// Whether the What's new page is showing instead of a list.
+    pub(crate) news: bool,
     /// The app the drawer is drawn for: it outlives `detail` while the drawer slides out.
     pub(crate) detail_shown: Option<String>,
     /// Which screenshot the drawer shows.
@@ -327,6 +329,7 @@ impl LauncherUi {
             top_inset: 0.0,
             detail: None,
             home: false,
+            news: false,
             detail_shown: None,
             detail_shot: 0,
             detail_zoom: false,
@@ -998,12 +1001,12 @@ impl LauncherUi {
         egui::CentralPanel::default()
             .frame(egui::Frame::new().fill(tokens.bg).inner_margin(egui::Margin { left: 24, right: 24, top: 18, bottom: 0 }))
             .show(ui, |ui| {
-                if self.home {
+                if self.home || self.news {
                     if narrow {
                         self.chips(ui);
                         ui.add_space(12.0);
                     }
-                    egui::ScrollArea::vertical().auto_shrink(false).show(ui, |ui| self.discover(ui));
+                    egui::ScrollArea::vertical().auto_shrink(false).show(ui, |ui| if self.news { self.news_page(ui) } else { self.discover(ui) });
                     return;
                 }
                 let ids = self.visible_ids();

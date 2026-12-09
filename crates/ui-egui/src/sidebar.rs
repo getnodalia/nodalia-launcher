@@ -23,6 +23,8 @@ const ROW_H: f32 = 38.0;
 pub(crate) enum Dest {
     /// The page the launcher opens on.
     Discover,
+    /// The latest release of every app, newest first, with what changed.
+    News,
     List(Filter),
     Suite(Suite),
 }
@@ -31,6 +33,7 @@ pub(crate) enum Dest {
 #[derive(Clone, Copy)]
 enum Icon {
     Discover,
+    News,
     Apps,
     Installed,
     Updates,
@@ -45,6 +48,9 @@ type Row = (Dest, Icon);
 impl LauncherUi {
     /// The destination the page shows now.
     pub(crate) fn dest(&self) -> Dest {
+        if self.news {
+            return Dest::News;
+        }
         if self.home {
             return Dest::Discover;
         }
@@ -57,8 +63,9 @@ impl LauncherUi {
     /// Shows `dest`: a list clears the suite, a suite shows all of its apps.
     pub(crate) fn go(&mut self, dest: Dest) {
         self.home = dest == Dest::Discover;
+        self.news = dest == Dest::News;
         match dest {
-            Dest::Discover => {}
+            Dest::Discover | Dest::News => {}
             Dest::List(filter) => {
                 self.suite = None;
                 self.settings.filter = filter;
@@ -74,6 +81,7 @@ impl LauncherUi {
     pub(crate) fn dest_label(dest: Dest) -> &'static str {
         match dest {
             Dest::Discover => tl!("Discover"),
+            Dest::News => tl!("What's new"),
             Dest::List(Filter::All) => tl!("All apps"),
             Dest::List(Filter::Installed) => tl!("Installed apps"),
             Dest::List(Filter::Updates) => tl!("Updates"),
@@ -85,7 +93,7 @@ impl LauncherUi {
 
     fn dest_count(&self, dest: Dest) -> usize {
         match dest {
-            Dest::Discover => 0,
+            Dest::Discover | Dest::News => 0,
             Dest::List(filter) => self.count(filter),
             Dest::Suite(suite) => self.count_suite(suite),
         }
@@ -99,6 +107,7 @@ impl LauncherUi {
             (Dest::List(Filter::All), Icon::Apps),
             (Dest::List(Filter::Installed), Icon::Installed),
             (Dest::List(Filter::Updates), Icon::Updates),
+            (Dest::News, Icon::News),
             (Dest::List(Filter::NotInstalled), Icon::Download),
         ];
         if !self.settings.hidden.is_empty() {
@@ -153,7 +162,7 @@ impl LauncherUi {
         // The number gets its own column on the right; the label takes what is left and is cut
         // with an ellipsis instead of running underneath it.
         let hot = matches!(dest, Dest::List(Filter::Updates)) && count > 0;
-        let show_count = dest != Dest::Discover && (count > 0 || !matches!(dest, Dest::List(Filter::Updates)));
+        let show_count = !matches!(dest, Dest::Discover | Dest::News) && (count > 0 || !matches!(dest, Dest::List(Filter::Updates)));
         let mut label_right = rect.right() - 10.0;
         if show_count {
             let (fill, ink_n) = if hot { (t.accent, t.on_accent) } else { (Color32::TRANSPARENT, t.faint) };
@@ -188,7 +197,7 @@ impl LauncherUi {
                     let selected = self.dest() == dest;
                     let label = Self::dest_label(dest);
                     let count = self.dest_count(dest);
-                    let text = if dest == Dest::Discover { label.to_string() } else { format!("{label}  {count}") };
+                    let text = if matches!(dest, Dest::Discover | Dest::News) { label.to_string() } else { format!("{label}  {count}") };
                     let galley = ui.fonts_mut(|f| f.layout_no_wrap(text, FontId::new(13.0, theme::medium()), t.ink));
                     let (rect, resp) = ui.allocate_exact_size(vec2(galley.size().x + 24.0, 30.0), Sense::click());
                     let (fill, stroke, ink) = if selected {
@@ -201,7 +210,7 @@ impl LauncherUi {
                     ui.painter().rect(rect, theme::R_PILL, fill, stroke, egui::StrokeKind::Inside);
                     let galley = ui.fonts_mut(|f| {
                         f.layout_no_wrap(
-                            if dest == Dest::Discover { label.to_string() } else { format!("{label}  {count}") },
+                            if matches!(dest, Dest::Discover | Dest::News) { label.to_string() } else { format!("{label}  {count}") },
                             FontId::new(13.0, theme::medium()),
                             ink,
                         )
@@ -238,6 +247,13 @@ fn paint_icon(p: &egui::Painter, rect: Rect, icon: Icon, color: Color32) {
             let mut path: Vec<Pos2> = pts.iter().map(|(x, y)| m + vec2(*x, *y)).collect();
             path.push(path[0]);
             p.add(egui::Shape::line(path, stroke));
+        }
+        Icon::News => {
+            // A page with lines of text.
+            p.rect_stroke(Rect::from_center_size(m, vec2(14.0, 16.0)), CornerRadius::same(2), stroke, egui::StrokeKind::Inside);
+            for dy in [-3.5, 0.0, 3.5] {
+                p.line_segment([m + vec2(-3.6, dy), m + vec2(3.6, dy)], stroke);
+            }
         }
         Icon::Apps => {
             for (dx, dy) in [(-4.2, -4.2), (4.2, -4.2), (-4.2, 4.2), (4.2, 4.2)] {
