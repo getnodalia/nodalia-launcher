@@ -22,17 +22,15 @@ trap 'rm -rf "$TMP"' EXIT
 command -v magick >/dev/null || command -v convert >/dev/null || { echo "error: ImageMagick not found" >&2; exit 1; }
 command -v resvg >/dev/null || { echo "error: resvg not found (cargo install resvg)" >&2; exit 1; }
 
-# The mark's artwork is untouched. macOS icons get a little more transparent margin (Apple's
-# 824/1024 icon grid) by widening the view box around it; everything else uses the file as is.
+# The mark's artwork is untouched, in every proportion. macOS icons get a little transparent margin
+# by widening the view box around it, so the tile covers 88% of the canvas, as the other Nodalia
+# apps' tiles do (Forja's is 88%, Luz's 82%; Apple's own grid is 80%). The glyph inside the tile
+# is never enlarged: a bigger "n" looked wrong (0.4.1), so the tile grows and the "n" keeps its
+# proportion. Everything else uses the file as is.
 BOX='viewBox="0 0 64 64"'
 grep -q "$BOX" "$SVG" || { echo "error: expected $BOX in $SVG" >&2; exit 1; }
-# The glyph is drawn larger inside the tile there too: on the macOS Applications grid the neighbours'
-# portraits fill their tiles, while the mark covers half of this one, so a near-black tile on a dark
-# Finder reads as a small white "h". The tile keeps Apple's grid; only the glyph grows (0.72 to 0.95).
-GLYPH='translate(8.96 8.9) scale(.72)'
-grep -q "$GLYPH" "$SVG" || { echo "error: expected $GLYPH in $SVG" >&2; exit 1; }
 MAC="$TMP/mac.svg"
-sed -e "s/$BOX/viewBox=\"-7.75 -7.75 79.5 79.5\"/" -e "s/translate(8.96 8.9) scale(.72)/translate(1.6 1.31) scale(.95)/" "$SVG" >"$MAC"
+sed "s/$BOX/viewBox=\"-4.36 -4.36 72.72 72.72\"/" "$SVG" >"$MAC"
 FLAT="$SVG"
 
 render() {
