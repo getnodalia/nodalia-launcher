@@ -424,6 +424,11 @@ filter	Installed	Встановлені
 	Stage	Етап
 	Early versions	Ранні версії
 	Actively developed	Активно розробляється
+	Discover	Огляд
+	Continue	Продовжити
+	New releases	Нові випуски
+	By discipline	За напрямками
+	Nothing installed yet	Ще нічого не встановлено
 suite	Development	Розробка
 suite	Everyday	Щоденні
 column	Suite	Набір

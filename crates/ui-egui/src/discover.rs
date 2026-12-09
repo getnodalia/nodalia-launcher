@@ -1,0 +1,154 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+//! Discover: the page the launcher opens on. It answers three questions in order: what do I pick
+//! up where I left it (the installed apps), what is new (the latest releases), and where do I start
+//! (the suites). Numbered sections and hairline rules, like the website, instead of boxes.
+//!
+//! Invariants: nothing here is invented: every row is an app of the catalog with the version and
+//! date its release really has; a click opens that app's page or the suite's list.
+
+use egui::{FontId, Rect, RichText, Sense, Ui, vec2};
+use nodalia_launcher_core::Suite;
+
+use crate::app::LauncherUi;
+use crate::settings::Filter;
+use crate::theme::{self, Tokens};
+
+const ROW_H: f32 = 56.0;
+const ICON: f32 = 36.0;
+/// How many apps the "New releases" section lists.
+const NEWEST: usize = 5;
+/// The Roman numerals that number the sections, as on the website.
+const NUMERALS: [&str; 3] = ["I", "II", "III"];
+
+impl LauncherUi {
+    /// The apps whose newest release is the most recent, newest first.
+    pub(crate) fn newest_releases(&self, limit: usize) -> Vec<&'static str> {
+        let mut found: Vec<(i64, &'static str)> = self
+            .entries
+            .iter()
+            .filter(|e| self.in_filter(e, Filter::All))
+            .filter_map(|e| e.release().and_then(|r| r.published_at).map(|at| (at, e.app.id)))
+            .collect();
+        found.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(b.1)));
+        found.into_iter().take(limit).map(|(_, id)| id).collect()
+    }
+
+    /// The installed apps, in the catalog's order.
+    pub(crate) fn installed_ids(&self) -> Vec<&'static str> {
+        self.entries.iter().filter(|e| self.in_filter(e, Filter::Installed)).map(|e| e.app.id).collect()
+    }
+
+    /// Draws the Discover page.
+    pub(crate) fn discover(&mut self, ui: &mut Ui) {
+        let t = Tokens::get(ui.ctx());
+        ui.add_space(4.0);
+        ui.label(RichText::new(tl!("Discover")).font(FontId::new(30.0, theme::display())).color(t.ink_strong));
+        ui.add_space(12.0);
+        let updates = self.count(Filter::Updates);
+        if updates > 0 {
+            self.updates_strip(ui, &t, updates);
+            ui.add_space(8.0);
+        }
+        let installed = self.installed_ids();
+        self.section(ui, &t, 0, tl!("Continue"), installed.len());
+        if installed.is_empty() {
+            ui.label(RichText::new(tl!("Nothing installed yet")).size(14.0).color(t.muted));
+        }
+        for id in installed {
+            let detail = self.entry(id).and_then(|e| e.installed.as_ref()).and_then(|i| i.version.as_ref()).map(|v| v.to_string());
+            self.app_row(ui, &t, id, detail.unwrap_or_default());
+        }
+        ui.add_space(24.0);
+        let newest = self.newest_releases(NEWEST);
+        self.section(ui, &t, 1, tl!("New releases"), newest.len());
+        for id in newest {
+            let detail = self.entry(id).and_then(|e| e.release()).map(|r| {
+                let version = r.version.as_ref().map_or_else(|| r.tag.clone(), |v| v.to_string());
+                match r.published_at {
+                    Some(at) => format!("{version} · {}", crate::views::date_text(at)),
+                    None => version,
+                }
+            });
+            self.app_row(ui, &t, id, detail.unwrap_or_default());
+        }
+        ui.add_space(24.0);
+        self.section(ui, &t, 2, tl!("By discipline"), Suite::ALL.len());
+        for suite in Suite::ALL {
+            if self.count_suite(suite) > 0 {
+                self.suite_row(ui, &t, suite);
+            }
+        }
+        ui.add_space(24.0);
+    }
+
+    /// A section's heading: its numeral, its name and a hairline under them.
+    fn section(&self, ui: &mut Ui, t: &Tokens, index: usize, title: &str, _count: usize) {
+        ui.horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = 10.0;
+            ui.label(RichText::new(NUMERALS.get(index).copied().unwrap_or("")).font(FontId::new(13.0, theme::medium())).color(t.accent_ink));
+            ui.label(RichText::new(title).font(FontId::new(18.0, theme::display())).color(t.ink_strong));
+        });
+        ui.add_space(6.0);
+        let y = ui.cursor().top();
+        ui.painter().hline(ui.max_rect().x_range(), y, egui::Stroke::new(1.0, t.line_strong));
+        ui.add_space(2.0);
+    }
+
+    /// One app: its icon, its name and what is true of it here; a click opens its page.
+    fn app_row(&mut self, ui: &mut Ui, t: &Tokens, id: &'static str, detail: String) {
+        let Some(app) = self.entry(id).map(|e| e.app) else { return };
+        let (rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), ROW_H), Sense::click());
+        self.row_chrome(ui, t, rect, &resp);
+        let icon = Rect::from_center_size(egui::pos2(rect.left() + 12.0 + ICON / 2.0, rect.center().y), vec2(ICON, ICON));
+        if let Some(image) = crate::icons::app_image(ui.ctx(), id, true) {
+            image.paint_at(ui, icon);
+        }
+        let name = ui.painter().layout_no_wrap(app.name.to_string(), FontId::new(15.0, theme::semibold()), t.ink_strong);
+        ui.painter().galley(egui::pos2(icon.right() + 14.0, rect.center().y - name.size().y / 2.0), name, t.ink_strong);
+        if !detail.is_empty() {
+            let galley = ui.painter().layout_no_wrap(detail, FontId::new(13.0, theme::medium()), t.muted);
+            ui.painter().galley(egui::pos2(rect.right() - 12.0 - galley.size().x, rect.center().y - galley.size().y / 2.0), galley, t.muted);
+        }
+        resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, app.name));
+        if resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
+            self.detail = Some(id.to_string());
+        }
+    }
+
+    /// One suite: its name, how many apps it holds and their icons; a click shows them.
+    fn suite_row(&mut self, ui: &mut Ui, t: &Tokens, suite: Suite) {
+        let (rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), ROW_H), Sense::click());
+        self.row_chrome(ui, t, rect, &resp);
+        let label = Self::dest_label(crate::sidebar::Dest::Suite(suite));
+        let name = ui.painter().layout_no_wrap(label.to_string(), FontId::new(15.0, theme::semibold()), t.ink_strong);
+        let name_w = name.size().x;
+        ui.painter().galley(egui::pos2(rect.left() + 12.0, rect.center().y - name.size().y / 2.0), name, t.ink_strong);
+        let count = ui.painter().layout_no_wrap(self.count_suite(suite).to_string(), FontId::new(13.0, theme::medium()), t.faint);
+        ui.painter().galley(egui::pos2(rect.left() + 12.0 + name_w + 10.0, rect.center().y - count.size().y / 2.0), count, t.faint);
+        let ids: Vec<&'static str> =
+            self.entries.iter().filter(|e| e.app.suite == suite && self.in_filter(e, Filter::All)).map(|e| e.app.id).collect();
+        let mut x = rect.right() - 12.0;
+        for id in ids.iter().rev() {
+            let slot = Rect::from_center_size(egui::pos2(x - 14.0, rect.center().y), vec2(28.0, 28.0));
+            if slot.left() < rect.left() + 12.0 + name_w + 60.0 {
+                break;
+            }
+            if let Some(image) = crate::icons::app_image(ui.ctx(), id, true) {
+                image.paint_at(ui, slot);
+            }
+            x -= 32.0;
+        }
+        resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, label));
+        if resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
+            self.go(crate::sidebar::Dest::Suite(suite));
+        }
+    }
+
+    /// The hairline under a row and the wash under the pointer.
+    fn row_chrome(&self, ui: &Ui, t: &Tokens, rect: Rect, resp: &egui::Response) {
+        if resp.hovered() {
+            ui.painter().rect_filled(rect, theme::R_CONTROL, t.sunken.gamma_multiply(0.6));
+        }
+        ui.painter().hline(rect.x_range(), rect.bottom(), egui::Stroke::new(1.0, t.line));
+    }
+}

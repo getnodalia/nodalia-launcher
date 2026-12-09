@@ -4094,3 +4094,24 @@ fn the_redesigned_shell_in_both_themes() {
         snapshot(&mut h, &format!("shell-table-{name}"));
     }
 }
+
+#[test]
+fn discover_lists_continue_new_releases_and_suites_and_opens_a_suite() {
+    for (theme, name) in [(egui::Theme::Dark, "discover-dark"), (egui::Theme::Light, "discover-light")] {
+        let (mut h, _sent) = harness(ViewMode::Grid, theme, true);
+        h.run_steps(8);
+        if let Some(ui) = h.state_mut().as_mut() {
+            ui.show_discover();
+        }
+        h.run_steps(6);
+        h.get_by_label("Continue");
+        h.get_by_label("New releases");
+        h.get_by_label("By discipline");
+        snapshot(&mut h, name);
+        // The sidebar and the page both name the suite; the page's row comes last.
+        h.get_all_by_label("Creator").last().expect("a Creator row").click();
+        h.run_steps(6);
+        // A suite's list has the toolbar's search field again; Discover does not.
+        h.get_by_label("Search apps");
+    }
+}

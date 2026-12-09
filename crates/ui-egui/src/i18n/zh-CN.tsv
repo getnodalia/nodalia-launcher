@@ -404,6 +404,11 @@ column	Version	版本
 	Stage	阶段
 	Early versions	早期版本
 	Actively developed	积极开发中
+	Discover	发现
+	Continue	继续
+	New releases	新版本
+	By discipline	按领域
+	Nothing installed yet	尚未安装任何应用
 suite	Development	开发
 suite	Everyday	日常
 column	Suite	套件

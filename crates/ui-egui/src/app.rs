@@ -168,6 +168,8 @@ pub struct LauncherUi {
     pub(crate) top_inset: f32,
     /// The app whose details drawer is open (or closing: see `detail_shown`).
     pub(crate) detail: Option<String>,
+    /// Whether the Discover page is showing instead of a list.
+    pub(crate) home: bool,
     /// The app the drawer is drawn for: it outlives `detail` while the drawer slides out.
     pub(crate) detail_shown: Option<String>,
     /// Which screenshot the drawer shows.
@@ -306,6 +308,7 @@ impl LauncherUi {
             notes_zoom: 1.0,
             top_inset: 0.0,
             detail: None,
+            home: false,
             detail_shown: None,
             detail_shot: 0,
             detail_zoom: false,
@@ -960,6 +963,14 @@ impl LauncherUi {
         egui::CentralPanel::default()
             .frame(egui::Frame::new().fill(tokens.bg).inner_margin(egui::Margin { left: 24, right: 24, top: 18, bottom: 0 }))
             .show(ui, |ui| {
+                if self.home {
+                    if narrow {
+                        self.chips(ui);
+                        ui.add_space(12.0);
+                    }
+                    egui::ScrollArea::vertical().auto_shrink(false).show(ui, |ui| self.discover(ui));
+                    return;
+                }
                 let ids = self.visible_ids();
                 self.toolbar(ui, ids.len(), narrow);
                 ui.add_space(18.0);
@@ -1027,6 +1038,11 @@ impl LauncherUi {
     /// Test hook: whether a pin reorder drag is in progress.
     pub fn pin_dragging_for_test(&self) -> bool {
         self.pin_dragging.is_some()
+    }
+
+    /// Opens the launcher on the Discover page, the way the app starts.
+    pub fn show_discover(&mut self) {
+        self.go(crate::sidebar::Dest::Discover);
     }
 
     /// Test hook: set the toolbar search string without driving the text field.

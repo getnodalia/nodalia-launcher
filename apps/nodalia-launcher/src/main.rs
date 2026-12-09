@@ -818,6 +818,8 @@ impl Launcher {
         // removed from the 0.6 toolbar must be cleared at this later load boundary too.
         settings.migrate();
         self.ui.settings = settings;
+        // The launcher opens on Discover, whichever list was open when it last closed.
+        self.ui.show_discover();
     }
 
     /// Readies the launcher for a new window. Unless the launcher started in the tray, the first

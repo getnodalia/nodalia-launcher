@@ -21,6 +21,8 @@ const ROW_H: f32 = 38.0;
 /// Where a side-bar row leads.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Dest {
+    /// The page the launcher opens on.
+    Discover,
     List(Filter),
     Suite(Suite),
 }
@@ -28,6 +30,7 @@ pub(crate) enum Dest {
 /// The drawn symbol before a row (shapes, so no font has to carry them).
 #[derive(Clone, Copy)]
 enum Icon {
+    Discover,
     Apps,
     Installed,
     Updates,
@@ -42,6 +45,9 @@ type Row = (Dest, Icon);
 impl LauncherUi {
     /// The destination the page shows now.
     pub(crate) fn dest(&self) -> Dest {
+        if self.home {
+            return Dest::Discover;
+        }
         match self.suite {
             Some(suite) => Dest::Suite(suite),
             None => Dest::List(self.settings.filter),
@@ -50,7 +56,9 @@ impl LauncherUi {
 
     /// Shows `dest`: a list clears the suite, a suite shows all of its apps.
     pub(crate) fn go(&mut self, dest: Dest) {
+        self.home = dest == Dest::Discover;
         match dest {
+            Dest::Discover => {}
             Dest::List(filter) => {
                 self.suite = None;
                 self.settings.filter = filter;
@@ -65,6 +73,7 @@ impl LauncherUi {
     /// The row's label, already translated.
     pub(crate) fn dest_label(dest: Dest) -> &'static str {
         match dest {
+            Dest::Discover => tl!("Discover"),
             Dest::List(Filter::All) => tl!("All apps"),
             Dest::List(Filter::Installed) => tl!("Installed apps"),
             Dest::List(Filter::Updates) => tl!("Updates"),
@@ -76,6 +85,7 @@ impl LauncherUi {
 
     fn dest_count(&self, dest: Dest) -> usize {
         match dest {
+            Dest::Discover => 0,
             Dest::List(filter) => self.count(filter),
             Dest::Suite(suite) => self.count_suite(suite),
         }
@@ -85,6 +95,7 @@ impl LauncherUi {
     /// app is hidden, since it is the way back to it.
     fn destinations(&self) -> (Vec<Row>, Vec<Row>) {
         let mut lists = vec![
+            (Dest::Discover, Icon::Discover),
             (Dest::List(Filter::All), Icon::Apps),
             (Dest::List(Filter::Installed), Icon::Installed),
             (Dest::List(Filter::Updates), Icon::Updates),
@@ -143,7 +154,7 @@ impl LauncherUi {
         p.galley(egui::pos2(rect.left() + 40.0, rect.center().y - text.size().y / 2.0), text, ink);
         // Updates waiting are the one number that asks for attention.
         let hot = matches!(dest, Dest::List(Filter::Updates)) && count > 0;
-        if count > 0 || !matches!(dest, Dest::List(Filter::Updates)) {
+        if dest != Dest::Discover && (count > 0 || !matches!(dest, Dest::List(Filter::Updates))) {
             let (fill, ink_n) = if hot { (t.accent, t.on_accent) } else { (Color32::TRANSPARENT, t.faint) };
             let number = ui.fonts_mut(|f| f.layout_no_wrap(count.to_string(), FontId::new(12.0, theme::semibold()), ink_n));
             let w = (number.size().x + 14.0).max(22.0);
@@ -170,7 +181,7 @@ impl LauncherUi {
                     let selected = self.dest() == dest;
                     let label = Self::dest_label(dest);
                     let count = self.dest_count(dest);
-                    let text = format!("{label}  {count}");
+                    let text = if dest == Dest::Discover { label.to_string() } else { format!("{label}  {count}") };
                     let galley = ui.fonts_mut(|f| f.layout_no_wrap(text, FontId::new(13.0, theme::medium()), t.ink));
                     let (rect, resp) = ui.allocate_exact_size(vec2(galley.size().x + 24.0, 30.0), Sense::click());
                     let (fill, stroke, ink) = if selected {
@@ -181,7 +192,13 @@ impl LauncherUi {
                         (Color32::TRANSPARENT, t.hairline(), t.muted)
                     };
                     ui.painter().rect(rect, theme::R_PILL, fill, stroke, egui::StrokeKind::Inside);
-                    let galley = ui.fonts_mut(|f| f.layout_no_wrap(format!("{label}  {count}"), FontId::new(13.0, theme::medium()), ink));
+                    let galley = ui.fonts_mut(|f| {
+                        f.layout_no_wrap(
+                            if dest == Dest::Discover { label.to_string() } else { format!("{label}  {count}") },
+                            FontId::new(13.0, theme::medium()),
+                            ink,
+                        )
+                    });
                     ui.painter().galley(rect.center() - galley.size() / 2.0, galley, ink);
                     resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::Button, true, selected, label));
                     if resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
@@ -207,6 +224,14 @@ fn paint_icon(p: &egui::Painter, rect: Rect, icon: Icon, color: Color32) {
     let m = rect.center();
     let stroke = Stroke::new(1.6, color);
     match icon {
+        Icon::Discover => {
+            // A four-pointed star: a place to start.
+            let r = 7.5;
+            let pts = [(0.0, -r), (1.8, -1.8), (r, 0.0), (1.8, 1.8), (0.0, r), (-1.8, 1.8), (-r, 0.0), (-1.8, -1.8)];
+            let mut path: Vec<Pos2> = pts.iter().map(|(x, y)| m + vec2(*x, *y)).collect();
+            path.push(path[0]);
+            p.add(egui::Shape::line(path, stroke));
+        }
         Icon::Apps => {
             for (dx, dy) in [(-4.2, -4.2), (4.2, -4.2), (-4.2, 4.2), (4.2, 4.2)] {
                 p.rect_filled(Rect::from_center_size(m + vec2(dx, dy), vec2(6.0, 6.0)), CornerRadius::same(2), color);
