@@ -612,8 +612,17 @@ impl LauncherUi {
             }
             Event::Detected { app, installed } => {
                 if let Some(e) = self.entry_mut(&app) {
+                    if installed.is_none() {
+                        e.disk = None;
+                    }
                     e.installed = installed;
                     e.detected = true;
+                }
+                true
+            }
+            Event::DiskUse { app, bytes } => {
+                if let Some(e) = self.entry_mut(&app) {
+                    e.disk = bytes;
                 }
                 true
             }
