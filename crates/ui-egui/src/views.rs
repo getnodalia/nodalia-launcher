@@ -145,16 +145,17 @@ pub(crate) const HEADER_H: f32 = 48.0;
 /// Height of the footer bar.
 pub(crate) const FOOTER_H: f32 = 34.0;
 
-const CARD_MIN_W: f32 = 320.0;
-const CARD_H: f32 = 336.0;
+const CARD_MIN_W: f32 = 296.0;
+const CARD_H: f32 = 176.0;
 /// The space between cards.
 const CARD_GAP: f32 = 16.0;
 /// The app column's name and tagline sizes, to centre them on the icon.
 const TITLE_SIZE: f32 = 16.0;
 const TAGLINE_SIZE: f32 = 12.0;
-/// The card's top strip: number tab and links.
-const STRIP_H: f32 = 40.0;
-const CARD_PAD: f32 = 20.0;
+const CARD_PAD: f32 = 18.0;
+/// The room before a card's state text, where its dot sits, and between its status pieces.
+const STATE_LEAD: f32 = 14.0;
+const SEPARATOR_W: f32 = 16.0;
 /// Room macOS's traffic lights take at the left of the header.
 const TRAFFIC_LIGHTS_W: f32 = 72.0;
 
@@ -215,7 +216,9 @@ impl LauncherUi {
         });
     }
 
-    pub(crate) fn toolbar(&mut self, ui: &mut Ui) {
+    /// The page's heading and controls, then (as the window needs) the chips that stand in for the
+    /// side bar and the strip that offers every waiting update. `shown` is how many apps the page lists.
+    pub(crate) fn toolbar(&mut self, ui: &mut Ui, shown: usize, narrow: bool) {
         if self.settings.filter == Filter::Hidden && self.settings.hidden.is_empty() {
             self.settings.filter = Filter::All;
         }
@@ -227,10 +230,39 @@ impl LauncherUi {
             ui.add_space(14.0);
         }
         let updates = self.count(Filter::Updates);
-        let compact = self.toolbar_row(ui, &t, updates);
-        if compact {
-            self.toolbar_compact_row(ui, &t, updates);
+        let compact = self.toolbar_row(ui, &t, shown);
+        if compact && self.settings.view == ViewMode::Grid {
+            self.toolbar_compact_row(ui, &t);
         }
+        if narrow {
+            ui.add_space(10.0);
+            self.chips(ui);
+        }
+        if self.caps.manage_apps && updates > 0 && self.settings.filter != Filter::Updates {
+            ui.add_space(14.0);
+            self.updates_strip(ui, &t, updates);
+        }
+    }
+
+    /// A quiet band over the list while updates wait: the apps they are for, and the button that
+    /// installs them all.
+    fn updates_strip(&mut self, ui: &mut Ui, t: &Tokens, updates: usize) {
+        let ids: Vec<&'static str> = self.entries.iter().filter(|e| self.in_filter(e, Filter::Updates)).map(|e| e.app.id).take(5).collect();
+        egui::Frame::new().fill(t.accent_wash).corner_radius(theme::R_PANEL).inner_margin(egui::Margin::symmetric(16, 10)).show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            ui.horizontal(|ui| {
+                ui.spacing_mut().item_spacing.x = 4.0;
+                for id in ids {
+                    if let Some(icon) = crate::icons::app_image(ui.ctx(), id, true) {
+                        ui.add(icon.fit_to_exact_size(vec2(28.0, 28.0)).corner_radius(8));
+                    }
+                }
+                ui.add_space(10.0);
+                let text = fmt(tl!("Updates ready: {count}"), &[("count", &updates.to_string())]);
+                ui.add(egui::Label::new(RichText::new(text).size(14.0).family(theme::semibold()).color(t.ink_strong)).truncate());
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| self.update_all_button(ui, updates));
+            });
+        });
     }
 
     /// A banner over the toolbar when a newer Nodalia Launcher release is known: either the
@@ -304,26 +336,14 @@ impl LauncherUi {
         });
     }
 
-    /// The toolbar's main row: the refresh button, the hidden-apps toggle, the view switch, the
-    /// search field, and the sort picker / update-all button while there is room. Returns
-    /// whether the window is narrow enough that a second row follows.
-    fn toolbar_row(&mut self, ui: &mut Ui, t: &Tokens, updates: usize) -> bool {
+    /// The toolbar's main row: the page's heading, then (right to left) the view switch, the search
+    /// field, the sort picker while there is room, and the check button. Returns whether the window
+    /// is narrow enough that the sort picker moves to a second row.
+    fn toolbar_row(&mut self, ui: &mut Ui, t: &Tokens, shown: usize) -> bool {
         let mut compact = false;
         ui.horizontal(|ui| {
-            self.refresh_button(ui);
-            // Hiding an app is only undone from here, so the way back to the hidden ones stays
-            // while there are any: a toggle, lit while the hidden apps are what the page shows.
-            if !self.settings.hidden.is_empty() {
-                let showing = self.settings.filter == Filter::Hidden;
-                let label = format!("{} {}", tl!("Hidden Apps"), self.settings.hidden.len());
-                if widgets::button(ui, &label, if showing { Kind::Primary } else { Kind::Secondary }, 0.0)
-                    .on_hover_text(tl!("Apps you hid"))
-                    .clicked()
-                {
-                    self.settings.filter = if showing { Filter::All } else { Filter::Hidden };
-                }
-            }
-            compact = ui.available_width() < theme::TOOLBAR_COMPACT_BELOW;
+            self.page_title(ui, t, shown);
+            compact = ui.available_width() < theme::TOOLBAR_COMPACT_BELOW - 120.0;
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 // Right to left: the view switch at the far right, then the search.
                 crate::bar::view_toggle(ui, &mut self.settings.view, [tl!("Show apps as cards"), tl!("Show apps as a table")]);
@@ -331,7 +351,7 @@ impl LauncherUi {
                 ui.add(
                     egui::TextEdit::singleline(&mut self.search)
                         .hint_text(tl!("Search apps"))
-                        .desired_width(200.0)
+                        .desired_width(if compact { 140.0 } else { 200.0 })
                         .min_size(vec2(0.0, theme::CONTROL_H))
                         .align(egui::Align2::LEFT_CENTER)
                         .margin(vec2(10.0, 0.0)),
@@ -345,28 +365,19 @@ impl LauncherUi {
                         widgets::caption(ui, sort, t.faint);
                     }
                 }
-                if !compact && self.caps.manage_apps && updates > 0 {
-                    self.update_all_button(ui, updates);
-                }
+                self.refresh_button(ui);
             });
         });
         compact
     }
 
-    /// The toolbar's second row on narrow windows: the sort picker, then update-all.
-    fn toolbar_compact_row(&mut self, ui: &mut Ui, t: &Tokens, updates: usize) {
+    /// The toolbar's second row on narrow windows: the sort picker.
+    fn toolbar_compact_row(&mut self, ui: &mut Ui, t: &Tokens) {
         ui.add_space(6.0);
         ui.horizontal(|ui| {
-            if self.settings.view == ViewMode::Grid {
-                // "Sort" before the picker, as in the full-width row.
-                widgets::caption(ui, tl!("Sort"), t.faint);
-                self.sort_picker(ui);
-            }
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                if self.caps.manage_apps && updates > 0 {
-                    self.update_all_button(ui, updates);
-                }
-            });
+            // "Sort" before the picker, as in the full-width row.
+            widgets::caption(ui, tl!("Sort"), t.faint);
+            self.sort_picker(ui);
         });
     }
 
@@ -515,8 +526,9 @@ impl LauncherUi {
         }
     }
 
-    /// Draws one app card into the caller-allocated `rect`. A card whose app has a details page gets
-    /// a click target over the whole rect before its own links and buttons, so those sit on top and
+    /// Draws one app card into the caller-allocated `rect`: the icon, the name and what the app is,
+    /// a status line (state, version, download size) and the actions. A card whose app has a details
+    /// page gets a click target over the whole rect before its own buttons, so those sit on top and
     /// keep their clicks. An installed card is drawn in colour; a missing one greys out until the
     /// pointer is over it.
     fn card(&mut self, ui: &mut Ui, id: &str, rect: Rect) {
@@ -529,12 +541,13 @@ impl LauncherUi {
         let lift = ui.ctx().animate_bool_with_time(ui.scope_id().with(("card-hover", id)), hovered, wipe);
         // An app that is not installed is drawn in greys (icon, name, version, accent), and in its
         // colours while the pointer is over its card.
-        let installed = entry.status(self.platform, self.caps.manage_apps).is_installed();
+        let status = entry.status(self.platform, self.caps.manage_apps);
+        let installed = status.is_installed();
         let in_colour = installed || hovered;
         // The text and accent use the theme's muted grey; the icon is a grey copy of itself.
         let app_color = if installed { rgb(app.color) } else { t.muted.lerp_to_gamma(rgb(app.color), lift) };
-        // The whole card opens the app's page. Added before the card's own links and buttons, so
-        // they sit on top of it and keep their clicks.
+        // The whole card opens the app's page. Added before the card's own buttons, so they sit on
+        // top of it and keep their clicks.
         if AppDetails::by_id(id).is_some() {
             let open = ui.interact(rect, ui.scope_id().with(("card-open", id)), Sense::click());
             open.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, fmt(tl!("{name} details"), &[("name", app.name)])));
@@ -549,119 +562,107 @@ impl LauncherUi {
         let outline = Stroke::new(1.0, t.line.lerp_to_gamma(app_color, 0.7 * lift));
         painter.rect(rect, theme::R_PANEL, fill, outline, egui::StrokeKind::Inside);
 
-        // The top strip: the version in the app's colour, and its GitHub page.
-        let status = entry.status(self.platform, self.caps.manage_apps);
-        let behind = self.behind_latest(&entry);
-        let version = crate::card_parts::strip_version(&entry, &status, behind.as_deref());
-        let strip = Rect::from_min_size(rect.min, vec2(rect.width(), STRIP_H));
-        painter.hline(strip.x_range().shrink(1.0), strip.bottom() - 0.5, t.hairline());
-        {
-            let mut strip_ui = ui.new_child(
-                egui::UiBuilder::new().max_rect(strip.shrink2(vec2(CARD_PAD, 0.0))).layout(egui::Layout::left_to_right(egui::Align::Center)),
-            );
-            if !version.is_empty() {
-                let github_w = widgets::caption_galley(&strip_ui, &format!("{} ↗", tl!("GitHub")), t.muted).size().x;
-                let lock_w = if self.pinned_version(id).is_some() { 20.0 + strip_ui.spacing().item_spacing.x } else { 0.0 };
-                let room = (strip_ui.available_width() - github_w - 16.0 - lock_w).max(0.0);
-                let highlight = if in_colour { t.app_ink(app) } else { t.muted };
-                let spans: Vec<(&str, egui::Color32)> =
-                    version.iter().map(|(text, lit)| (text.as_str(), if *lit { highlight } else { t.muted })).collect();
-                let r = widgets::caption_elided_spans(&mut strip_ui, &spans, room);
-                if let Some(tip) = out_of_reach_tip(self.out_of_reach(&entry)) {
-                    r.on_hover_text(tip);
-                }
-            }
-            self.version_lock(&mut strip_ui, id);
-            strip_ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                ui.spacing_mut().item_spacing.x = 16.0;
-                widgets::caption_link(ui, tl!("GitHub"), &app.repo_url());
-            });
-        }
-
-        let inner = Rect::from_min_max(egui::pos2(rect.left() + CARD_PAD, strip.bottom() + 18.0), rect.max - vec2(CARD_PAD, CARD_PAD));
+        let inner = rect.shrink(CARD_PAD);
         // A detached child: the card's contents never move the next card along.
         let mut child = ui.new_child(egui::UiBuilder::new().max_rect(inner).layout(egui::Layout::top_down(egui::Align::Min)));
         child.set_clip_rect(rect.intersect(ui.clip_rect()));
         let ui = &mut child;
-        ui.horizontal(|ui| {
-            const ICON: f32 = 56.0;
-            let [name, tagline] = [FontId::new(22.0, theme::display()), FontId::proportional(13.5)];
-            const GAP: f32 = 4.0;
-            // The slot is as tall as the text beside it when that is taller, so the two share a centre.
-            let block = lines_height(ui, &[&name, &tagline], GAP);
-            let (slot, icon_response) = ui.allocate_exact_size(vec2(ICON, block.max(ICON)), Sense::hover());
+        const ICON: f32 = 52.0;
+        ui.horizontal_top(|ui| {
+            let (slot, icon_response) = ui.allocate_exact_size(vec2(ICON, ICON), Sense::hover());
             icon_response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Image, true, fmt(tl!("{name} icon"), &[("name", app.name)])));
             // The icon rises a little on hover, over a soft drop shadow (the site's only shadow).
-            let icon_rect = Rect::from_center_size(slot.center(), vec2(ICON, ICON)).translate(vec2(0.0, -4.0 * lift));
+            let icon_rect = slot.translate(vec2(0.0, -3.0 * lift));
             ui.painter().add(
-                egui::epaint::Shadow { offset: [0, 6], blur: 14, spread: 0, color: Color32::from_black_alpha(71) }
+                egui::epaint::Shadow { offset: [0, 5], blur: 12, spread: 0, color: Color32::from_black_alpha(if t.dark { 71 } else { 36 }) }
                     .as_shape(icon_rect.shrink(4.0), CornerRadius::same(12)),
             );
             if let Some(icon) = crate::icons::app_image(ui.ctx(), app.id, in_colour) {
                 icon.paint_at(ui, icon_rect);
             }
-            ui.add_space(6.0);
-            centered_lines(ui, &[&name, &tagline], GAP, |ui| {
-                // The name's row is as tall as its text, not as a button.
+            ui.add_space(4.0);
+            ui.vertical(|ui| {
+                const GAP: f32 = 2.0;
+                ui.spacing_mut().item_spacing.y = GAP;
                 ui.spacing_mut().interact_size.y = 0.0;
+                // The name and what the app is share a centre with the icon, however many lines
+                // (one or two) the second one takes.
+                let tagline = tr_ctx(current(), app.id, app.tagline);
+                let name_h = ui.fonts_mut(|f| f.row_height(&FontId::new(TITLE_SIZE + 4.0, theme::display())));
+                let lines_h = crate::card_parts::blurb_height(ui, tagline, 2);
+                ui.add_space(((ICON - (name_h + GAP + lines_h)) / 2.0).max(0.0));
                 ui.horizontal(|ui| {
-                    widgets::wordmark_in(ui, app, 22.0, in_colour);
+                    widgets::wordmark_in(ui, app, TITLE_SIZE + 4.0, in_colour);
+                    self.version_lock(ui, id);
                 });
-                ui.add(egui::Label::new(RichText::new(tr_ctx(current(), app.id, app.tagline)).font(tagline.clone()).color(t.muted)).truncate());
+                crate::card_parts::blurb(ui, tagline, t.muted, 2);
             });
         });
-        ui.add_space(14.0);
-        // Installed and up to date needs no badge: the strip has the version, and the group says the rest.
-        if !matches!(status, AppStatus::UpToDate | AppStatus::Installed) {
-            ui.horizontal(|ui| {
-                let (text, tone) = model::entry_status_text(&entry, &status, self.caps.manage_apps);
-                let r = widgets::badge(ui, &text, widgets::tone_color(&t, tone));
-                if let Some(f) = entry.failure() {
-                    r.on_hover_text(fmt(tl!("Couldn't check for updates: {f}"), &[("f", &crate::i18n::message(crate::i18n::current(), f))]));
-                }
-            });
-            ui.add_space(8.0);
-        }
-        // Until a version is known, the sentence that says why (no release yet, installed…) stays.
-        if version.is_empty() {
-            let line = version_line(&entry, &status);
-            if !line.trim().is_empty() {
-                ui.label(RichText::new(line).size(12.5).color(t.muted));
-                ui.add_space(8.0);
-            }
-        }
-        if entry.job.is_none()
-            && entry.paused.is_none()
-            && matches!(self.primary_action(&entry, &status), Primary::Install | Primary::Update(_) | Primary::Download(_))
-        {
-            let sizes = self.download_sizes(&entry);
-            if !sizes.iter().any(|(_, size)| *size == 0)
-                && let Some((_, bytes)) = sizes.first()
-            {
-                let (min, max) = sizes.iter().fold((*bytes, *bytes), |(min, max), (_, size)| (min.min(*size), max.max(*size)));
-                let size =
-                    if min == max { widgets::human_bytes(min) } else { format!("{} – {}", widgets::human_bytes(min), widgets::human_bytes(max)) };
-                ui.add(egui::Label::new(RichText::new(fmt(tl!("Download size: {size}"), &[("size", &size)])).size(12.5).color(t.muted)).truncate())
-                    .on_hover_text(Self::sizes_text(&sizes));
-            }
-        }
-        let updated = crate::card_parts::last_updated(&entry);
-        if let Some(details) = AppDetails::by_id(id) {
-            // However much the lines above took (a badge, a wrapped tagline), the sentence stops
-            // where the "last updated" line and the buttons begin instead of running into them.
-            let (row_h, small_h) =
-                ui.ctx().fonts_mut(|f| (f.row_height(&egui::FontId::proportional(13.0)), f.row_height(&egui::FontId::proportional(12.5))));
-            let below = theme::CONTROL_H + ui.spacing().item_spacing.y * 2.0 + if updated.is_some() { small_h + 6.0 } else { 0.0 };
-            let rows = (((ui.available_height() - below) / row_h).floor() as i64).clamp(1, 4) as usize;
-            crate::card_parts::blurb(ui, details.headline, t.muted, rows);
-        }
-        if let Some(line) = updated {
-            ui.add_space(6.0);
-            ui.add(egui::Label::new(RichText::new(line).size(12.5).color(t.faint)).selectable(false));
-        }
+        ui.add_space(10.0);
+        self.card_status(ui, &entry, &status, &t, in_colour);
         ui.with_layout(egui::Layout::bottom_up(egui::Align::Min), |ui| {
             ui.horizontal(|ui| self.actions_in(ui, &entry, &status, inner.width(), Place::Card));
         });
+    }
+
+    /// The card's status line: a dot and the state in its tone, then the version and, where
+    /// something is about to be downloaded, how big it is. One line; each part keeps its own
+    /// accessible name, and the version is cut with "…" (in full on hover) before the rest.
+    fn card_status(&self, ui: &mut Ui, entry: &AppEntry, status: &AppStatus, t: &Tokens, in_colour: bool) {
+        let (text, tone) = model::entry_status_text(entry, status, self.caps.manage_apps);
+        let tone_color = widgets::tone_color(t, tone);
+        let behind = self.behind_latest(entry);
+        let version = crate::card_parts::strip_version(entry, status, behind.as_deref());
+        let highlight = if in_colour { t.app_ink(entry.app) } else { t.muted };
+        let size = self.card_download_size(entry, status).map(|size| (fmt(tl!("Download size: {size}"), &[("size", &size)]), size));
+        let font = FontId::new(12.5, theme::medium());
+        let sep = SEPARATOR_W;
+        ui.horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = 0.0;
+            // The state, with the dot of its tone before it.
+            let width = ui.available_width();
+            let first = status_piece(ui, &[(&text, tone_color)], &font, STATE_LEAD, width, &text);
+            if let Some(f) = entry.failure() {
+                first.on_hover_text(fmt(tl!("Couldn't check for updates: {f}"), &[("f", &crate::i18n::message(crate::i18n::current(), f))]));
+            }
+            ui.painter().circle_filled(egui::pos2(ui.min_rect().left() + 4.0, ui.min_rect().center().y), 3.5, tone_color);
+            if !version.is_empty() {
+                let room = ui.available_width() - sep - size.as_ref().map_or(0.0, |(_, s)| sep + piece_width(ui, s, &font));
+                if room > 24.0 {
+                    let spans: Vec<(&str, egui::Color32)> =
+                        version.iter().map(|(p, lit)| (p.as_str(), if *lit { highlight } else { t.muted })).collect();
+                    let label: String = version.iter().map(|(p, _)| p.as_str()).collect();
+                    let piece = status_piece(ui, &spans, &font, sep, room, &label);
+                    // A release that is out but can't replace this copy says so.
+                    if let Some(why) = out_of_reach_tip(self.out_of_reach(entry)) {
+                        piece.on_hover_text(why);
+                    }
+                }
+            }
+            if let Some((label, size)) = &size
+                && ui.available_width() >= sep + piece_width(ui, size, &font)
+            {
+                status_piece(ui, &[(size, t.muted)], &font, sep, ui.available_width(), label);
+            }
+        });
+    }
+
+    /// How big the download behind the card's Install, Update or Download button is, as text; `None`
+    /// while something is already downloading or when a size is unknown.
+    fn card_download_size(&self, entry: &AppEntry, status: &AppStatus) -> Option<String> {
+        if entry.job.is_some()
+            || entry.paused.is_some()
+            || !matches!(self.primary_action(entry, status), Primary::Install | Primary::Update(_) | Primary::Download(_))
+        {
+            return None;
+        }
+        let sizes = self.download_sizes(entry);
+        if sizes.is_empty() || sizes.iter().any(|(_, size)| *size == 0) {
+            return None;
+        }
+        let min = sizes.iter().map(|(_, s)| *s).min()?;
+        let max = sizes.iter().map(|(_, s)| *s).max()?;
+        Some(if min == max { widgets::human_bytes(min) } else { format!("{} – {}", widgets::human_bytes(min), widgets::human_bytes(max)) })
     }
 
     // ---- table ---------------------------------------------------------------------------
@@ -686,12 +687,11 @@ impl LauncherUi {
                 .striped(false)
                 .vscroll(false)
                 .cell_layout(egui::Layout::left_to_right(egui::Align::Center))
-                .column(Column::remainder().at_least(220.0).clip(true))
-                .column(Column::exact(176.0))
-                .column(Column::exact(150.0))
-                .column(Column::exact(132.0))
-                .column(Column::exact(104.0))
-                .column(Column::exact(206.0 + grip_w + pin_w))
+                .column(Column::remainder().at_least(140.0).clip(true))
+                .column(Column::exact(136.0))
+                .column(Column::exact(144.0))
+                .column(Column::exact(136.0))
+                .column(Column::exact(TABLE_ACTIONS_W + 12.0 + grip_w + pin_w))
                 .header(42.0, |header| self.table_header(header, &mut sort_clicked, &t, span, clip))
                 .body(|body| self.table_rows(body, ids, &t, (title_h, tagline_h), now, (span, clip)));
         });
@@ -773,7 +773,6 @@ impl LauncherUi {
             (Some(SortKey::Status), tl!("Status")),
             (None, tr_ctx(current(), "column", "Version")),
             (Some(SortKey::Released), tr_ctx(current(), "column", "Released")),
-            (None, tr_ctx(current(), "column", "Suite")),
             (None, ""),
         ] {
             header.col(|ui| {
@@ -810,9 +809,6 @@ impl LauncherUi {
                 row.col(|ui| self.table_status_cell(ui, &entry, &status, t));
                 row.col(|ui| self.table_version_cell(ui, &entry, &status, t));
                 row.col(|ui| self.table_released_cell(ui, &entry, now, t));
-                row.col(|ui| {
-                    ui.label(RichText::new(tr_ctx(current(), "suite", entry.app.suite.label())).color(t.muted));
-                });
                 // A pinned row's grip leads its actions; the other rows leave its room empty, so
                 // every row's buttons stay in line. Every row also reserves the pin-toggle square.
                 row.col(|ui| {
@@ -869,7 +865,8 @@ impl LauncherUi {
             let block = title_h + GAP + tagline_h;
             ui.add_space(((ui.available_height() - block) / 2.0).max(0.0));
             widgets::wordmark_in(ui, entry.app, TITLE_SIZE, installed);
-            ui.add(egui::Label::new(RichText::new(tr_ctx(current(), entry.app.id, entry.app.tagline)).size(TAGLINE_SIZE).color(t.muted)).truncate());
+            let tagline = tr_ctx(current(), entry.app.id, entry.app.tagline);
+            ui.add(egui::Label::new(RichText::new(tagline).size(TAGLINE_SIZE).color(t.muted)).truncate()).on_hover_text(tagline);
         });
     }
 
@@ -1032,7 +1029,7 @@ impl LauncherUi {
             width -= theme::CONTROL_H + gap;
         }
         let squares = 1.0 + if show_pin { 1.0 } else { 0.0 };
-        let main_w = (width - squares * (theme::CONTROL_H + gap) + gap).max(120.0);
+        let main_w = (width - squares * (theme::CONTROL_H + gap)).max(120.0);
         if entry.job.is_some() {
             self.job_actions(ui, entry, &id, main_w, width);
             return;
@@ -1207,7 +1204,7 @@ impl LauncherUi {
         // was already drawn and subtracted by `actions_in`; do not reserve or draw it again.
         let show_pin = !self.settings.hidden.contains(entry.app.id);
         let squares = 2.0 + if show_pin { 1.0 } else { 0.0 };
-        let resume_w = (width - squares * (theme::CONTROL_H + gap) + gap).max(90.0);
+        let resume_w = (width - squares * (theme::CONTROL_H + gap)).max(90.0);
         // Narrow (the table): just tl!("Resume"); the tooltip says how far it got.
         let label = match resume_w {
             w if w < 150.0 => tl!("Resume").to_string(),
@@ -1555,21 +1552,30 @@ pub(crate) fn launcher_asset(
     pick_asset(r, &[nodalia_launcher_core::catalog::LAUNCHER_ID], p, kinds).map(|(a, _)| a)
 }
 
-/// A column of single-line texts, one per font and `gap` apart, centred across the row it is in.
-/// `ui.vertical` starts at the top of the row instead: a row only centres what it knows the height of.
-/// Each line is measured as an empty galley, which is rounded to the pixel like a label, unlike `Fonts::row_height`.
-fn centered_lines(ui: &mut Ui, fonts: &[&FontId], gap: f32, add_contents: impl FnOnce(&mut Ui)) {
-    let height = lines_height(ui, fonts, gap);
-    ui.allocate_ui_with_layout(vec2(ui.available_width(), height), egui::Layout::top_down(egui::Align::Min), |ui| {
-        ui.spacing_mut().item_spacing.y = gap;
-        add_contents(ui);
-    });
+/// One run of the card's status line: `spans` after `lead` points of room (the middle dot, or the
+/// state's own dot), cut with "…" at `max_width`, named `label` for screen readers.
+fn status_piece(ui: &mut Ui, spans: &[(&str, egui::Color32)], font: &FontId, lead: f32, max_width: f32, label: &str) -> egui::Response {
+    let separator = lead != STATE_LEAD;
+    let mut job = egui::text::LayoutJob::default();
+    for (i, (text, color)) in spans.iter().enumerate() {
+        job.append(text, if i == 0 { lead } else { 0.0 }, egui::TextFormat { font_id: font.clone(), color: *color, ..Default::default() });
+    }
+    job.wrap = egui::text::TextWrapping::truncate_at_width(max_width.max(0.0));
+    let galley = ui.painter().layout_job(job);
+    let (rect, resp) = ui.allocate_exact_size(galley.size().max(vec2(0.0, 18.0)), Sense::hover());
+    resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Label, true, label));
+    let color = spans.first().map_or(egui::Color32::PLACEHOLDER, |(_, c)| *c);
+    if separator {
+        let faint = Tokens::get(ui.ctx()).faint;
+        ui.painter().circle_filled(egui::pos2(rect.left() + lead / 2.0, rect.center().y), 1.4, faint);
+    }
+    ui.painter().galley(egui::pos2(rect.left(), rect.center().y - galley.size().y / 2.0), galley, color);
+    resp
 }
 
-/// The height of [`centered_lines`] with these fonts.
-fn lines_height(ui: &Ui, fonts: &[&FontId], gap: f32) -> f32 {
-    let line = |font: &FontId| ui.fonts_mut(|f| f.layout_no_wrap(String::new(), font.clone(), Color32::PLACEHOLDER)).size().y;
-    (fonts.iter().map(|font| line(font) + gap).sum::<f32>() - gap).max(0.0)
+/// How wide `text` is in `font`, with no limit on its line.
+fn piece_width(ui: &Ui, text: &str, font: &FontId) -> f32 {
+    ui.fonts_mut(|f| f.layout_no_wrap(text.to_string(), font.clone(), egui::Color32::PLACEHOLDER)).size().x
 }
 
 #[cfg(test)]

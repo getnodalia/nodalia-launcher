@@ -74,6 +74,17 @@ pub struct Tokens {
     pub bad: Color32,
 }
 
+/// `a` moved `eighths` eighths of the way to `b`. The light palette's subtle border is the same
+/// colour as its window, so a hairline drawn with it would be invisible: lines there start part way
+/// to the default border instead.
+const fn mix(a: Rgba, b: Rgba, eighths: u16) -> Rgba {
+    Rgba { r: blend(a.r, b.r, eighths), g: blend(a.g, b.g, eighths), b: blend(a.b, b.b, eighths), a: 255 }
+}
+
+const fn blend(x: u8, y: u8, eighths: u16) -> u8 {
+    ((x as u16 * (8 - eighths) + y as u16 * eighths) / 8) as u8
+}
+
 const fn paint(c: Rgba) -> Color32 {
     Color32::from_rgba_unmultiplied_const(c.r, c.g, c.b, c.a)
 }
@@ -89,7 +100,7 @@ impl Tokens {
             ink_strong: paint(p.text_primary),
             muted: paint(p.text_secondary),
             faint: paint(p.text_tertiary),
-            line: paint(p.border_subtle),
+            line: if dark { paint(p.border_subtle) } else { paint(mix(p.border_subtle, p.border_default, 3)) },
             line_strong: paint(p.border_default),
             accent: paint(p.accent_default),
             accent_ink: paint(p.accent_text),

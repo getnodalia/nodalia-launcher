@@ -158,6 +158,8 @@ pub struct LauncherUi {
     /// The new launcher is in place: quit so it can start.
     restart_requested: bool,
     pub(crate) search: String,
+    /// The suite the side bar narrows the list to; `None` for every app. Not saved: a launch starts on all apps.
+    pub(crate) suite: Option<nodalia_launcher_core::Suite>,
     pub(crate) toasts: Vec<Toast>,
     pub(crate) dialog: Option<Dialog>,
     /// Release-note text scale for this session, independent of the main UI zoom.
@@ -298,6 +300,7 @@ impl LauncherUi {
             launcher_job: None,
             restart_requested: false,
             search: String::new(),
+            suite: None,
             toasts: Vec::new(),
             dialog: None,
             notes_zoom: 1.0,
@@ -935,12 +938,31 @@ impl LauncherUi {
             .exact_size(crate::views::FOOTER_H)
             .resizable(false)
             .show(ui, |ui| self.footer(ui));
+        let narrow = ui.available_width() < crate::sidebar::NARROW_BELOW;
+        if !narrow {
+            egui::Panel::left("sidebar")
+                .frame(egui::Frame::new().fill(tokens.bg).inner_margin(egui::Margin { left: 16, right: 0, top: 16, bottom: 16 }))
+                .exact_size(crate::sidebar::SIDEBAR_W)
+                .resizable(false)
+                .show_separator_line(false)
+                .show(ui, |ui| {
+                    egui::Frame::new()
+                        .fill(tokens.panel)
+                        .stroke(tokens.hairline())
+                        .corner_radius(theme::R_PANEL)
+                        .inner_margin(egui::Margin::same(10))
+                        .show(ui, |ui| {
+                            ui.set_min_height(ui.available_height());
+                            self.sidebar(ui);
+                        });
+                });
+        }
         egui::CentralPanel::default()
-            .frame(egui::Frame::new().fill(tokens.bg).inner_margin(egui::Margin { left: 20, right: 20, top: 18, bottom: 0 }))
+            .frame(egui::Frame::new().fill(tokens.bg).inner_margin(egui::Margin { left: 24, right: 24, top: 18, bottom: 0 }))
             .show(ui, |ui| {
-                self.toolbar(ui);
-                ui.add_space(18.0);
                 let ids = self.visible_ids();
+                self.toolbar(ui, ids.len(), narrow);
+                ui.add_space(18.0);
                 // The table is wider than a narrow window: let it scroll sideways too.
                 let scroll = match self.settings.view {
                     ViewMode::Grid => egui::ScrollArea::vertical(),
@@ -1022,6 +1044,7 @@ impl LauncherUi {
             .enumerate()
             .filter(|(_, e)| {
                 self.in_filter(e, self.settings.filter)
+                    && self.suite.is_none_or(|suite| e.app.suite == suite)
                     && self.platform.is_none_or(|p| e.app.runs_on(p.os))
                     && (needle.is_empty() || fold(e.app.name).contains(&needle) || fold(e.app.tagline).contains(&needle))
             })
@@ -1093,7 +1116,17 @@ impl LauncherUi {
     }
 
     pub(crate) fn count(&self, filter: Filter) -> usize {
-        self.entries.iter().filter(|e| self.in_filter(e, filter)).count()
+        self.entries.iter().filter(|e| self.in_filter(e, filter) && self.runs_here(e)).count()
+    }
+
+    /// How many shown apps belong to `suite` (hidden ones and ones for other systems left out).
+    pub(crate) fn count_suite(&self, suite: nodalia_launcher_core::Suite) -> usize {
+        self.entries.iter().filter(|e| e.app.suite == suite && self.in_filter(e, Filter::All) && self.runs_here(e)).count()
+    }
+
+    /// Whether the app has a build for this computer's system.
+    fn runs_here(&self, entry: &AppEntry) -> bool {
+        self.platform.is_none_or(|p| entry.app.runs_on(p.os))
     }
 
     /// Whether `entry` belongs in `filter`. Hidden apps stay out of every list except Hidden.

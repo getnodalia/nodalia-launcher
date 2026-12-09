@@ -27,6 +27,10 @@
 	Updates	Обновления
 	Not installed	Не установлены
 	Search apps	Поиск приложений
+	All apps	Все приложения
+	Installed apps	Установленные приложения
+	Suites	Наборы
+	Updates ready: {count}	Готовые обновления: {count}
 	Sort	Сортировка
 	Suite order	По классу приложений
 	Name	Имя

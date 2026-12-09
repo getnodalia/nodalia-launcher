@@ -31,21 +31,24 @@ pub(crate) fn strip_version(e: &AppEntry, status: &AppStatus, behind: Option<&st
     }
 }
 
-/// "Last updated: Oct 7, 2026": the day of the app's latest release on this computer's calendar,
-/// written like every other date in the launcher.
-pub(crate) fn last_updated(e: &AppEntry) -> Option<String> {
-    let at = e.release().and_then(|r| r.published_at)?;
-    Some(fmt(tl!("Last updated: {date}"), &[("date", &crate::views::date_text(at))]))
+fn blurb_job(text: &str, color: Color32, rows: usize, width: f32) -> egui::text::LayoutJob {
+    let mut job = egui::text::LayoutJob::simple(text.to_string(), FontId::proportional(13.0), color, width);
+    job.wrap.max_rows = rows;
+    job.wrap.break_anywhere = false;
+    job.wrap.overflow_character = Some('…');
+    job
 }
 
 /// `text` in at most `rows` lines, ending in "…" when it is cut.
 pub(crate) fn blurb(ui: &mut Ui, text: &str, color: Color32, rows: usize) {
-    let mut job = egui::text::LayoutJob::simple(text.to_string(), FontId::proportional(13.0), color, ui.available_width());
-    job.wrap.max_rows = rows;
-    job.wrap.break_anywhere = false;
-    job.wrap.overflow_character = Some('…');
     // Not selectable, so a click on the text still opens the app's page.
-    ui.add(egui::Label::new(job).selectable(false));
+    ui.add(egui::Label::new(blurb_job(text, color, rows, ui.available_width())).selectable(false));
+}
+
+/// How tall [`blurb`] is when it draws `text` here.
+pub(crate) fn blurb_height(ui: &Ui, text: &str, rows: usize) -> f32 {
+    let job = blurb_job(text, Color32::PLACEHOLDER, rows, ui.available_width());
+    ui.fonts_mut(|f| f.layout_job(job)).size().y
 }
 
 #[cfg(test)]

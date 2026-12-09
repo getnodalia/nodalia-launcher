@@ -129,9 +129,17 @@ fn pick_language(lines: &[&str], spanish: bool) -> Vec<String> {
         out.extend(pick);
     };
     let mut summary: Vec<&str> = Vec::new();
+    // A blank line after a paragraph: its English twin in italics may still follow it.
+    let mut after_blank = false;
     for line in lines {
         let l = line.trim();
         if let Some(q) = l.strip_prefix('>') {
+            if !summary.is_empty() {
+                out.extend(pick_summary(&summary, spanish));
+                summary.clear();
+                out.push(String::new());
+            }
+            after_blank = false;
             let q = q.trim();
             if !q.starts_with("[!") {
                 quote.push(q.to_string());
@@ -139,23 +147,34 @@ fn pick_language(lines: &[&str], spanish: bool) -> Vec<String> {
             continue;
         }
         flush_quote(&mut quote, &mut out);
-        if !l.is_empty() {
-            summary.push(l);
-        } else if !summary.is_empty() {
+        if l.is_empty() {
+            after_blank = !summary.is_empty();
+            continue;
+        }
+        if after_blank && !(is_italic(l) && !summary.iter().any(|s| is_italic(s))) {
             out.extend(pick_summary(&summary, spanish));
             summary.clear();
             out.push(String::new());
         }
+        after_blank = false;
+        summary.push(l);
     }
     flush_quote(&mut quote, &mut out);
     out.extend(pick_summary(&summary, spanish));
     out
 }
 
+/// Whether a whole line is one italic sentence: the English twin of a Spanish summary.
+fn is_italic(l: &str) -> bool {
+    l.len() > 2 && l.starts_with('*') && l.ends_with('*') && !l.starts_with("**")
+}
+
 /// One paragraph of summary lines: the italic ones are the English, the others the Spanish.
 fn pick_summary(lines: &[&str], spanish: bool) -> Vec<String> {
-    let italic = |l: &str| l.len() > 2 && l.starts_with('*') && l.ends_with('*') && !l.starts_with("**");
-    let english: Vec<String> = lines.iter().filter(|l| italic(l)).map(|l| l.trim_matches('*').to_string()).collect();
+    let italic = is_italic;
+    // One asterisk off each end: a `**bold**` inside the sentence keeps its own.
+    let english: Vec<String> =
+        lines.iter().filter(|l| italic(l)).map(|l| l.strip_prefix('*').and_then(|l| l.strip_suffix('*')).unwrap_or(l).to_string()).collect();
     let native: Vec<String> = lines.iter().filter(|l| !italic(l)).map(|l| (*l).to_string()).collect();
     match (spanish, native.is_empty(), english.is_empty()) {
         (true, false, _) | (false, true, _) => native,
@@ -164,17 +183,46 @@ fn pick_summary(lines: &[&str], spanish: bool) -> Vec<String> {
     }
 }
 
-/// A piece of a line of notes: plain, **bold**, `code`, or a link's label.
+/// A piece of a line of notes: plain, **bold**, *italic* (its text can hold more Markdown),
+/// `code`, or a link's label.
 #[derive(Debug, PartialEq, Eq)]
 pub(crate) enum Span<'a> {
     Plain(&'a str),
     Bold(&'a str),
+    Italic(&'a str),
     Code(&'a str),
     Link(&'a str, &'a str),
 }
 
-/// Splits a line into its Markdown pieces: `**bold**`, `` `code` `` and `[label](https://…)`. What
-/// is not closed stays as written, so odd text is never lost.
+/// Where the `*` or `_` closing an emphasis opened at the start of `tail` is: not inside a
+/// `**` pair, not after a space, and for `_` only at the end of a word. `None` when it is never
+/// closed (a lone `*` or `_` is just a character).
+fn emphasis_end(tail: &str, mark: char) -> Option<usize> {
+    let rest = tail.get(mark.len_utf8()..)?;
+    if rest.chars().next().is_none_or(|c| c.is_whitespace() || c == mark) {
+        return None;
+    }
+    let mut prev: Option<char> = None;
+    let mut chars = rest.char_indices().peekable();
+    while let Some((i, c)) = chars.next() {
+        if mark == '*' && c == '*' && chars.peek().is_some_and(|(_, n)| *n == '*') {
+            chars.next();
+            prev = Some('*');
+            continue;
+        }
+        if c == mark && prev.is_some_and(|p| !p.is_whitespace()) {
+            let after = rest.get(i + 1..).and_then(|r| r.chars().next());
+            if mark == '*' || after.is_none_or(|a| !a.is_alphanumeric()) {
+                return Some(mark.len_utf8() + i);
+            }
+        }
+        prev = Some(c);
+    }
+    None
+}
+
+/// Splits a line into its Markdown pieces: `**bold**`, `*italic*`, `_italic_`, `` `code` `` and
+/// `[label](https://…)`. What is not closed stays as written, so odd text is never lost.
 pub(crate) fn spans(line: &str) -> Vec<Span<'_>> {
     let mut out = Vec::new();
     let mut plain_from = 0usize;
@@ -184,6 +232,11 @@ pub(crate) fn spans(line: &str) -> Vec<Span<'_>> {
         let tail = line.get(at..).unwrap_or("");
         let found = if tail.starts_with("**") {
             tail.get(2..).and_then(|t| t.find("**")).filter(|n| *n > 0).map(|n| (Span::Bold(tail.get(2..2 + n).unwrap_or("")), 2 + n + 2))
+        } else if tail.starts_with('*')
+            || (tail.starts_with('_') && line.get(..at).and_then(|b| b.chars().next_back()).is_none_or(|c| !c.is_alphanumeric()))
+        {
+            let mark = if tail.starts_with('*') { '*' } else { '_' };
+            emphasis_end(tail, mark).map(|end| (Span::Italic(tail.get(1..end).unwrap_or("")), end + 1))
         } else if tail.starts_with('`') {
             tail.get(1..).and_then(|t| t.find('`')).filter(|n| *n > 0).map(|n| (Span::Code(tail.get(1..1 + n).unwrap_or("")), 1 + n + 1))
         } else if tail.starts_with('[') {
@@ -280,17 +333,23 @@ fn full_changelog<'a>(line: &Line<'a>) -> Option<&'a str> {
     text.strip_prefix("**Full Changelog**: ").map(str::trim).filter(|url| nodalia_launcher_core::release::safe_web_link(url))
 }
 
-/// A line with its Markdown drawn: bold in the heavier face, code in monospace, a link as its label
-/// (a link whose address is a safe web link is clickable).
+/// A line with its Markdown drawn: bold in the heavier face, italics slanted (with whatever
+/// Markdown they hold), code in monospace, a link as its label (a link whose address is a safe web
+/// link is clickable).
 fn rich(ui: &mut Ui, text: &str, color: egui::Color32, t: &Tokens) {
+    rich_in(ui, text, color, t, false);
+}
+
+fn rich_in(ui: &mut Ui, text: &str, color: egui::Color32, t: &Tokens, italic: bool) {
     for span in spans(text) {
         match span {
             Span::Plain(s) => {
-                ui.label(RichText::new(s).color(color));
+                ui.label(RichText::new(s).color(color).text_style_italic(italic));
             }
             Span::Bold(s) => {
-                ui.label(RichText::new(s).family(crate::theme::semibold()).color(t.ink_strong));
+                ui.label(RichText::new(s).family(crate::theme::semibold()).color(t.ink_strong).text_style_italic(italic));
             }
+            Span::Italic(s) => rich_in(ui, s, color, t, true),
             Span::Code(s) => {
                 ui.label(RichText::new(s).monospace().color(color));
             }
@@ -304,20 +363,38 @@ fn rich(ui: &mut Ui, text: &str, color: egui::Color32, t: &Tokens) {
     }
 }
 
-/// `pieces` (no links among them) as one block of text, bold in the heavier face and code in
-/// monospace, so it wraps as a whole.
+trait ItalicIf {
+    fn text_style_italic(self, on: bool) -> Self;
+}
+
+impl ItalicIf for RichText {
+    fn text_style_italic(self, on: bool) -> Self {
+        if on { self.italics() } else { self }
+    }
+}
+
+/// `pieces` (no links among them) as one block of text, bold in the heavier face, italics slanted
+/// and code in monospace, so it wraps as a whole.
 fn job(ui: &Ui, pieces: &[Span<'_>], color: egui::Color32, t: &Tokens) -> egui::text::LayoutJob {
     let size = egui::TextStyle::Body.resolve(ui.style()).size;
     let mut job = egui::text::LayoutJob::default();
+    append_pieces(&mut job, pieces, color, t, size, false);
+    job
+}
+
+fn append_pieces(job: &mut egui::text::LayoutJob, pieces: &[Span<'_>], color: egui::Color32, t: &Tokens, size: f32, italics: bool) {
     for piece in pieces {
         let (text, font, ink) = match piece {
             Span::Plain(s) | Span::Link(s, _) => (*s, egui::FontId::proportional(size), color),
             Span::Bold(s) => (*s, egui::FontId::new(size, crate::theme::semibold()), t.ink_strong),
+            Span::Italic(s) => {
+                append_pieces(job, &spans(s), color, t, size, true);
+                continue;
+            }
             Span::Code(s) => (*s, egui::FontId::monospace(size), color),
         };
-        job.append(text, 0.0, egui::TextFormat { font_id: font, color: ink, ..Default::default() });
+        job.append(text, 0.0, egui::TextFormat { font_id: font, color: ink, italics, ..Default::default() });
     }
-    job
 }
 
 fn draw(ui: &mut Ui, line: &Line<'_>, t: &Tokens, scale: f32) {
@@ -426,6 +503,25 @@ mod tests {
         assert_eq!(spans("[a](b c)"), [Span::Plain("[a](b c)")]);
         assert_eq!(spans("¡Hola! **ñandú**"), [Span::Plain("¡Hola! "), Span::Bold("ñandú")]);
         assert!(spans("").is_empty());
+    }
+
+    #[test]
+    fn italics_hold_their_own_markdown_and_lone_marks_stay_as_written() {
+        assert_eq!(spans("an *italic* word"), [Span::Plain("an "), Span::Italic("italic"), Span::Plain(" word")]);
+        assert_eq!(spans("_slanted_ text"), [Span::Italic("slanted"), Span::Plain(" text")]);
+        // Bold and code inside an italic sentence belong to it, and the `**` pair does not close it.
+        assert_eq!(spans("*the **Forja** app and `vba.run`*"), [Span::Italic("the **Forja** app and `vba.run`")]);
+        assert_eq!(spans(&format!("{}x{}", "*", "*")).len(), 1);
+        // Snake case, a product of two numbers and a lone star are text.
+        assert_eq!(spans("snake_case_name"), [Span::Plain("snake_case_name")]);
+        assert_eq!(spans("2 * 3 = 6 and * alone"), [Span::Plain("2 * 3 = 6 and * alone")]);
+        assert_eq!(spans("never closed *italic"), [Span::Plain("never closed *italic")]);
+    }
+
+    #[test]
+    fn an_italic_english_summary_keeps_the_bold_inside_it() {
+        let notes = "Hola **Forja**.\n\n*Hello **Forja**.*\n\n## English\n- Hi";
+        assert!(normalise(notes, "en").contains("Hello **Forja**."), "{}", normalise(notes, "en"));
     }
 
     #[test]
