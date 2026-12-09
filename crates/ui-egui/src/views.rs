@@ -246,7 +246,7 @@ impl LauncherUi {
 
     /// A quiet band over the list while updates wait: the apps they are for, and the button that
     /// installs them all.
-    fn updates_strip(&mut self, ui: &mut Ui, t: &Tokens, updates: usize) {
+    pub(crate) fn updates_strip(&mut self, ui: &mut Ui, t: &Tokens, updates: usize) {
         let ids: Vec<&'static str> = self.entries.iter().filter(|e| self.in_filter(e, Filter::Updates)).map(|e| e.app.id).take(5).collect();
         egui::Frame::new().fill(t.accent_wash).corner_radius(theme::R_PANEL).inner_margin(egui::Margin::symmetric(16, 10)).show(ui, |ui| {
             ui.set_width(ui.available_width());
@@ -267,7 +267,7 @@ impl LauncherUi {
 
     /// A banner over the toolbar when a newer Nodalia Launcher release is known: either the
     /// update-in-place controls, or a plain link when this build can't update itself.
-    fn launcher_update_banner(&mut self, ui: &mut Ui, t: &Tokens, r: &nodalia_launcher_core::Release) {
+    pub(crate) fn launcher_update_banner(&mut self, ui: &mut Ui, t: &Tokens, r: &nodalia_launcher_core::Release) {
         egui::Frame::new()
             .fill(t.accent_wash)
             .stroke(Stroke::new(1.0, tint(t.accent, 0.5)))

@@ -23,6 +23,7 @@ mod card_parts;
 mod cjk_font;
 mod details;
 mod dialogs;
+mod discover;
 pub mod i18n;
 pub mod icons;
 mod install_target;
