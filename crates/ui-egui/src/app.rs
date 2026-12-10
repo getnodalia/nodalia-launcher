@@ -1083,6 +1083,13 @@ impl LauncherUi {
         self.go(crate::sidebar::Dest::Discover);
     }
 
+    /// Shows an app's page, as a `nodalia://app/<id>` link asks. Only catalog apps have one.
+    pub fn open_app(&mut self, id: &str) {
+        if let Some(app) = nodalia_launcher_core::SuiteApp::by_id(id) {
+            self.detail = Some(app.id.to_string());
+        }
+    }
+
     /// Test hook: set the toolbar search string without driving the text field.
     pub fn set_search_for_test(&mut self, needle: &str) {
         self.search = needle.to_string();
@@ -1777,5 +1784,15 @@ mod tests {
         l.entries[2].latest = Some(release("v0.3.0", Some(1_800_000_000)));
         let (a, b, c) = (l.entries[0].app.id, l.entries[1].app.id, l.entries[2].app.id);
         assert_eq!(l.newest_releases(usize::MAX), vec![c, b, a]);
+    }
+
+    #[test]
+    fn a_link_opens_only_the_page_of_a_catalog_app() {
+        let (mut l, _sent, _ctx) = launcher();
+        l.open_app("lienzo");
+        assert_eq!(l.detail.as_deref(), Some("lienzo"));
+        l.detail = None;
+        l.open_app("../etc/passwd");
+        assert_eq!(l.detail, None);
     }
 }

@@ -54,6 +54,8 @@ const PORT: u16 = 47_413;
 const WSL_PORT: u16 = 47_414;
 /// What launchers before the version handshake send (and still the answer to an unknown peer).
 const SHOW: &[u8] = b"nodalia-launcher:show";
+/// `open <app id>`: a link was opened in a second start; show this app's page.
+const OPEN: &str = "nodalia-launcher:open ";
 /// `hello <version> <nonce>`: a second start introduces itself with its version and client nonce.
 const HELLO: &str = "nodalia-launcher:hello ";
 /// `challenge <nonce> <proof>`: running instance challenges newcomer to prove knowledge of token.
@@ -127,6 +129,8 @@ pub enum Request {
     /// A newer launcher is starting: quit so it can take over (or show the window when quitting
     /// now would cut short an install).
     Replace,
+    /// Bring the window forward on this app's page (a `nodalia://app/<id>` link was opened).
+    Open(&'static str),
 }
 
 pub enum Instance {
@@ -135,6 +139,14 @@ pub enum Instance {
     Primary(Receiver<Request>),
     /// Another launcher is running and has been asked to show itself.
     Secondary,
+}
+
+/// Asks the running launcher to show `app`'s page. Returns whether the message was sent.
+pub fn send_open(app: &str) -> bool {
+    let addr = SocketAddr::from((Ipv4Addr::LOCALHOST, port()));
+    let Ok(mut stream) = TcpStream::connect_timeout(&addr, Duration::from_secs(1)) else { return false };
+    let _ = stream.set_write_timeout(Some(Duration::from_secs(1)));
+    stream.write_all(format!("{OPEN}{app}\n").as_bytes()).is_ok()
 }
 
 /// How the running launcher answered our hello.
@@ -342,6 +354,11 @@ fn handle_incoming(stream: &mut TcpStream, ours: Option<&Version>, token: Option
         return Some(Request::Show);
     }
     let text = std::str::from_utf8(&message).ok()?;
+    // An app's page, from a link. Like `Show` it needs no proof: the worst it does is bring the
+    // window forward on the page of an app of the catalog, and it never changes anything.
+    if let Some(id) = text.strip_prefix(OPEN).and_then(|id| nodalia_launcher_core::catalog::SuiteApp::by_id(id.trim())) {
+        return Some(Request::Open(id.id));
+    }
     let rest = text.strip_prefix(HELLO)?;
     let mut parts = rest.split_whitespace();
     let theirs_str = parts.next()?;
