@@ -719,3 +719,6 @@ codigo	A real terminal, F5 to run, and language servers.	Справжній те
 	Go back to {version}	Повернутися до {version}
 	Install waiting updates when I close the launcher	Встановлювати очікувані оновлення під час закриття
 	Installing updates before closing… Close again to quit now.	Встановлення оновлень перед закриттям… Закрийте ще раз, щоб вийти одразу.
+	Only update at certain hours	Оновлювати лише в певні години
+	From	З
+	to	до

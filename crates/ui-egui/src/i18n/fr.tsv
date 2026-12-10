@@ -718,3 +718,6 @@ codigo	A real terminal, F5 to run, and language servers.	Un vrai terminal, F5 po
 	Go back to {version}	Revenir à {version}
 	Install waiting updates when I close the launcher	Installer les mises à jour en attente à la fermeture
 	Installing updates before closing… Close again to quit now.	Installation des mises à jour avant la fermeture… Fermez à nouveau pour quitter tout de suite.
+	Only update at certain hours	Mettre à jour seulement à certaines heures
+	From	De
+	to	à

@@ -224,6 +224,7 @@ pub struct LauncherUi {
     was_focused: bool,
     /// Versions of apps or the launcher already queued for auto-update during this session,
     /// preventing repeated install loops if an update fails or is in progress.
+    window_minute: i64,
     pub(crate) auto_update_attempted: std::collections::BTreeSet<(String, String)>,
     /// Apps whose updates are running because the person closed the launcher with "Update when I
     /// close" on; the launcher quits when this empties. Empty while nothing is held.
@@ -353,6 +354,7 @@ impl LauncherUi {
             sent_order: Vec::new(),
             last_detect: 0,
             was_focused: true,
+            window_minute: 0,
             auto_update_attempted: std::collections::BTreeSet::new(),
             quit_waiting: std::collections::BTreeSet::new(),
             quit_held: false,
@@ -645,6 +647,11 @@ impl LauncherUi {
                 self.trigger_auto_updates();
             }
         }
+        // A window that opens later starts what was held back; already queued versions are skipped.
+        if self.settings.auto_update && self.settings.update_window.is_some() && self.window_minute != now / 60 {
+            self.window_minute = now / 60;
+            self.trigger_auto_updates();
+        }
         if self.quit_held && self.quit_waiting.is_empty() {
             self.quit_held = false;
             self.quit_release = true;
@@ -888,7 +895,8 @@ impl LauncherUi {
 
     /// When auto-updates are enabled, automatically downloads and installs pending updates.
     pub(crate) fn trigger_auto_updates(&mut self) {
-        if !self.settings.auto_update {
+        if !self.settings.auto_update || !crate::settings::in_update_window(self.settings.update_window, crate::local_time::hour(self.backend.now()))
+        {
             return;
         }
         self.queue_updates(false, true);

@@ -14,6 +14,11 @@ pub(crate) fn civil(secs: i64) -> (i64, u32, u32) {
     civil_at(secs, offset(secs))
 }
 
+/// The hour of the day (0 to 23) of the Unix time `secs` in the system's time zone.
+pub(crate) fn hour(secs: i64) -> u8 {
+    u8::try_from((secs.saturating_add(offset(secs)).rem_euclid(86_400)) / 3_600).unwrap_or(0)
+}
+
 /// `(year, month, day)` of `secs` seen from `offset` seconds east of UTC.
 fn civil_at(secs: i64, offset: i64) -> (i64, u32, u32) {
     time::civil_from_unix(secs.saturating_add(offset))

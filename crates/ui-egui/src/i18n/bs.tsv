@@ -681,3 +681,6 @@ codigo	A real terminal, F5 to run, and language servers.	Pravi terminal, F5 za p
 	Go back to {version}	Vrati na {version}
 	Install waiting updates when I close the launcher	Instaliraj ažuriranja na čekanju pri zatvaranju
 	Installing updates before closing… Close again to quit now.	Instaliranje ažuriranja prije zatvaranja… Zatvorite ponovo za izlaz odmah.
+	Only update at certain hours	Ažuriraj samo u određenim satima
+	From	Od
+	to	do

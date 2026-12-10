@@ -124,6 +124,10 @@ pub struct Settings {
     /// Closing the launcher first installs the updates that are waiting.
     #[serde(default)]
     pub update_on_close: bool,
+    /// Automatic updates only start between these two hours of the day (start, end; the end is
+    /// exclusive and the window may cross midnight); `None` means any time.
+    #[serde(default)]
+    pub update_window: Option<(u8, u8)>,
     /// Windows: update all apps together behind one permission prompt; off, each app's update
     /// asks on its own. Linux always batches (see `updates_batched`) and ignores this.
     #[serde(default)]
@@ -288,6 +292,7 @@ impl Default for Settings {
             check_every: CheckEvery::Hour,
             auto_update: false,
             update_on_close: false,
+            update_window: None,
             batch_updates: false,
             notify: true,
             prereleases: false,
@@ -376,5 +381,31 @@ mod tests {
         let live = |id: &str| id != "gone";
         assert_eq!(s.pinned_neighbor("a", 1, live), Some(2));
         assert_eq!(s.pinned_neighbor("b", -1, live), Some(0));
+    }
+}
+
+/// Whether `hour` (0 to 23) falls in the window `from..to`, which may cross midnight; `from == to` is the whole day.
+pub(crate) fn in_update_window(window: Option<(u8, u8)>, hour: u8) -> bool {
+    match window {
+        None => true,
+        Some((from, to)) if from == to => true,
+        Some((from, to)) if from < to => hour >= from && hour < to,
+        Some((from, to)) => hour >= from || hour < to,
+    }
+}
+
+#[cfg(test)]
+mod window_tests {
+    use super::in_update_window;
+
+    #[test]
+    fn the_update_window_may_cross_midnight() {
+        assert!(in_update_window(None, 13));
+        assert!(in_update_window(Some((2, 5)), 2));
+        assert!(!in_update_window(Some((2, 5)), 5));
+        assert!(in_update_window(Some((22, 6)), 23));
+        assert!(in_update_window(Some((22, 6)), 5));
+        assert!(!in_update_window(Some((22, 6)), 12));
+        assert!(in_update_window(Some((7, 7)), 12));
     }
 }

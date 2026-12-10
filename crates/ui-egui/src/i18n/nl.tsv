@@ -681,3 +681,6 @@ codigo	A real terminal, F5 to run, and language servers.	Een echte terminal, F5 
 	Go back to {version}	Terug naar {version}
 	Install waiting updates when I close the launcher	Wachtende updates installeren bij het sluiten
 	Installing updates before closing… Close again to quit now.	Updates worden geïnstalleerd voor het sluiten… Sluit opnieuw om nu af te sluiten.
+	Only update at certain hours	Alleen op bepaalde uren bijwerken
+	From	Van
+	to	tot
