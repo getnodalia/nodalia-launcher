@@ -679,3 +679,5 @@ codigo	A real terminal, F5 to run, and language servers.	Een echte terminal, F5 
 	History	Geschiedenis
 	Installed {version}	{version} geïnstalleerd
 	Go back to {version}	Terug naar {version}
+	Install waiting updates when I close the launcher	Wachtende updates installeren bij het sluiten
+	Installing updates before closing… Close again to quit now.	Updates worden geïnstalleerd voor het sluiten… Sluit opnieuw om nu af te sluiten.

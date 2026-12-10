@@ -721,3 +721,5 @@ codigo	A real terminal, F5 to run, and language servers.	ნამდვილ�
 	History	ისტორია
 	Installed {version}	დაყენდა {version}
 	Go back to {version}	დაბრუნება {version}-ზე
+	Install waiting updates when I close the launcher	დახურვისას დაელოდებული განახლებების დაყენება
+	Installing updates before closing… Close again to quit now.	განახლებების დაყენება დახურვამდე… დახურეთ ისევ, რომ ახლავე გახვიდეთ.

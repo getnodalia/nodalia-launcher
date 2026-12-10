@@ -679,3 +679,5 @@ codigo	A real terminal, F5 to run, and language servers.	Oikea pääte, F5 suori
 	History	Historia
 	Installed {version}	Asennettu {version}
 	Go back to {version}	Palaa versioon {version}
+	Install waiting updates when I close the launcher	Asenna odottavat päivitykset suljettaessa
+	Installing updates before closing… Close again to quit now.	Asennetaan päivityksiä ennen sulkemista… Sulje uudelleen lopettaaksesi heti.

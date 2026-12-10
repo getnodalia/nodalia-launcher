@@ -679,3 +679,5 @@ codigo	A real terminal, F5 to run, and language servers.	Истински тер
 	History	История
 	Installed {version}	Инсталирана {version}
 	Go back to {version}	Върни се към {version}
+	Install waiting updates when I close the launcher	Инсталирай чакащите актуализации при затваряне
+	Installing updates before closing… Close again to quit now.	Инсталиране на актуализации преди затваряне… Затворете отново, за да излезете веднага.

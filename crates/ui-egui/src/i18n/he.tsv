@@ -679,3 +679,5 @@ codigo	A real terminal, F5 to run, and language servers.	מסוף אמיתי, F5
 	History	היסטוריה
 	Installed {version}	הותקנה {version}
 	Go back to {version}	חזרה ל-{version}
+	Install waiting updates when I close the launcher	התקן עדכונים ממתינים בעת סגירה
+	Installing updates before closing… Close again to quit now.	מתקין עדכונים לפני הסגירה… סגרו שוב כדי לצאת מיד.

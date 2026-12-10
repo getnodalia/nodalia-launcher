@@ -679,3 +679,5 @@ codigo	A real terminal, F5 to run, and language servers.	Un terminal adevărat, 
 	History	Istoric
 	Installed {version}	{version} instalată
 	Go back to {version}	Revino la {version}
+	Install waiting updates when I close the launcher	Instalează actualizările în așteptare la închidere
+	Installing updates before closing… Close again to quit now.	Se instalează actualizările înainte de închidere… Închide din nou pentru a ieși imediat.

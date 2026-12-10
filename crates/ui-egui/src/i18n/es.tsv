@@ -697,3 +697,5 @@ codigo	A real terminal, F5 to run, and language servers.	Un terminal de verdad, 
 	History	Historial
 	Installed {version}	Instalada la {version}
 	Go back to {version}	Volver a la {version}
+	Install waiting updates when I close the launcher	Instalar las actualizaciones pendientes al cerrar el Launcher
+	Installing updates before closing… Close again to quit now.	Instalando actualizaciones antes de cerrar… Cierra otra vez para salir ya.

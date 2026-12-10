@@ -225,6 +225,13 @@ pub struct LauncherUi {
     /// Versions of apps or the launcher already queued for auto-update during this session,
     /// preventing repeated install loops if an update fails or is in progress.
     pub(crate) auto_update_attempted: std::collections::BTreeSet<(String, String)>,
+    /// Apps whose updates are running because the person closed the launcher with "Update when I
+    /// close" on; the launcher quits when this empties. Empty while nothing is held.
+    quit_waiting: std::collections::BTreeSet<String>,
+    /// Closing is waiting on those updates.
+    quit_held: bool,
+    /// They are done: the close that follows goes through.
+    quit_release: bool,
     /// UI actions drawn in this pass, not sent yet.
     pending: Vec<UiAction>,
     /// The `egui::Context::cumulative_frame_nr` those actions belong to.
@@ -347,6 +354,9 @@ impl LauncherUi {
             last_detect: 0,
             was_focused: true,
             auto_update_attempted: std::collections::BTreeSet::new(),
+            quit_waiting: std::collections::BTreeSet::new(),
+            quit_held: false,
+            quit_release: false,
             pending: Vec::new(),
             frame: None,
             flushed: Vec::new(),
@@ -393,6 +403,35 @@ impl LauncherUi {
     /// would cut it short.
     pub fn busy(&self) -> bool {
         self.launcher_job.is_some() || self.entries.iter().any(|e| e.job.is_some())
+    }
+
+    /// Closing is waiting for updates to finish (the footer says so).
+    pub fn closing_for_updates(&self) -> bool {
+        self.quit_held
+    }
+
+    /// Asked when the launcher is about to quit for real. With "Update when I close" on and
+    /// updates waiting, it starts them and answers `true`: the shell cancels the close, and the
+    /// launcher quits by itself once they are done. Closing again while it waits quits at once.
+    pub fn hold_quit(&mut self) -> bool {
+        if self.quit_release {
+            return false;
+        }
+        if self.quit_held {
+            self.quit_held = false;
+            self.quit_waiting.clear();
+            return false;
+        }
+        if !self.settings.update_on_close || !self.caps.manage_apps {
+            return false;
+        }
+        let ids = self.queue_updates(true, false);
+        if ids.is_empty() {
+            return false;
+        }
+        self.quit_waiting = ids.into_iter().collect();
+        self.quit_held = true;
+        true
     }
 
     /// Looks for updates now (the tray's "Check for Updates").
@@ -606,6 +645,11 @@ impl LauncherUi {
                 self.trigger_auto_updates();
             }
         }
+        if self.quit_held && self.quit_waiting.is_empty() {
+            self.quit_held = false;
+            self.quit_release = true;
+            host.quit();
+        }
         if self.restart_requested {
             // The helper is waiting for this process to exit before it starts the new launcher.
             self.restart_requested = false;
@@ -746,6 +790,7 @@ impl LauncherUi {
 
     fn on_job_finished(&mut self, app: String, result: Result<String, String>) {
         let launcher = app == nodalia_launcher_core::catalog::LAUNCHER_ID;
+        self.quit_waiting.remove(&app);
         // What the job was doing when it ended says what a cancellation called off.
         let last = if launcher { self.launcher_job.take() } else { self.entry(&app).and_then(|e| e.job) };
         if let Some(e) = self.entry_mut(&app) {
@@ -843,8 +888,19 @@ impl LauncherUi {
 
     /// When auto-updates are enabled, automatically downloads and installs pending updates.
     pub(crate) fn trigger_auto_updates(&mut self) {
-        if !self.caps.manage_apps || !self.settings.auto_update {
+        if !self.settings.auto_update {
             return;
+        }
+        self.queue_updates(false, true);
+    }
+
+    /// Queues the pending app updates, as one batch where the platform asks for one permission
+    /// prompt. `again` also queues versions already tried this session (a close that waits on
+    /// them must not skip one); `with_launcher` adds the launcher's own update. Returns the apps
+    /// queued.
+    fn queue_updates(&mut self, again: bool, with_launcher: bool) -> Vec<String> {
+        if !self.caps.manage_apps {
+            return Vec::new();
         }
         let to_update: Vec<(String, String)> = self
             .entries
@@ -852,23 +908,25 @@ impl LauncherUi {
             .filter(|e| self.in_filter(e, Filter::Updates) && e.job.is_none() && !e.ready)
             .filter_map(|e| {
                 let v = e.latest_label()?;
-                if self.auto_update_attempted.contains(&(e.app.id.to_string(), v.clone())) { None } else { Some((e.app.id.to_string(), v)) }
+                if !again && self.auto_update_attempted.contains(&(e.app.id.to_string(), v.clone())) { None } else { Some((e.app.id.to_string(), v)) }
             })
             .collect();
+        let queued: Vec<String> = to_update.iter().map(|(id, _)| id.clone()).collect();
         if self.settings.updates_batched() && !to_update.is_empty() {
-            log::info!("auto-update: queuing {} updates together behind one prompt", to_update.len());
+            log::info!("queuing {} updates together behind one prompt", to_update.len());
             for (id, version) in &to_update {
                 self.auto_update_attempted.insert((id.clone(), version.clone()));
             }
-            self.send(Command::InstallAll { apps: to_update.into_iter().map(|(id, _)| id).collect() });
+            self.send(Command::InstallAll { apps: queued.clone() });
         } else {
             for (id, version) in to_update {
-                log::info!("auto-update: queuing update for {id} to {version}");
+                log::info!("queuing update for {id} to {version}");
                 self.auto_update_attempted.insert((id.clone(), version));
                 self.send(Command::Install { app: id });
             }
         }
-        if self.caps.self_update
+        if with_launcher
+            && self.caps.self_update
             && let Some(r) = &self.launcher_update
             && self.launcher_job.is_none()
         {
@@ -880,6 +938,7 @@ impl LauncherUi {
                 self.send(Command::UpdateLauncher);
             }
         }
+        queued
     }
 
     fn zoom_input(&mut self, ctx: &egui::Context) {
@@ -1397,6 +1456,29 @@ mod tests {
         let h = &ui.settings.history;
         assert_eq!(h.len(), 1, "an uninstall is not recorded: {h:?}");
         assert_eq!((h[0].app.as_str(), h[0].from.as_deref(), h[0].to.as_str()), ("lienzo", Some("0.5.0"), "0.6.0"));
+    }
+
+    #[test]
+    fn a_held_close_goes_through_once_the_updates_finish_and_not_before() {
+        struct QuitHost(bool);
+        impl Host for QuitHost {
+            fn quit(&mut self) {
+                self.0 = true;
+            }
+        }
+        let (mut ui, _sent, ctx) = launcher();
+        ui.quit_held = true;
+        ui.quit_waiting = ["lienzo".to_string(), "luz".to_string()].into();
+        let mut host = QuitHost(false);
+        ui.logic(&ctx, &mut host);
+        assert!(!host.0 && ui.closing_for_updates());
+        ui.handle(Event::JobFinished { app: "lienzo".into(), result: Ok("done".into()) });
+        ui.logic(&ctx, &mut host);
+        assert!(!host.0, "one app is still updating");
+        ui.handle(Event::JobFinished { app: "luz".into(), result: Err("failed".into()) });
+        ui.logic(&ctx, &mut host);
+        assert!(host.0 && !ui.closing_for_updates(), "a failed update does not keep the launcher open");
+        assert!(!ui.hold_quit(), "the close that follows is not held again");
     }
 
     /// Counts the `Install` commands in `sent`, ignoring every other command.

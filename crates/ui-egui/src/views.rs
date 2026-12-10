@@ -431,7 +431,9 @@ impl LauncherUi {
     pub(crate) fn footer(&mut self, ui: &mut Ui) {
         let t = Tokens::get(ui.ctx());
         let now = self.backend.now();
-        let status = if self.checking {
+        let status = if self.closing_for_updates() {
+            tl!("Installing updates before closing… Close again to quit now.").to_string()
+        } else if self.checking {
             tl!("Checking for updates…").to_string()
         } else if let Some(at) = self.settings.last_check {
             let ago = ago_text(at, now);

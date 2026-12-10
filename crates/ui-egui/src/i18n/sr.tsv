@@ -679,3 +679,5 @@ codigo	A real terminal, F5 to run, and language servers.	Прави термин
 	History	Istorija
 	Installed {version}	Instalirana {version}
 	Go back to {version}	Vrati na {version}
+	Install waiting updates when I close the launcher	Instaliraj ažuriranja na čekanju pri zatvaranju
+	Installing updates before closing… Close again to quit now.	Instaliranje ažuriranja pre zatvaranja… Zatvorite ponovo za izlaz odmah.
