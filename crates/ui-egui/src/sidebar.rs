@@ -13,7 +13,7 @@ use crate::settings::Filter;
 use crate::theme::{self, Tokens};
 
 /// The side bar's width, margins included.
-pub(crate) const SIDEBAR_W: f32 = 240.0;
+pub(crate) const SIDEBAR_W: f32 = 256.0;
 /// Below this window width the side bar gives way to chips.
 pub(crate) const NARROW_BELOW: f32 = 880.0;
 const ROW_H: f32 = 38.0;
@@ -162,8 +162,15 @@ impl LauncherUi {
         // The number gets its own column on the right; the label takes what is left and is cut
         // with an ellipsis instead of running underneath it.
         let hot = matches!(dest, Dest::List(Filter::Updates)) && count > 0;
-        let show_count = !matches!(dest, Dest::Discover | Dest::News) && (count > 0 || !matches!(dest, Dest::List(Filter::Updates)));
+        let mut show_count = !matches!(dest, Dest::Discover | Dest::News) && (count > 0 || !matches!(dest, Dest::List(Filter::Updates)));
         let mut label_right = rect.right() - 10.0;
+        // A name that would be cut by its number keeps its whole width instead: the page heading
+        // shows the same count. The updates badge stays, since it is what calls for attention.
+        if show_count && !hot {
+            let natural = ui.fonts_mut(|f| f.layout_no_wrap(label.to_string(), font.clone(), ink)).size().x;
+            let number_w = ui.fonts_mut(|f| f.layout_no_wrap(count.to_string(), FontId::new(12.0, theme::semibold()), ink)).size().x;
+            show_count = count_fits(natural, number_w, label_right - (rect.left() + 40.0));
+        }
         if show_count {
             let (fill, ink_n) = if hot { (t.accent, t.on_accent) } else { (Color32::TRANSPARENT, t.faint) };
             let number = ui.fonts_mut(|f| f.layout_no_wrap(count.to_string(), FontId::new(12.0, theme::semibold()), ink_n));
@@ -235,6 +242,12 @@ impl LauncherUi {
     }
 }
 
+/// Whether a row's number fits beside its whole name in `room` pixels (the pill is at least 22 wide
+/// and 8 away from the name).
+fn count_fits(name_w: f32, number_w: f32, room: f32) -> bool {
+    name_w <= room - (number_w + 14.0).max(22.0) - 8.0
+}
+
 /// Paints `icon` centred in `rect`.
 fn paint_icon(p: &egui::Painter, rect: Rect, icon: Icon, color: Color32) {
     let m = rect.center();
@@ -290,5 +303,18 @@ fn paint_icon(p: &egui::Painter, rect: Rect, icon: Icon, color: Color32) {
         Icon::Dot => {
             p.circle_filled(m, 3.6, color);
         }
+    }
+}
+
+#[cfg(test)]
+mod count_tests {
+    use super::count_fits;
+
+    #[test]
+    fn a_number_never_takes_the_room_its_name_needs() {
+        // Room for the name alone, not for the name and the pill: the number goes.
+        assert!(!count_fits(170.0, 12.0, 176.0));
+        assert!(count_fits(100.0, 12.0, 176.0));
+        assert!(!count_fits(150.0, 12.0, 176.0 - 5.0));
     }
 }
