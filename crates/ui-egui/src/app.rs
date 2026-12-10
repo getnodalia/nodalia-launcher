@@ -1762,4 +1762,20 @@ mod tests {
                 .any(|(i, _)| *i == crate::palette::Item::Go(crate::sidebar::Dest::List(crate::settings::Filter::Updates)))
         );
     }
+
+    #[test]
+    fn whats_new_keeps_a_release_with_no_known_date_after_the_dated_ones() {
+        use nodalia_launcher_core::Release;
+        use nodalia_launcher_core::protocol::LatestRelease;
+        let (mut l, _sent, _ctx) = launcher();
+        for e in &mut l.entries {
+            e.latest = None;
+        }
+        let release = |tag: &str, at: Option<i64>| LatestRelease::Found(Release { tag: tag.into(), published_at: at, ..Release::default() });
+        l.entries[0].latest = Some(release("v0.1.0", None));
+        l.entries[1].latest = Some(release("v0.2.0", Some(1_700_000_000)));
+        l.entries[2].latest = Some(release("v0.3.0", Some(1_800_000_000)));
+        let (a, b, c) = (l.entries[0].app.id, l.entries[1].app.id, l.entries[2].app.id);
+        assert_eq!(l.newest_releases(usize::MAX), vec![c, b, a]);
+    }
 }

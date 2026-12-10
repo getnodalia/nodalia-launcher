@@ -25,11 +25,13 @@ const NUMERALS: [&str; 3] = ["I", "II", "III"];
 impl LauncherUi {
     /// The apps whose newest release is the most recent, newest first.
     pub(crate) fn newest_releases(&self, limit: usize) -> Vec<&'static str> {
+        // A release whose date is unknown is listed after the dated ones, never left out.
         let mut found: Vec<(i64, &'static str)> = self
             .entries
             .iter()
             .filter(|e| self.in_filter(e, Filter::All))
-            .filter_map(|e| e.release().and_then(|r| r.published_at).map(|at| (at, e.app.id)))
+            .filter(|e| e.release().is_some())
+            .map(|e| (e.release().and_then(|r| r.published_at).unwrap_or(i64::MIN), e.app.id))
             .collect();
         found.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(b.1)));
         found.into_iter().take(limit).map(|(_, id)| id).collect()
