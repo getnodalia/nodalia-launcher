@@ -720,3 +720,5 @@ codigo	A real terminal, F5 to run, and language servers.	本物のターミナ�
 	History	履歴
 	Installed {version}	{version} をインストール
 	Go back to {version}	{version} に戻す
+	Install waiting updates when I close the launcher	閉じるときに待機中のアップデートをインストールする
+	Installing updates before closing… Close again to quit now.	閉じる前にアップデートをインストールしています… もう一度閉じるとすぐに終了します。

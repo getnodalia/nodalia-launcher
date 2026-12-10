@@ -679,3 +679,5 @@ codigo	A real terminal, F5 to run, and language servers.	진짜 터미널, F5로
 	History	기록
 	Installed {version}	{version} 설치됨
 	Go back to {version}	{version}(으)로 되돌리기
+	Install waiting updates when I close the launcher	닫을 때 대기 중인 업데이트 설치
+	Installing updates before closing… Close again to quit now.	닫기 전에 업데이트를 설치하는 중… 다시 닫으면 바로 종료합니다.

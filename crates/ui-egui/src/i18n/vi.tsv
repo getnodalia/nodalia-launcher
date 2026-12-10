@@ -679,3 +679,5 @@ codigo	A real terminal, F5 to run, and language servers.	Một terminal thật, 
 	History	Lịch sử
 	Installed {version}	Đã cài {version}
 	Go back to {version}	Quay lại {version}
+	Install waiting updates when I close the launcher	Cài các bản cập nhật đang chờ khi đóng
+	Installing updates before closing… Close again to quit now.	Đang cài bản cập nhật trước khi đóng… Đóng lần nữa để thoát ngay.

@@ -718,3 +718,5 @@ codigo	A real terminal, F5 to run, and language servers.	Valódi terminál, F5 a
 	History	Előzmények
 	Installed {version}	{version} telepítve
 	Go back to {version}	Vissza a(z) {version} verzióra
+	Install waiting updates when I close the launcher	Várakozó frissítések telepítése bezáráskor
+	Installing updates before closing… Close again to quit now.	Frissítések telepítése bezárás előtt… Zárja be újra az azonnali kilépéshez.

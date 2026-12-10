@@ -3204,6 +3204,26 @@ fn a_details_page_lists_the_versions_the_launcher_saw_and_offers_going_back() {
 }
 
 #[test]
+/// Closing with "install waiting updates when I close" on starts the updates and holds the close;
+/// closing again quits at once. With it off, or nothing waiting, closing is not held.
+fn closing_can_wait_for_the_waiting_updates() {
+    let (mut h, sent) = harness(ViewMode::Grid, egui::Theme::Dark, true);
+    h.run_steps(8);
+    assert!(!h.state_mut().as_mut().unwrap().hold_quit(), "off by default");
+    assert!(sent.borrow().iter().all(|c| !matches!(c, Command::Install { .. } | Command::InstallAll { .. })));
+    h.state_mut().as_mut().unwrap().settings.update_on_close = true;
+    assert!(h.state_mut().as_mut().unwrap().hold_quit(), "Lienzo has an update waiting");
+    assert!(
+        sent.borrow().iter().any(|c| matches!(c, Command::Install { app } if app == "lienzo")
+            || matches!(c, Command::InstallAll { apps } if apps.iter().any(|a| a == "lienzo"))),
+        "the waiting update is started"
+    );
+    h.run_steps(3);
+    h.get_by_label_contains("Installing updates before closing");
+    assert!(!h.state_mut().as_mut().unwrap().hold_quit(), "a second close quits at once");
+}
+
+#[test]
 fn a_page_with_pictures_has_a_gallery_and_its_features() {
     let (mut h, _sent) = harness(ViewMode::Grid, egui::Theme::Dark, true);
     h.run_steps(8);

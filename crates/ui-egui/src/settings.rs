@@ -121,6 +121,9 @@ pub struct Settings {
     /// Automatically download and install updates when found.
     #[serde(default)]
     pub auto_update: bool,
+    /// Closing the launcher first installs the updates that are waiting.
+    #[serde(default)]
+    pub update_on_close: bool,
     /// Windows: update all apps together behind one permission prompt; off, each app's update
     /// asks on its own. Linux always batches (see `updates_batched`) and ignores this.
     #[serde(default)]
@@ -284,6 +287,7 @@ impl Default for Settings {
             hide_from_dock_when_hidden: false,
             check_every: CheckEvery::Hour,
             auto_update: false,
+            update_on_close: false,
             batch_updates: false,
             notify: true,
             prereleases: false,

@@ -679,3 +679,5 @@ codigo	A real terminal, F5 to run, and language servers.	Terminal sungguhan, F5 
 	History	Riwayat
 	Installed {version}	{version} terpasang
 	Go back to {version}	Kembali ke {version}
+	Install waiting updates when I close the launcher	Pasang pembaruan yang menunggu saat ditutup
+	Installing updates before closing… Close again to quit now.	Memasang pembaruan sebelum menutup… Tutup lagi untuk keluar sekarang.

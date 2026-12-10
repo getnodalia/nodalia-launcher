@@ -679,3 +679,5 @@ codigo	A real terminal, F5 to run, and language servers.	طرفية حقيقية
 	History	السجل
 	Installed {version}	تم تثبيت {version}
 	Go back to {version}	العودة إلى {version}
+	Install waiting updates when I close the launcher	تثبيت التحديثات المنتظرة عند إغلاق المشغّل
+	Installing updates before closing… Close again to quit now.	جارٍ تثبيت التحديثات قبل الإغلاق… أغلق مرة أخرى للخروج الآن.

@@ -1093,6 +1093,11 @@ impl<'a> Shell<'a> {
     }
 
     fn quit(&mut self, ctx: &egui::Context) {
+        // With "install waiting updates when I close" on, they run first and the launcher quits
+        // by itself afterwards.
+        if self.launcher.ui.hold_quit() {
+            return;
+        }
         self.quitting = true;
         self.launcher.closed_to_tray = false;
         ctx.send_viewport_cmd(egui::ViewportCommand::Close);
@@ -1136,7 +1141,11 @@ impl eframe::App for Shell<'_> {
                     self.launcher.ui.hidden_to_tray(&mut self.launcher.host);
                     self.launcher.closed_to_tray = true;
                 }
-                OnClose::Quit => {}
+                OnClose::Quit => {
+                    if self.launcher.ui.hold_quit() {
+                        ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
+                    }
+                }
             }
         }
         nodalia_quit::on_close_request(ctx);

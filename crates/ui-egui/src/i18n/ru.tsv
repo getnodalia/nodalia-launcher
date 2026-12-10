@@ -717,3 +717,5 @@ codigo	A real terminal, F5 to run, and language servers.	Настоящий те
 	History	История
 	Installed {version}	Установлена {version}
 	Go back to {version}	Вернуться к {version}
+	Install waiting updates when I close the launcher	Устанавливать ожидающие обновления при закрытии
+	Installing updates before closing… Close again to quit now.	Установка обновлений перед закрытием… Закройте ещё раз, чтобы выйти сразу.

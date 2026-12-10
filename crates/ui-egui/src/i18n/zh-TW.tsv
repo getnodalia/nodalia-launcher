@@ -686,3 +686,5 @@ codigo	A real terminal, F5 to run, and language servers.	真正的終端機，F5
 	History	歷史記錄
 	Installed {version}	已安裝 {version}
 	Go back to {version}	還原到 {version}
+	Install waiting updates when I close the launcher	關閉時安裝等待中的更新
+	Installing updates before closing… Close again to quit now.	關閉前正在安裝更新… 再次關閉可立即結束。
