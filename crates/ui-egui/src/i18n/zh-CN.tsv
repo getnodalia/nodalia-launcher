@@ -693,3 +693,6 @@ codigo	A real terminal, F5 to run, and language servers.	真正的终端，F5 �
 	Go back to {version}	回退到 {version}
 	Install waiting updates when I close the launcher	关闭时安装等待中的更新
 	Installing updates before closing… Close again to quit now.	关闭前正在安装更新… 再次关闭可立即退出。
+	Only update at certain hours	仅在特定时段更新
+	From	从
+	to	到

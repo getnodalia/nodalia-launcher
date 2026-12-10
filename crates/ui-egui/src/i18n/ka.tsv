@@ -723,3 +723,6 @@ codigo	A real terminal, F5 to run, and language servers.	ნამდვილ�
 	Go back to {version}	დაბრუნება {version}-ზე
 	Install waiting updates when I close the launcher	დახურვისას დაელოდებული განახლებების დაყენება
 	Installing updates before closing… Close again to quit now.	განახლებების დაყენება დახურვამდე… დახურეთ ისევ, რომ ახლავე გახვიდეთ.
+	Only update at certain hours	განახლება მხოლოდ გარკვეულ საათებში
+	From	დან
+	to	მდე

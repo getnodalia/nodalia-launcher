@@ -681,3 +681,6 @@ codigo	A real terminal, F5 to run, and language servers.	Một terminal thật, 
 	Go back to {version}	Quay lại {version}
 	Install waiting updates when I close the launcher	Cài các bản cập nhật đang chờ khi đóng
 	Installing updates before closing… Close again to quit now.	Đang cài bản cập nhật trước khi đóng… Đóng lần nữa để thoát ngay.
+	Only update at certain hours	Chỉ cập nhật vào một số giờ
+	From	Từ
+	to	đến

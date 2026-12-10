@@ -688,3 +688,6 @@ codigo	A real terminal, F5 to run, and language servers.	真正的終端機，F5
 	Go back to {version}	還原到 {version}
 	Install waiting updates when I close the launcher	關閉時安裝等待中的更新
 	Installing updates before closing… Close again to quit now.	關閉前正在安裝更新… 再次關閉可立即結束。
+	Only update at certain hours	僅在特定時段更新
+	From	從
+	to	到

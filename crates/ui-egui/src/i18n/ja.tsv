@@ -722,3 +722,6 @@ codigo	A real terminal, F5 to run, and language servers.	本物のターミナ�
 	Go back to {version}	{version} に戻す
 	Install waiting updates when I close the launcher	閉じるときに待機中のアップデートをインストールする
 	Installing updates before closing… Close again to quit now.	閉じる前にアップデートをインストールしています… もう一度閉じるとすぐに終了します。
+	Only update at certain hours	特定の時間帯にのみ更新する
+	From	開始
+	to	終了

@@ -196,6 +196,21 @@ impl LauncherUi {
             {
                 self.trigger_auto_updates();
             }
+            if self.caps.manage_apps && self.settings.auto_update {
+                let mut limited = self.settings.update_window.is_some();
+                if ui.checkbox(&mut limited, tl!("Only update at certain hours")).changed() {
+                    self.settings.update_window = limited.then_some((2, 6));
+                }
+                if let Some((mut from, mut to)) = self.settings.update_window {
+                    ui.horizontal(|ui| {
+                        ui.label(tl!("From"));
+                        ui.add(egui::DragValue::new(&mut from).range(0..=23).suffix(":00"));
+                        ui.label(tl!("to"));
+                        ui.add(egui::DragValue::new(&mut to).range(0..=23).suffix(":00"));
+                    });
+                    self.settings.update_window = Some((from, to));
+                }
+            }
             if self.caps.manage_apps {
                 ui.checkbox(&mut self.settings.update_on_close, tl!("Install waiting updates when I close the launcher"));
             }

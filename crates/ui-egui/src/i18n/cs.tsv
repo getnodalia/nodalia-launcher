@@ -689,3 +689,6 @@ codigo	A real terminal, F5 to run, and language servers.	Skutečný terminál, F
 	Go back to {version}	Vrátit se na {version}
 	Install waiting updates when I close the launcher	Při zavření nainstalovat čekající aktualizace
 	Installing updates before closing… Close again to quit now.	Instalace aktualizací před zavřením… Dalším zavřením skončíte hned.
+	Only update at certain hours	Aktualizovat jen v určité hodiny
+	From	Od
+	to	do

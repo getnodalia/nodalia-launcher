@@ -681,3 +681,6 @@ codigo	A real terminal, F5 to run, and language servers.	Gerçek bir terminal, �
 	Go back to {version}	{version} sürümüne dön
 	Install waiting updates when I close the launcher	Kapatırken bekleyen güncellemeleri kur
 	Installing updates before closing… Close again to quit now.	Kapatmadan önce güncellemeler kuruluyor… Hemen çıkmak için tekrar kapatın.
+	Only update at certain hours	Yalnızca belirli saatlerde güncelle
+	From	Başlangıç
+	to	bitiş
