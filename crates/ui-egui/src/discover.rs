@@ -12,6 +12,7 @@ use nodalia_launcher_core::Suite;
 use crate::app::LauncherUi;
 use crate::settings::Filter;
 use crate::theme::{self, Tokens};
+use crate::widgets;
 
 const ROW_H: f32 = 56.0;
 const ICON: f32 = 36.0;
@@ -19,9 +20,6 @@ const ICON: f32 = 36.0;
 const NEWS_ROW_H: f32 = 64.0;
 /// How many apps the "New releases" section lists.
 const NEWEST: usize = 5;
-/// The Roman numerals that number the sections, as on the website.
-const NUMERALS: [&str; 3] = ["I", "II", "III"];
-
 impl LauncherUi {
     /// The apps whose newest release is the most recent, newest first.
     pub(crate) fn newest_releases(&self, limit: usize) -> Vec<&'static str> {
@@ -51,37 +49,43 @@ impl LauncherUi {
         let updates = self.count(Filter::Updates);
         if updates > 0 {
             self.updates_strip(ui, &t, updates);
-            ui.add_space(8.0);
+            ui.add_space(20.0);
         }
         let installed = self.installed_ids();
-        self.section(ui, &t, 0, tl!("Continue"), installed.len());
+        self.section(ui, &t, tl!("Continue"));
         if installed.is_empty() {
             ui.label(RichText::new(tl!("Nothing installed yet")).size(14.0).color(t.muted));
         }
-        for id in installed {
-            let detail = self.entry(id).and_then(|e| e.installed.as_ref()).and_then(|i| i.version.as_ref()).map(|v| v.to_string());
-            self.app_row(ui, &t, id, detail.unwrap_or_default());
-        }
+        self.rows_panel(ui, &t, |this, ui| {
+            for id in installed {
+                let detail = this.entry(id).and_then(|e| e.installed.as_ref()).and_then(|i| i.version.as_ref()).map(|v| v.to_string());
+                this.app_row(ui, &t, id, detail.unwrap_or_default());
+            }
+        });
         ui.add_space(24.0);
         let newest = self.newest_releases(NEWEST);
-        self.section(ui, &t, 1, tl!("New releases"), newest.len());
-        for id in newest {
-            let detail = self.entry(id).and_then(|e| e.release()).map(|r| {
-                let version = r.version.as_ref().map_or_else(|| r.tag.clone(), |v| v.to_string());
-                match r.published_at {
-                    Some(at) => format!("{version} · {}", crate::views::date_text(at)),
-                    None => version,
-                }
-            });
-            self.app_row(ui, &t, id, detail.unwrap_or_default());
-        }
-        ui.add_space(24.0);
-        self.section(ui, &t, 2, tl!("By discipline"), Suite::ALL.len());
-        for suite in Suite::ALL {
-            if self.count_suite(suite) > 0 {
-                self.suite_row(ui, &t, suite);
+        self.section(ui, &t, tl!("New releases"));
+        self.rows_panel(ui, &t, |this, ui| {
+            for id in newest {
+                let detail = this.entry(id).and_then(|e| e.release()).map(|r| {
+                    let version = r.version.as_ref().map_or_else(|| r.tag.clone(), |v| v.to_string());
+                    match r.published_at {
+                        Some(at) => format!("{version} · {}", crate::views::date_text(at)),
+                        None => version,
+                    }
+                });
+                this.app_row(ui, &t, id, detail.unwrap_or_default());
             }
-        }
+        });
+        ui.add_space(24.0);
+        self.section(ui, &t, tl!("By discipline"));
+        self.rows_panel(ui, &t, |this, ui| {
+            for suite in Suite::ALL {
+                if this.count_suite(suite) > 0 {
+                    this.suite_row(ui, &t, suite);
+                }
+            }
+        });
         ui.add_space(24.0);
     }
 
@@ -98,16 +102,18 @@ impl LauncherUi {
             return;
         }
         let code = crate::i18n::current().code();
-        for id in ids {
-            let Some(r) = self.entry(id).and_then(|e| e.release()) else { continue };
-            let version = r.version.as_ref().map_or_else(|| r.tag.clone(), |v| v.to_string());
-            let detail = match r.published_at {
-                Some(at) => format!("{version} · {}", crate::views::date_text(at)),
-                None => version,
-            };
-            let excerpt = excerpt(&crate::notes::normalise(&r.notes, code));
-            self.news_row(ui, &t, id, detail, excerpt);
-        }
+        self.rows_panel(ui, &t, |this, ui| {
+            for id in ids {
+                let Some(r) = this.entry(id).and_then(|e| e.release()) else { continue };
+                let version = r.version.as_ref().map_or_else(|| r.tag.clone(), |v| v.to_string());
+                let detail = match r.published_at {
+                    Some(at) => format!("{version} · {}", crate::views::date_text(at)),
+                    None => version,
+                };
+                let excerpt = excerpt(&crate::notes::normalise(&r.notes, code));
+                this.news_row(ui, &t, id, detail, excerpt);
+            }
+        });
         ui.add_space(24.0);
     }
 
@@ -150,17 +156,21 @@ impl LauncherUi {
         }
     }
 
-    /// A section's heading: its numeral, its name and a hairline under them.
-    fn section(&self, ui: &mut Ui, t: &Tokens, index: usize, title: &str, _count: usize) {
-        ui.horizontal(|ui| {
-            ui.spacing_mut().item_spacing.x = 10.0;
-            ui.label(RichText::new(NUMERALS.get(index).copied().unwrap_or("")).font(FontId::new(13.0, theme::medium())).color(t.accent_ink));
-            ui.label(RichText::new(title).font(FontId::new(18.0, theme::display())).color(t.ink_strong));
-        });
-        ui.add_space(6.0);
-        let y = ui.cursor().top();
-        ui.painter().hline(ui.max_rect().x_range(), y, egui::Stroke::new(1.0, t.line_strong));
-        ui.add_space(2.0);
+    /// A section's heading: the same title the grid's sections wear.
+    fn section(&self, ui: &mut Ui, t: &Tokens, title: &str) {
+        widgets::section_title(ui, t, title);
+    }
+
+    /// A list of rows on one rounded panel, the surface the grid's cards and the table share.
+    fn rows_panel(&mut self, ui: &mut Ui, t: &Tokens, body: impl FnOnce(&mut Self, &mut Ui)) {
+        egui::Frame::new().fill(t.panel).stroke(t.hairline()).corner_radius(theme::R_PANEL).inner_margin(egui::Margin::symmetric(4, 4)).show(
+            ui,
+            |ui| {
+                ui.set_width(ui.available_width());
+                ui.spacing_mut().item_spacing.y = 0.0;
+                body(self, ui);
+            },
+        );
     }
 
     /// One app: its icon, its name and what is true of it here; a click opens its page.
@@ -218,7 +228,9 @@ impl LauncherUi {
         if resp.hovered() {
             ui.painter().rect_filled(rect, theme::R_CONTROL, t.sunken.gamma_multiply(0.6));
         }
-        ui.painter().hline(rect.x_range(), rect.bottom(), egui::Stroke::new(1.0, t.line));
+        if rect.top() > ui.min_rect().top() + 1.0 {
+            ui.painter().hline(rect.x_range().shrink(8.0), rect.top(), egui::Stroke::new(1.0, t.line));
+        }
     }
 }
 

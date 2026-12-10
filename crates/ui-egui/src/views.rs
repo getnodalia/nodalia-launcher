@@ -492,8 +492,7 @@ impl LauncherUi {
         let (pinned, rest) = ids.split_at(pinned_n);
         if !pinned.is_empty() {
             let t = Tokens::get(ui.ctx());
-            widgets::caption(ui, tl!("Pinned"), t.faint);
-            ui.add_space(12.0);
+            widgets::section_title(ui, &t, tl!("Pinned"));
             self.grid_block(ui, pinned);
             if !rest.is_empty() {
                 ui.add_space(28.0);
@@ -505,8 +504,7 @@ impl LauncherUi {
         if !top.is_empty() && !rest.is_empty() {
             let t = Tokens::get(ui.ctx());
             ui.add_space(28.0);
-            widgets::caption(ui, tl!("Not installed"), t.faint);
-            ui.add_space(12.0);
+            widgets::section_title(ui, &t, tl!("Not installed"));
         }
         self.grid_block(ui, rest);
         ui.add_space(24.0);
@@ -686,19 +684,22 @@ impl LauncherUi {
         let grip_w = self.grip_w(ui, ids);
         let pin_w = self.pin_slot_w(ui);
 
-        egui::Frame::new().fill(t.bg).stroke(t.hairline()).inner_margin(egui::Margin::symmetric(16, 0)).show(ui, |ui| {
-            TableBuilder::new(ui)
-                .striped(false)
-                .vscroll(false)
-                .cell_layout(egui::Layout::left_to_right(egui::Align::Center))
-                .column(Column::remainder().at_least(140.0).clip(true))
-                .column(Column::exact(136.0))
-                .column(Column::exact(144.0))
-                .column(Column::exact(136.0))
-                .column(Column::exact(TABLE_ACTIONS_W + 12.0 + grip_w + pin_w))
-                .header(42.0, |header| self.table_header(header, &mut sort_clicked, &t, span, clip))
-                .body(|body| self.table_rows(body, ids, &t, (title_h, tagline_h), now, (span, clip)));
-        });
+        egui::Frame::new().fill(t.panel).stroke(t.hairline()).corner_radius(theme::R_PANEL).inner_margin(egui::Margin::symmetric(16, 0)).show(
+            ui,
+            |ui| {
+                TableBuilder::new(ui)
+                    .striped(false)
+                    .vscroll(false)
+                    .cell_layout(egui::Layout::left_to_right(egui::Align::Center))
+                    .column(Column::remainder().at_least(140.0).clip(true))
+                    .column(Column::exact(136.0))
+                    .column(Column::exact(144.0))
+                    .column(Column::exact(136.0))
+                    .column(Column::exact(TABLE_ACTIONS_W + 12.0 + grip_w + pin_w))
+                    .header(42.0, |header| self.table_header(header, &mut sort_clicked, &t, span, clip))
+                    .body(|body| self.table_rows(body, ids, &t, (title_h, tagline_h), now, (span, clip)));
+            },
+        );
         if let Some(k) = sort_clicked {
             if self.settings.sort == k {
                 self.settings.sort_descending = !self.settings.sort_descending;

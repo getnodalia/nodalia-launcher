@@ -835,6 +835,12 @@ pub fn wordmark_in(ui: &mut Ui, app: &nodalia_launcher_core::SuiteApp, size: f32
 }
 
 /// A heading in the display face, tracked in slightly.
+/// A page section's title: one size and spacing for Discover's lists and the grid's groups.
+pub fn section_title(ui: &mut Ui, t: &Tokens, text: &str) {
+    ui.label(RichText::new(text).font(egui::FontId::new(18.0, theme::display())).color(t.ink_strong));
+    ui.add_space(10.0);
+}
+
 pub fn heading(text: &str, size: f32, color: Color32) -> RichText {
     RichText::new(text).size(size).family(theme::display()).color(color).extra_letter_spacing(-0.02 * size)
 }
