@@ -676,3 +676,6 @@ codigo	A real terminal, F5 to run, and language servers.	En ekte terminal, F5 fo
 	Installed apps	Installerte apper
 	Suites	Pakker
 	Updates ready: {count}	Oppdateringer klare: {count}
+	History	Historikk
+	Installed {version}	{version} installert
+	Go back to {version}	Gå tilbake til {version}

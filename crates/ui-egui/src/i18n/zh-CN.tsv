@@ -688,3 +688,6 @@ codigo	Terminal and servers	终端与服务器
 codigo	A real terminal, F5 to run, and language servers.	真正的终端，F5 运行，并支持语言服务器。
 	Quality report	质量报告
 	Terminal	终端
+	History	历史记录
+	Installed {version}	已安装 {version}
+	Go back to {version}	回退到 {version}

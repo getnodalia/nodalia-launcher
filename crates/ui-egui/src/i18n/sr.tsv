@@ -676,3 +676,6 @@ codigo	A real terminal, F5 to run, and language servers.	Прави термин
 	Installed apps	Инсталиране апликације
 	Suites	Пакети
 	Updates ready: {count}	Спремна ажурирања: {count}
+	History	Istorija
+	Installed {version}	Instalirana {version}
+	Go back to {version}	Vrati na {version}

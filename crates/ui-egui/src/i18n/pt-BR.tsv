@@ -705,3 +705,6 @@ codigo	Terminal and servers	Terminal e servidores
 codigo	A real terminal, F5 to run, and language servers.	Um terminal de verdade, F5 para executar e servidores de linguagem.
 	Quality report	Relatório de qualidade
 	Terminal	Terminal
+	History	Histórico
+	Installed {version}	{version} instalada
+	Go back to {version}	Voltar para a {version}

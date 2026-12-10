@@ -676,3 +676,6 @@ codigo	A real terminal, F5 to run, and language servers.	Истински тер
 	Installed apps	Инсталирани приложения
 	Suites	Пакети
 	Updates ready: {count}	Готови актуализации: {count}
+	History	История
+	Installed {version}	Инсталирана {version}
+	Go back to {version}	Върни се към {version}

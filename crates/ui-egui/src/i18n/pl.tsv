@@ -716,3 +716,6 @@ codigo	Terminal and servers	Terminal i serwery
 codigo	A real terminal, F5 to run, and language servers.	Prawdziwy terminal, F5 do uruchamiania i serwery języków.
 	Quality report	Raport jakości
 	Terminal	Terminal
+	History	Historia
+	Installed {version}	Zainstalowano {version}
+	Go back to {version}	Wróć do {version}

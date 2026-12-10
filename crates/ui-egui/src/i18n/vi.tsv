@@ -676,3 +676,6 @@ codigo	A real terminal, F5 to run, and language servers.	Một terminal thật, 
 	Installed apps	Ứng dụng đã cài đặt
 	Suites	Bộ ứng dụng
 	Updates ready: {count}	Cập nhật sẵn sàng: {count}
+	History	Lịch sử
+	Installed {version}	Đã cài {version}
+	Go back to {version}	Quay lại {version}

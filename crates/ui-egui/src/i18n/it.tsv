@@ -676,3 +676,6 @@ codigo	A real terminal, F5 to run, and language servers.	Un vero terminale, F5 p
 	Installed apps	App installate
 	Suites	Suite
 	Updates ready: {count}	Aggiornamenti pronti: {count}
+	History	Cronologia
+	Installed {version}	{version} installata
+	Go back to {version}	Torna alla {version}

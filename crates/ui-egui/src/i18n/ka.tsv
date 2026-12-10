@@ -718,3 +718,6 @@ codigo	Terminal and servers	ტერმინალი და სერვე�
 codigo	A real terminal, F5 to run, and language servers.	ნამდვილი ტერმინალი, F5 გასაშვებად და ენის სერვერები.
 	Quality report	ხარისხის ანგარიში
 	Terminal	ტერმინალი
+	History	ისტორია
+	Installed {version}	დაყენდა {version}
+	Go back to {version}	დაბრუნება {version}-ზე

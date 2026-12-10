@@ -84,6 +84,20 @@ impl CheckEvery {
     }
 }
 
+/// One version change of an installed app, as the launcher saw it happen.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct HistoryEntry {
+    pub app: String,
+    /// The version before; `None` for a first install.
+    pub from: Option<String>,
+    pub to: String,
+    /// Unix seconds.
+    pub at: i64,
+}
+
+/// How many changes are kept, oldest dropped first.
+pub const HISTORY_LIMIT: usize = 200;
+
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Settings {
@@ -125,6 +139,8 @@ pub struct Settings {
     pub notified: BTreeMap<String, String>,
     /// Unix seconds of the last finished check.
     pub last_check: Option<i64>,
+    /// Version changes seen on this computer, oldest first.
+    pub history: Vec<HistoryEntry>,
     /// Linux only: use the desktop's own title bar and window controls instead of NDL's.
     pub system_window_controls: bool,
     /// Catalog ids of apps hidden from the main lists (`lienzo`, …).
@@ -277,6 +293,7 @@ impl Default for Settings {
             preferred_kinds: default_preferred_kinds(),
             notified: BTreeMap::new(),
             last_check: None,
+            history: Vec::new(),
             system_window_controls: false,
             hidden: std::collections::BTreeSet::new(),
             tray_hint_shown: false,

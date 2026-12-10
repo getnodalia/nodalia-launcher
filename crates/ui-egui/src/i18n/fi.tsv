@@ -676,3 +676,6 @@ codigo	A real terminal, F5 to run, and language servers.	Oikea pääte, F5 suori
 	Installed apps	Asennetut sovellukset
 	Suites	Paketit
 	Updates ready: {count}	Päivityksiä valmiina: {count}
+	History	Historia
+	Installed {version}	Asennettu {version}
+	Go back to {version}	Palaa versioon {version}

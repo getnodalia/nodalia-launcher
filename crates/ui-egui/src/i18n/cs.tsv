@@ -684,3 +684,6 @@ codigo	Terminal and servers	Terminál a servery
 codigo	A real terminal, F5 to run, and language servers.	Skutečný terminál, F5 pro spuštění a jazykové servery.
 	Quality report	Zpráva o kvalitě
 	Terminal	Terminál
+	History	Historie
+	Installed {version}	Nainstalována {version}
+	Go back to {version}	Vrátit se na {version}

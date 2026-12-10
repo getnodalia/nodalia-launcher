@@ -676,3 +676,6 @@ codigo	A real terminal, F5 to run, and language servers.	Un terminal adevărat, 
 	Installed apps	Aplicații instalate
 	Suites	Pachete
 	Updates ready: {count}	Actualizări gata: {count}
+	History	Istoric
+	Installed {version}	{version} instalată
+	Go back to {version}	Revino la {version}

@@ -683,3 +683,6 @@ codigo	Terminal and servers	終端機與伺服器
 codigo	A real terminal, F5 to run, and language servers.	真正的終端機，F5 執行，並支援語言伺服器。
 	Quality report	品質報告
 	Terminal	終端機
+	History	歷史記錄
+	Installed {version}	已安裝 {version}
+	Go back to {version}	還原到 {version}

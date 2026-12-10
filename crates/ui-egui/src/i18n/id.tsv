@@ -676,3 +676,6 @@ codigo	A real terminal, F5 to run, and language servers.	Terminal sungguhan, F5 
 	Installed apps	Aplikasi terpasang
 	Suites	Paket
 	Updates ready: {count}	Pembaruan siap: {count}
+	History	Riwayat
+	Installed {version}	{version} terpasang
+	Go back to {version}	Kembali ke {version}

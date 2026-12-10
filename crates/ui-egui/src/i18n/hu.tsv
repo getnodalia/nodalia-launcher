@@ -715,3 +715,6 @@ codigo	Terminal and servers	Terminál és szerverek
 codigo	A real terminal, F5 to run, and language servers.	Valódi terminál, F5 a futtatáshoz és nyelvi szerverek.
 	Quality report	Minőségi jelentés
 	Terminal	Terminál
+	History	Előzmények
+	Installed {version}	{version} telepítve
+	Go back to {version}	Vissza a(z) {version} verzióra
