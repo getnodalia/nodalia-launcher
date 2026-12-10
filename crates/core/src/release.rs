@@ -232,7 +232,11 @@ pub fn choose_version(releases: &[Release], track: &crate::protocol::VersionTrac
 pub fn parse_github_release_list(json: &str, repo: &str, allow_prerelease: bool) -> Result<Option<Release>, String> {
     let v: serde_json::Value = serde_json::from_str(json).map_err(|e| format!("unreadable answer from GitHub ({e})"))?;
     let list = v.as_array().ok_or("unexpected answer from GitHub")?;
+    // A release with no files is one whose publishing has not finished (or failed): it is not
+    // offered while an older release that has files exists. With none that has files, the newest
+    // is returned as before, so the app still shows a release and its missing download.
     let mut best: Option<Release> = None;
+    let mut best_with_files: Option<Release> = None;
     for item in list {
         if item["draft"].as_bool().unwrap_or(false) {
             continue;
@@ -242,12 +246,15 @@ pub fn parse_github_release_list(json: &str, repo: &str, allow_prerelease: bool)
         if !allow_prerelease && (r.prerelease || !version::is_stable(ver)) {
             continue;
         }
-        let newer = best.as_ref().and_then(|b| b.version.as_ref()).is_none_or(|b| version::is_newer(ver, b));
-        if newer {
+        let newer_than = |slot: &Option<Release>| slot.as_ref().and_then(|b| b.version.as_ref()).is_none_or(|b| version::is_newer(ver, b));
+        if !r.assets.is_empty() && newer_than(&best_with_files) {
+            best_with_files = Some(r.clone());
+        }
+        if newer_than(&best) {
             best = Some(r);
         }
     }
-    Ok(best)
+    Ok(best_with_files.or(best))
 }
 
 fn release_from_value(v: &serde_json::Value, repo: &str) -> Result<Release, String> {
@@ -707,6 +714,21 @@ mod tests {
         assert_eq!(parse_github_release_list(json, REPO, false).unwrap().unwrap().tag, "v0.5.0");
         assert_eq!(parse_github_release_list(json, REPO, true).unwrap().unwrap().tag, "v0.6.0-rc.1");
         assert_eq!(parse_github_release_list("[]", REPO, false).unwrap(), None);
+    }
+
+    #[test]
+    fn a_newest_release_without_files_yields_to_the_last_one_that_has_some() {
+        let file =
+            |tag: &str| format!(r#"[{{"name":"a.zip","size":1,"browser_download_url":"https://github.com/{REPO}/releases/download/{tag}/a.zip"}}]"#);
+        let json = format!(
+            r#"[{{"tag_name":"v0.6.0","prerelease":false,"draft":false,"assets":[]}},
+               {{"tag_name":"v0.5.0","prerelease":false,"draft":false,"assets":{}}}]"#,
+            file("v0.5.0")
+        );
+        assert_eq!(parse_github_release_list(&json, REPO, false).unwrap().unwrap().tag, "v0.5.0");
+        // With no release that has files, the newest still shows, so the app reports its missing download.
+        let none = r#"[{"tag_name":"v0.6.0","prerelease":false,"draft":false,"assets":[]}]"#;
+        assert_eq!(parse_github_release_list(none, REPO, false).unwrap().unwrap().tag, "v0.6.0");
     }
 
     #[test]

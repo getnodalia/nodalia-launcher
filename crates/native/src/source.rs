@@ -134,21 +134,15 @@ impl GitHubSource {
     }
 
     fn ask_api(&self, repo: &str, prereleases: bool) -> Result<Option<Answer>, String> {
-        let url = if prereleases {
-            format!("https://api.github.com/repos/{repo}/releases?per_page=30")
-        } else {
-            format!("https://api.github.com/repos/{repo}/releases/latest")
-        };
+        // The list rather than `releases/latest`, so a newest release with no files yet (its
+        // publishing unfinished or failed) is passed over for the last one that has some.
+        let url = format!("https://api.github.com/repos/{repo}/releases?per_page=30");
         let saved = self.entry(repo, prereleases);
         let found =
             |release: Option<Release>| Answer { latest: release.map_or(LatestRelease::None, LatestRelease::Found), source: Source::GitHubApi };
         match self.http.get_api(&url, saved.as_ref().and_then(|e| e.etag.as_deref()))? {
             Fetched::Body { text, etag } => {
-                let release = if prereleases {
-                    release::parse_github_release_list(&text, repo, true)?
-                } else {
-                    Some(release::parse_github_release(&text, repo)?)
-                };
+                let release = release::parse_github_release_list(&text, repo, prereleases)?;
                 self.store(repo, Entry { etag, release: release.clone(), prereleases, fetched_at: crate::now(), files_listed: true });
                 Ok(Some(found(release)))
             }
