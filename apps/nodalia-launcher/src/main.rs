@@ -86,9 +86,16 @@ fn main() -> ExitCode {
     // Detect system language in the background so the first frame can use it.
     nodalia_launcher_ui_egui::i18n::detect_system_lang_in_background();
 
+    // A link from the website (`nodalia://app/<id>`) names an app of the catalog; anything else is ignored.
+    let link_app = args.iter().find_map(|a| nodalia_launcher_core::deeplink::app_from_link(a));
     let wake: Wake = Arc::new(OnceLock::new());
     let starts = match single_instance::claim(wake.clone()) {
-        Instance::Secondary => return ExitCode::SUCCESS,
+        Instance::Secondary => {
+            if let Some(app) = link_app {
+                single_instance::send_open(app);
+            }
+            return ExitCode::SUCCESS;
+        }
         Instance::Primary(rx) => rx,
     };
     // The log file lives in the launcher's data folder (beside the executable in portable mode);
@@ -130,6 +137,7 @@ fn main() -> ExitCode {
 
     let backend_waker = waker.clone();
     let mut launcher = Launcher::new(Box::new(NativeBackend::new(move || backend_waker.wake())), starts, settings_path.clone());
+    launcher.pending_open = link_app;
     #[cfg(target_os = "linux")]
     {
         let theme_waker = waker.clone();
@@ -765,6 +773,8 @@ struct Launcher {
     /// eframe's settings file, which the launcher writes itself while there is no window.
     settings_path: Option<PathBuf>,
     waker: Option<Arc<Waker>>,
+    /// The app a `nodalia://app/<id>` link named at start-up, shown once the launcher is up.
+    pending_open: Option<&'static str>,
 }
 
 impl Launcher {
@@ -789,6 +799,7 @@ impl Launcher {
             closed_to_tray: false,
             settings_path,
             waker: None,
+            pending_open: None,
         }
     }
 
@@ -855,6 +866,17 @@ impl Launcher {
         self.ui.logic(ctx, &mut self.host);
         let mut requests = Vec::new();
         let starts: Vec<single_instance::Request> = self.starts.try_iter().collect();
+        if self.started
+            && let Some(app) = self.pending_open.take()
+        {
+            self.ui.open_app(app);
+            requests.push(Request::Show);
+        }
+        for start in &starts {
+            if let single_instance::Request::Open(app) = start {
+                self.ui.open_app(app);
+            }
+        }
         if starts.contains(&single_instance::Request::Replace) && !self.ui.busy() {
             // A newer launcher is starting and takes over once this one has quit.
             requests.push(Request::Quit);
