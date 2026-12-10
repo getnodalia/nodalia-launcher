@@ -343,7 +343,9 @@ impl LauncherUi {
         let mut compact = false;
         ui.horizontal(|ui| {
             self.page_title(ui, t, shown);
-            compact = ui.available_width() < theme::TOOLBAR_COMPACT_BELOW - 120.0;
+            // The full row (sort picker, 200 px search, check button, view switch) needs about 660 px beside
+            // the heading; with less, it would be painted over the heading's count.
+            compact = ui.available_width() < theme::TOOLBAR_COMPACT_BELOW + 60.0;
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 // Right to left: the view switch at the far right, then the search.
                 crate::bar::view_toggle(ui, &mut self.settings.view, [tl!("Show apps as cards"), tl!("Show apps as a table")]);

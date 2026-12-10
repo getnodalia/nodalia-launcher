@@ -3289,8 +3289,8 @@ fn the_rate_limit_notice_never_runs_under_the_footer_links() {
 }
 
 #[test]
-/// At 720–1180 px refresh, search, sort and view share one unclipped toolbar row without
-/// overlaps.
+/// At 720–1180 px refresh, search and view share one unclipped toolbar row without overlaps; sort
+/// shares it while there is room beside the heading and moves to a second row below that.
 fn toolbar_keeps_navigation_refresh_search_and_view_on_one_unclipped_row() {
     let (mut h, _) = harness(ViewMode::Grid, egui::Theme::Dark, true);
     for width in [720.0, 800.0, 1180.0] {
@@ -3303,8 +3303,11 @@ fn toolbar_keeps_navigation_refresh_search_and_view_on_one_unclipped_row() {
         assert!(refresh.top() > 48.0, "{width}: refresh belongs in the toolbar, not the header: {refresh:?}");
         assert!((refresh.center().y - search.center().y).abs() < 2.0, "{width}: refresh and search must share a row");
         assert!(refresh.right() <= search.left() + 1.0, "{width}: refresh overlaps search: {refresh:?}, {search:?}");
-        assert!(refresh.right() <= sort.left() + 1.0, "{width}: sort overlaps refresh: {refresh:?}, {sort:?}");
-        assert!(sort.right() <= search.left() + 1.0, "{width}: sort overlaps search: {sort:?}, {search:?}");
+        let sort_on_second_row = sort.top() >= refresh.bottom();
+        if !sort_on_second_row {
+            assert!(refresh.right() <= sort.left() + 1.0, "{width}: sort overlaps refresh: {refresh:?}, {sort:?}");
+            assert!(sort.right() <= search.left() + 1.0, "{width}: sort overlaps search: {sort:?}, {search:?}");
+        }
         assert!(search.right() <= view.left() + 1.0 && view.right() <= width, "{width}: search overlaps view or view is clipped");
         for (label, rect) in [("refresh", refresh), ("search", search), ("sort", sort), ("view", view)] {
             assert!(rect.left() >= 0.0 && rect.right() <= width, "{width}: {label} is outside the window: {rect:?}");

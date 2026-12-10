@@ -83,11 +83,15 @@ fn events() -> Vec<Event> {
 }
 
 fn harness(view: ViewMode) -> Harness<'static, Option<LauncherUi>> {
+    harness_wide(view, 1180.0)
+}
+
+fn harness_wide(view: ViewMode, width: f32) -> Harness<'static, Option<LauncherUi>> {
     nodalia_launcher_ui_egui::i18n::set_test_lang(nodalia_launcher_ui_egui::i18n::Lang::EN);
     let mut backend = Some(Fake { events: events(), clock: Rc::new(Cell::new(NOW)) });
     let settings =
         Settings { view, notify: false, language: "es".into(), theme: nodalia_launcher_ui_egui::theme::ThemeChoice::Dark, ..Settings::default() };
-    Harness::builder().with_size(egui::vec2(1180.0, 900.0)).with_theme(egui::Theme::Dark).build_ui_state(
+    Harness::builder().with_size(egui::vec2(width, 900.0)).with_theme(egui::Theme::Dark).build_ui_state(
         move |ui, state: &mut Option<LauncherUi>| {
             if state.is_none()
                 && let Some(b) = backend.take()
@@ -129,4 +133,20 @@ fn spanish_ui_translates_labels_dates_and_messages() {
     snapshot(&mut table, "table-es-dark");
     table.get_by_label("Instalada");
     assert!(table.query_all_by_label_contains("ago. 2026").count() >= 1);
+}
+
+#[test]
+fn the_app_count_never_hides_under_the_check_button() {
+    for width in [820.0, 900.0, 1000.0, 1180.0] {
+        let mut h = harness_wide(ViewMode::Grid, width);
+        h.run_steps(8);
+        h.get_by_label("Aplicaciones instaladas").click();
+        h.run_steps(6);
+        snapshot(&mut h, &format!("count-{width}"));
+        // The heading's count sits in the toolbar row, above the first card: it must clear the check button.
+        let check = h.get_by_label("Buscar actualizaciones").rect();
+        for count in h.get_all_by_label("2").filter(|n| n.rect().top() < 110.0 && n.rect().left() > 260.0) {
+            assert!(!count.rect().intersects(check), "at {width} px the count {:?} is under the check button {check:?}", count.rect());
+        }
+    }
 }
