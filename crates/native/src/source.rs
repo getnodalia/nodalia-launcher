@@ -246,6 +246,10 @@ impl GitHubSource {
                 // A release the pages route made earlier has no notes yet: the repo's own file has them.
                 known.notes = self.pages_notes(repo, &tag);
             }
+            if known.published_at.is_none() {
+                // An answer the pages route made before it learned the date.
+                known.published_at = self.pages_date(repo, &tag);
+            }
             if known != *r || files_listed != e.files_listed {
                 self.store(repo, Entry { release: Some(known.clone()), files_listed, fetched_at: crate::now(), ..e });
             }
@@ -281,6 +285,7 @@ impl GitHubSource {
             false
         };
         r.notes = self.pages_notes(repo, &tag);
+        r.published_at = self.pages_date(repo, &tag);
         // A release whose page couldn't be read isn't remembered, so the next check asks again.
         if listed {
             self.store(repo, Entry { etag: None, release: Some(r.clone()), prereleases, fetched_at: crate::now(), files_listed: true });
@@ -337,6 +342,21 @@ impl GitHubSource {
             }
             Fetched::NotModified => Err("GitHub returned no version list. Try again.".into()),
         }
+    }
+
+    /// When the release `tag` was published, without the API: `releases.atom` lists the date of
+    /// each of the ten latest releases and costs no quota. `None` when the feed cannot be read or
+    /// does not name the tag; the date is a convenience, never a reason to fail a check.
+    fn pages_date(&self, repo: &str, tag: &str) -> Option<i64> {
+        let feed = match self.http.get_text(&format!("https://github.com/{repo}/releases.atom")) {
+            Ok(Some(feed)) => feed,
+            Ok(None) => return None,
+            Err(e) => {
+                log::debug!("{repo}: the date of {tag}: {e}");
+                return None;
+            }
+        };
+        date_in_feed(&feed, repo, tag)
     }
 
     /// The release's notes without the API: every app keeps them in `docs/release-notes/<tag>.md`
@@ -558,10 +578,25 @@ impl ReleaseSource for GitHubSource {
     }
 }
 
+/// The date `feed` (`releases.atom`) gives for the release `tag` of `repo`.
+fn date_in_feed(feed: &str, repo: &str, tag: &str) -> Option<i64> {
+    release::parse_release_feed(feed, repo).into_iter().find(|entry| entry.tag == tag).and_then(|entry| entry.updated)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use std::cell::Cell;
+
+    #[test]
+    fn the_feed_dates_a_release_the_pages_route_found() {
+        let feed = r#"<feed><entry><link rel="alternate" href="https://github.com/getnodalia/lienzo/releases/tag/v0.6.0"/><updated>2026-12-09T10:00:00Z</updated></entry>
+            <entry><link rel="alternate" href="https://github.com/getnodalia/lienzo/releases/tag/v0.5.0"/><updated>2026-12-01T10:00:00Z</updated></entry></feed>"#;
+        assert_eq!(date_in_feed(feed, "getnodalia/lienzo", "v0.6.0"), Some(1_796_810_400));
+        assert!(date_in_feed(feed, "getnodalia/lienzo", "v0.5.0").is_some());
+        assert_eq!(date_in_feed(feed, "getnodalia/lienzo", "v0.7.0"), None, "a tag the feed does not list has no date");
+        assert_eq!(date_in_feed("not a feed", "getnodalia/lienzo", "v0.6.0"), None);
+    }
 
     const REPO: &str = "getnodalia/lienzo";
     /// What a blocked `api.github.com` leaves behind, and what github.com then says in turn.
