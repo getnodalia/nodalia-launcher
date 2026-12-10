@@ -676,3 +676,6 @@ codigo	A real terminal, F5 to run, and language servers.	Gerçek bir terminal, �
 	Installed apps	Yüklü uygulamalar
 	Suites	Paketler
 	Updates ready: {count}	Hazır güncellemeler: {count}
+	History	Geçmiş
+	Installed {version}	{version} kuruldu
+	Go back to {version}	{version} sürümüne dön

@@ -713,3 +713,6 @@ codigo	Terminal and servers	Terminal et serveurs
 codigo	A real terminal, F5 to run, and language servers.	Un vrai terminal, F5 pour exécuter et des serveurs de langage.
 	Quality report	Rapport de qualité
 	Terminal	Terminal
+	History	Historique
+	Installed {version}	{version} installée
+	Go back to {version}	Revenir à {version}

@@ -676,3 +676,6 @@ codigo	A real terminal, F5 to run, and language servers.	Pravi terminal, F5 za p
 	Installed apps	Instalirane aplikacije
 	Suites	Paketi
 	Updates ready: {count}	Spremna ažuriranja: {count}
+	History	Historija
+	Installed {version}	Instalirana {version}
+	Go back to {version}	Vrati na {version}

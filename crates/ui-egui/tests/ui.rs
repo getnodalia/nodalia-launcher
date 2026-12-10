@@ -125,6 +125,19 @@ fn release(id: &str, v: &str, at: i64) -> Release {
 }
 
 /// A realistic mix: updates, up-to-date apps, a download in progress, one app with no release.
+/// A Lienzo copy at `v`, as detection reports it.
+fn installed_copy(v: &str) -> Option<Installed> {
+    Some(Installed {
+        version: version::parse(v),
+        source: InstallSource::MacApp,
+        location: "/Applications/Lienzo.app".into(),
+        package: None,
+        externally_managed: false,
+        origin: None,
+        installation: None,
+    })
+}
+
 fn events() -> Vec<Event> {
     let mut ev = Vec::new();
     let versions = [
@@ -3167,6 +3180,27 @@ fn details_drawer_in_the_light_theme() {
     h.run_steps(10);
     snapshot(&mut h, "details-light");
     h.get_all_by_label_contains("The image editor you already know how to use").last().unwrap();
+}
+
+#[test]
+/// An app updated while the launcher watched lists the change on its page and offers the way back.
+fn a_details_page_lists_the_versions_the_launcher_saw_and_offers_going_back() {
+    let mut ev = events();
+    ev.push(Event::Detected { app: "lienzo".into(), installed: installed_copy("0.5.0") });
+    let (mut h, sent) = harness_with(ev, ViewMode::Grid, egui::Theme::Dark, true, 1.0);
+    h.run_steps(8);
+    h.get_by_label("Lienzo details").click();
+    h.run_steps(10);
+    h.get_by_label("History").scroll_to_me();
+    h.run_steps(4);
+    h.get_by_label("0.4.1 → 0.5.0");
+    snapshot(&mut h, "details-history-dark");
+    h.get_by_label("Go back to 0.4.1").click();
+    h.run_steps(10);
+    // Going back only opens the version dialog on that version: nothing installs until its own button.
+    assert_eq!(sent.borrow().iter().filter(|c| matches!(c, Command::Install { .. })).count(), 0);
+    h.get_by_role_and_label(egui::accesskit::Role::ComboBox, "Version");
+    assert!(sent.borrow().iter().any(|c| matches!(c, Command::ListVersions { app } if app == "lienzo")));
 }
 
 #[test]

@@ -717,3 +717,6 @@ codigo	Terminal and servers	ターミナルとサーバー
 codigo	A real terminal, F5 to run, and language servers.	本物のターミナル、F5 で実行、言語サーバー対応。
 	Quality report	品質レポート
 	Terminal	ターミナル
+	History	履歴
+	Installed {version}	{version} をインストール
+	Go back to {version}	{version} に戻す

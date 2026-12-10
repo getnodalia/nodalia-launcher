@@ -676,3 +676,6 @@ codigo	A real terminal, F5 to run, and language servers.	En riktig terminal, F5 
 	Installed apps	Installerade appar
 	Suites	Paket
 	Updates ready: {count}	Uppdateringar redo: {count}
+	History	Historik
+	Installed {version}	{version} installerad
+	Go back to {version}	Gå tillbaka till {version}

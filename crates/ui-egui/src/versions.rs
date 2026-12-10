@@ -20,6 +20,48 @@ impl LauncherUi {
         }
     }
 
+    /// The version changes this computer has seen for `entry`, newest first, each older version
+    /// with a button that opens the version dialog on it. Nothing is installed until that dialog's
+    /// own button is pressed.
+    pub(crate) fn history_section(&mut self, ui: &mut Ui, entry: &crate::model::AppEntry, t: &Tokens) {
+        const SHOWN: usize = 5;
+        let id = entry.app.id;
+        let rows: Vec<crate::settings::HistoryEntry> = self.settings.history.iter().rev().filter(|h| h.app == id).take(SHOWN).cloned().collect();
+        if rows.is_empty() {
+            return;
+        }
+        let installed = entry.installed.as_ref().and_then(|i| i.version.as_ref()).map(ToString::to_string);
+        let can_go_back = self.caps.manage_apps && entry.job.is_none() && !id.is_empty();
+        ui.add_space(14.0);
+        widgets::caption(ui, tl!("History"), t.faint);
+        ui.add_space(4.0);
+        let mut go_back = None;
+        for h in &rows {
+            ui.horizontal(|ui| {
+                let change = match &h.from {
+                    Some(from) => format!("{from} → {}", h.to),
+                    None => crate::fmt(tl!("Installed {version}"), &[("version", &h.to)]),
+                };
+                ui.label(RichText::new(change).color(t.ink));
+                ui.label(RichText::new(crate::views::date_text(h.at)).color(t.muted));
+                if let Some(from) = h.from.as_ref().filter(|f| can_go_back && installed.as_ref() != Some(*f)) {
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        let label = crate::fmt(tl!("Go back to {version}"), &[("version", from)]);
+                        if widgets::button(ui, &label, Kind::Secondary, 160.0).clicked() {
+                            go_back = Some(from.clone());
+                        }
+                    });
+                }
+            });
+        }
+        if let Some(from) = go_back {
+            self.open_versions(id);
+            self.settings.versions.insert(id.to_string(), VersionTrack::Pinned(format!("v{from}")));
+            self.configure();
+            self.check_now_from_ui();
+        }
+    }
+
     /// A lock beside a version opens a confirmation; clicking it never changes the saved choice.
     pub(crate) fn version_lock(&mut self, ui: &mut Ui, id: &str) {
         let Some(tag) = self.pinned_version(id).map(str::to_string) else { return };

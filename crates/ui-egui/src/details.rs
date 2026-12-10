@@ -249,6 +249,7 @@ impl LauncherUi {
             ui.add_space(14.0);
             self.release_section(ui, entry, details, t, 2);
         }
+        self.history_section(ui, entry, t);
     }
 
     /// The apps before and after `id` in the order the grid shows them (wrapping round), among

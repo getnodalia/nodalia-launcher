@@ -676,3 +676,6 @@ codigo	A real terminal, F5 to run, and language servers.	진짜 터미널, F5로
 	Installed apps	설치된 앱
 	Suites	제품군
 	Updates ready: {count}	업데이트 준비됨: {count}
+	History	기록
+	Installed {version}	{version} 설치됨
+	Go back to {version}	{version}(으)로 되돌리기

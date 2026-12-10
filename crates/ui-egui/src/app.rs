@@ -632,6 +632,7 @@ impl LauncherUi {
                 true
             }
             Event::Detected { app, installed } => {
+                self.record_change(&app, installed.as_ref());
                 if let Some(e) = self.entry_mut(&app) {
                     if installed.is_none() {
                         e.disk = None;
@@ -723,6 +724,26 @@ impl LauncherUi {
     }
 
     /// Summarizes a job's end as a toast; cancellations have their own messages.
+    /// Notes a version change the launcher is seeing happen. The first detection after start-up only
+    /// tells what was already there, so it is not a change.
+    fn record_change(&mut self, app: &str, installed: Option<&nodalia_launcher_core::status::Installed>) {
+        let Some(entry) = self.entry(app) else { return };
+        if !entry.detected {
+            return;
+        }
+        let before = entry.installed.as_ref().and_then(|i| i.version.as_ref()).map(ToString::to_string);
+        let after = installed.and_then(|i| i.version.as_ref()).map(ToString::to_string);
+        let Some(to) = after else { return };
+        if before.as_ref() == Some(&to) {
+            return;
+        }
+        let at = self.backend.now();
+        let history = &mut self.settings.history;
+        history.push(crate::settings::HistoryEntry { app: app.to_string(), from: before, to, at });
+        let extra = history.len().saturating_sub(crate::settings::HISTORY_LIMIT);
+        history.drain(..extra);
+    }
+
     fn on_job_finished(&mut self, app: String, result: Result<String, String>) {
         let launcher = app == nodalia_launcher_core::catalog::LAUNCHER_ID;
         // What the job was doing when it ended says what a cancellation called off.
@@ -1348,6 +1369,34 @@ mod tests {
         let mut output = ctx.run_ui(input, |ui| launcher.ui(ui, &mut NoHost));
         // This logic-only harness has no renderer to receive texture uploads.
         output.textures_delta.clear();
+    }
+
+    /// A copy of `lienzo` at `version`, as detection reports it.
+    fn lienzo_at(version: &str) -> Option<nodalia_launcher_core::status::Installed> {
+        use nodalia_launcher_core::status::{InstallSource, Installed};
+        Some(Installed {
+            version: nodalia_launcher_core::version::parse(version),
+            source: InstallSource::MacApp,
+            location: "/Applications/Lienzo.app".into(),
+            package: None,
+            externally_managed: false,
+            origin: None,
+            installation: None,
+        })
+    }
+
+    #[test]
+    fn a_version_change_is_kept_in_the_history_but_the_first_detection_is_not() {
+        let (mut ui, _sent, _ctx) = launcher();
+        ui.handle(Event::Detected { app: "lienzo".into(), installed: lienzo_at("0.5.0") });
+        assert!(ui.settings.history.is_empty(), "what was already installed is not a change");
+        ui.handle(Event::Detected { app: "lienzo".into(), installed: lienzo_at("0.5.0") });
+        assert!(ui.settings.history.is_empty(), "the same version again is not a change");
+        ui.handle(Event::Detected { app: "lienzo".into(), installed: lienzo_at("0.6.0") });
+        ui.handle(Event::Detected { app: "lienzo".into(), installed: None });
+        let h = &ui.settings.history;
+        assert_eq!(h.len(), 1, "an uninstall is not recorded: {h:?}");
+        assert_eq!((h[0].app.as_str(), h[0].from.as_deref(), h[0].to.as_str()), ("lienzo", Some("0.5.0"), "0.6.0"));
     }
 
     /// Counts the `Install` commands in `sent`, ignoring every other command.

@@ -714,3 +714,6 @@ codigo	Terminal and servers	Терминал и серверы
 codigo	A real terminal, F5 to run, and language servers.	Настоящий терминал, F5 для запуска и языковые серверы.
 	Quality report	Отчёт о качестве
 	Terminal	Терминал
+	History	История
+	Installed {version}	Установлена {version}
+	Go back to {version}	Вернуться к {version}

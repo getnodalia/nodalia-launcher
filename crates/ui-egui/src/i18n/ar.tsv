@@ -676,3 +676,6 @@ codigo	A real terminal, F5 to run, and language servers.	طرفية حقيقية
 	Installed apps	التطبيقات المثبّتة
 	Suites	المجموعات
 	Updates ready: {count}	تحديثات جاهزة: {count}
+	History	السجل
+	Installed {version}	تم تثبيت {version}
+	Go back to {version}	العودة إلى {version}
