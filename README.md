@@ -43,6 +43,9 @@ or system tray.
 Every download comes only from Nodalia's release pages on GitHub and is verified against its
 published SHA-256 before it is installed. A running app is never replaced.
 
+**Support Nodalia** opens the [Nodalia Development Fund](https://getnodalia.com/sponsor/) in your
+browser. Sponsorship is voluntary and every Launcher feature is free.
+
 ## Interface languages
 
 English, Spanish (Español), German (Deutsch), French (Français), Brazilian Portuguese (Português
