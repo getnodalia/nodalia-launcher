@@ -73,7 +73,7 @@ impl LauncherUi {
         tiles(ui, installed.len(), 210.0, APP_TILE_H, |ui, i, rect| {
             let id = installed[i];
             let detail = self.entry(id).and_then(|e| e.installed.as_ref()).and_then(|i| i.version.as_ref()).map(|v| v.to_string());
-            self.app_tile(ui, &t, id, rect, detail.unwrap_or_default(), String::new());
+            self.app_tile(ui, &t, ("continue", id), rect, detail.unwrap_or_default(), String::new());
         });
         ui.add_space(28.0);
         self.section(ui, &t, tl!("New releases"));
@@ -86,7 +86,7 @@ impl LauncherUi {
                 .and_then(|e| e.release())
                 .map(|r| (release_line(r), excerpt(&crate::notes::normalise(&r.notes, code))))
                 .unwrap_or_default();
-            self.app_tile(ui, &t, id, rect, detail, what);
+            self.app_tile(ui, &t, ("news", id), rect, detail, what);
         });
         ui.add_space(28.0);
         self.section(ui, &t, tl!("By discipline"));
@@ -167,9 +167,9 @@ impl LauncherUi {
 
     /// One app on a tile: its icon, its name, `detail` (a version, a date) and, on a taller tile,
     /// `what` changed. A click opens its page.
-    fn app_tile(&mut self, ui: &mut Ui, t: &Tokens, id: &'static str, rect: Rect, detail: String, what: String) {
+    fn app_tile(&mut self, ui: &mut Ui, t: &Tokens, (section, id): (&'static str, &'static str), rect: Rect, detail: String, what: String) {
         let Some(app) = self.entry(id).map(|e| e.app) else { return };
-        let resp = ui.interact(rect, ui.scope_id().with(("tile", id, what.is_empty())), Sense::click());
+        let resp = ui.interact(rect, ui.scope_id().with(("tile", section, id)), Sense::click());
         tile_chrome(ui, t, rect, &resp, Some(theme::rgb(app.color)));
         let icon = Rect::from_min_size(rect.min + vec2(14.0, (rect.height() - TILE_ICON) / 2.0), vec2(TILE_ICON, TILE_ICON));
         if let Some(image) = crate::icons::app_image(ui.ctx(), id, true) {
