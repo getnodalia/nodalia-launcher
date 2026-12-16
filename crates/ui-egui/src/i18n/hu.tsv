@@ -723,3 +723,41 @@ codigo	A real terminal, F5 to run, and language servers.	Valódi terminál, F5 a
 	Only update at certain hours	Csak bizonyos órákban frissítsen
 	From	Ettől
 	to	eddig
+	A key is saved in the keychain	A kulcs a kulcstartóban van mentve
+	AI assistant	AI-asszisztens
+	API key	API-kulcs
+	Accounts	Fiókok
+	Add account	Fiók hozzáadása
+	Apply as it goes	Azonnali alkalmazás
+	Ask first	Először kérdezzen
+	Changes to the document	Változtatások a dokumentumban
+	Checking the keychain…	Kulcstartó ellenőrzése…
+	Choose the folder.	Válassza ki a mappát.
+	Cloud	Felhő
+	Could not save: {detail}	Nem sikerült menteni: {detail}
+	Default	Alapértelmezett
+	Edit	Szerkesztés
+	Enter the server address.	Adja meg a kiszolgáló címét.
+	Folder	Mappa
+	Leave empty to keep the saved password	Hagyja üresen a mentett jelszó megtartásához
+	Make default	Alapértelmezetté tétel
+	Model	Modell
+	No cloud yet. Connect your own WebDAV server (Nextcloud, ownCloud, a NAS) or a folder that another program keeps in sync.	Még nincs felhő. Csatlakoztasson saját WebDAV-kiszolgálót (Nextcloud, ownCloud, NAS), vagy olyan mappát, amelyet egy másik program szinkronban tart.
+	No key saved	Nincs mentett kulcs
+	Password	Jelszó
+	Provider	Szolgáltató
+	Remove key	Kulcs eltávolítása
+	Save key	Kulcs mentése
+	Server address	Kiszolgáló címe
+	Set up your cloud and your AI assistant here once and every Nodalia app uses them. An app can still choose its own in its preferences.	Itt egyszer állítsa be a felhőt és az AI-asszisztenst, és minden Nodalia-alkalmazás ezeket használja. Egy alkalmazás a beállításaiban továbbra is választhat sajátot.
+	Show the assistant in the apps	Asszisztens megjelenítése az alkalmazásokban
+	Synced folder	Szinkronizált mappa
+	Test connection	Kapcsolat tesztelése
+	The connection failed: {detail}	A kapcsolat sikertelen: {detail}
+	The connection works.	A kapcsolat működik.
+	The keychain is not available: the key lasts until the launcher closes	A kulcstartó nem érhető el: a kulcs az indító bezárásáig marad meg
+	The password could not be kept in the keychain: {detail}	A jelszót nem sikerült a kulcstartóban megőrizni: {detail}
+	The password stays in your system's keychain.	A jelszó a rendszer kulcstartójában marad.
+	Use an https:// address. http:// works only for a server on your own network.	Használjon https:// címet. A http:// csak a saját hálózatán lévő kiszolgálónál működik.
+	User name	Felhasználónév
+	WebDAV server	WebDAV-kiszolgáló

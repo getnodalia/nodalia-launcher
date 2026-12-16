@@ -684,3 +684,41 @@ codigo	A real terminal, F5 to run, and language servers.	Một terminal thật, 
 	Only update at certain hours	Chỉ cập nhật vào một số giờ
 	From	Từ
 	to	đến
+	A key is saved in the keychain	Khóa đã được lưu vào chuỗi khóa
+	AI assistant	Trợ lý AI
+	API key	Khóa API
+	Accounts	Tài khoản
+	Add account	Thêm tài khoản
+	Apply as it goes	Áp dụng ngay khi thay đổi
+	Ask first	Hỏi trước
+	Changes to the document	Thay đổi trong tài liệu
+	Checking the keychain…	Đang kiểm tra chuỗi khóa…
+	Choose the folder.	Chọn thư mục.
+	Cloud	Đám mây
+	Could not save: {detail}	Không thể lưu: {detail}
+	Default	Mặc định
+	Edit	Chỉnh sửa
+	Enter the server address.	Nhập địa chỉ máy chủ.
+	Folder	Thư mục
+	Leave empty to keep the saved password	Để trống để giữ mật khẩu đã lưu
+	Make default	Đặt làm mặc định
+	Model	Mô hình
+	No cloud yet. Connect your own WebDAV server (Nextcloud, ownCloud, a NAS) or a folder that another program keeps in sync.	Chưa có đám mây. Hãy kết nối máy chủ WebDAV của riêng bạn (Nextcloud, ownCloud, NAS) hoặc một thư mục do chương trình khác đồng bộ.
+	No key saved	Chưa lưu khóa nào
+	Password	Mật khẩu
+	Provider	Nhà cung cấp
+	Remove key	Xóa khóa
+	Save key	Lưu khóa
+	Server address	Địa chỉ máy chủ
+	Set up your cloud and your AI assistant here once and every Nodalia app uses them. An app can still choose its own in its preferences.	Thiết lập đám mây và trợ lý AI tại đây một lần, mọi ứng dụng Nodalia sẽ dùng chung. Ứng dụng vẫn có thể chọn riêng trong phần tùy chọn của mình.
+	Show the assistant in the apps	Hiển thị trợ lý trong ứng dụng
+	Synced folder	Thư mục đồng bộ
+	Test connection	Kiểm tra kết nối
+	The connection failed: {detail}	Kết nối thất bại: {detail}
+	The connection works.	Kết nối hoạt động.
+	The keychain is not available: the key lasts until the launcher closes	Không có chuỗi khóa: khóa chỉ được giữ đến khi trình khởi chạy đóng
+	The password could not be kept in the keychain: {detail}	Không thể giữ mật khẩu trong chuỗi khóa: {detail}
+	The password stays in your system's keychain.	Mật khẩu được giữ trong chuỗi khóa của hệ thống.
+	Use an https:// address. http:// works only for a server on your own network.	Dùng địa chỉ https://. http:// chỉ hoạt động với máy chủ trong mạng nội bộ của bạn.
+	User name	Tên người dùng
+	WebDAV server	Máy chủ WebDAV

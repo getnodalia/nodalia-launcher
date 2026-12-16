@@ -692,3 +692,41 @@ codigo	A real terminal, F5 to run, and language servers.	Skutečný terminál, F
 	Only update at certain hours	Aktualizovat jen v určité hodiny
 	From	Od
 	to	do
+	A key is saved in the keychain	Klíč je uložen v klíčence
+	AI assistant	AI asistent
+	API key	API klíč
+	Accounts	Účty
+	Add account	Přidat účet
+	Apply as it goes	Použít průběžně
+	Ask first	Nejdřív se zeptat
+	Changes to the document	Změny dokumentu
+	Checking the keychain…	Kontrola klíčenky…
+	Choose the folder.	Vyberte složku.
+	Cloud	Cloud
+	Could not save: {detail}	Nepodařilo se uložit: {detail}
+	Default	Výchozí
+	Edit	Upravit
+	Enter the server address.	Zadejte adresu serveru.
+	Folder	Složka
+	Leave empty to keep the saved password	Nechte prázdné pro zachování uloženého hesla
+	Make default	Nastavit jako výchozí
+	Model	Model
+	No cloud yet. Connect your own WebDAV server (Nextcloud, ownCloud, a NAS) or a folder that another program keeps in sync.	Zatím žádný cloud. Připojte vlastní server WebDAV (Nextcloud, ownCloud, NAS) nebo složku, kterou synchronizuje jiný program.
+	No key saved	Není uložen žádný klíč
+	Password	Heslo
+	Provider	Poskytovatel
+	Remove key	Odebrat klíč
+	Save key	Uložit klíč
+	Server address	Adresa serveru
+	Set up your cloud and your AI assistant here once and every Nodalia app uses them. An app can still choose its own in its preferences.	Nastavte cloud a AI asistenta tady jednou a každá aplikace Nodalia je použije. Aplikace si v předvolbách může zvolit vlastní.
+	Show the assistant in the apps	Zobrazovat asistenta v aplikacích
+	Synced folder	Synchronizovaná složka
+	Test connection	Otestovat připojení
+	The connection failed: {detail}	Připojení selhalo: {detail}
+	The connection works.	Připojení funguje.
+	The keychain is not available: the key lasts until the launcher closes	Klíčenka není k dispozici: klíč platí, dokud se nezavře spouštěč
+	The password could not be kept in the keychain: {detail}	Heslo nelze uložit do klíčenky: {detail}
+	The password stays in your system's keychain.	Heslo zůstává v klíčence vašeho systému.
+	Use an https:// address. http:// works only for a server on your own network.	Použijte adresu https://. http:// funguje jen pro server ve vaší vlastní síti.
+	User name	Uživatelské jméno
+	WebDAV server	Server WebDAV

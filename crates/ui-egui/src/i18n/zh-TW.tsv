@@ -691,3 +691,41 @@ codigo	A real terminal, F5 to run, and language servers.	真正的終端機，F5
 	Only update at certain hours	僅在特定時段更新
 	From	從
 	to	到
+	A key is saved in the keychain	金鑰已儲存到鑰匙圈
+	AI assistant	AI 助理
+	API key	API 金鑰
+	Accounts	帳號
+	Add account	新增帳號
+	Apply as it goes	即時套用
+	Ask first	先詢問
+	Changes to the document	文件變更
+	Checking the keychain…	正在檢查鑰匙圈…
+	Choose the folder.	請選擇資料夾。
+	Cloud	雲端
+	Could not save: {detail}	無法儲存：{detail}
+	Default	預設
+	Edit	編輯
+	Enter the server address.	請輸入伺服器位址。
+	Folder	資料夾
+	Leave empty to keep the saved password	留空即可保留已儲存的密碼
+	Make default	設為預設
+	Model	模型
+	No cloud yet. Connect your own WebDAV server (Nextcloud, ownCloud, a NAS) or a folder that another program keeps in sync.	尚無雲端。請連接您自己的 WebDAV 伺服器（Nextcloud、ownCloud、NAS），或連接由其他程式同步的資料夾。
+	No key saved	未儲存金鑰
+	Password	密碼
+	Provider	提供者
+	Remove key	移除金鑰
+	Save key	儲存金鑰
+	Server address	伺服器位址
+	Set up your cloud and your AI assistant here once and every Nodalia app uses them. An app can still choose its own in its preferences.	請在這裡一次設定好雲端與 AI 助理，所有 Nodalia 應用程式都會共用。應用程式仍可在自己的偏好設定中選擇其他設定。
+	Show the assistant in the apps	在應用程式中顯示助理
+	Synced folder	同步資料夾
+	Test connection	測試連線
+	The connection failed: {detail}	連線失敗：{detail}
+	The connection works.	連線正常。
+	The keychain is not available: the key lasts until the launcher closes	鑰匙圈無法使用：金鑰會保留到啟動器關閉為止
+	The password could not be kept in the keychain: {detail}	無法將密碼儲存到鑰匙圈：{detail}
+	The password stays in your system's keychain.	密碼會儲存在系統的鑰匙圈中。
+	Use an https:// address. http:// works only for a server on your own network.	請使用 https:// 位址。http:// 僅適用於您自己網路內的伺服器。
+	User name	使用者名稱
+	WebDAV server	WebDAV 伺服器

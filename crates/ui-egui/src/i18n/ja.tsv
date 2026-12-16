@@ -725,3 +725,41 @@ codigo	A real terminal, F5 to run, and language servers.	本物のターミナ�
 	Only update at certain hours	特定の時間帯にのみ更新する
 	From	開始
 	to	終了
+	A key is saved in the keychain	キーはキーチェーンに保存されています
+	AI assistant	AIアシスタント
+	API key	APIキー
+	Accounts	アカウント
+	Add account	アカウントを追加
+	Apply as it goes	編集中に適用
+	Ask first	確認してから
+	Changes to the document	ドキュメントへの変更
+	Checking the keychain…	キーチェーンを確認しています…
+	Choose the folder.	フォルダを選択してください。
+	Cloud	クラウド
+	Could not save: {detail}	保存できませんでした：{detail}
+	Default	デフォルト
+	Edit	編集
+	Enter the server address.	サーバーのアドレスを入力してください。
+	Folder	フォルダ
+	Leave empty to keep the saved password	保存済みのパスワードを維持するには空欄のままにしてください
+	Make default	デフォルトに設定
+	Model	モデル
+	No cloud yet. Connect your own WebDAV server (Nextcloud, ownCloud, a NAS) or a folder that another program keeps in sync.	まだクラウドがありません。自分のWebDAVサーバー（Nextcloud、ownCloud、NASなど）や、他のプログラムが同期しているフォルダを接続してください。
+	No key saved	保存されたキーはありません
+	Password	パスワード
+	Provider	プロバイダー
+	Remove key	キーを削除
+	Save key	キーを保存
+	Server address	サーバーのアドレス
+	Set up your cloud and your AI assistant here once and every Nodalia app uses them. An app can still choose its own in its preferences.	ここでクラウドとAIアシスタントを一度設定すれば、すべてのNodaliaアプリで使えます。アプリごとに、その設定画面で別のものを選ぶこともできます。
+	Show the assistant in the apps	アプリでアシスタントを表示
+	Synced folder	同期フォルダ
+	Test connection	接続をテスト
+	The connection failed: {detail}	接続に失敗しました：{detail}
+	The connection works.	接続は正常に動作しています。
+	The keychain is not available: the key lasts until the launcher closes	キーチェーンを利用できません：キーはランチャーを閉じるまで有効です
+	The password could not be kept in the keychain: {detail}	パスワードをキーチェーンに保存できませんでした：{detail}
+	The password stays in your system's keychain.	パスワードはシステムのキーチェーンに保管されます。
+	Use an https:// address. http:// works only for a server on your own network.	https://のアドレスを使用してください。http://は、自分のネットワーク内のサーバーでのみ使えます。
+	User name	ユーザー名
+	WebDAV server	WebDAVサーバー

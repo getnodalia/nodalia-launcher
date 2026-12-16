@@ -723,3 +723,41 @@ codigo	A real terminal, F5 to run, and language servers.	Ein echtes Terminal, F5
 	Only update at certain hours	Nur zu bestimmten Uhrzeiten aktualisieren
 	From	Von
 	to	bis
+	A key is saved in the keychain	Ein Schlüssel wird im Schlüsselbund gespeichert
+	AI assistant	KI-Assistent
+	API key	API-Schlüssel
+	Accounts	Konten
+	Add account	Konto hinzufügen
+	Apply as it goes	Sofort übernehmen
+	Ask first	Vorher fragen
+	Changes to the document	Änderungen am Dokument
+	Checking the keychain…	Schlüsselbund wird geprüft…
+	Choose the folder.	Wählen Sie den Ordner aus.
+	Cloud	Cloud
+	Could not save: {detail}	Speichern nicht möglich: {detail}
+	Default	Standard
+	Edit	Bearbeiten
+	Enter the server address.	Geben Sie die Serveradresse ein.
+	Folder	Ordner
+	Leave empty to keep the saved password	Leer lassen, um das gespeicherte Passwort beizubehalten
+	Make default	Als Standard festlegen
+	Model	Modell
+	No cloud yet. Connect your own WebDAV server (Nextcloud, ownCloud, a NAS) or a folder that another program keeps in sync.	Noch keine Cloud. Verbinden Sie Ihren eigenen WebDAV-Server (Nextcloud, ownCloud, ein NAS) oder einen Ordner, den ein anderes Programm synchron hält.
+	No key saved	Kein Schlüssel gespeichert
+	Password	Passwort
+	Provider	Anbieter
+	Remove key	Schlüssel entfernen
+	Save key	Schlüssel speichern
+	Server address	Serveradresse
+	Set up your cloud and your AI assistant here once and every Nodalia app uses them. An app can still choose its own in its preferences.	Richten Sie Ihre Cloud und Ihren KI-Assistenten hier einmal ein, dann nutzen alle Nodalia-Apps sie. Eine App kann in ihren Einstellungen trotzdem eigene wählen.
+	Show the assistant in the apps	Assistenten in den Apps anzeigen
+	Synced folder	Synchronisierter Ordner
+	Test connection	Verbindung testen
+	The connection failed: {detail}	Die Verbindung ist fehlgeschlagen: {detail}
+	The connection works.	Die Verbindung funktioniert.
+	The keychain is not available: the key lasts until the launcher closes	Der Schlüsselbund ist nicht verfügbar: Der Schlüssel gilt, bis der Launcher geschlossen wird
+	The password could not be kept in the keychain: {detail}	Das Passwort konnte nicht im Schlüsselbund gespeichert werden: {detail}
+	The password stays in your system's keychain.	Das Passwort bleibt im Schlüsselbund Ihres Systems.
+	Use an https:// address. http:// works only for a server on your own network.	Verwenden Sie eine https://-Adresse. http:// funktioniert nur für einen Server im eigenen Netzwerk.
+	User name	Benutzername
+	WebDAV server	WebDAV-Server

@@ -26,6 +26,9 @@ sys-locale = "0.3"
 skrifa = { version = "0.44", default-features = false, features = ["std"] }
 # The system time zone, so dates read as this computer's calendar; already in the desktop build.
 jiff = { workspace = true }
+# The accounts the apps share: the cloud, and the AI assistant's provider and keys (no egui feature).
+nodalia-cloud = { workspace = true }
+nodalia-assistant = { workspace = true }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 # The browser's time zone, for the same dates.

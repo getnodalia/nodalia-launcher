@@ -190,6 +190,9 @@ pub struct LauncherUi {
     pub(crate) home: bool,
     /// Whether the What's new page is showing instead of a list.
     pub(crate) news: bool,
+    /// Whether the Accounts page is showing instead of a list.
+    pub(crate) accounts: bool,
+    pub(crate) accounts_state: crate::accounts::Page,
     /// The app the drawer is drawn for: it outlives `detail` while the drawer slides out.
     pub(crate) detail_shown: Option<String>,
     /// Which screenshot the drawer shows.
@@ -338,6 +341,8 @@ impl LauncherUi {
             detail: None,
             home: false,
             news: false,
+            accounts: false,
+            accounts_state: Default::default(),
             detail_shown: None,
             detail_shot: 0,
             detail_zoom: false,
@@ -1094,12 +1099,20 @@ impl LauncherUi {
         egui::CentralPanel::default()
             .frame(egui::Frame::new().fill(tokens.bg).inner_margin(egui::Margin { left: 24, right: 24, top: 18, bottom: 0 }))
             .show(ui, |ui| {
-                if self.home || self.news {
+                if self.home || self.news || self.accounts {
                     if narrow {
                         self.chips(ui);
                         ui.add_space(12.0);
                     }
-                    egui::ScrollArea::vertical().auto_shrink(false).show(ui, |ui| if self.news { self.news_page(ui) } else { self.discover(ui) });
+                    egui::ScrollArea::vertical().auto_shrink(false).show(ui, |ui| {
+                        if self.accounts {
+                            self.accounts_page(ui, host);
+                        } else if self.news {
+                            self.news_page(ui);
+                        } else {
+                            self.discover(ui);
+                        }
+                    });
                     return;
                 }
                 let ids = self.visible_ids();

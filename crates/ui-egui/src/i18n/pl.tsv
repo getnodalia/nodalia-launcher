@@ -724,3 +724,41 @@ codigo	A real terminal, F5 to run, and language servers.	Prawdziwy terminal, F5 
 	Only update at certain hours	Aktualizuj tylko o określonych godzinach
 	From	Od
 	to	do
+	A key is saved in the keychain	Klucz został zapisany w pęku kluczy
+	AI assistant	Asystent AI
+	API key	Klucz API
+	Accounts	Konta
+	Add account	Dodaj konto
+	Apply as it goes	Stosuj na bieżąco
+	Ask first	Zapytaj najpierw
+	Changes to the document	Zmiany w dokumencie
+	Checking the keychain…	Sprawdzanie pęku kluczy…
+	Choose the folder.	Wybierz folder.
+	Cloud	Chmura
+	Could not save: {detail}	Nie udało się zapisać: {detail}
+	Default	Domyślne
+	Edit	Edytuj
+	Enter the server address.	Wpisz adres serwera.
+	Folder	Folder
+	Leave empty to keep the saved password	Pozostaw puste, aby zachować zapisane hasło
+	Make default	Ustaw jako domyślne
+	Model	Model
+	No cloud yet. Connect your own WebDAV server (Nextcloud, ownCloud, a NAS) or a folder that another program keeps in sync.	Nie masz jeszcze chmury. Połącz własny serwer WebDAV (Nextcloud, ownCloud, NAS) lub folder, który synchronizuje inny program.
+	No key saved	Brak zapisanego klucza
+	Password	Hasło
+	Provider	Dostawca
+	Remove key	Usuń klucz
+	Save key	Zapisz klucz
+	Server address	Adres serwera
+	Set up your cloud and your AI assistant here once and every Nodalia app uses them. An app can still choose its own in its preferences.	Skonfiguruj tutaj raz chmurę i asystenta AI, a będą z nich korzystać wszystkie aplikacje Nodalia. Aplikacja może nadal wybrać własne w swoich preferencjach.
+	Show the assistant in the apps	Pokazuj asystenta w aplikacjach
+	Synced folder	Folder synchronizowany
+	Test connection	Testuj połączenie
+	The connection failed: {detail}	Połączenie nie powiodło się: {detail}
+	The connection works.	Połączenie działa.
+	The keychain is not available: the key lasts until the launcher closes	Pęk kluczy jest niedostępny: klucz obowiązuje do zamknięcia launchera
+	The password could not be kept in the keychain: {detail}	Hasła nie udało się zachować w pęku kluczy: {detail}
+	The password stays in your system's keychain.	Hasło pozostaje w pęku kluczy systemu.
+	Use an https:// address. http:// works only for a server on your own network.	Użyj adresu https://. Adres http:// działa tylko dla serwera w Twojej sieci lokalnej.
+	User name	Nazwa użytkownika
+	WebDAV server	Serwer WebDAV

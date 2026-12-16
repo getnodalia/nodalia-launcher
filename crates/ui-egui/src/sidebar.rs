@@ -25,6 +25,8 @@ pub(crate) enum Dest {
     Discover,
     /// The latest release of every app, newest first, with what changed.
     News,
+    /// The cloud and AI assistant accounts every app shares.
+    Accounts,
     List(Filter),
     Suite(Suite),
 }
@@ -34,6 +36,7 @@ pub(crate) enum Dest {
 enum Icon {
     Discover,
     News,
+    Accounts,
     Apps,
     Installed,
     Updates,
@@ -56,6 +59,9 @@ pub(crate) struct Rows {
 impl LauncherUi {
     /// The destination the page shows now.
     pub(crate) fn dest(&self) -> Dest {
+        if self.accounts {
+            return Dest::Accounts;
+        }
         if self.news {
             return Dest::News;
         }
@@ -73,8 +79,9 @@ impl LauncherUi {
         self.detail = None;
         self.home = dest == Dest::Discover;
         self.news = dest == Dest::News;
+        self.accounts = dest == Dest::Accounts;
         match dest {
-            Dest::Discover | Dest::News => {}
+            Dest::Discover | Dest::News | Dest::Accounts => {}
             Dest::List(filter) => {
                 self.suite = None;
                 self.settings.filter = filter;
@@ -91,6 +98,7 @@ impl LauncherUi {
         match dest {
             Dest::Discover => tl!("Discover"),
             Dest::News => tl!("What's new"),
+            Dest::Accounts => tl!("Accounts"),
             Dest::List(Filter::All) => tl!("All apps"),
             Dest::List(Filter::Installed) => tl!("Installed apps"),
             Dest::List(Filter::Updates) => tl!("Updates"),
@@ -102,7 +110,7 @@ impl LauncherUi {
 
     fn dest_count(&self, dest: Dest) -> usize {
         match dest {
-            Dest::Discover | Dest::News => 0,
+            Dest::Discover | Dest::News | Dest::Accounts => 0,
             Dest::List(filter) => self.count(filter),
             Dest::Suite(suite) => self.count_suite(suite),
         }
@@ -123,7 +131,9 @@ impl LauncherUi {
             lists.push((Dest::List(Filter::Hidden), Icon::Hidden));
         }
         let suites = Suite::ALL.into_iter().filter(|s| self.count_suite(*s) > 0).map(|s| (Dest::Suite(s), Icon::Suite(s))).collect();
-        Rows { lists, suites, pinned: Vec::new() }
+        // The accounts are the desktop's: a browser has no keychain to keep them in.
+        let pinned = if cfg!(target_arch = "wasm32") { Vec::new() } else { vec![(Dest::Accounts, Icon::Accounts)] };
+        Rows { lists, suites, pinned }
     }
 
     /// The side bar's contents, inside its island.
@@ -183,7 +193,8 @@ impl LauncherUi {
         // The number gets its own column on the right; the label takes what is left and is cut
         // with an ellipsis instead of running underneath it.
         let hot = matches!(dest, Dest::List(Filter::Updates)) && count > 0;
-        let mut show_count = !matches!(dest, Dest::Discover | Dest::News) && (count > 0 || !matches!(dest, Dest::List(Filter::Updates)));
+        let mut show_count =
+            !matches!(dest, Dest::Discover | Dest::News | Dest::Accounts) && (count > 0 || !matches!(dest, Dest::List(Filter::Updates)));
         let mut label_right = rect.right() - 10.0;
         // A name that would be cut by its number keeps its whole width instead: the page heading
         // shows the same count. The updates badge stays, since it is what calls for attention.
@@ -225,7 +236,8 @@ impl LauncherUi {
                     let selected = self.dest() == dest;
                     let label = Self::dest_label(dest);
                     let count = self.dest_count(dest);
-                    let text = if matches!(dest, Dest::Discover | Dest::News) { label.to_string() } else { format!("{label}  {count}") };
+                    let text =
+                        if matches!(dest, Dest::Discover | Dest::News | Dest::Accounts) { label.to_string() } else { format!("{label}  {count}") };
                     let galley = ui.fonts_mut(|f| f.layout_no_wrap(text, FontId::new(13.0, theme::medium()), t.ink));
                     let (rect, resp) = ui.allocate_exact_size(vec2(galley.size().x + 24.0, 30.0), Sense::click());
                     let (fill, ink) = if selected {
@@ -238,7 +250,11 @@ impl LauncherUi {
                     ui.painter().rect_filled(rect, theme::R_PILL, fill);
                     let galley = ui.fonts_mut(|f| {
                         f.layout_no_wrap(
-                            if matches!(dest, Dest::Discover | Dest::News) { label.to_string() } else { format!("{label}  {count}") },
+                            if matches!(dest, Dest::Discover | Dest::News | Dest::Accounts) {
+                                label.to_string()
+                            } else {
+                                format!("{label}  {count}")
+                            },
                             FontId::new(13.0, theme::medium()),
                             ink,
                         )
@@ -288,6 +304,14 @@ fn paint_icon(p: &egui::Painter, rect: Rect, icon: Icon, color: Color32) {
             for dy in [-3.5, 0.0, 3.5] {
                 p.line_segment([m + vec2(-3.6, dy), m + vec2(3.6, dy)], stroke);
             }
+        }
+        Icon::Accounts => {
+            // A person: head and shoulders.
+            p.circle_stroke(m + vec2(0.0, -2.8), 3.6, stroke);
+            p.add(egui::Shape::line(
+                vec![m + vec2(-6.8, 7.0), m + vec2(-6.0, 3.0), m + vec2(0.0, 1.6), m + vec2(6.0, 3.0), m + vec2(6.8, 7.0)],
+                stroke,
+            ));
         }
         Icon::Apps => {
             for (dx, dy) in [(-4.2, -4.2), (4.2, -4.2), (-4.2, 4.2), (4.2, 4.2)] {

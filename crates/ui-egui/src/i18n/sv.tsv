@@ -684,3 +684,41 @@ codigo	A real terminal, F5 to run, and language servers.	En riktig terminal, F5 
 	Only update at certain hours	Uppdatera bara vissa timmar
 	From	Från
 	to	till
+	A key is saved in the keychain	Nyckeln har sparats i nyckelringen
+	AI assistant	AI-assistent
+	API key	API-nyckel
+	Accounts	Konton
+	Add account	Lägg till konto
+	Apply as it goes	Tillämpa löpande
+	Ask first	Fråga först
+	Changes to the document	Ändringar i dokumentet
+	Checking the keychain…	Kontrollerar nyckelringen…
+	Choose the folder.	Välj mappen.
+	Cloud	Moln
+	Could not save: {detail}	Kunde inte spara: {detail}
+	Default	Standard
+	Edit	Redigera
+	Enter the server address.	Ange serveradressen.
+	Folder	Mapp
+	Leave empty to keep the saved password	Lämna tomt för att behålla det sparade lösenordet
+	Make default	Gör till standard
+	Model	Modell
+	No cloud yet. Connect your own WebDAV server (Nextcloud, ownCloud, a NAS) or a folder that another program keeps in sync.	Inget moln ännu. Anslut din egen WebDAV-server (Nextcloud, ownCloud, en NAS) eller en mapp som ett annat program synkroniserar.
+	No key saved	Ingen nyckel sparad
+	Password	Lösenord
+	Provider	Leverantör
+	Remove key	Ta bort nyckel
+	Save key	Spara nyckel
+	Server address	Serveradress
+	Set up your cloud and your AI assistant here once and every Nodalia app uses them. An app can still choose its own in its preferences.	Ställ in ditt moln och din AI-assistent här en gång, så använder alla Nodalia-appar dem. En app kan fortfarande välja egna i sina inställningar.
+	Show the assistant in the apps	Visa assistenten i apparna
+	Synced folder	Synkad mapp
+	Test connection	Testa anslutningen
+	The connection failed: {detail}	Anslutningen misslyckades: {detail}
+	The connection works.	Anslutningen fungerar.
+	The keychain is not available: the key lasts until the launcher closes	Nyckelringen är inte tillgänglig: nyckeln gäller tills startprogrammet stängs
+	The password could not be kept in the keychain: {detail}	Lösenordet kunde inte sparas i nyckelringen: {detail}
+	The password stays in your system's keychain.	Lösenordet finns kvar i systemets nyckelring.
+	Use an https:// address. http:// works only for a server on your own network.	Använd en https://-adress. http:// fungerar bara för en server på ditt eget nätverk.
+	User name	Användarnamn
+	WebDAV server	WebDAV-server

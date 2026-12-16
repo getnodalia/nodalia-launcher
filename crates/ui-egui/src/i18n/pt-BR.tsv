@@ -713,3 +713,41 @@ codigo	A real terminal, F5 to run, and language servers.	Um terminal de verdade,
 	Only update at certain hours	Atualizar só em certos horários
 	From	De
 	to	até
+	A key is saved in the keychain	A chave foi salva no chaveiro
+	AI assistant	Assistente de IA
+	API key	Chave de API
+	Accounts	Contas
+	Add account	Adicionar conta
+	Apply as it goes	Aplicar automaticamente
+	Ask first	Perguntar antes
+	Changes to the document	Alterações no documento
+	Checking the keychain…	Verificando o chaveiro…
+	Choose the folder.	Escolha a pasta.
+	Cloud	Nuvem
+	Could not save: {detail}	Não foi possível salvar: {detail}
+	Default	Padrão
+	Edit	Editar
+	Enter the server address.	Digite o endereço do servidor.
+	Folder	Pasta
+	Leave empty to keep the saved password	Deixe em branco para manter a senha salva
+	Make default	Tornar padrão
+	Model	Modelo
+	No cloud yet. Connect your own WebDAV server (Nextcloud, ownCloud, a NAS) or a folder that another program keeps in sync.	Ainda não há nuvem. Conecte seu próprio servidor WebDAV (Nextcloud, ownCloud, um NAS) ou uma pasta que outro programa mantém sincronizada.
+	No key saved	Nenhuma chave salva
+	Password	Senha
+	Provider	Provedor
+	Remove key	Remover chave
+	Save key	Salvar chave
+	Server address	Endereço do servidor
+	Set up your cloud and your AI assistant here once and every Nodalia app uses them. An app can still choose its own in its preferences.	Configure sua nuvem e seu assistente de IA aqui uma vez, e todos os apps Nodalia os usarão. Um app ainda pode escolher os seus nas preferências.
+	Show the assistant in the apps	Mostrar o assistente nos apps
+	Synced folder	Pasta sincronizada
+	Test connection	Testar conexão
+	The connection failed: {detail}	A conexão falhou: {detail}
+	The connection works.	A conexão funciona.
+	The keychain is not available: the key lasts until the launcher closes	O chaveiro não está disponível: a chave vale até o launcher ser fechado
+	The password could not be kept in the keychain: {detail}	A senha não pôde ser mantida no chaveiro: {detail}
+	The password stays in your system's keychain.	A senha fica no chaveiro do seu sistema.
+	Use an https:// address. http:// works only for a server on your own network.	Use um endereço https://. O http:// funciona apenas para um servidor da sua própria rede.
+	User name	Nome de usuário
+	WebDAV server	Servidor WebDAV
