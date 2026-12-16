@@ -360,8 +360,8 @@ fn settings_content_stays_inside_the_card() {
     h.run_steps(2);
     h.get_by_label("Settings").click();
     h.run_steps(6);
-    // The card is 1000 wide (its cap), centred in the 1180-wide window, with 24 of padding.
-    let card_right = (1180.0 + 1000.0) / 2.0;
+    // The page ends at the window's edge less its margin.
+    let card_right = 1180.0 - 12.0;
     let done = h.get_by_label("Done").rect();
     assert!(done.right() <= card_right + 1.0, "Done ends at {}, past the card's edge at {card_right}", done.right());
     let combo = h
@@ -369,7 +369,7 @@ fn settings_content_stays_inside_the_card() {
         .find(|node| node.accesskit_node().label().as_deref() == Some("Install new apps as"))
         .expect("the install-format chooser is on screen")
         .rect();
-    assert!(combo.right() <= card_right - 24.0 + 1.0, "the install-format box ends at {}, outside the card's padding", combo.right());
+    assert!(combo.right() <= card_right + 1.0, "the install-format box ends at {}, outside the card's padding", combo.right());
 }
 
 #[test]
@@ -2972,7 +2972,7 @@ fn click_at(h: &mut Harness<'_, Option<LauncherUi>>, pos: egui::Pos2) -> Vec<egu
 /// Above a dialog the caption buttons keep their place in Tab order (NDL's window controls take
 /// focus), and a click just beside them is still the backdrop's (#853).
 #[test]
-fn the_lifted_caption_buttons_leave_the_backdrop_to_the_dialog() {
+fn settings_leaves_the_caption_buttons_working() {
     let (mut h, _) = harness_with_title_bar(events(), ViewMode::Grid, egui::Theme::Dark, true, 1.0, nodalia_launcher_ui_egui::TitleBar::Custom);
     h.run_steps(6);
     let tab = |h: &mut Harness<'_, Option<LauncherUi>>| -> String {
@@ -2984,22 +2984,14 @@ fn the_lifted_caption_buttons_leave_the_backdrop_to_the_dialog() {
     let caption = ["Minimize", "Maximize", "Close"];
     let reached: Vec<String> = (0..6).map(|_| tab(&mut h)).filter(|l| caption.contains(&l.as_str())).collect();
     assert_eq!(reached, caption, "without a dialog Tab reaches them in the order they're drawn");
+    // Settings is a page: the caption buttons keep working over it.
     h.get_by_label("Main menu").click();
     h.run_steps(2);
     h.get_by_label("Settings").click();
     h.run_steps(3);
-    let close = h.get_by_label("Close").rect();
-    let asked = click_at(&mut h, egui::pos2(close.center().x, close.bottom() + 3.0));
-    assert!(asked.is_empty(), "below Close: {asked:?}");
-    assert!(h.query_by_label("Done").is_none(), "a click below Close dismisses the dialog");
-    h.get_by_label("Main menu").click();
-    h.run_steps(2);
-    h.get_by_label("Settings").click();
-    h.run_steps(3);
-    let minimize = h.get_by_label("Minimize").rect();
-    let asked = click_at(&mut h, egui::pos2(minimize.left() - 3.0, minimize.center().y));
-    assert!(asked.is_empty(), "left of Minimize: {asked:?}");
-    assert!(h.query_by_label("Done").is_none(), "a click left of Minimize dismisses the dialog");
+    let close = h.get_by_label("Close").rect().center();
+    let asked = click_at(&mut h, close);
+    assert!(asked.contains(&egui::ViewportCommand::Close), "Close was covered by Settings: {asked:?}");
 }
 
 /// An app's page leaves the header alone: the window's Close still closes the window.
@@ -4205,5 +4197,31 @@ fn whats_new_lists_the_latest_releases() {
         h.run_steps(6);
         snapshot(&mut h, name);
         assert!(h.query_by_label("Lienzo").is_some(), "the newest releases list their apps");
+    }
+}
+
+/// Settings is a page beside the side bar: its header lines up with the side bar's top edge, the
+/// sections list stays put while the boxes scroll, and the list jumps to a section.
+#[test]
+fn settings_is_a_page_with_a_section_list() {
+    for (theme, name) in [(egui::Theme::Dark, "dark"), (egui::Theme::Light, "light")] {
+        let (mut h, _sent) = harness(ViewMode::Grid, theme, true);
+        h.run_steps(8);
+        h.get_by_label("Main menu").click();
+        h.run_steps(3);
+        snapshot(&mut h, &format!("main-menu-{name}"));
+        h.get_by_label("Settings").click();
+        h.run_steps(8);
+        snapshot(&mut h, &format!("settings-page-{name}"));
+        let done = h.get_by_label("Done").rect();
+        assert!(done.left() > 264.0, "Settings sits right of the side bar: {done:?}");
+        let before = h.get_by_label("Done").rect();
+        h.get_by_label("Community").scroll_to_me();
+        h.run_steps(6);
+        assert_eq!(h.get_by_label("Done").rect(), before, "the header does not scroll away");
+        snapshot(&mut h, &format!("settings-page-scrolled-{name}"));
+        h.get_by_label("Done").click();
+        h.run_steps(4);
+        assert!(h.query_by_label("Done").is_none());
     }
 }

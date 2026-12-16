@@ -837,6 +837,29 @@ pub fn heading(text: &str, size: f32, color: Color32) -> RichText {
     RichText::new(text).size(size).family(theme::display()).color(color).extra_letter_spacing(-0.02 * size)
 }
 
+/// One row of the main menu: its name at the left, its shortcut (if any) at the right, a pill of
+/// the control fill under the pointer. True when clicked.
+pub(crate) fn menu_row(ui: &mut Ui, label: &str, shortcut: &str) -> bool {
+    let t = Tokens::get(ui.ctx());
+    let (rect, resp) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 36.0), Sense::click());
+    if resp.hovered() {
+        ui.painter().rect_filled(rect, theme::R_CONTROL, t.control_hover);
+    }
+    let font = egui::FontId::new(14.0, theme::medium());
+    ui.painter().text(egui::pos2(rect.left() + 12.0, rect.center().y), egui::Align2::LEFT_CENTER, label, font, t.ink);
+    if !shortcut.is_empty() {
+        ui.painter().text(
+            egui::pos2(rect.right() - 12.0, rect.center().y),
+            egui::Align2::RIGHT_CENTER,
+            shortcut,
+            egui::FontId::new(12.5, theme::medium()),
+            t.faint,
+        );
+    }
+    resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, label));
+    resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

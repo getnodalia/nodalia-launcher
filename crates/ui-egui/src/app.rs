@@ -184,6 +184,11 @@ pub struct LauncherUi {
     pub(crate) notes_zoom: f32,
     /// Space kept clear above a card or dialog where the OS draws window controls over the content.
     pub(crate) top_inset: f32,
+    /// The pane right of the side bar and below the header, where full pages (an app's, Settings) go.
+    pub(crate) page_rect: egui::Rect,
+    pub(crate) settings_section: crate::settings_dialog::Section,
+    /// A section the list asked Settings to scroll to.
+    pub(crate) settings_jump: Option<crate::settings_dialog::Section>,
     /// The app whose details drawer is open (or closing: see `detail_shown`).
     pub(crate) detail: Option<String>,
     /// Whether the Discover page is showing instead of a list.
@@ -335,6 +340,9 @@ impl LauncherUi {
             dialog: None,
             notes_zoom: 1.0,
             top_inset: 0.0,
+            page_rect: egui::Rect::NOTHING,
+            settings_section: crate::settings_dialog::Section::default(),
+            settings_jump: None,
             detail: None,
             home: false,
             news: false,
@@ -1136,6 +1144,7 @@ impl LauncherUi {
                     }
                 });
             });
+        self.page_rect = page_rect;
         self.details_drawer(&ctx, page_rect);
         self.dialogs(&ctx, host);
         self.flush_actions();
