@@ -70,6 +70,7 @@ impl LauncherUi {
 
     /// Shows `dest`: a list clears the suite, a suite shows all of its apps.
     pub(crate) fn go(&mut self, dest: Dest) {
+        self.detail = None;
         self.home = dest == Dest::Discover;
         self.news = dest == Dest::News;
         match dest {

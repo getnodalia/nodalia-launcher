@@ -967,9 +967,13 @@ impl LauncherUi {
                 _ => 0.0,
             };
             self.notes_zoom = if reset { 1.0 } else { ((self.notes_zoom + step) * delta).clamp(0.5, 3.0) };
-        } else if delta != 1.0 {
-            ctx.set_zoom_factor((ctx.zoom_factor() * delta).clamp(0.2, 5.0));
         }
+        // The interface has one size, the right one: no pinch or keyboard zoom of the whole window
+        // (the notes dialog and the enlarged pictures zoom their own content).
+        if ctx.zoom_factor() != 1.0 {
+            ctx.set_zoom_factor(1.0);
+        }
+        ctx.options_mut(|o| o.zoom_with_keyboard = false);
     }
 
     /// The launcher's keyboard shortcuts (listed in the Keyboard shortcuts dialog). They are not
@@ -1086,6 +1090,7 @@ impl LauncherUi {
                         });
                 });
         }
+        let page_rect = ui.available_rect_before_wrap();
         egui::CentralPanel::default()
             .frame(egui::Frame::new().fill(tokens.bg).inner_margin(egui::Margin { left: 24, right: 24, top: 18, bottom: 0 }))
             .show(ui, |ui| {
@@ -1126,7 +1131,7 @@ impl LauncherUi {
                     }
                 });
             });
-        self.details_drawer(&ctx);
+        self.details_drawer(&ctx, page_rect);
         self.dialogs(&ctx, host);
         self.flush_actions();
         self.draw_toasts(&ctx);

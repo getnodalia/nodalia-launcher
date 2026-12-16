@@ -256,7 +256,7 @@ pub const TOOLBAR_COMPACT_BELOW: f32 = 600.0;
 /// From this width the large dialogs read in two columns.
 pub const DIALOG_COLUMNS_FROM: f32 = 760.0;
 /// From this width the app page reads in two columns (its pictures need the room).
-pub const PAGE_COLUMNS_FROM: f32 = 900.0;
+pub const PAGE_COLUMNS_FROM: f32 = 760.0;
 /// Title sizes, largest first: an app page's name, a large dialog's title, a small prompt's title.
 pub const PAGE_TITLE: f32 = 32.0;
 pub const SHEET_TITLE: f32 = 26.0;
