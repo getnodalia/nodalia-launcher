@@ -22,6 +22,8 @@ use crate::widgets::{self, Glyph, Kind};
 /// Screenshots are 8:5.
 const SHOT_ASPECT: f32 = 0.625;
 const PAD: f32 = theme::PAD;
+/// The widest the page's content grows: past it the page keeps its columns and centres.
+const PAGE_MAX_W: f32 = 1120.0;
 /// As tall as the name, headline, "Like …" and version lines beside it, so the icon fills the row.
 const ICON: f32 = 112.0;
 /// The previous / next buttons over a picture.
@@ -55,7 +57,7 @@ impl LauncherUi {
     /// Asks the backend for the pictures of `app`'s page, in the theme `dark`, that we don't have.
     /// Pictures that failed earlier are asked for again: opening the page (or changing the theme
     /// under it) is the "try again".
-    fn request_pictures(&mut self, app: &str, dark: bool) {
+    pub(crate) fn request_pictures(&mut self, app: &str, dark: bool) {
         let Some(details) = AppDetails::by_id(app) else { return };
         self.detail_dark = dark;
         let mut missing = false;
@@ -80,7 +82,7 @@ impl LauncherUi {
     }
 
     /// The picture to draw, once it has arrived.
-    fn picture_source(&self, app: &str, stem: &str) -> Option<egui::ImageSource<'static>> {
+    pub(crate) fn picture_source(&self, app: &str, stem: &str) -> Option<egui::ImageSource<'static>> {
         match self.pictures.get(&(app.to_string(), stem.to_string())) {
             Some(Picture::Ready(bytes)) => Some(egui::ImageSource::Bytes {
                 uri: format!("bytes://screenshots/{app}/{stem}.jpg").into(),
@@ -92,7 +94,7 @@ impl LauncherUi {
 
     /// Draws the drawer for `self.detail`, sliding in and out. Call it every frame, after the
     /// main panels, so it covers them.
-    pub(crate) fn details_drawer(&mut self, ctx: &egui::Context) {
+    pub(crate) fn details_drawer(&mut self, ctx: &egui::Context, page: Rect) {
         if let Some(id) = &self.detail
             && self.detail_shown.as_ref() != Some(id)
         {
@@ -130,15 +132,9 @@ impl LauncherUi {
         self.details_keys(ctx, details, open);
 
         let t = Tokens::get(ctx);
-        // The whole window is the backdrop; the card sits in the middle and rises a little as it fades in.
-        let area = ctx.content_rect();
-        // Below the macOS traffic lights, which sit over the window's top corner.
-        let below = Rect::from_min_max(area.min + vec2(0.0, self.top_inset), area.max);
-        let width = (below.width() - 64.0).clamp(480.0, 1280.0).min((below.width() - 16.0).max(1.0));
-        let height = (below.height() - 40.0).clamp(320.0, 1000.0).min((below.height() - 8.0).max(1.0));
-        let panel = Rect::from_center_size(below.center() + vec2(0.0, (1.0 - k) * 24.0), vec2(width, height));
-        self.details_scrim(ctx, area, k, &t);
-        self.details_page(ctx, details, &id, panel, k, &t);
+        // The page takes the pane to the right of the side bar and below the header, like any
+        // other page of the launcher; it fades in rather than floating over the window.
+        self.details_page(ctx, details, &id, page, k, &t);
         if self.detail_zoom && open {
             self.lightbox(ctx, details, &t);
         }
@@ -148,7 +144,8 @@ impl LauncherUi {
     fn details_page(&mut self, ctx: &egui::Context, details: &AppDetails, id: &str, panel: Rect, k: f32, t: &Tokens) {
         let entry = self.entry(id).cloned();
         let Some(entry) = entry else { return };
-        let wide = panel.width() >= theme::PAGE_COLUMNS_FROM;
+        let content_w = (panel.width() - 2.0 * PAD).clamp(1.0, PAGE_MAX_W);
+        let wide = content_w >= theme::PAGE_COLUMNS_FROM;
         let (previous, next) = self.neighbour_apps(id);
         egui::Area::new(Id::unique("details-drawer"))
             .order(Order::Foreground)
@@ -158,10 +155,7 @@ impl LauncherUi {
             .accessible_name(format!("{}: {}", tl!("App details"), entry.app.name))
             .show(ctx, |ui| {
                 ui.set_opacity(k.clamp(0.0, 1.0));
-                let painter = ui.painter();
-                painter.add(theme::shadow(t).as_shape(panel, theme::R_PANEL));
-                painter.rect_filled(panel, theme::R_PANEL, t.bg);
-                painter.rect_stroke(panel, theme::R_PANEL, Stroke::new(1.0, t.line_strong), egui::StrokeKind::Inside);
+                ui.painter().rect_filled(panel, CornerRadius::ZERO, t.bg);
 
                 ui.set_min_size(panel.size());
                 ui.set_max_size(panel.size());
@@ -171,11 +165,19 @@ impl LauncherUi {
                 egui::ScrollArea::vertical().id_salt(("details-scroll", id.to_string())).auto_shrink([false, false]).show(ui, |ui| {
                     // The bar's colours are for the bar alone.
                     *ui.visuals_mut() = page_visuals;
-                    ui.set_width(ui.available_width());
-                    ui.spacing_mut().item_spacing.y = 8.0;
-                    self.details_hero(ui, &entry, details, t, (previous.as_deref(), next.as_deref()), wide);
-                    egui::Frame::new().inner_margin(Margin::same(PAD as i8)).show(ui, |ui| {
-                        self.details_body(ui, &entry, details, wide, t);
+                    let side = ((ui.available_width() - content_w) / 2.0).max(0.0);
+                    ui.add_space(4.0);
+                    ui.horizontal_top(|ui| {
+                        ui.spacing_mut().item_spacing.x = 0.0;
+                        ui.add_space(side);
+                        ui.vertical(|ui| {
+                            ui.set_width(content_w);
+                            ui.spacing_mut().item_spacing = vec2(8.0, 8.0);
+                            self.details_hero(ui, &entry, details, t, (previous.as_deref(), next.as_deref()), wide);
+                            ui.add_space(16.0);
+                            self.details_body(ui, &entry, details, wide, t);
+                            ui.add_space(PAD);
+                        });
                     });
                 });
             });
@@ -306,26 +308,15 @@ impl LauncherUi {
         self.detail_shot = if forward { (at + 1) % count } else { (at + count - 1) % count };
     }
 
-    /// The page behind the drawer, dimmed (egui can't blur what is under a layer); a click on it closes the drawer.
-    fn details_scrim(&mut self, ctx: &egui::Context, area: Rect, k: f32, t: &Tokens) {
-        egui::Area::new(Id::unique("details-scrim")).order(Order::Middle).fixed_pos(area.min).show(ctx, |ui| {
-            let (rect, resp) = ui.allocate_exact_size(area.size(), Sense::click());
-            ui.painter().rect_filled(rect, CornerRadius::ZERO, theme::scrim(t, k));
-            if resp.on_hover_cursor(egui::CursorIcon::Default).clicked() {
-                self.detail = None;
-            }
-        });
-    }
-
     /// The drawer's top: a wash of the app's colour under a 2 px rule, the close button, the name,
     /// version and main button, and the app's links.
     fn details_hero(&mut self, ui: &mut Ui, entry: &AppEntry, details: &AppDetails, t: &Tokens, around: (Option<&str>, Option<&str>), wide: bool) {
         let app = entry.app;
         let app_color = rgb(app.color);
         let status = entry.status(self.platform, self.caps.manage_apps);
-        let hero = egui::Frame::new()
+        egui::Frame::new()
             .fill(tint(app_color, if t.dark { 0.09 } else { 0.07 }))
-            .corner_radius(theme::R_PANEL_TOP)
+            .corner_radius(theme::R_PANEL)
             .inner_margin(Margin::same(PAD as i8))
             .show(ui, |ui| {
                 ui.set_width(ui.available_width());
@@ -337,19 +328,11 @@ impl LauncherUi {
                 ui.add_space(14.0);
                 // The menu leaves out the links: they are the buttons right below.
                 if !wide {
-                    let row_w = ui.available_width();
+                    let row_w = ui.available_width().min(ACTION_W + 80.0);
                     ui.horizontal(|ui| self.actions_in(ui, entry, &status, row_w, crate::views::Place::Details));
                 }
                 link_buttons(ui, app);
             });
-        let r = hero.response.rect;
-        let round = f32::from(theme::R_PANEL_TOP.nw);
-        ui.painter().rect_filled(
-            Rect::from_min_size(r.min + vec2(round, 0.0), vec2((r.width() - 2.0 * round).max(0.0), 2.0)),
-            CornerRadius::ZERO,
-            app_color,
-        );
-        ui.painter().hline(r.x_range(), r.bottom() - 0.5, t.hairline());
     }
 
     /// The close button and the previous / next pair, right-aligned in the hero's top row.
@@ -436,15 +419,18 @@ impl LauncherUi {
         // Spread the cells evenly over the rows they need, so a fifth fact doesn't sit alone.
         let per_row = facts.len().div_ceil(facts.len().div_ceil(per_row.max(1)).max(1)).max(1);
         for pair in facts.chunks(per_row) {
-            ui.columns(per_row, |cols| {
-                for (col, (label, value)) in cols.iter_mut().zip(pair) {
-                    egui::Frame::new().stroke(t.hairline()).inner_margin(theme::BOX_MARGIN).show(col, |ui| {
-                        ui.set_width(ui.available_width());
-                        ui.spacing_mut().item_spacing.y = 2.0;
-                        widgets::caption(ui, label, t.faint);
-                        ui.add(egui::Label::new(RichText::new(value).size(14.0).color(t.ink_strong)).wrap());
-                    });
-                }
+            ui.scope(|ui| {
+                ui.spacing_mut().item_spacing.x = 8.0;
+                ui.columns(per_row, |cols| {
+                    for (col, (label, value)) in cols.iter_mut().zip(pair) {
+                        egui::Frame::new().fill(t.panel).corner_radius(theme::R_BOX).inner_margin(theme::BOX_MARGIN).show(col, |ui| {
+                            ui.set_width(ui.available_width());
+                            ui.spacing_mut().item_spacing.y = 2.0;
+                            widgets::caption(ui, label, t.faint);
+                            ui.add(egui::Label::new(RichText::new(value).size(14.0).color(t.ink_strong)).wrap());
+                        });
+                    }
+                });
             });
         }
         ui.add_space(8.0);
@@ -519,7 +505,8 @@ impl LauncherUi {
         let current_stem = current.stem(self.detail_dark);
         let pic = match self.picture_source(details.id, &current_stem) {
             Some(lead) => {
-                let image = ui.add(egui::Image::new(lead).fit_to_exact_size(vec2(w, w * SHOT_ASPECT)).sense(Sense::click()));
+                let image =
+                    ui.add(egui::Image::new(lead).fit_to_exact_size(vec2(w, w * SHOT_ASPECT)).corner_radius(theme::R_BOX).sense(Sense::click()));
                 image.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, tl!("Enlarge picture")));
                 let rect = image.rect;
                 // The arrows below are added after the picture, so they keep their own clicks.
@@ -535,7 +522,7 @@ impl LauncherUi {
                 rect
             }
         };
-        ui.painter().rect_stroke(pic, CornerRadius::ZERO, t.hairline(), egui::StrokeKind::Inside);
+        ui.painter().rect_stroke(pic, theme::R_BOX, t.hairline(), egui::StrokeKind::Inside);
         let count = details.shots.len();
         let what = crate::i18n::t(current.caption);
         if count < 2 {
@@ -561,11 +548,11 @@ impl LauncherUi {
                 let selected = i == self.detail_shot;
                 let size = vec2(thumb_w, thumb_w * SHOT_ASPECT);
                 let resp = match self.picture_source(details.id, &shot.stem(self.detail_dark)) {
-                    Some(src) => ui.add(egui::Image::new(src).fit_to_exact_size(size).sense(Sense::click())),
+                    Some(src) => ui.add(egui::Image::new(src).fit_to_exact_size(size).corner_radius(theme::R_CONTROL).sense(Sense::click())),
                     // Too small for words: a blank frame, still there to pick.
                     None => {
                         let (rect, resp) = ui.allocate_exact_size(size, Sense::click());
-                        ui.painter().rect_filled(rect, CornerRadius::ZERO, t.sunken);
+                        ui.painter().rect_filled(rect, theme::R_CONTROL, t.panel);
                         resp
                     }
                 };
@@ -573,10 +560,11 @@ impl LauncherUi {
                 // they fade toward the page, not toward grey, in both themes.
                 if !selected {
                     let veil = if resp.hovered() { 0.25 } else { 0.55 };
-                    ui.painter().rect_filled(resp.rect, CornerRadius::ZERO, t.bg.gamma_multiply(veil));
+                    ui.painter().rect_filled(resp.rect, theme::R_CONTROL, t.bg.gamma_multiply(veil));
                 }
-                let stroke = if selected { Stroke::new(2.0, app_color) } else { t.hairline() };
-                ui.painter().rect_stroke(resp.rect, CornerRadius::ZERO, stroke, egui::StrokeKind::Inside);
+                if selected {
+                    ui.painter().rect_stroke(resp.rect, theme::R_CONTROL, Stroke::new(2.0, app_color), egui::StrokeKind::Inside);
+                }
                 let what = crate::i18n::t(shot.caption);
                 resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, what));
                 if resp.on_hover_cursor(egui::CursorIcon::PointingHand).on_hover_text(what).clicked() {
@@ -591,7 +579,7 @@ impl LauncherUi {
 /// is the reason the picture couldn't be had; without one it is still on its way.
 fn placeholder(ui: &mut Ui, rect: Rect, id: Id, failed: Option<&str>, t: &Tokens, over_backdrop: bool) {
     let text = if failed.is_some() { tl!("Pictures couldn't be loaded. Reopen this page to try again.") } else { tl!("Loading pictures…") };
-    ui.painter().rect_filled(rect, CornerRadius::ZERO, if over_backdrop { theme::backdrop_panel() } else { t.sunken });
+    ui.painter().rect_filled(rect, theme::R_BOX, if over_backdrop { theme::backdrop_panel() } else { t.panel });
     let ink = if over_backdrop { theme::backdrop_ink(190) } else { t.faint };
     let galley = ui.painter().layout(text.to_string(), egui::FontId::proportional(13.5), ink, (rect.width() - 32.0).max(1.0));
     ui.painter().galley(rect.center() - galley.size() / 2.0, galley, ink);
@@ -602,12 +590,12 @@ fn placeholder(ui: &mut Ui, rect: Rect, id: Id, failed: Option<&str>, t: &Tokens
     }
 }
 
-/// A square header-style button with a chevron: previous (`left`) or next app. True when clicked.
+/// A round header-style button with a chevron: previous (`left`) or next app. True when clicked.
 fn step_button(ui: &mut Ui, left: bool, tip: &str, t: &Tokens) -> bool {
     let (rect, resp) = ui.allocate_exact_size(vec2(theme::CONTROL_H, theme::CONTROL_H), Sense::click());
-    let (fill, ink) = if resp.hovered() { (t.invert_bg, t.invert_fg) } else { (Color32::TRANSPARENT, t.muted) };
+    let (fill, ink) = if resp.hovered() { (t.control_hover, t.ink_strong) } else { (t.control, t.muted) };
     let painter = ui.painter();
-    painter.rect(rect, CornerRadius::ZERO, fill, t.hairline(), egui::StrokeKind::Inside);
+    painter.rect_filled(rect, theme::R_PILL, fill);
     let (c, s) = (rect.center(), if left { -1.0 } else { 1.0 });
     painter.add(egui::Shape::line(
         vec![pos2(c.x - s * 3.0, c.y - 5.5), pos2(c.x + s * 3.0, c.y), pos2(c.x - s * 3.0, c.y + 5.5)],
@@ -640,7 +628,7 @@ fn features(ui: &mut Ui, details: &AppDetails, app: &SuiteApp, t: &Tokens) {
     widgets::caption(ui, tl!("Features"), t.faint);
     ui.add_space(4.0);
     for (i, f) in details.features.iter().enumerate() {
-        egui::Frame::new().stroke(t.hairline()).inner_margin(theme::BOX_MARGIN).show(ui, |ui| {
+        egui::Frame::new().fill(t.panel).corner_radius(theme::R_BOX).inner_margin(theme::BOX_MARGIN).show(ui, |ui| {
             ui.set_width(ui.available_width());
             ui.spacing_mut().item_spacing.y = 3.0;
             ui.horizontal(|ui| {
@@ -652,13 +640,13 @@ fn features(ui: &mut Ui, details: &AppDetails, app: &SuiteApp, t: &Tokens) {
     }
 }
 
-/// A square button with a chevron, drawn over a picture: opaque enough to read on any image,
-/// inverted on hover like the site's outlined buttons. True when clicked.
+/// A round button with a chevron, drawn over a picture: opaque enough to read on any image,
+/// inverted on hover. True when clicked.
 fn arrow_button(ui: &mut Ui, rect: Rect, id: Id, left: bool, tip: &str, t: &Tokens) -> bool {
     let resp = ui.interact(rect, id, Sense::click());
     let (fill, ink) = if resp.hovered() { (t.invert_bg, t.invert_fg) } else { (t.bg.gamma_multiply(0.92), t.ink) };
     let painter = ui.painter();
-    painter.rect(rect, CornerRadius::ZERO, fill, Stroke::new(1.0, t.line_strong), egui::StrokeKind::Inside);
+    painter.rect_filled(rect, theme::R_PILL, fill);
     let (c, s) = (rect.center(), if left { -1.0 } else { 1.0 });
     let points = vec![pos2(c.x - s * 3.5, c.y - 6.0), pos2(c.x + s * 3.5, c.y), pos2(c.x - s * 3.5, c.y + 6.0)];
     painter.add(egui::Shape::line(points, Stroke::new(1.75, ink)));

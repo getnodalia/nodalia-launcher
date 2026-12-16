@@ -3002,16 +3002,16 @@ fn the_lifted_caption_buttons_leave_the_backdrop_to_the_dialog() {
     assert!(h.query_by_label("Done").is_none(), "a click left of Minimize dismisses the dialog");
 }
 
-/// The details drawer covers the header, and the window's Close stays under it.
+/// An app's page leaves the header alone: the window's Close still closes the window.
 #[test]
-fn the_details_drawer_keeps_the_caption_buttons_under_it() {
+fn the_details_page_leaves_the_caption_buttons_working() {
     let (mut h, _) = harness_with_title_bar(events(), ViewMode::Grid, egui::Theme::Dark, true, 1.0, nodalia_launcher_ui_egui::TitleBar::Custom);
     h.run_steps(8);
     let close = h.get_by_label("Close").rect().center();
     h.get_by_label("Lienzo details").click();
     h.run_steps(10);
     let asked = click_at(&mut h, close);
-    assert!(!asked.contains(&egui::ViewportCommand::Close), "the click reached the window's Close: {asked:?}");
+    assert!(asked.contains(&egui::ViewportCommand::Close), "the window's Close was covered: {asked:?}");
 }
 
 /// A quick drag on an edge only resizes: egui sees it as one spot, so nothing nearby may click (#571).
@@ -3729,8 +3729,8 @@ fn web_download_actions_also_preview_known_sizes() {
 }
 
 #[test]
-/// Command-plus-wheel over the main UI raises the global zoom factor.
-fn control_wheel_zooms_the_main_ui() {
+/// The interface has one size: Command-plus-wheel, pinch and Command-plus-plus leave it alone.
+fn the_main_ui_never_zooms() {
     let (mut h, _) = harness(ViewMode::Grid, egui::Theme::Dark, true);
     h.run_steps(4);
     let before = h.ctx.zoom_factor();
@@ -3743,7 +3743,9 @@ fn control_wheel_zooms_the_main_ui() {
     });
     h.step();
     h.run_steps(2);
-    assert!(h.ctx.zoom_factor() > before);
+    h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::Equals);
+    h.run_steps(3);
+    assert_eq!(h.ctx.zoom_factor(), before);
 }
 
 #[test]
@@ -3795,7 +3797,7 @@ fn changelog_shortcuts_zoom_only_the_notes_text() {
     assert_eq!(h.ctx.zoom_factor(), global);
     h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::Equals);
     h.run_steps(3);
-    assert!(h.ctx.zoom_factor() > global, "main-UI keyboard zoom should still work after closing notes");
+    assert_eq!(h.ctx.zoom_factor(), global, "the main UI never zooms, with or without notes");
 }
 
 #[test]
@@ -3988,7 +3990,7 @@ fn opening_an_app_counts_and_frequently_used_puts_the_most_opened_first() {
 }
 
 #[test]
-fn an_apps_page_is_a_card_in_the_middle_with_next_and_previous_arrows_and_closes_from_outside() {
+fn an_apps_page_fills_the_pane_with_next_and_previous_arrows_and_the_side_bar_leaves_it() {
     use nodalia_launcher_core::details::AppDetails;
     let (mut h, _) = harness(ViewMode::Grid, egui::Theme::Dark, true);
     h.run_steps(6);
@@ -3998,9 +4000,9 @@ fn an_apps_page_is_a_card_in_the_middle_with_next_and_previous_arrows_and_closes
     h.get_by_label("Lienzo details").click();
     h.run_steps(12);
     assert!(showing(&h, "lienzo"));
-    // A card with a margin of window all round, not a panel against one edge.
+    // The page sits in the pane right of the side bar, not over the whole window.
     let close = h.get_by_label("Close (Esc)").rect();
-    assert!(close.right() < 1180.0 - 24.0 && close.left() > 24.0, "{close:?}");
+    assert!(close.left() > 264.0 && close.right() < 1180.0 - 8.0, "{close:?}");
     // Next goes to the following app in the grid's order (Luz after Lienzo), and back again.
     h.get_by_label("Next app").click();
     h.run_steps(12);
@@ -4008,23 +4010,19 @@ fn an_apps_page_is_a_card_in_the_middle_with_next_and_previous_arrows_and_closes
     h.get_by_label("Previous app").click();
     h.run_steps(12);
     assert!(showing(&h, "lienzo"));
-    // A click on the card's own margin keeps it open (the card is 1116 wide, centred in 1180).
-    let margin = egui::pos2(36.0, 450.0);
+    // A click on the page's own margin keeps it open.
+    let margin = egui::pos2(290.0, 450.0);
     h.hover_at(margin);
     h.run_steps(2);
     h.drag_at(margin);
     h.run_steps(2);
     h.drop_at(margin);
     h.run_steps(12);
-    assert!(showing(&h, "lienzo"), "a click on the card closed it");
-    // A click on the dimmed window outside the card closes it.
-    h.hover_at(egui::pos2(10.0, 450.0));
-    h.run_steps(2);
-    h.drag_at(egui::pos2(10.0, 450.0));
-    h.run_steps(2);
-    h.drop_at(egui::pos2(10.0, 450.0));
+    assert!(showing(&h, "lienzo"), "a click on the page closed it");
+    // Going to another place in the side bar leaves the page.
+    h.get_by_label("Installed apps").click();
     h.run_steps(30);
-    assert!(!showing(&h, "lienzo"), "a click outside did not close it");
+    assert!(!showing(&h, "lienzo"), "the side bar did not leave the page");
 }
 
 /// A version pin is distinct from a favorite: the lock names the exact tag and requires confirmation.

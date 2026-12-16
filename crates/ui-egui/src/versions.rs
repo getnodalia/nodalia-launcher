@@ -7,7 +7,7 @@ use nodalia_launcher_core::release::{Asset, Release, choose_version, is_nightly}
 use nodalia_launcher_core::{Os, version};
 
 use crate::app::LauncherUi;
-use crate::theme::Tokens;
+use crate::theme::{self, Tokens};
 use crate::widgets::{self, Kind};
 
 impl LauncherUi {
@@ -36,24 +36,29 @@ impl LauncherUi {
         widgets::caption(ui, tl!("History"), t.faint);
         ui.add_space(4.0);
         let mut go_back = None;
-        for h in &rows {
-            ui.horizontal(|ui| {
-                let change = match &h.from {
-                    Some(from) => format!("{from} → {}", h.to),
-                    None => crate::fmt(tl!("Installed {version}"), &[("version", &h.to)]),
-                };
-                ui.label(RichText::new(change).color(t.ink));
-                ui.label(RichText::new(crate::views::date_text(h.at)).color(t.muted));
-                if let Some(from) = h.from.as_ref().filter(|f| can_go_back && installed.as_ref() != Some(*f)) {
-                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        let label = crate::fmt(tl!("Go back to {version}"), &[("version", from)]);
-                        if widgets::button(ui, &label, Kind::Secondary, 160.0).clicked() {
-                            go_back = Some(from.clone());
-                        }
-                    });
-                }
-            });
-        }
+        egui::Frame::new().fill(t.panel).corner_radius(theme::R_BOX).inner_margin(theme::BOX_MARGIN).show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            for h in &rows {
+                ui.horizontal(|ui| {
+                    ui.spacing_mut().item_spacing.x = 14.0;
+                    ui.set_min_height(theme::CONTROL_H);
+                    let change = match &h.from {
+                        Some(from) => format!("{from} → {}", h.to),
+                        None => crate::fmt(tl!("Installed {version}"), &[("version", &h.to)]),
+                    };
+                    ui.label(RichText::new(change).color(t.ink));
+                    ui.label(RichText::new(crate::views::date_text(h.at)).color(t.muted));
+                    if let Some(from) = h.from.as_ref().filter(|f| can_go_back && installed.as_ref() != Some(*f)) {
+                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                            let label = crate::fmt(tl!("Go back to {version}"), &[("version", from)]);
+                            if widgets::button(ui, &label, Kind::Secondary, 160.0).clicked() {
+                                go_back = Some(from.clone());
+                            }
+                        });
+                    }
+                });
+            }
+        });
         if let Some(from) = go_back {
             self.open_versions(id);
             self.settings.versions.insert(id.to_string(), VersionTrack::Pinned(format!("v{from}")));

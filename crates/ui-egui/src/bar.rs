@@ -8,70 +8,54 @@ use egui::{CornerRadius, Rect, Sense, Ui, vec2};
 use crate::settings::ViewMode;
 use crate::theme::{self, Tokens};
 
-/// Grid and table as two square icons in one hairline box; the chosen one is inverted. In a
-/// right-to-left parent they still read grid, then table.
+/// Grid and table as two icons on one pill-shaped track; the chosen one is a pill in the accent's
+/// wash. In a right-to-left parent they still read grid, then table.
 pub fn view_toggle(ui: &mut Ui, view: &mut ViewMode, tips: [&str; 2]) {
     let t = Tokens::get(ui.ctx());
-    let rtl = ui.layout().prefer_right_to_left();
-    let mut modes = [(ViewMode::Grid, tips[0]), (ViewMode::Table, tips[1])];
-    if rtl {
-        modes.reverse();
-    }
-    let mut rects = Vec::with_capacity(2);
-    ui.scope(|ui| {
-        ui.spacing_mut().item_spacing.x = 0.0;
-        for (mode, tip) in modes {
-            let on = *view == mode;
-            let (rect, resp) = ui.allocate_exact_size(vec2(theme::CONTROL_H, theme::CONTROL_H), Sense::click());
-            let (fill, ink) = match (on, resp.hovered()) {
-                (true, _) => (t.invert_bg, t.invert_fg),
-                (false, true) => (t.sunken, t.ink_strong),
-                (false, false) => (egui::Color32::TRANSPARENT, t.muted),
-            };
-            let p = ui.painter();
-            p.rect_filled(rect, CornerRadius::ZERO, fill);
-            let c = rect.center();
-            match mode {
-                ViewMode::Grid => {
-                    for (dx, dy) in [(-1.0, -1.0), (1.0, -1.0), (-1.0, 1.0), (1.0, 1.0)] {
-                        p.rect_filled(Rect::from_center_size(c + vec2(dx * 3.75, dy * 3.75), vec2(6.0, 6.0)), CornerRadius::ZERO, ink);
-                    }
-                }
-                ViewMode::Table => {
-                    for dy in [-5.0, 0.0, 5.0] {
-                        p.rect_filled(Rect::from_center_size(c + vec2(0.0, dy), vec2(15.0, 2.5)), CornerRadius::ZERO, ink);
-                    }
-                }
-            }
-            resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::Button, true, on, tip));
-            if resp.on_hover_text(tip).on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
-                *view = mode;
-            }
-            rects.push(rect);
-        }
-    });
-    if let (Some(first), Some(last)) = (rects.first(), rects.last()) {
+    // One block painted left to right: grid, then table, in any layout direction.
+    let modes = [(ViewMode::Grid, tips[0]), (ViewMode::Table, tips[1])];
+    let track_w = 2.0 * theme::CONTROL_H + 6.0;
+    let (track, _) = ui.allocate_exact_size(vec2(track_w, theme::CONTROL_H), Sense::hover());
+    ui.painter().rect_filled(track, theme::R_PILL, t.control);
+    for (i, (mode, tip)) in modes.into_iter().enumerate() {
+        let on = *view == mode;
+        let cell = Rect::from_min_size(track.min + vec2(3.0 + i as f32 * theme::CONTROL_H, 3.0), vec2(theme::CONTROL_H, theme::CONTROL_H - 6.0));
+        let resp = ui.interact(cell, ui.scope_id().with(("view", i)), Sense::click());
+        let (fill, ink) = match (on, resp.hovered()) {
+            (true, _) => (t.accent_wash, t.accent_ink),
+            (false, true) => (t.control_hover, t.ink_strong),
+            (false, false) => (egui::Color32::TRANSPARENT, t.muted),
+        };
         let p = ui.painter();
-        p.rect_stroke(first.union(*last), CornerRadius::ZERO, t.hairline(), egui::StrokeKind::Inside);
-        for r in rects.iter().skip(1) {
-            let x = if rtl { r.right() } else { r.left() };
-            p.vline(x, first.top()..=first.bottom(), t.hairline());
+        p.rect_filled(cell, theme::R_PILL, fill);
+        let c = cell.center();
+        match mode {
+            ViewMode::Grid => {
+                for (dx, dy) in [(-1.0, -1.0), (1.0, -1.0), (-1.0, 1.0), (1.0, 1.0)] {
+                    p.rect_filled(Rect::from_center_size(c + vec2(dx * 3.5, dy * 3.5), vec2(5.5, 5.5)), CornerRadius::same(2), ink);
+                }
+            }
+            ViewMode::Table => {
+                for dy in [-4.5, 0.0, 4.5] {
+                    p.rect_filled(Rect::from_center_size(c + vec2(0.0, dy), vec2(14.0, 2.0)), CornerRadius::same(1), ink);
+                }
+            }
+        }
+        resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::Button, true, on, tip));
+        if resp.on_hover_text(tip).on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
+            *view = mode;
         }
     }
 }
 
-/// The refresh control: a square in the same hairline box as the grid/table switch, and lit the
-/// same way on hover (sunken; the switch keeps inverted for the chosen view). While `busy` it shows
-/// a spinner and ignores clicks.
+/// The refresh control: a round button on the same quiet fill as the grid/table switch. While
+/// `busy` it shows a spinner and ignores clicks.
 pub fn refresh_button(ui: &mut Ui, tip: &str, busy: bool) -> egui::Response {
     let t = Tokens::get(ui.ctx());
     let (rect, resp) = ui.allocate_exact_size(vec2(theme::CONTROL_H, theme::CONTROL_H), if busy { Sense::hover() } else { Sense::click() });
     let hovered = resp.hovered() && !busy;
     let p = ui.painter();
-    if hovered {
-        p.rect_filled(rect, CornerRadius::ZERO, t.sunken);
-    }
-    p.rect_stroke(rect, CornerRadius::ZERO, t.hairline(), egui::StrokeKind::Inside);
+    p.rect_filled(rect, theme::R_PILL, if hovered { t.control_hover } else { t.control });
     if busy {
         egui::Spinner::new().size(16.0).color(t.muted).paint_at(ui, Rect::from_center_size(rect.center(), vec2(16.0, 16.0)));
     } else {

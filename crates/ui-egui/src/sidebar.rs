@@ -39,11 +39,19 @@ enum Icon {
     Updates,
     Download,
     Hidden,
-    Dot,
+    Suite(Suite),
 }
 
 /// One sidebar row: where it goes and its icon.
 type Row = (Dest, Icon);
+
+/// The side bar's rows: the lists at the top, the suites under their heading, and the rows pinned
+/// to the bottom of the island (the place for destinations that are not lists of apps).
+pub(crate) struct Rows {
+    lists: Vec<Row>,
+    suites: Vec<Row>,
+    pinned: Vec<Row>,
+}
 
 impl LauncherUi {
     /// The destination the page shows now.
@@ -62,6 +70,7 @@ impl LauncherUi {
 
     /// Shows `dest`: a list clears the suite, a suite shows all of its apps.
     pub(crate) fn go(&mut self, dest: Dest) {
+        self.detail = None;
         self.home = dest == Dest::Discover;
         self.news = dest == Dest::News;
         match dest {
@@ -99,9 +108,9 @@ impl LauncherUi {
         }
     }
 
-    /// Every row in order: the lists, then the suites. The hidden list is there only while an
-    /// app is hidden, since it is the way back to it.
-    fn destinations(&self) -> (Vec<Row>, Vec<Row>) {
+    /// Every row in order: the lists, then the suites, then the pinned rows. The hidden list is
+    /// there only while an app is hidden, since it is the way back to it.
+    fn destinations(&self) -> Rows {
         let mut lists = vec![
             (Dest::Discover, Icon::Discover),
             (Dest::List(Filter::All), Icon::Apps),
@@ -113,15 +122,15 @@ impl LauncherUi {
         if !self.settings.hidden.is_empty() {
             lists.push((Dest::List(Filter::Hidden), Icon::Hidden));
         }
-        let suites = Suite::ALL.into_iter().filter(|s| self.count_suite(*s) > 0).map(|s| (Dest::Suite(s), Icon::Dot)).collect();
-        (lists, suites)
+        let suites = Suite::ALL.into_iter().filter(|s| self.count_suite(*s) > 0).map(|s| (Dest::Suite(s), Icon::Suite(s))).collect();
+        Rows { lists, suites, pinned: Vec::new() }
     }
 
     /// The side bar's contents, inside its island.
     pub(crate) fn sidebar(&mut self, ui: &mut Ui) {
         let t = Tokens::get(ui.ctx());
         ui.spacing_mut().item_spacing.y = 2.0;
-        let (lists, suites) = self.destinations();
+        let Rows { lists, suites, pinned } = self.destinations();
         for (dest, icon) in lists {
             self.sidebar_row(ui, dest, icon, &t);
         }
@@ -135,6 +144,18 @@ impl LauncherUi {
             for (dest, icon) in suites {
                 self.sidebar_row(ui, dest, icon, &t);
             }
+        }
+        if !pinned.is_empty() {
+            // From the bottom up, so the rows keep to the island's foot whatever its height.
+            ui.with_layout(egui::Layout::bottom_up(egui::Align::Min), |ui| {
+                for (dest, icon) in pinned.into_iter().rev() {
+                    self.sidebar_row(ui, dest, icon, &t);
+                }
+                ui.add_space(6.0);
+                let y = ui.cursor().bottom();
+                ui.painter().hline(ui.max_rect().x_range(), y, t.hairline());
+                ui.add_space(6.0);
+            });
         }
     }
 
@@ -196,25 +217,25 @@ impl LauncherUi {
     /// The same destinations as a row of chips, for a window too narrow for the side bar.
     pub(crate) fn chips(&mut self, ui: &mut Ui) {
         let t = Tokens::get(ui.ctx());
-        let (lists, suites) = self.destinations();
+        let Rows { lists, suites, pinned } = self.destinations();
         egui::ScrollArea::horizontal().id_salt("chips").scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden).show(ui, |ui| {
             ui.horizontal(|ui| {
                 ui.spacing_mut().item_spacing.x = 6.0;
-                for (dest, _) in lists.into_iter().chain(suites) {
+                for (dest, _) in lists.into_iter().chain(suites).chain(pinned) {
                     let selected = self.dest() == dest;
                     let label = Self::dest_label(dest);
                     let count = self.dest_count(dest);
                     let text = if matches!(dest, Dest::Discover | Dest::News) { label.to_string() } else { format!("{label}  {count}") };
                     let galley = ui.fonts_mut(|f| f.layout_no_wrap(text, FontId::new(13.0, theme::medium()), t.ink));
                     let (rect, resp) = ui.allocate_exact_size(vec2(galley.size().x + 24.0, 30.0), Sense::click());
-                    let (fill, stroke, ink) = if selected {
-                        (t.invert_bg, Stroke::NONE, t.invert_fg)
+                    let (fill, ink) = if selected {
+                        (t.accent_wash, t.accent_ink)
                     } else if resp.hovered() {
-                        (t.sunken, t.hairline(), t.ink)
+                        (t.control_hover, t.ink)
                     } else {
-                        (Color32::TRANSPARENT, t.hairline(), t.muted)
+                        (t.control, t.muted)
                     };
-                    ui.painter().rect(rect, theme::R_PILL, fill, stroke, egui::StrokeKind::Inside);
+                    ui.painter().rect_filled(rect, theme::R_PILL, fill);
                     let galley = ui.fonts_mut(|f| {
                         f.layout_no_wrap(
                             if matches!(dest, Dest::Discover | Dest::News) { label.to_string() } else { format!("{label}  {count}") },
@@ -300,8 +321,37 @@ fn paint_icon(p: &egui::Painter, rect: Rect, icon: Icon, color: Color32) {
             p.add(egui::Shape::line(lower, stroke));
             p.line_segment([m + vec2(-6.0, 6.0), m + vec2(6.0, -6.0)], stroke);
         }
-        Icon::Dot => {
-            p.circle_filled(m, 3.6, color);
+        Icon::Suite(Suite::Office) => {
+            // A sheet ruled into cells.
+            p.rect_stroke(Rect::from_center_size(m, vec2(15.0, 14.0)), CornerRadius::same(3), stroke, egui::StrokeKind::Inside);
+            p.line_segment([m + vec2(-6.6, -1.6), m + vec2(6.6, -1.6)], stroke);
+            p.line_segment([m + vec2(-1.6, -1.6), m + vec2(-1.6, 6.2)], stroke);
+        }
+        Icon::Suite(Suite::Creator) => {
+            // A pen at work: the stroke and the mark it leaves.
+            p.line_segment([m + vec2(-2.0, 2.0), m + vec2(6.2, -6.2)], Stroke::new(2.6, color));
+            p.add(egui::Shape::convex_polygon(vec![m + vec2(-6.6, 6.6), m + vec2(-4.6, 1.4), m + vec2(-1.4, 4.6)], color, Stroke::NONE));
+        }
+        Icon::Suite(Suite::Engineering) => {
+            // A set square.
+            p.add(egui::Shape::closed_line(vec![m + vec2(-6.6, -6.6), m + vec2(-6.6, 6.6), m + vec2(6.6, 6.6)], stroke));
+            p.add(egui::Shape::closed_line(vec![m + vec2(-3.2, 0.2), m + vec2(-3.2, 3.2), m + vec2(-0.2, 3.2)], Stroke::new(1.2, color)));
+        }
+        Icon::Suite(Suite::Enterprise) => {
+            // A briefcase.
+            p.rect_stroke(Rect::from_center_size(m + vec2(0.0, 1.6), vec2(15.0, 10.4)), CornerRadius::same(2), stroke, egui::StrokeKind::Inside);
+            p.add(egui::Shape::line(vec![m + vec2(-2.8, -3.6), m + vec2(-2.8, -6.4), m + vec2(2.8, -6.4), m + vec2(2.8, -3.6)], stroke));
+            p.line_segment([m + vec2(-6.6, 1.2), m + vec2(6.6, 1.2)], Stroke::new(1.2, color));
+        }
+        Icon::Suite(Suite::Development) => {
+            // Angle brackets.
+            p.add(egui::Shape::line(vec![m + vec2(-2.6, -5.0), m + vec2(-7.2, 0.0), m + vec2(-2.6, 5.0)], stroke));
+            p.add(egui::Shape::line(vec![m + vec2(2.6, -5.0), m + vec2(7.2, 0.0), m + vec2(2.6, 5.0)], stroke));
+        }
+        Icon::Suite(Suite::Everyday) => {
+            // A house.
+            p.add(egui::Shape::line(vec![m + vec2(-7.4, -0.4), m + vec2(0.0, -7.0), m + vec2(7.4, -0.4)], stroke));
+            p.add(egui::Shape::line(vec![m + vec2(-5.2, -1.6), m + vec2(-5.2, 6.6), m + vec2(5.2, 6.6), m + vec2(5.2, -1.6)], stroke));
         }
     }
 }

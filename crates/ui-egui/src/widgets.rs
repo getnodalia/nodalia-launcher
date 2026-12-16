@@ -341,7 +341,7 @@ pub fn badge(ui: &mut Ui, text: &str, color: Color32) -> Response {
     let t = Tokens::get(ui.ctx());
     let galley = text_galley(ui, text, 10.5, theme::semibold(), 0.0, color);
     let (rect, resp) = ui.allocate_exact_size(vec2(galley.size().x + 14.0, 20.0), Sense::hover());
-    ui.painter().rect(rect, theme::R_PILL, t.sunken, t.hairline(), egui::StrokeKind::Inside);
+    ui.painter().rect_filled(rect, theme::R_PILL, t.control);
     paint_centred(ui, rect, galley, color);
     resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Label, true, text));
     resp
@@ -352,7 +352,7 @@ pub fn badge(ui: &mut Ui, text: &str, color: Color32) -> Response {
 pub enum Kind {
     /// A solid pill in the accent; darkens a little on hover.
     Primary,
-    /// Outlined; fills in on hover.
+    /// A quiet fill a shade off the surface; a shade further on hover. No outline.
     Secondary,
     /// Solid red; darkens a little on hover.
     Danger,
@@ -394,8 +394,8 @@ fn shaped_button(ui: &mut Ui, text: &str, label: &str, kind: Kind, width: f32, r
     let (fill, stroke, color) = match kind {
         Kind::Primary => (if hovered { t.accent.gamma_multiply(0.85) } else { t.accent }, Stroke::NONE, t.on_accent),
         Kind::Danger => (if hovered { t.bad.gamma_multiply(0.85) } else { t.bad }, Stroke::NONE, Color32::WHITE),
-        Kind::Secondary if hovered => (t.sunken, Stroke::new(1.0, t.line_strong), t.ink_strong),
-        Kind::Secondary => (t.panel, Stroke::new(1.0, t.line_strong), t.ink),
+        Kind::Secondary if hovered => (t.control_hover, Stroke::NONE, t.ink_strong),
+        Kind::Secondary => (t.control, Stroke::NONE, t.ink),
     };
     // Disabled: the whole button at half strength.
     let fade = |c: Color32| if enabled { c } else { c.gamma_multiply(0.5) };
@@ -525,23 +525,13 @@ pub fn cells_apart<T: PartialEq + Copy>(ui: &mut Ui, value: &mut T, options: &[(
     // In a right-to-left parent the row fills from the right: keep the options' order.
     let rtl = ui.layout().prefer_right_to_left();
     let ordered: Vec<&(T, Cell<'_>)> = if rtl { options.iter().rev().collect() } else { options.iter().collect() };
-    let mut rects = Vec::with_capacity(options.len());
     ui.scope(|ui| {
-        ui.spacing_mut().item_spacing.x = gap;
+        // Each cell is its own pill on a quiet fill, so nothing needs an outline to hold the group.
+        ui.spacing_mut().item_spacing.x = gap.max(4.0);
         for (opt, cell) in ordered {
-            let (rect, chosen) = paint_cell(ui, value, opt, cell, &t);
-            changed |= chosen;
-            rects.push(rect);
+            changed |= paint_cell(ui, value, opt, cell, &t).1;
         }
     });
-    // The outlines: one each when apart; otherwise one outline round the group.
-    if gap > 0.0 {
-        for r in &rects {
-            ui.painter().rect_stroke(*r, theme::R_PILL, t.hairline(), egui::StrokeKind::Inside);
-        }
-    } else if let (Some(first), Some(last)) = (rects.first(), rects.last()) {
-        ui.painter().rect_stroke(first.union(*last), theme::R_PILL, t.hairline(), egui::StrokeKind::Inside);
-    }
     changed
 }
 
@@ -561,7 +551,7 @@ fn paint_cell<T: PartialEq + Copy>(ui: &mut Ui, value: &mut T, opt: &T, cell: &C
     let (fill, ink) = match (on, hovered) {
         (true, _) => (t.accent_wash, t.accent_ink),
         (false, true) => (t.sunken, t.ink_strong),
-        (false, false) => (Color32::TRANSPARENT, t.muted),
+        (false, false) => (t.control, t.muted),
     };
     ui.painter().rect_filled(rect, theme::R_PILL, fill);
     let text_rect = rect.shrink2(vec2(14.0, 0.0));
@@ -738,35 +728,36 @@ fn glyph_shapes(rect: Rect, glyph: Glyph, color: Color32) -> Vec<egui::Shape> {
     }
 }
 
-/// The body of a round tool button: outlined, filled with the sunken surface when `hovered`.
-fn tool_button_body(p: &egui::Painter, rect: Rect, t: &Tokens, hovered: bool, outline: Color32) {
-    if hovered {
-        p.rect(rect, theme::R_PILL, t.sunken, Stroke::new(1.0, t.line_strong), egui::StrokeKind::Inside);
-    } else {
-        p.rect_stroke(rect, theme::R_PILL, Stroke::new(1.0, outline), egui::StrokeKind::Inside);
-    }
+/// The body of a round tool button: a quiet fill, a shade further when `hovered`, the accent's wash when `on`.
+fn tool_button_body(p: &egui::Painter, rect: Rect, t: &Tokens, hovered: bool, on: bool) {
+    let fill = match (on, hovered) {
+        (_, true) => t.control_hover,
+        (true, false) => t.accent_wash,
+        (false, false) => t.control,
+    };
+    p.rect_filled(rect, theme::R_PILL, fill);
 }
 
-/// A drag handle for reordering pinned apps: same outline as [`glyph_button`], grab cursor.
+/// A drag handle for reordering pinned apps: the same body as [`glyph_button`], grab cursor.
 pub fn grip_button(ui: &mut Ui, tip: &str) -> Response {
     let t = Tokens::get(ui.ctx());
     let (rect, resp) = ui.allocate_exact_size(vec2(theme::CONTROL_H, theme::CONTROL_H), Sense::drag());
     let hovered = resp.hovered() || resp.dragged();
     let p = ui.painter();
-    tool_button_body(p, rect, &t, hovered, t.line);
+    tool_button_body(p, rect, &t, hovered, false);
     paint_glyph(p, rect, Glyph::Grip, if hovered { t.ink_strong } else { t.muted });
     resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, tip));
     let cursor = if resp.dragged() { egui::CursorIcon::Grabbing } else { egui::CursorIcon::Grab };
     resp.on_hover_text(tip).on_hover_cursor(cursor)
 }
 
-/// A small outlined round button with a drawn glyph; fills in on hover.
+/// A small round button with a drawn glyph on a quiet fill.
 pub fn glyph_button(ui: &mut Ui, glyph: Glyph, tip: &str) -> Response {
     let t = Tokens::get(ui.ctx());
     let (rect, resp) = ui.allocate_exact_size(vec2(theme::CONTROL_H, theme::CONTROL_H), Sense::click());
     let hovered = resp.hovered();
     let p = ui.painter();
-    tool_button_body(p, rect, &t, hovered, t.line);
+    tool_button_body(p, rect, &t, hovered, false);
     paint_glyph(p, rect, glyph, if hovered { t.ink_strong } else { t.muted });
     resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, tip));
     resp.on_hover_text(tip).on_hover_cursor(egui::CursorIcon::PointingHand)
@@ -778,7 +769,7 @@ pub fn pin_button(ui: &mut Ui, pinned: bool, tip: &str) -> Response {
     let (rect, resp) = ui.allocate_exact_size(vec2(theme::CONTROL_H, theme::CONTROL_H), Sense::click());
     let hovered = resp.hovered();
     let p = ui.painter();
-    tool_button_body(p, rect, &t, hovered, if pinned { t.accent } else { t.line });
+    tool_button_body(p, rect, &t, hovered, pinned);
     let c = if hovered {
         t.ink_strong
     } else if pinned {
@@ -809,7 +800,8 @@ pub fn inline_glyph_button(ui: &mut Ui, glyph: Glyph, tip: &str) -> Response {
 pub fn more_menu<R>(ui: &mut Ui, app_name: &str, add_contents: impl FnOnce(&mut Ui) -> R) {
     let t = Tokens::get(ui.ctx());
     let btn = egui::Button::new(RichText::new("…").size(15.0).color(t.muted))
-        .fill(Color32::TRANSPARENT)
+        .fill(t.control)
+        .stroke(Stroke::NONE)
         .corner_radius(theme::R_PILL)
         .min_size(vec2(theme::CONTROL_H, theme::CONTROL_H));
     let (response, _) = egui::containers::menu::MenuButton::from_button(btn).ui(ui, |ui| {

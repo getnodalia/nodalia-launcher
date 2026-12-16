@@ -56,8 +56,12 @@ pub struct Tokens {
     pub faint: Color32,
     /// Hairlines.
     pub line: Color32,
-    /// Outlined buttons and stronger rules.
+    /// Stronger rules: a dialog's edge, a progress track.
     pub line_strong: Color32,
+    /// A quiet button at rest: a fill a shade off whatever it sits on, never an outline.
+    pub control: Color32,
+    /// The same button under the pointer.
+    pub control_hover: Color32,
     /// The Nodalia accent, for surfaces.
     pub accent: Color32,
     /// The Nodalia accent, for text and icons.
@@ -102,6 +106,10 @@ impl Tokens {
             faint: paint(p.text_tertiary),
             line: if dark { paint(p.border_subtle) } else { paint(mix(p.border_subtle, p.border_default, 3)) },
             line_strong: paint(p.border_default),
+            control: paint(p.control_bg),
+            // The light palette's hover step is the window's own colour, where a button on the window
+            // would vanish; its pressed step is a shade darker than every surface.
+            control_hover: if dark { paint(p.control_bg_hover) } else { paint(p.control_bg_pressed) },
             accent: paint(p.accent_default),
             accent_ink: paint(p.accent_text),
             on_accent: paint(p.text_on_accent),
@@ -174,6 +182,17 @@ pub fn apply(ctx: &egui::Context, choice: ThemeChoice) {
         style.spacing.window_margin = egui::Margin::same(4);
         // Keep egui's default delay so scanning many controls does not flash tips.
         style.interaction.tooltip_delay = 0.5;
+        // NDL buttons and fields carry no outline: a fill a shade off the surface instead.
+        let t = if theme == egui::Theme::Dark { Tokens::DARK } else { Tokens::LIGHT };
+        let w = &mut style.visuals.widgets;
+        for (state, fill) in
+            [(&mut w.inactive, t.control), (&mut w.hovered, t.control_hover), (&mut w.active, t.control_hover), (&mut w.open, t.control_hover)]
+        {
+            state.bg_stroke = Stroke::NONE;
+            state.bg_fill = fill;
+            state.weak_bg_fill = fill;
+        }
+        style.visuals.extreme_bg_color = t.control;
         style.text_styles = [
             (TextStyle::Heading, FontId::new(24.0, display())),
             (TextStyle::Body, FontId::new(14.0, FontFamily::Proportional)),
@@ -209,6 +228,8 @@ pub const BUTTON_SIZE: f32 = 13.0;
 // ---- shapes ------------------------------------------------------------------------------------
 /// Inputs, filter cells, thumbnails: NDL's control radius.
 pub const R_CONTROL: CornerRadius = CornerRadius::same(10);
+/// A box inside a page or dialog: a group of settings, a feature, a picture.
+pub const R_BOX: CornerRadius = CornerRadius::same(12);
 /// Cards, dialogs and panels: NDL's panel radius.
 pub const R_PANEL: CornerRadius = CornerRadius::same(16);
 /// A card's header: the panel's radius at the top and square below.
@@ -228,14 +249,14 @@ pub const R_SMALL: CornerRadius = CornerRadius::same(4);
 pub const PAD: f32 = 24.0;
 /// The gap between the two columns of a page or dialog.
 pub const COLUMN_GAP: f32 = 32.0;
-/// Padding inside a hairline box: a group of settings, a feature, a release fact.
+/// Padding inside a box: a group of settings, a feature, a release fact.
 pub const BOX_MARGIN: egui::Margin = egui::Margin::symmetric(14, 12);
 /// Below this width the toolbar moves the sort and "Update all" to a second row.
 pub const TOOLBAR_COMPACT_BELOW: f32 = 600.0;
 /// From this width the large dialogs read in two columns.
 pub const DIALOG_COLUMNS_FROM: f32 = 760.0;
 /// From this width the app page reads in two columns (its pictures need the room).
-pub const PAGE_COLUMNS_FROM: f32 = 900.0;
+pub const PAGE_COLUMNS_FROM: f32 = 760.0;
 /// Title sizes, largest first: an app page's name, a large dialog's title, a small prompt's title.
 pub const PAGE_TITLE: f32 = 32.0;
 pub const SHEET_TITLE: f32 = 26.0;
