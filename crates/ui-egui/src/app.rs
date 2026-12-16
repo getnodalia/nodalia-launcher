@@ -1090,7 +1090,12 @@ impl LauncherUi {
                         });
                 });
         }
-        let page_rect = ui.available_rect_before_wrap();
+        // The page keeps the side bar's margins: its top and bottom edges line up with the side bar island.
+        let page_rect = {
+            let r = ui.available_rect_before_wrap();
+            let min = r.min + egui::vec2(24.0, 16.0);
+            egui::Rect::from_min_max(min, (r.max - egui::vec2(12.0, 16.0)).max(min + egui::vec2(1.0, 1.0)))
+        };
         egui::CentralPanel::default()
             .frame(egui::Frame::new().fill(tokens.bg).inner_margin(egui::Margin { left: 24, right: 24, top: 18, bottom: 0 }))
             .show(ui, |ui| {
