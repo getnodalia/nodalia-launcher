@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Discover: the page the launcher opens on. It answers three questions in order: what do I pick
 //! up where I left it (the installed apps), what is new (the latest releases), and where do I start
-//! (the suites). Numbered sections and hairline rules, like the website, instead of boxes.
+//! (the suites). The newest release leads on a wide card; the rest are tiles on the same rounded
+//! surface as the grid's cards.
 //!
 //! Invariants: nothing here is invented: every row is an app of the catalog with the version and
 //! date its release really has; a click opens that app's page or the suite's list.
 
-use egui::{FontId, Rect, RichText, Sense, Ui, vec2};
+use egui::{FontFamily, FontId, Rect, RichText, Sense, Ui, vec2};
 use nodalia_launcher_core::Suite;
 
 use crate::app::LauncherUi;
@@ -14,8 +15,15 @@ use crate::settings::Filter;
 use crate::theme::{self, Tokens};
 use crate::widgets;
 
-const ROW_H: f32 = 56.0;
 const ICON: f32 = 36.0;
+/// The wide card of the newest release.
+const LEAD_H: f32 = 236.0;
+/// Tiles: an installed app, a release with what changed, a suite.
+const APP_TILE_H: f32 = 72.0;
+const NEWS_TILE_H: f32 = 88.0;
+const SUITE_TILE_H: f32 = 104.0;
+const TILE_ICON: f32 = 44.0;
+const TILE_GAP: f32 = 12.0;
 /// A release row: the name and version above, the first change below.
 const NEWS_ROW_H: f32 = 64.0;
 /// How many apps the "New releases" section lists.
@@ -40,7 +48,8 @@ impl LauncherUi {
         self.entries.iter().filter(|e| self.in_filter(e, Filter::Installed)).map(|e| e.app.id).collect()
     }
 
-    /// Draws the Discover page.
+    /// Draws the Discover page: the newest release on a wide card with its picture, then the
+    /// installed apps, the latest releases and the suites as tiles.
     pub(crate) fn discover(&mut self, ui: &mut Ui) {
         let t = Tokens::get(ui.ctx());
         ui.add_space(4.0);
@@ -49,44 +58,175 @@ impl LauncherUi {
         let updates = self.count(Filter::Updates);
         if updates > 0 {
             self.updates_strip(ui, &t, updates);
-            ui.add_space(20.0);
+            ui.add_space(16.0);
+        }
+        let newest = self.newest_releases(NEWEST + 1);
+        if let Some(lead) = newest.first().copied() {
+            self.lead_card(ui, &t, lead);
+            ui.add_space(28.0);
         }
         let installed = self.installed_ids();
         self.section(ui, &t, tl!("Continue"));
         if installed.is_empty() {
             ui.label(RichText::new(tl!("Nothing installed yet")).size(14.0).color(t.muted));
         }
-        self.rows_panel(ui, &t, |this, ui| {
-            for id in installed {
-                let detail = this.entry(id).and_then(|e| e.installed.as_ref()).and_then(|i| i.version.as_ref()).map(|v| v.to_string());
-                this.app_row(ui, &t, id, detail.unwrap_or_default());
-            }
+        tiles(ui, installed.len(), 210.0, APP_TILE_H, |ui, i, rect| {
+            let id = installed[i];
+            let detail = self.entry(id).and_then(|e| e.installed.as_ref()).and_then(|i| i.version.as_ref()).map(|v| v.to_string());
+            self.app_tile(ui, &t, id, rect, detail.unwrap_or_default(), String::new());
         });
-        ui.add_space(24.0);
-        let newest = self.newest_releases(NEWEST);
+        ui.add_space(28.0);
         self.section(ui, &t, tl!("New releases"));
-        self.rows_panel(ui, &t, |this, ui| {
-            for id in newest {
-                let detail = this.entry(id).and_then(|e| e.release()).map(|r| {
-                    let version = r.version.as_ref().map_or_else(|| r.tag.clone(), |v| v.to_string());
-                    match r.published_at {
-                        Some(at) => format!("{version} · {}", crate::views::date_text(at)),
-                        None => version,
-                    }
-                });
-                this.app_row(ui, &t, id, detail.unwrap_or_default());
-            }
+        let code = crate::i18n::current().code();
+        let rest: Vec<&'static str> = newest.iter().skip(1).copied().collect();
+        tiles(ui, rest.len(), 330.0, NEWS_TILE_H, |ui, i, rect| {
+            let id = rest[i];
+            let (detail, what) = self
+                .entry(id)
+                .and_then(|e| e.release())
+                .map(|r| (release_line(r), excerpt(&crate::notes::normalise(&r.notes, code))))
+                .unwrap_or_default();
+            self.app_tile(ui, &t, id, rect, detail, what);
         });
-        ui.add_space(24.0);
+        ui.add_space(28.0);
         self.section(ui, &t, tl!("By discipline"));
-        self.rows_panel(ui, &t, |this, ui| {
-            for suite in Suite::ALL {
-                if this.count_suite(suite) > 0 {
-                    this.suite_row(ui, &t, suite);
+        let suites: Vec<Suite> = Suite::ALL.into_iter().filter(|s| self.count_suite(*s) > 0).collect();
+        tiles(ui, suites.len(), 250.0, SUITE_TILE_H, |ui, i, rect| self.suite_tile(ui, &t, suites[i], rect));
+        ui.add_space(24.0);
+    }
+
+    /// The newest release, wide: the app's icon and name, the version and the first change, the
+    /// app's own buttons, and its main picture where the window has the room. The card wears a flat
+    /// wash of the app's colour.
+    fn lead_card(&mut self, ui: &mut Ui, t: &Tokens, id: &'static str) {
+        let Some(entry) = self.entry(id).cloned() else { return };
+        let app = entry.app;
+        let (rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), LEAD_H), Sense::click());
+        let colour = theme::rgb(app.color);
+        let lift = ui.ctx().animate_bool_with_time(ui.scope_id().with("lead-hover"), resp.hovered(), if self.reduce_motion { 0.0 } else { 0.2 });
+        ui.painter().rect_filled(rect, theme::R_PANEL, t.panel.lerp_to_gamma(colour, if t.dark { 0.14 } else { 0.10 } + 0.04 * lift));
+        resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, crate::i18n::fmt(tl!("{name} details"), &[("name", app.name)])));
+        if resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
+            self.detail = Some(id.to_string());
+        }
+        // The picture, from the app's page: asked for once per appearance, never again on a failure
+        // until the page is opened anew.
+        let dark = t.dark;
+        let shot = nodalia_launcher_core::details::AppDetails::by_id(id).and_then(|d| d.shots.first().map(|s| s.stem(dark)));
+        let pad = 28.0;
+        let mut text_right = rect.right() - pad;
+        if let Some(stem) = shot.filter(|_| rect.width() >= 760.0) {
+            let asked = egui::Id::unique(("lead-picture", id, dark));
+            if !ui.ctx().data_mut(|d| std::mem::replace(d.get_temp_mut_or_default::<bool>(asked), true)) {
+                self.request_pictures(id, dark);
+            }
+            let h = rect.height() - 40.0;
+            let pic = Rect::from_min_size(egui::pos2(rect.right() - 20.0 - h / 0.625, rect.top() + 20.0), vec2(h / 0.625, h));
+            match self.picture_source(id, &stem) {
+                Some(src) => {
+                    egui::Image::new(src).corner_radius(theme::R_BOX).alt_text(app.name).paint_at(ui, pic);
+                }
+                None => {
+                    ui.painter().rect_filled(pic, theme::R_BOX, t.bg.gamma_multiply(0.35));
+                    if let Some(icon) = crate::icons::app_image(ui.ctx(), id, true) {
+                        icon.paint_at(ui, Rect::from_center_size(pic.center(), vec2(72.0, 72.0)));
+                    }
                 }
             }
+            text_right = pic.left() - 24.0;
+        }
+        let inner = Rect::from_min_max(rect.min + vec2(pad, 24.0), egui::pos2(text_right, rect.bottom() - 24.0));
+        let mut child = ui.new_child(egui::UiBuilder::new().max_rect(inner).layout(egui::Layout::top_down(egui::Align::Min)));
+        child.set_clip_rect(inner.expand(4.0).intersect(ui.clip_rect()));
+        let ui = &mut child;
+        ui.spacing_mut().item_spacing.y = 4.0;
+        widgets::caption(ui, tl!("Newest release"), t.app_ink(app));
+        ui.add_space(8.0);
+        ui.horizontal(|ui| {
+            if let Some(icon) = crate::icons::app_image(ui.ctx(), id, true) {
+                ui.add(icon.fit_to_exact_size(vec2(56.0, 56.0)));
+            }
+            ui.add_space(6.0);
+            ui.vertical(|ui| {
+                ui.spacing_mut().item_spacing.y = 0.0;
+                ui.add(egui::Label::new(widgets::heading(app.name, 30.0, t.ink_strong)).selectable(false).truncate());
+                let line = entry.release().map(release_line).unwrap_or_default();
+                ui.add(egui::Label::new(RichText::new(line).size(13.5).family(theme::medium()).color(t.muted)).selectable(false).truncate());
+            });
         });
-        ui.add_space(24.0);
+        ui.add_space(8.0);
+        let what = entry.release().map(|r| excerpt(&crate::notes::normalise(&r.notes, crate::i18n::current().code()))).filter(|w| !w.is_empty());
+        let what = what.unwrap_or_else(|| crate::i18n::tr_ctx(crate::i18n::current(), app.id, app.tagline).to_string());
+        crate::card_parts::blurb(ui, &what, t.ink, 2);
+        let status = entry.status(self.platform, self.caps.manage_apps);
+        let width = inner.width().min(380.0);
+        ui.with_layout(egui::Layout::bottom_up(egui::Align::Min), |ui| {
+            ui.horizontal(|ui| self.actions_in(ui, &entry, &status, width, crate::views::Place::Card));
+        });
+    }
+
+    /// One app on a tile: its icon, its name, `detail` (a version, a date) and, on a taller tile,
+    /// `what` changed. A click opens its page.
+    fn app_tile(&mut self, ui: &mut Ui, t: &Tokens, id: &'static str, rect: Rect, detail: String, what: String) {
+        let Some(app) = self.entry(id).map(|e| e.app) else { return };
+        let resp = ui.interact(rect, ui.scope_id().with(("tile", id, what.is_empty())), Sense::click());
+        tile_chrome(ui, t, rect, &resp, Some(theme::rgb(app.color)));
+        let icon = Rect::from_min_size(rect.min + vec2(14.0, (rect.height() - TILE_ICON) / 2.0), vec2(TILE_ICON, TILE_ICON));
+        if let Some(image) = crate::icons::app_image(ui.ctx(), id, true) {
+            image.paint_at(ui, icon);
+        }
+        let left = icon.right() + 12.0;
+        let room = (rect.right() - 14.0 - left).max(0.0);
+        let rows: Vec<(String, FontId, egui::Color32)> = [
+            Some((app.name.to_string(), FontId::new(15.0, theme::semibold()), t.ink_strong)),
+            (!what.is_empty()).then(|| (what, FontId::new(13.0, FontFamily::Proportional), t.ink)),
+            (!detail.is_empty()).then(|| (detail, FontId::new(12.5, theme::medium()), t.muted)),
+        ]
+        .into_iter()
+        .flatten()
+        .collect();
+        let galleys: Vec<_> = rows.into_iter().map(|(text, font, ink)| (one_line(ui, text, font, ink, room), ink)).collect();
+        let gap = 3.0;
+        let total: f32 = galleys.iter().map(|(g, _)| g.size().y).sum::<f32>() + gap * (galleys.len().saturating_sub(1)) as f32;
+        let mut y = rect.center().y - total / 2.0;
+        for (galley, ink) in galleys {
+            let h = galley.size().y;
+            ui.painter().galley(egui::pos2(left, y), galley, ink);
+            y += h + gap;
+        }
+        resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, app.name));
+        if resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
+            self.detail = Some(id.to_string());
+        }
+    }
+
+    /// One suite on a tile: its name, how many apps it holds and their icons; a click shows them.
+    fn suite_tile(&mut self, ui: &mut Ui, t: &Tokens, suite: Suite, rect: Rect) {
+        let resp = ui.interact(rect, ui.scope_id().with(("suite-tile", suite.label())), Sense::click());
+        tile_chrome(ui, t, rect, &resp, None);
+        let label = Self::dest_label(crate::sidebar::Dest::Suite(suite));
+        let count = ui.painter().layout_no_wrap(self.count_suite(suite).to_string(), FontId::new(13.0, theme::medium()), t.faint);
+        let count_w = count.size().x;
+        ui.painter().galley(egui::pos2(rect.right() - 16.0 - count_w, rect.top() + 17.0), count, t.faint);
+        let name = one_line(ui, label.to_string(), FontId::new(17.0, theme::display()), t.ink_strong, (rect.width() - 44.0 - count_w).max(0.0));
+        ui.painter().galley(rect.min + vec2(16.0, 14.0), name, t.ink_strong);
+        let ids: Vec<&'static str> =
+            self.entries.iter().filter(|e| e.app.suite == suite && self.in_filter(e, Filter::All)).map(|e| e.app.id).collect();
+        let mut x = rect.left() + 16.0;
+        for id in ids {
+            let slot = Rect::from_min_size(egui::pos2(x, rect.bottom() - 16.0 - 30.0), vec2(30.0, 30.0));
+            if slot.right() > rect.right() - 16.0 {
+                break;
+            }
+            if let Some(image) = crate::icons::app_image(ui.ctx(), id, true) {
+                image.paint_at(ui, slot);
+            }
+            x += 36.0;
+        }
+        resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, label));
+        if resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
+            self.go(crate::sidebar::Dest::Suite(suite));
+        }
     }
 
     /// The What's new page: the latest release of every app, newest first, each with the first
@@ -173,56 +313,6 @@ impl LauncherUi {
         );
     }
 
-    /// One app: its icon, its name and what is true of it here; a click opens its page.
-    fn app_row(&mut self, ui: &mut Ui, t: &Tokens, id: &'static str, detail: String) {
-        let Some(app) = self.entry(id).map(|e| e.app) else { return };
-        let (rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), ROW_H), Sense::click());
-        self.row_chrome(ui, t, rect, &resp);
-        let icon = Rect::from_center_size(egui::pos2(rect.left() + 12.0 + ICON / 2.0, rect.center().y), vec2(ICON, ICON));
-        if let Some(image) = crate::icons::app_image(ui.ctx(), id, true) {
-            image.paint_at(ui, icon);
-        }
-        let name = ui.painter().layout_no_wrap(app.name.to_string(), FontId::new(15.0, theme::semibold()), t.ink_strong);
-        ui.painter().galley(egui::pos2(icon.right() + 14.0, rect.center().y - name.size().y / 2.0), name, t.ink_strong);
-        if !detail.is_empty() {
-            let galley = ui.painter().layout_no_wrap(detail, FontId::new(13.0, theme::medium()), t.muted);
-            ui.painter().galley(egui::pos2(rect.right() - 12.0 - galley.size().x, rect.center().y - galley.size().y / 2.0), galley, t.muted);
-        }
-        resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, app.name));
-        if resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
-            self.detail = Some(id.to_string());
-        }
-    }
-
-    /// One suite: its name, how many apps it holds and their icons; a click shows them.
-    fn suite_row(&mut self, ui: &mut Ui, t: &Tokens, suite: Suite) {
-        let (rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), ROW_H), Sense::click());
-        self.row_chrome(ui, t, rect, &resp);
-        let label = Self::dest_label(crate::sidebar::Dest::Suite(suite));
-        let name = ui.painter().layout_no_wrap(label.to_string(), FontId::new(15.0, theme::semibold()), t.ink_strong);
-        let name_w = name.size().x;
-        ui.painter().galley(egui::pos2(rect.left() + 12.0, rect.center().y - name.size().y / 2.0), name, t.ink_strong);
-        let count = ui.painter().layout_no_wrap(self.count_suite(suite).to_string(), FontId::new(13.0, theme::medium()), t.faint);
-        ui.painter().galley(egui::pos2(rect.left() + 12.0 + name_w + 10.0, rect.center().y - count.size().y / 2.0), count, t.faint);
-        let ids: Vec<&'static str> =
-            self.entries.iter().filter(|e| e.app.suite == suite && self.in_filter(e, Filter::All)).map(|e| e.app.id).collect();
-        let mut x = rect.right() - 12.0;
-        for id in ids.iter().rev() {
-            let slot = Rect::from_center_size(egui::pos2(x - 14.0, rect.center().y), vec2(28.0, 28.0));
-            if slot.left() < rect.left() + 12.0 + name_w + 60.0 {
-                break;
-            }
-            if let Some(image) = crate::icons::app_image(ui.ctx(), id, true) {
-                image.paint_at(ui, slot);
-            }
-            x -= 32.0;
-        }
-        resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, label));
-        if resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
-            self.go(crate::sidebar::Dest::Suite(suite));
-        }
-    }
-
     /// The hairline under a row and the wash under the pointer.
     fn row_chrome(&self, ui: &Ui, t: &Tokens, rect: Rect, resp: &egui::Response) {
         if resp.hovered() {
@@ -232,6 +322,50 @@ impl LauncherUi {
             ui.painter().hline(rect.x_range().shrink(8.0), rect.top(), egui::Stroke::new(1.0, t.line));
         }
     }
+}
+
+/// A release in one line: its version and the day it came out.
+fn release_line(r: &nodalia_launcher_core::Release) -> String {
+    let version = r.version.as_ref().map_or_else(|| r.tag.clone(), |v| v.to_string());
+    match r.published_at {
+        Some(at) => format!("{version} · {}", crate::views::date_text(at)),
+        None => version,
+    }
+}
+
+/// `text` on one line, cut with "…" at `width`.
+fn one_line(ui: &Ui, text: String, font: FontId, ink: egui::Color32, width: f32) -> std::sync::Arc<egui::Galley> {
+    let mut job = egui::text::LayoutJob::simple_singleline(text, font, ink);
+    job.wrap = egui::text::TextWrapping { max_width: width, max_rows: 1, break_anywhere: true, overflow_character: Some('…') };
+    ui.fonts_mut(|f| f.layout_job(job))
+}
+
+/// Lays `n` tiles out in as many equal columns as fit at `min_w` each, `h` tall, and hands each
+/// its rectangle.
+fn tiles(ui: &mut Ui, n: usize, min_w: f32, h: f32, mut tile: impl FnMut(&mut Ui, usize, Rect)) {
+    if n == 0 {
+        return;
+    }
+    let width = ui.available_width();
+    let cols = (((width + TILE_GAP) / (min_w + TILE_GAP)).floor() as usize).clamp(1, n.min(4));
+    let w = (width - (cols as f32 - 1.0) * TILE_GAP) / cols as f32;
+    let rows = n.div_ceil(cols);
+    let (area, _) = ui.allocate_exact_size(vec2(width, rows as f32 * h + (rows as f32 - 1.0) * TILE_GAP), Sense::hover());
+    for i in 0..n {
+        let min = area.min + vec2((i % cols) as f32 * (w + TILE_GAP), (i / cols) as f32 * (h + TILE_GAP));
+        tile(ui, i, Rect::from_min_size(min, vec2(w, h)));
+    }
+}
+
+/// A tile's surface: the cards' rounded panel, washed with `colour` (or lifted a shade) under the
+/// pointer.
+fn tile_chrome(ui: &Ui, t: &Tokens, rect: Rect, resp: &egui::Response, colour: Option<egui::Color32>) {
+    let fill = match (resp.hovered(), colour) {
+        (true, Some(c)) => t.panel.lerp_to_gamma(c, 0.10),
+        (true, None) => t.panel.lerp_to_gamma(t.accent, 0.08),
+        (false, _) => t.panel,
+    };
+    ui.painter().rect(rect, theme::R_PANEL, fill, t.hairline(), egui::StrokeKind::Inside);
 }
 
 /// The first line of what changed: the first line of the notes that is not a heading, with the
