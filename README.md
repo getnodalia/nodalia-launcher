@@ -49,6 +49,19 @@ or system tray.
 Every download comes only from Nodalia's release pages on GitHub and is verified against its
 published SHA-256 before it is installed. A running app is never replaced.
 
+## Screenshots
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/getnodalia/nodalia-web/main/assets/screens/launcher/launcher-all-dark.jpg" width="100%" alt="Nodalia Launcher in the dark theme, with every app as a card">
+</p>
+
+<table>
+  <tr>
+    <td width="50%"><img src="https://raw.githubusercontent.com/getnodalia/nodalia-web/main/assets/screens/launcher/launcher-all-light.jpg" alt="Nodalia Launcher in the light theme"></td>
+    <td width="50%"><img src="https://raw.githubusercontent.com/getnodalia/nodalia-web/main/assets/screens/launcher/launcher-table-light.jpg" alt="Nodalia Launcher in the light theme, as a list"></td>
+  </tr>
+</table>
+
 ## Interface languages
 
 English plus 29 languages: Arabic (العربية), Bosnian (Bosanski), Brazilian Portuguese (Português
