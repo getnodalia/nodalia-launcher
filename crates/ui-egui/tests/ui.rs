@@ -4194,6 +4194,20 @@ fn the_command_palette_opens_with_ctrl_k_and_finds_apps_by_other_products() {
     }
 }
 
+/// The Accounts page opens from the side bar's foot and offers both the cloud and the assistant.
+#[test]
+fn the_accounts_page_offers_the_cloud_and_the_assistant() {
+    for (theme, name) in [(egui::Theme::Dark, "accounts-dark"), (egui::Theme::Light, "accounts-light")] {
+        let (mut h, _sent) = harness(ViewMode::Grid, theme, false);
+        h.run_steps(6);
+        h.get_by_label("Accounts").click();
+        h.run_steps(6);
+        assert!(h.query_by_label("Add account").is_some(), "the cloud section offers a new account");
+        assert!(h.query_by_label("Provider").is_some(), "the assistant section offers a provider");
+        snapshot(&mut h, name);
+    }
+}
+
 #[test]
 fn whats_new_lists_the_latest_releases() {
     for (theme, name) in [(egui::Theme::Dark, "news-dark"), (egui::Theme::Light, "news-light")] {

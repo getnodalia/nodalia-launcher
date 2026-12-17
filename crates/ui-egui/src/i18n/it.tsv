@@ -684,3 +684,43 @@ codigo	A real terminal, F5 to run, and language servers.	Un vero terminale, F5 p
 	Only update at certain hours	Aggiorna solo in certe ore
 	From	Dalle
 	to	alle
+	A key is saved in the keychain	Una chiave è salvata nel portachiavi
+	AI assistant	Assistente IA
+	API key	Chiave API
+	Accounts	Account
+	Add account	Aggiungi account
+	Apply as it goes	Applica man mano
+	Ask first	Chiedi prima
+	Changes to the document	Modifiche al documento
+	Checking the keychain…	Controllo del portachiavi…
+	Choose the folder.	Scegli la cartella.
+	Cloud	Cloud
+	Could not save: {detail}	Impossibile salvare: {detail}
+	Default	Predefinito
+	Edit	Modifica
+	Enter the server address.	Inserisci l'indirizzo del server.
+	Folder	Cartella
+	Leave empty to keep the saved password	Lascia vuoto per mantenere la password salvata
+	Make default	Imposta come predefinito
+	Model	Modello
+	No cloud yet. Connect your own WebDAV server (Nextcloud, ownCloud, a NAS) or a folder that another program keeps in sync.	Nessun cloud per ora. Collega il tuo server WebDAV (Nextcloud, ownCloud, un NAS) o una cartella che un altro programma mantiene sincronizzata.
+	No key saved	Nessuna chiave salvata
+	Password	Password
+	Provider	Fornitore
+	Remove key	Rimuovi chiave
+	Save key	Salva chiave
+	Server address	Indirizzo del server
+	Set up your cloud and your AI assistant here once and every Nodalia app uses them. An app can still choose its own in its preferences.	Configura qui una volta il cloud e l'assistente IA, e ogni app Nodalia li userà. Un'app può comunque scegliere i propri nelle preferenze.
+	Show the assistant in the apps	Mostra l'assistente nelle app
+	Synced folder	Cartella sincronizzata
+	Test connection	Prova connessione
+	The connection failed: {detail}	Connessione non riuscita: {detail}
+	The connection works.	La connessione funziona.
+	The keychain is not available: the key lasts until the launcher closes	Il portachiavi non è disponibile: la chiave resta valida finché non si chiude il launcher
+	The password could not be kept in the keychain: {detail}	Impossibile conservare la password nel portachiavi: {detail}
+	The password stays in your system's keychain.	La password resta nel portachiavi di sistema.
+	Use an https:// address. http:// works only for a server on your own network.	Usa un indirizzo https://. http:// funziona solo per un server della tua rete.
+	User name	Nome utente
+	WebDAV server	Server WebDAV
+	Put the user name and password in their own fields, not in the address.	Scrivi nome utente e password nei loro campi, non nell'indirizzo.
+	This server is not encrypted. Use it only on your own network.	Questo server non è cifrato. Usalo solo sulla tua rete.

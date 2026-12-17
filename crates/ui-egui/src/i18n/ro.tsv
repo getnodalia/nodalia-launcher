@@ -684,3 +684,43 @@ codigo	A real terminal, F5 to run, and language servers.	Un terminal adevărat, 
 	Only update at certain hours	Actualizează doar la anumite ore
 	From	De la
 	to	până la
+	A key is saved in the keychain	Cheia a fost salvată în lanțul de chei
+	AI assistant	Asistent AI
+	API key	Cheie API
+	Accounts	Conturi
+	Add account	Adaugă cont
+	Apply as it goes	Aplică pe măsură ce modifici
+	Ask first	Întreabă mai întâi
+	Changes to the document	Modificări ale documentului
+	Checking the keychain…	Se verifică lanțul de chei…
+	Choose the folder.	Alege dosarul.
+	Cloud	Cloud
+	Could not save: {detail}	Nu s-a putut salva: {detail}
+	Default	Implicit
+	Edit	Editează
+	Enter the server address.	Introdu adresa serverului.
+	Folder	Dosar
+	Leave empty to keep the saved password	Lasă necompletat pentru a păstra parola salvată
+	Make default	Setează ca implicit
+	Model	Model
+	No cloud yet. Connect your own WebDAV server (Nextcloud, ownCloud, a NAS) or a folder that another program keeps in sync.	Niciun cloud încă. Conectează propriul server WebDAV (Nextcloud, ownCloud, un NAS) sau un dosar pe care un alt program îl sincronizează.
+	No key saved	Nicio cheie salvată
+	Password	Parolă
+	Provider	Furnizor
+	Remove key	Elimină cheia
+	Save key	Salvează cheia
+	Server address	Adresa serverului
+	Set up your cloud and your AI assistant here once and every Nodalia app uses them. An app can still choose its own in its preferences.	Configurează aici o dată cloud-ul și asistentul AI, iar toate aplicațiile Nodalia le vor folosi. O aplicație își poate alege în continuare pe ale sale, în preferințe.
+	Show the assistant in the apps	Afișează asistentul în aplicații
+	Synced folder	Dosar sincronizat
+	Test connection	Testează conexiunea
+	The connection failed: {detail}	Conexiunea a eșuat: {detail}
+	The connection works.	Conexiunea funcționează.
+	The keychain is not available: the key lasts until the launcher closes	Lanțul de chei nu este disponibil: cheia rămâne valabilă până se închide lansatorul
+	The password could not be kept in the keychain: {detail}	Parola nu a putut fi păstrată în lanțul de chei: {detail}
+	The password stays in your system's keychain.	Parola rămâne în lanțul de chei al sistemului tău.
+	Use an https:// address. http:// works only for a server on your own network.	Folosește o adresă https://. http:// funcționează doar pentru un server din propria rețea.
+	User name	Nume de utilizator
+	WebDAV server	Server WebDAV
+	Put the user name and password in their own fields, not in the address.	Scrie numele de utilizator și parola în câmpurile lor, nu în adresă.
+	This server is not encrypted. Use it only on your own network.	Acest server nu este criptat. Folosește-l doar în propria rețea.

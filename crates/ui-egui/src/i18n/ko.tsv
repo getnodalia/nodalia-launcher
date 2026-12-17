@@ -684,3 +684,43 @@ codigo	A real terminal, F5 to run, and language servers.	진짜 터미널, F5로
 	Only update at certain hours	특정 시간에만 업데이트
 	From	시작
 	to	종료
+	A key is saved in the keychain	키가 키체인에 저장되었습니다
+	AI assistant	AI 어시스턴트
+	API key	API 키
+	Accounts	계정
+	Add account	계정 추가
+	Apply as it goes	변경 즉시 적용
+	Ask first	먼저 묻기
+	Changes to the document	문서 변경 사항
+	Checking the keychain…	키체인 확인 중…
+	Choose the folder.	폴더를 선택하세요.
+	Cloud	클라우드
+	Could not save: {detail}	저장할 수 없습니다: {detail}
+	Default	기본값
+	Edit	편집
+	Enter the server address.	서버 주소를 입력하세요.
+	Folder	폴더
+	Leave empty to keep the saved password	저장된 비밀번호를 유지하려면 비워 두세요
+	Make default	기본으로 설정
+	Model	모델
+	No cloud yet. Connect your own WebDAV server (Nextcloud, ownCloud, a NAS) or a folder that another program keeps in sync.	아직 클라우드가 없습니다. 직접 WebDAV 서버(Nextcloud, ownCloud, NAS)나 다른 프로그램이 동기화하는 폴더를 연결하세요.
+	No key saved	저장된 키 없음
+	Password	비밀번호
+	Provider	제공자
+	Remove key	키 삭제
+	Save key	키 저장
+	Server address	서버 주소
+	Set up your cloud and your AI assistant here once and every Nodalia app uses them. An app can still choose its own in its preferences.	클라우드와 AI 어시스턴트를 여기에서 한 번만 설정하면 모든 Nodalia 앱이 함께 사용합니다. 앱은 환경설정에서 자체 설정을 선택할 수도 있습니다.
+	Show the assistant in the apps	앱에서 어시스턴트 표시
+	Synced folder	동기화 폴더
+	Test connection	연결 테스트
+	The connection failed: {detail}	연결에 실패했습니다: {detail}
+	The connection works.	연결이 작동합니다.
+	The keychain is not available: the key lasts until the launcher closes	키체인을 사용할 수 없습니다. 키는 런처를 닫을 때까지 유지됩니다
+	The password could not be kept in the keychain: {detail}	비밀번호를 키체인에 저장할 수 없습니다: {detail}
+	The password stays in your system's keychain.	비밀번호는 시스템의 키체인에 보관됩니다.
+	Use an https:// address. http:// works only for a server on your own network.	https:// 주소를 사용하세요. http://는 자신의 네트워크에 있는 서버에서만 작동합니다.
+	User name	사용자 이름
+	WebDAV server	WebDAV 서버
+	Put the user name and password in their own fields, not in the address.	사용자 이름과 비밀번호는 주소가 아니라 각각의 입력란에 입력하세요.
+	This server is not encrypted. Use it only on your own network.	이 서버는 암호화되어 있지 않습니다. 자신의 네트워크에서만 사용하세요.

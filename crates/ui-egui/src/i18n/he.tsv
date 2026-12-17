@@ -684,3 +684,43 @@ codigo	A real terminal, F5 to run, and language servers.	מסוף אמיתי, F5
 	Only update at certain hours	עדכון רק בשעות מסוימות
 	From	מ
 	to	עד
+	A key is saved in the keychain	המפתח נשמר במחזיק המפתחות
+	AI assistant	עוזר בינה מלאכותית
+	API key	מפתח API
+	Accounts	חשבונות
+	Add account	הוספת חשבון
+	Apply as it goes	החל מיד
+	Ask first	שאל תחילה
+	Changes to the document	שינויים במסמך
+	Checking the keychain…	בודק את מחזיק המפתחות…
+	Choose the folder.	בחר את התיקייה.
+	Cloud	ענן
+	Could not save: {detail}	לא ניתן לשמור: {detail}
+	Default	ברירת מחדל
+	Edit	עריכה
+	Enter the server address.	הזן את כתובת השרת.
+	Folder	תיקייה
+	Leave empty to keep the saved password	השאר ריק כדי לשמור על הסיסמה השמורה
+	Make default	קבע כברירת מחדל
+	Model	מודל
+	No cloud yet. Connect your own WebDAV server (Nextcloud, ownCloud, a NAS) or a folder that another program keeps in sync.	עדיין אין ענן. חבר שרת WebDAV משלך (Nextcloud, ownCloud, NAS) או תיקייה שתוכנית אחרת שומרת מסונכרנת.
+	No key saved	אין מפתח שמור
+	Password	סיסמה
+	Provider	ספק
+	Remove key	הסר מפתח
+	Save key	שמור מפתח
+	Server address	כתובת השרת
+	Set up your cloud and your AI assistant here once and every Nodalia app uses them. An app can still choose its own in its preferences.	הגדר כאן פעם אחת את הענן ואת עוזר הבינה המלאכותית, וכל יישומי Nodalia ישתמשו בהם. יישום עדיין יכול לבחור משלו בהעדפות שלו.
+	Show the assistant in the apps	הצג את העוזר ביישומים
+	Synced folder	תיקייה מסונכרנת
+	Test connection	בדוק חיבור
+	The connection failed: {detail}	החיבור נכשל: {detail}
+	The connection works.	החיבור פועל.
+	The keychain is not available: the key lasts until the launcher closes	מחזיק המפתחות אינו זמין: המפתח תקף עד שהמפעיל ייסגר
+	The password could not be kept in the keychain: {detail}	לא ניתן לשמור את הסיסמה במחזיק המפתחות: {detail}
+	The password stays in your system's keychain.	הסיסמה נשמרת במחזיק המפתחות של המערכת שלך.
+	Use an https:// address. http:// works only for a server on your own network.	השתמש בכתובת מסוג https://. כתובת http:// פועלת רק לשרת ברשת שלך.
+	User name	שם משתמש
+	WebDAV server	שרת WebDAV
+	Put the user name and password in their own fields, not in the address.	הזינו את שם המשתמש והסיסמה בשדות שלהם, לא בכתובת.
+	This server is not encrypted. Use it only on your own network.	השרת הזה אינו מוצפן. השתמשו בו רק ברשת שלכם.

@@ -702,3 +702,43 @@ codigo	A real terminal, F5 to run, and language servers.	Un terminal de verdad, 
 	Only update at certain hours	Actualizar solo a ciertas horas
 	From	De
 	to	a
+	A key is saved in the keychain	Una clave se guarda en el llavero
+	AI assistant	Asistente de IA
+	API key	Clave de API
+	Accounts	Cuentas
+	Add account	Añadir cuenta
+	Apply as it goes	Aplicar sobre la marcha
+	Ask first	Preguntar primero
+	Changes to the document	Cambios en el documento
+	Checking the keychain…	Comprobando el llavero…
+	Choose the folder.	Elige la carpeta.
+	Cloud	Nube
+	Could not save: {detail}	No se pudo guardar: {detail}
+	Default	Predeterminado
+	Edit	Editar
+	Enter the server address.	Introduce la dirección del servidor.
+	Folder	Carpeta
+	Leave empty to keep the saved password	Déjalo vacío para mantener la contraseña guardada
+	Make default	Hacer predeterminado
+	Model	Modelo
+	No cloud yet. Connect your own WebDAV server (Nextcloud, ownCloud, a NAS) or a folder that another program keeps in sync.	Todavía no hay nube. Conecta tu propio servidor WebDAV (Nextcloud, ownCloud, un NAS) o una carpeta que otro programa mantenga sincronizada.
+	No key saved	No hay ninguna clave guardada
+	Password	Contraseña
+	Provider	Proveedor
+	Remove key	Quitar clave
+	Save key	Guardar clave
+	Server address	Dirección del servidor
+	Set up your cloud and your AI assistant here once and every Nodalia app uses them. An app can still choose its own in its preferences.	Configura aquí tu nube y tu asistente de IA una sola vez, y todas las apps de Nodalia los usarán. Una app puede seguir eligiendo los suyos en sus preferencias.
+	Show the assistant in the apps	Mostrar el asistente en las apps
+	Synced folder	Carpeta sincronizada
+	Test connection	Probar conexión
+	The connection failed: {detail}	La conexión falló: {detail}
+	The connection works.	La conexión funciona.
+	The keychain is not available: the key lasts until the launcher closes	El llavero no está disponible: la clave dura hasta que se cierre el lanzador
+	The password could not be kept in the keychain: {detail}	No se pudo guardar la contraseña en el llavero: {detail}
+	The password stays in your system's keychain.	La contraseña se queda en el llavero de tu sistema.
+	Use an https:// address. http:// works only for a server on your own network.	Usa una dirección https://. http:// solo funciona con un servidor de tu propia red.
+	User name	Nombre de usuario
+	WebDAV server	Servidor WebDAV
+	Put the user name and password in their own fields, not in the address.	Escribe el usuario y la contraseña en sus campos, no en la dirección.
+	This server is not encrypted. Use it only on your own network.	Este servidor no está cifrado. Úsalo solo en tu propia red.

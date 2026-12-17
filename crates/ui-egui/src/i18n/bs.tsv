@@ -684,3 +684,43 @@ codigo	A real terminal, F5 to run, and language servers.	Pravi terminal, F5 za p
 	Only update at certain hours	Ažuriraj samo u određenim satima
 	From	Od
 	to	do
+	A key is saved in the keychain	Ključ je sačuvan u privjesku za ključeve
+	AI assistant	AI asistent
+	API key	API ključ
+	Accounts	Računi
+	Add account	Dodaj račun
+	Apply as it goes	Primijeni odmah
+	Ask first	Prvo pitaj
+	Changes to the document	Izmjene dokumenta
+	Checking the keychain…	Provjera privjeska za ključeve…
+	Choose the folder.	Odaberite mapu.
+	Cloud	Oblak
+	Could not save: {detail}	Nije moguće sačuvati: {detail}
+	Default	Zadano
+	Edit	Uredi
+	Enter the server address.	Unesite adresu servera.
+	Folder	Mapa
+	Leave empty to keep the saved password	Ostavite prazno da zadržite sačuvanu lozinku
+	Make default	Postavi kao zadano
+	Model	Model
+	No cloud yet. Connect your own WebDAV server (Nextcloud, ownCloud, a NAS) or a folder that another program keeps in sync.	Još nema oblaka. Povežite vlastiti WebDAV server (Nextcloud, ownCloud, NAS) ili mapu koju neki drugi program održava sinhronizovanom.
+	No key saved	Nema sačuvanog ključa
+	Password	Lozinka
+	Provider	Pružalac
+	Remove key	Ukloni ključ
+	Save key	Sačuvaj ključ
+	Server address	Adresa servera
+	Set up your cloud and your AI assistant here once and every Nodalia app uses them. An app can still choose its own in its preferences.	Postavite oblak i AI asistenta ovdje jednom, pa ih svaka Nodalia aplikacija koristi. Aplikacija i dalje može odabrati svoje u postavkama.
+	Show the assistant in the apps	Prikaži asistenta u aplikacijama
+	Synced folder	Sinhronizovana mapa
+	Test connection	Testiraj vezu
+	The connection failed: {detail}	Veza nije uspjela: {detail}
+	The connection works.	Veza radi.
+	The keychain is not available: the key lasts until the launcher closes	Privjesak za ključeve nije dostupan: ključ vrijedi dok se pokretač ne zatvori
+	The password could not be kept in the keychain: {detail}	Lozinka nije mogla biti sačuvana u privjesku za ključeve: {detail}
+	The password stays in your system's keychain.	Lozinka ostaje u privesku za ključeve vašeg sistema.
+	Use an https:// address. http:// works only for a server on your own network.	Koristite adresu s https://. http:// radi samo za server u vašoj mreži.
+	User name	Korisničko ime
+	WebDAV server	WebDAV server
+	Put the user name and password in their own fields, not in the address.	Korisničko ime i lozinku upišite u njihova polja, ne u adresu.
+	This server is not encrypted. Use it only on your own network.	Ovaj server nije šifriran. Koristite ga samo na vlastitoj mreži.
