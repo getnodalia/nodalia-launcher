@@ -4097,11 +4097,15 @@ fn launcher_version_padlock_confirms_and_returns_to_settings() {
     h.run_steps(2);
     h.get_by_label("Settings").click();
     h.run_steps(6);
+    h.get_by_label("Version pinned to v0.19.0. Click to unlock.").scroll_to_me();
+    h.run_steps(3);
     h.get_by_label("Version pinned to v0.19.0. Click to unlock.").click();
     h.run_steps(4);
     h.get_by_label("Cancel").click();
     h.run_steps(4);
     assert_eq!(h.state().as_ref().unwrap().settings.launcher_version, VersionTrack::Pinned("v0.19.0".into()));
+    h.get_by_label("Version pinned to v0.19.0. Click to unlock.").scroll_to_me();
+    h.run_steps(3);
     h.get_by_label("Version pinned to v0.19.0. Click to unlock.").click();
     h.run_steps(4);
     h.get_by_label("Unlock").click();
