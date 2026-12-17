@@ -123,6 +123,31 @@ mod native {
         }
     }
 
+    /// Writes the assistant's choices over what the file already holds, so a key another program
+    /// keeps there (which app manages it, the cloud choice) survives. The file holds no secret.
+    fn save_assistant_file(settings: &Settings) -> std::io::Result<()> {
+        let Some(path) = nodalia_assistant::settings::default_path() else { return Ok(()) };
+        let mut file = std::fs::read_to_string(&path)
+            .ok()
+            .and_then(|t| serde_json::from_str::<serde_json::Value>(&t).ok())
+            .filter(serde_json::Value::is_object)
+            .unwrap_or_else(|| serde_json::json!({}));
+        merge(&mut file, settings.to_json());
+        if let Some(dir) = path.parent() {
+            std::fs::create_dir_all(dir)?;
+        }
+        let tmp = path.with_extension("json.tmp");
+        std::fs::write(&tmp, serde_json::to_vec_pretty(&file)?)?;
+        std::fs::rename(&tmp, &path)
+    }
+
+    /// Puts every key of `new` into `old`, leaving the keys `new` does not have.
+    fn merge(old: &mut serde_json::Value, new: serde_json::Value) {
+        if let (Some(old), serde_json::Value::Object(new)) = (old.as_object_mut(), new) {
+            old.extend(new);
+        }
+    }
+
     /// What a background thread found.
     enum Outcome {
         Tested(Result<(), String>),
@@ -393,7 +418,7 @@ mod native {
         }
 
         fn save_assistant(&mut self) {
-            if let Err(e) = self.assistant.save() {
+            if let Err(e) = save_assistant_file(&self.assistant) {
                 self.notice = Some(Notice { text: fmt(tl!("Could not save: {detail}"), &[("detail", &e.to_string())]), bad: true });
             }
         }
@@ -538,6 +563,15 @@ mod native {
             let b = form(CloudKind::Folder, "/home/ana/Nextcloud/").account().unwrap();
             assert_eq!(b.name, "Nextcloud");
             assert_eq!(b.user, "", "a folder has no user name");
+        }
+
+        #[test]
+        fn saving_the_assistant_keeps_keys_it_does_not_know() {
+            let mut file = serde_json::json!({ "managed_by": "office", "provider": "openai", "cloud": false });
+            merge(&mut file, Settings::default().to_json());
+            assert_eq!(file["managed_by"], "office");
+            assert_eq!(file["cloud"], false);
+            assert_eq!(file["provider"], "claude", "what the person chose here wins");
         }
 
         #[test]
