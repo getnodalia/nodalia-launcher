@@ -804,11 +804,39 @@ pub fn more_menu<R>(ui: &mut Ui, app_name: &str, add_contents: impl FnOnce(&mut 
         .stroke(Stroke::NONE)
         .corner_radius(theme::R_PILL)
         .min_size(vec2(theme::CONTROL_H, theme::CONTROL_H));
-    let (response, _) = egui::containers::menu::MenuButton::from_button(btn).ui(ui, |ui| {
-        ui.set_min_width(200.0);
+    let response = ui.add(btn).on_hover_cursor(egui::CursorIcon::PointingHand);
+    // The same rounded panel as the main menu: borderless rows, groups split by a hairline.
+    let frame = egui::Frame::new().fill(t.panel).corner_radius(theme::R_PANEL).shadow(theme::shadow(&t)).inner_margin(egui::Margin::same(6));
+    egui::Popup::menu(&response).frame(frame).show(|ui| {
+        ui.set_width(236.0);
+        ui.spacing_mut().item_spacing.y = 2.0;
         add_contents(ui)
     });
     response.accessible_name(crate::i18n::fmt(tl!("More actions for {name}"), &[("name", app_name)]));
+}
+
+/// One row of an app's menu: a rounded pill under the pointer, red for something destructive.
+/// True when clicked.
+pub(crate) fn menu_item(ui: &mut Ui, label: &str, danger: bool) -> bool {
+    let t = Tokens::get(ui.ctx());
+    let (rect, resp) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 34.0), Sense::click());
+    if resp.hovered() {
+        ui.painter().rect_filled(rect, theme::R_CONTROL, t.control_hover);
+    }
+    let color = if danger { t.bad } else { t.ink };
+    let font = egui::FontId::new(14.0, theme::medium());
+    ui.painter().text(egui::pos2(rect.left() + 12.0, rect.center().y), egui::Align2::LEFT_CENTER, label, font, color);
+    resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, label));
+    resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked()
+}
+
+/// The break between two groups of rows in a menu.
+pub(crate) fn menu_gap(ui: &mut Ui) {
+    let t = Tokens::get(ui.ctx());
+    ui.add_space(4.0);
+    let (line, _) = ui.allocate_exact_size(vec2(ui.available_width(), 1.0), Sense::hover());
+    ui.painter().hline(line.x_range(), line.center().y, t.hairline());
+    ui.add_space(4.0);
 }
 
 /// An app's name in the display face.

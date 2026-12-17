@@ -142,12 +142,15 @@ impl GitHubSource {
             |release: Option<Release>| Answer { latest: release.map_or(LatestRelease::None, LatestRelease::Found), source: Source::GitHubApi };
         match self.http.get_api(&url, saved.as_ref().and_then(|e| e.etag.as_deref()))? {
             Fetched::Body { text, etag } => {
-                let release = release::parse_github_release_list(&text, repo, prereleases)?;
+                let mut release = release::parse_github_release_list(&text, repo, prereleases)?;
+                self.fill_notes(repo, release.as_mut());
                 self.store(repo, Entry { etag, release: release.clone(), prereleases, fetched_at: crate::now(), files_listed: true });
                 Ok(Some(found(release)))
             }
             Fetched::NotModified => match saved {
-                Some(e) => {
+                Some(mut e) => {
+                    // A saved answer the pages route made may have no notes: the repo's file has them.
+                    self.fill_notes(repo, e.release.as_mut());
                     self.store(repo, Entry { fetched_at: crate::now(), files_listed: true, ..e.clone() });
                     Ok(Some(found(e.release)))
                 }
@@ -161,6 +164,15 @@ impl GitHubSource {
                 *self.limited_until.lock().unwrap_or_else(PoisonError::into_inner) = Some(retry_at(reset, crate::now()));
                 Ok(None)
             }
+        }
+    }
+
+    /// Gives a release that has no notes the ones in the repo's own file, which cost no quota.
+    fn fill_notes(&self, repo: &str, release: Option<&mut Release>) {
+        if let Some(r) = release
+            && r.notes.is_empty()
+        {
+            r.notes = self.pages_notes(repo, &r.tag.clone());
         }
     }
 

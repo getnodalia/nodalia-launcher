@@ -3793,53 +3793,9 @@ fn changelog_shortcuts_zoom_only_the_notes_text() {
 }
 
 #[test]
-/// The notes card grows with the zoomed text, stops at the window, and comes back on reset (#594).
-fn the_notes_card_follows_the_zoom_within_the_window() {
-    let (mut h, _) = harness(ViewMode::Grid, egui::Theme::Dark, true);
-    h.run_steps(4);
-    h.get_by_label("More actions for Lienzo").click();
-    h.run_steps(2);
-    h.get_by_label("Release notes").click();
-    h.run_steps(4);
-    let span = |h: &Harness<'_, Option<LauncherUi>>| h.get_by_label("Close").rect().right() - h.get_by_label("Open on GitHub").rect().left();
-    let usual = span(&h);
-    for _ in 0..3 {
-        h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::Plus);
-        h.run_steps(3);
-    }
-    assert!(span(&h) > usual * 1.2, "the card kept its width: {usual} -> {}", span(&h));
-    for _ in 0..30 {
-        h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::Plus);
-        h.run_steps(3);
-    }
-    let in_window = |h: &Harness<'_, Option<LauncherUi>>| {
-        let window = h.ctx.content_rect();
-        for label in ["Close", "Open on GitHub"] {
-            assert!(window.contains_rect(h.get_by_label(label).rect()), "{label} left {window:?}");
-        }
-    };
-    in_window(&h);
-    // The launcher's smallest window.
-    let full = h.ctx.content_rect().size();
-    h.set_size(egui::vec2(720.0, 500.0));
-    h.run_steps(3);
-    in_window(&h);
-    h.set_size(full);
-    h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::Num0);
-    h.run_steps(3);
-    assert!((span(&h) - usual).abs() < 0.5, "reset left the card at {}, was {usual}", span(&h));
-    // Below 100% only the text shrinks.
-    for _ in 0..3 {
-        h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::Minus);
-        h.run_steps(3);
-    }
-    assert!((span(&h) - usual).abs() < 0.5, "zooming out left the card at {}, was {usual}", span(&h));
-}
-
-#[test]
-/// Notes too long to fit take the zoom's extra height too (#594).
-fn long_notes_get_a_taller_card_when_zoomed() {
-    let notes: String = (0..200).map(|n| format!("Line {n}\n\n")).collect();
+/// The notes page keeps its place while the text zooms, and its buttons stay in the window (#594).
+fn the_notes_page_stays_put_while_the_text_zooms() {
+    let notes: String = (0..200).map(|n| format!("## Line {n}\n\n")).collect();
     let mut ev = events();
     for e in &mut ev {
         if let Event::Latest { latest: LatestRelease::Found(r), .. } = e {
@@ -3852,16 +3808,25 @@ fn long_notes_get_a_taller_card_when_zoomed() {
     h.run_steps(2);
     h.get_by_label("Release notes").click();
     h.run_steps(4);
-    let bottom = |h: &Harness<'_, Option<LauncherUi>>| h.get_by_label("Close").rect().bottom();
-    let usual = bottom(&h);
+    let line = |h: &Harness<'_, Option<LauncherUi>>| h.get_by_label("Line 1").rect().top() - h.get_by_label("Line 0").rect().top();
+    let (close, usual) = (h.get_by_label("Close").rect(), line(&h));
     for _ in 0..3 {
         h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::Plus);
         h.run_steps(3);
     }
-    assert!(bottom(&h) > usual + 60.0, "the card kept its height: {usual} -> {}", bottom(&h));
+    assert!(line(&h) > usual * 1.1, "the text kept its size: {usual} -> {}", line(&h));
+    assert_eq!(h.get_by_label("Close").rect(), close, "the page moved with the zoom");
+    for _ in 0..30 {
+        h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::Plus);
+        h.run_steps(3);
+    }
+    let window = h.ctx.content_rect();
+    for label in ["Close", "Open on GitHub"] {
+        assert!(window.contains_rect(h.get_by_label(label).rect()), "{label} left {window:?}");
+    }
     h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::Num0);
     h.run_steps(3);
-    assert!((bottom(&h) - usual).abs() < 0.5, "reset left the card at {}, was {usual}", bottom(&h));
+    assert!((line(&h) - usual).abs() < 0.5, "reset left the text at {}, was {usual}", line(&h));
 }
 
 #[test]
@@ -4230,4 +4195,39 @@ fn settings_is_a_page_with_a_section_list() {
         h.run_steps(4);
         assert!(h.query_by_label("Done").is_none());
     }
+}
+
+#[test]
+fn an_apps_menu_and_its_notes_page_are_drawn_in_ndl() {
+    for theme in [egui::Theme::Light, egui::Theme::Dark] {
+        let name = if theme == egui::Theme::Dark { "dark" } else { "light" };
+        let (mut h, _) = harness(ViewMode::Grid, theme, true);
+        h.set_size(egui::vec2(1180.0, 760.0));
+        h.run_steps(4);
+        snapshot(&mut h, &format!("all-apps-{name}"));
+        h.get_by_label("More actions for Lienzo").click();
+        h.run_steps(3);
+        snapshot(&mut h, &format!("app-menu-{name}"));
+        h.get_by_label("Release notes").click();
+        h.run_steps(4);
+        snapshot(&mut h, &format!("notes-page-{name}"));
+        h.get_by_label("Close").click();
+        h.run_steps(3);
+        assert!(h.query_by_label("Open on GitHub").is_none(), "Close leaves the notes page");
+    }
+    let mut ev = events();
+    for e in &mut ev {
+        if let Event::Latest { latest: LatestRelease::Found(r), .. } = e {
+            r.notes.clear();
+        }
+    }
+    let (mut h, _) = harness_with(ev, ViewMode::Grid, egui::Theme::Dark, true, 1.0);
+    h.set_size(egui::vec2(1180.0, 760.0));
+    h.run_steps(4);
+    h.get_by_label("More actions for Lienzo").click();
+    h.run_steps(2);
+    h.get_by_label("Release notes").click();
+    h.run_steps(4);
+    snapshot(&mut h, "notes-page-empty-dark");
+    assert_eq!(h.get_all_by_label("Open on GitHub").count(), 2, "the header and the empty state both offer the release page");
 }
