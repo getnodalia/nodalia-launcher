@@ -144,7 +144,7 @@ impl LauncherUi {
     fn details_page(&mut self, ctx: &egui::Context, details: &AppDetails, id: &str, panel: Rect, k: f32, t: &Tokens) {
         let entry = self.entry(id).cloned();
         let Some(entry) = entry else { return };
-        let content_w = (panel.width() - 2.0 * PAD).clamp(1.0, PAGE_MAX_W);
+        let content_w = (panel.width() - 14.0).clamp(1.0, PAGE_MAX_W);
         let wide = content_w >= theme::PAGE_COLUMNS_FROM;
         let (previous, next) = self.neighbour_apps(id);
         egui::Area::new(Id::unique("details-drawer"))
@@ -155,7 +155,9 @@ impl LauncherUi {
             .accessible_name(format!("{}: {}", tl!("App details"), entry.app.name))
             .show(ctx, |ui| {
                 ui.set_opacity(k.clamp(0.0, 1.0));
-                ui.painter().rect_filled(panel, CornerRadius::ZERO, t.bg);
+                // Opaque over the whole pane, margins included, so nothing of the list shows around the page.
+                let pane = Rect::from_min_max(panel.min - vec2(24.0, 16.0), panel.max + vec2(12.0, 16.0));
+                ui.painter().with_clip_rect(pane).rect_filled(pane, CornerRadius::ZERO, t.bg);
 
                 ui.set_min_size(panel.size());
                 ui.set_max_size(panel.size());
@@ -166,7 +168,6 @@ impl LauncherUi {
                     // The bar's colours are for the bar alone.
                     *ui.visuals_mut() = page_visuals;
                     let side = ((ui.available_width() - content_w) / 2.0).max(0.0);
-                    ui.add_space(4.0);
                     ui.horizontal_top(|ui| {
                         ui.spacing_mut().item_spacing.x = 0.0;
                         ui.add_space(side);
