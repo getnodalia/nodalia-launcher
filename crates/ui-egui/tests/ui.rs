@@ -4091,6 +4091,8 @@ fn favorite_and_nightly_choices_do_not_show_a_version_padlock() {
 fn launcher_version_padlock_confirms_and_returns_to_settings() {
     use nodalia_launcher_core::protocol::VersionTrack;
     let (mut h, sent) = harness(ViewMode::Grid, egui::Theme::Dark, true);
+    // Tall enough that every Settings section is on screen whatever the platform adds to it.
+    h.set_size(egui::vec2(1180.0, 1700.0));
     h.run_steps(4);
     h.state_mut().as_mut().unwrap().settings.launcher_version = VersionTrack::Pinned("v0.19.0".into());
     h.get_by_label("Main menu").click();
