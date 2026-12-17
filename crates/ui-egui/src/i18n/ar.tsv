@@ -722,3 +722,5 @@ codigo	A real terminal, F5 to run, and language servers.	طرفية حقيقية
 	Use an https:// address. http:// works only for a server on your own network.	استخدم عنواناً يبدأ بـ https://. ولا يعمل http:// إلا مع خادم على شبكتك المحلية.
 	User name	اسم المستخدم
 	WebDAV server	خادم WebDAV
+	Put the user name and password in their own fields, not in the address.	ضع اسم المستخدم وكلمة المرور في حقليهما، لا في العنوان.
+	This server is not encrypted. Use it only on your own network.	هذا الخادم غير مشفر. استخدمه فقط على شبكتك الخاصة.

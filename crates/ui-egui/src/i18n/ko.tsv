@@ -722,3 +722,5 @@ codigo	A real terminal, F5 to run, and language servers.	진짜 터미널, F5로
 	Use an https:// address. http:// works only for a server on your own network.	https:// 주소를 사용하세요. http://는 자신의 네트워크에 있는 서버에서만 작동합니다.
 	User name	사용자 이름
 	WebDAV server	WebDAV 서버
+	Put the user name and password in their own fields, not in the address.	사용자 이름과 비밀번호는 주소가 아니라 각각의 입력란에 입력하세요.
+	This server is not encrypted. Use it only on your own network.	이 서버는 암호화되어 있지 않습니다. 자신의 네트워크에서만 사용하세요.

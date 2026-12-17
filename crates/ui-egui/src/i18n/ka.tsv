@@ -764,3 +764,5 @@ codigo	A real terminal, F5 to run, and language servers.	ნამდვილ�
 	Use an https:// address. http:// works only for a server on your own network.	გამოიყენეთ https:// მისამართი. http:// მხოლოდ თქვენი ქსელის სერვერისთვის მუშაობს.
 	User name	მომხმარებლის სახელი
 	WebDAV server	WebDAV სერვერი
+	Put the user name and password in their own fields, not in the address.	მომხმარებლის სახელი და პაროლი ჩაწერეთ მათ ველებში და არა მისამართში.
+	This server is not encrypted. Use it only on your own network.	ეს სერვერი დაშიფრული არ არის. გამოიყენეთ მხოლოდ საკუთარ ქსელში.

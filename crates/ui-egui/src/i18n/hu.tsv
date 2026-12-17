@@ -761,3 +761,5 @@ codigo	A real terminal, F5 to run, and language servers.	Valódi terminál, F5 a
 	Use an https:// address. http:// works only for a server on your own network.	Használjon https:// címet. A http:// csak a saját hálózatán lévő kiszolgálónál működik.
 	User name	Felhasználónév
 	WebDAV server	WebDAV-kiszolgáló
+	Put the user name and password in their own fields, not in the address.	A felhasználónevet és a jelszót a saját mezőjükbe írja, ne a címbe.
+	This server is not encrypted. Use it only on your own network.	Ez a kiszolgáló nincs titkosítva. Csak a saját hálózatán használja.

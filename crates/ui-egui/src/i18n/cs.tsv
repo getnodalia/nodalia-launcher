@@ -730,3 +730,5 @@ codigo	A real terminal, F5 to run, and language servers.	Skutečný terminál, F
 	Use an https:// address. http:// works only for a server on your own network.	Použijte adresu https://. http:// funguje jen pro server ve vaší vlastní síti.
 	User name	Uživatelské jméno
 	WebDAV server	Server WebDAV
+	Put the user name and password in their own fields, not in the address.	Uživatelské jméno a heslo zadejte do jejich polí, ne do adresy.
+	This server is not encrypted. Use it only on your own network.	Tento server není šifrovaný. Používejte ho jen ve vlastní síti.

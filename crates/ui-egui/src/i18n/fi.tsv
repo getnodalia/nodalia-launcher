@@ -722,3 +722,5 @@ codigo	A real terminal, F5 to run, and language servers.	Oikea pääte, F5 suori
 	Use an https:// address. http:// works only for a server on your own network.	Käytä https://-osoitetta. http:// toimii vain oman verkkosi palvelimella.
 	User name	Käyttäjänimi
 	WebDAV server	WebDAV-palvelin
+	Put the user name and password in their own fields, not in the address.	Kirjoita käyttäjänimi ja salasana omiin kenttiinsä, älä osoitteeseen.
+	This server is not encrypted. Use it only on your own network.	Tämä palvelin ei ole salattu. Käytä sitä vain omassa verkossasi.

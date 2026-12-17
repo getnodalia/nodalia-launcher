@@ -763,3 +763,5 @@ codigo	A real terminal, F5 to run, and language servers.	本物のターミナ�
 	Use an https:// address. http:// works only for a server on your own network.	https://のアドレスを使用してください。http://は、自分のネットワーク内のサーバーでのみ使えます。
 	User name	ユーザー名
 	WebDAV server	WebDAVサーバー
+	Put the user name and password in their own fields, not in the address.	ユーザー名とパスワードはアドレスではなく、それぞれの欄に入力してください。
+	This server is not encrypted. Use it only on your own network.	このサーバーは暗号化されていません。自分のネットワーク内でのみ使用してください。

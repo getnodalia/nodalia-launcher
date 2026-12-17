@@ -722,3 +722,5 @@ codigo	A real terminal, F5 to run, and language servers.	Terminal sungguhan, F5 
 	Use an https:// address. http:// works only for a server on your own network.	Gunakan alamat https://. http:// hanya berfungsi untuk server di jaringan Anda sendiri.
 	User name	Nama pengguna
 	WebDAV server	Server WebDAV
+	Put the user name and password in their own fields, not in the address.	Tulis nama pengguna dan kata sandi di kolomnya sendiri, bukan di alamat.
+	This server is not encrypted. Use it only on your own network.	Server ini tidak dienkripsi. Gunakan hanya di jaringan Anda sendiri.

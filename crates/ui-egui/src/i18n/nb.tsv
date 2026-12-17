@@ -722,3 +722,5 @@ codigo	A real terminal, F5 to run, and language servers.	En ekte terminal, F5 fo
 	Use an https:// address. http:// works only for a server on your own network.	Bruk en https://-adresse. http:// fungerer bare for en server på ditt eget nettverk.
 	User name	Brukernavn
 	WebDAV server	WebDAV-server
+	Put the user name and password in their own fields, not in the address.	Skriv brukernavn og passord i sine egne felt, ikke i adressen.
+	This server is not encrypted. Use it only on your own network.	Denne serveren er ikke kryptert. Bruk den bare på ditt eget nettverk.

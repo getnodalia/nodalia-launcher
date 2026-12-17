@@ -722,3 +722,5 @@ codigo	A real terminal, F5 to run, and language servers.	מסוף אמיתי, F5
 	Use an https:// address. http:// works only for a server on your own network.	השתמש בכתובת מסוג https://. כתובת http:// פועלת רק לשרת ברשת שלך.
 	User name	שם משתמש
 	WebDAV server	שרת WebDAV
+	Put the user name and password in their own fields, not in the address.	הזינו את שם המשתמש והסיסמה בשדות שלהם, לא בכתובת.
+	This server is not encrypted. Use it only on your own network.	השרת הזה אינו מוצפן. השתמשו בו רק ברשת שלכם.

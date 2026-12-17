@@ -759,3 +759,5 @@ codigo	A real terminal, F5 to run, and language servers.	Un vrai terminal, F5 po
 	Use an https:// address. http:// works only for a server on your own network.	Utilisez une adresse https://. http:// ne fonctionne que pour un serveur de votre propre réseau.
 	User name	Nom d'utilisateur
 	WebDAV server	Serveur WebDAV
+	Put the user name and password in their own fields, not in the address.	Saisissez l'identifiant et le mot de passe dans leurs champs, pas dans l'adresse.
+	This server is not encrypted. Use it only on your own network.	Ce serveur n'est pas chiffré. Ne l'utilisez que sur votre propre réseau.

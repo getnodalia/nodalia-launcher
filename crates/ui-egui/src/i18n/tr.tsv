@@ -722,3 +722,5 @@ codigo	A real terminal, F5 to run, and language servers.	Gerçek bir terminal, �
 	Use an https:// address. http:// works only for a server on your own network.	https:// adresi kullanın. http:// yalnızca kendi ağınızdaki bir sunucu için çalışır.
 	User name	Kullanıcı adı
 	WebDAV server	WebDAV sunucusu
+	Put the user name and password in their own fields, not in the address.	Kullanıcı adını ve parolayı adrese değil, kendi alanlarına yazın.
+	This server is not encrypted. Use it only on your own network.	Bu sunucu şifreli değil. Yalnızca kendi ağınızda kullanın.

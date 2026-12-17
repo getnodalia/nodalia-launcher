@@ -722,3 +722,5 @@ codigo	A real terminal, F5 to run, and language servers.	Một terminal thật, 
 	Use an https:// address. http:// works only for a server on your own network.	Dùng địa chỉ https://. http:// chỉ hoạt động với máy chủ trong mạng nội bộ của bạn.
 	User name	Tên người dùng
 	WebDAV server	Máy chủ WebDAV
+	Put the user name and password in their own fields, not in the address.	Hãy nhập tên người dùng và mật khẩu vào ô riêng, không nhập vào địa chỉ.
+	This server is not encrypted. Use it only on your own network.	Máy chủ này không được mã hóa. Chỉ dùng trong mạng của riêng bạn.

@@ -103,6 +103,9 @@ mod native {
             if self.kind == CloudKind::WebDav && address_safety(address) == AddressSafety::Refused {
                 return Err(tl!("Use an https:// address. http:// works only for a server on your own network."));
             }
+            if self.kind == CloudKind::WebDav && has_userinfo(address) {
+                return Err(tl!("Put the user name and password in their own fields, not in the address."));
+            }
             let name = if self.name.trim().is_empty() { default_name(self.kind, address) } else { self.name.trim().to_string() };
             let user = if self.kind == CloudKind::WebDav { self.user.as_str() } else { "" };
             let mut account = Account::new(self.kind, &name, address, user);
@@ -112,6 +115,12 @@ mod native {
             }
             Ok(account)
         }
+    }
+
+    /// True when a URL carries `user:password@` before the host.
+    fn has_userinfo(address: &str) -> bool {
+        let rest = address.split_once("://").map_or(address, |(_, r)| r);
+        rest.split(['/', '?', '#']).next().is_some_and(|authority| authority.contains('@'))
     }
 
     /// A name for an account the person did not name: the server's host, or the folder's name.
@@ -136,9 +145,13 @@ mod native {
         if let Some(dir) = path.parent() {
             std::fs::create_dir_all(dir)?;
         }
-        let tmp = path.with_extension("json.tmp");
+        static COUNTER: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
+        let n = COUNTER.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        let tmp = path.with_extension(format!("json.{}.{n}.tmp", std::process::id()));
         std::fs::write(&tmp, serde_json::to_vec_pretty(&file)?)?;
-        std::fs::rename(&tmp, &path)
+        std::fs::rename(&tmp, &path).inspect_err(|_| {
+            let _ = std::fs::remove_file(&tmp);
+        })
     }
 
     /// Puts every key of `new` into `old`, leaving the keys `new` does not have.
@@ -229,6 +242,7 @@ mod native {
             let mut make_default = None;
             let mut edit = None;
             let mut remove = None;
+            let idle = self.busy.is_none();
             let default_id = self.accounts.default_account().map(|a| a.id.clone());
             for account in &self.accounts.accounts {
                 let is_default = default_id.as_deref() == Some(account.id.as_str());
@@ -247,34 +261,43 @@ mod native {
                         widgets::caption_elided(ui, &format!("{what} · {}", account.address), t.faint, (ui.available_width() - 260.0).max(120.0));
                     });
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        if widgets::button(ui, tl!("Remove"), Kind::Secondary, 0.0).clicked() {
-                            remove = Some(account.id.clone());
-                        }
-                        if widgets::button(ui, tl!("Edit"), Kind::Secondary, 0.0).clicked() {
-                            edit = Some(account.clone());
-                        }
-                        if !is_default && widgets::button(ui, tl!("Make default"), Kind::Secondary, 0.0).clicked() {
-                            make_default = Some(account.id.clone());
-                        }
+                        ui.add_enabled_ui(idle, |ui| {
+                            if widgets::button(ui, tl!("Remove"), Kind::Secondary, 0.0).clicked() {
+                                remove = Some(account.id.clone());
+                            }
+                            if widgets::button(ui, tl!("Edit"), Kind::Secondary, 0.0).clicked() {
+                                edit = Some(account.clone());
+                            }
+                            if !is_default && widgets::button(ui, tl!("Make default"), Kind::Secondary, 0.0).clicked() {
+                                make_default = Some(account.id.clone());
+                            }
+                        });
                     });
                 });
                 ui.add_space(8.0);
             }
             if let Some(id) = make_default {
-                self.accounts.default = Some(id);
-                self.save_accounts();
+                self.change_accounts(|a| a.default = Some(id));
             }
             if let Some(account) = edit {
                 self.form = Some(Form::new(Some(&account)));
                 self.notice = None;
             }
             if let Some(id) = remove {
-                self.accounts.remove(&id);
-                // The password goes with the account; the keychain may ask, so not on this thread.
-                std::thread::spawn(move || {
-                    let _ = secrets::forget(&id);
-                });
-                self.save_accounts();
+                let removed = id.clone();
+                // The list is saved first: a failed save must not leave an account without its password.
+                if self.change_accounts(move |a| {
+                    a.remove(&removed);
+                }) {
+                    // The keychain may ask, so not on this thread; a failure is reported when it lands.
+                    let (tx, rx) = channel();
+                    let ctx = self.ctx.clone();
+                    std::thread::spawn(move || {
+                        let _ = tx.send(Outcome::Saved(secrets::forget(&id).map_err(|e| e.to_string())));
+                        ctx.request_repaint();
+                    });
+                    self.busy = Some(rx);
+                }
             }
             if self.form.is_some() {
                 self.form_ui(ui, t, host);
@@ -323,6 +346,9 @@ mod native {
             match form.kind {
                 CloudKind::WebDav => {
                     field(ui, tl!("Server address"), &mut form.address, "https://cloud.example.com/remote.php/dav/files/ana", false);
+                    if address_safety(form.address.trim()) == AddressSafety::LocalPlain {
+                        ui.label(RichText::new(tl!("This server is not encrypted. Use it only on your own network.")).size(12.0).color(t.warn));
+                    }
                     field(ui, tl!("User name"), &mut form.user, "", false);
                     let hint = if form.editing.is_some() { tl!("Leave empty to keep the saved password") } else { "" };
                     field(ui, tl!("Password"), &mut form.password, hint, true);
@@ -341,7 +367,9 @@ mod native {
             let (mut test, mut save, mut cancel) = (false, false, false);
             let waiting = self.busy.is_some();
             ui.horizontal(|ui| {
-                save = widgets::button(ui, tl!("Save"), Kind::Primary, 90.0).clicked();
+                ui.add_enabled_ui(!waiting, |ui| {
+                    save = widgets::button(ui, tl!("Save"), Kind::Primary, 90.0).clicked();
+                });
                 ui.add_enabled_ui(!waiting, |ui| {
                     test = widgets::button(ui, tl!("Test connection"), Kind::Secondary, 0.0).clicked();
                 });
@@ -368,13 +396,20 @@ mod native {
                 }
             };
             let typed = form.password.clone();
+            let editing = form.editing.is_some();
             let (tx, rx) = channel();
             let ctx = self.ctx.clone();
             std::thread::spawn(move || {
                 let result = (|| {
-                    let password = if typed.is_empty() { secrets::password(&account.id).map_err(|e| e.to_string())? } else { Some(typed) };
+                    let password = if !typed.is_empty() {
+                        Some(typed)
+                    } else if editing && account.kind == CloudKind::WebDav {
+                        secrets::password(&account.id).map_err(|e| e.to_string())?
+                    } else {
+                        None
+                    };
                     let backend = account.connect(password.as_deref()).map_err(|e| e.to_string())?;
-                    backend.list(&account.root).map(|_| ()).map_err(|e| e.to_string())
+                    backend.list(&nodalia_cloud::CloudPath::root()).map(|_| ()).map_err(|e| e.to_string())
                 })();
                 let _ = tx.send(Outcome::Tested(result));
                 ctx.request_repaint();
@@ -402,18 +437,32 @@ mod native {
                 });
                 self.busy = Some(rx);
             }
-            if self.accounts.default.is_none() {
-                self.accounts.default = Some(account.id.clone());
+            let id = account.id.clone();
+            if self.change_accounts(move |a| {
+                if a.default_account().is_none() {
+                    a.default = Some(id);
+                }
+                a.upsert(account);
+            }) {
+                self.form = None;
+                self.notice = None;
             }
-            self.accounts.upsert(account);
-            self.form = None;
-            self.notice = None;
-            self.save_accounts();
         }
 
-        fn save_accounts(&mut self) {
-            if let Err(e) = self.accounts.save() {
-                self.notice = Some(Notice { text: fmt(tl!("Could not save: {detail}"), &[("detail", &e.to_string())]), bad: true });
+        /// Applies `change` to the list as the file holds it now (another program or window may have
+        /// edited it) and saves. On failure the list on screen is what the file holds and the
+        /// problem is shown. Returns whether it was saved.
+        fn change_accounts(&mut self, change: impl FnOnce(&mut Accounts)) -> bool {
+            let mut fresh = Accounts::load();
+            change(&mut fresh);
+            let saved = fresh.save();
+            self.accounts = if saved.is_ok() { fresh } else { Accounts::load() };
+            match saved {
+                Ok(()) => true,
+                Err(e) => {
+                    self.notice = Some(Notice { text: fmt(tl!("Could not save: {detail}"), &[("detail", &e.to_string())]), bad: true });
+                    false
+                }
             }
         }
 
@@ -572,6 +621,14 @@ mod native {
             assert_eq!(file["managed_by"], "office");
             assert_eq!(file["cloud"], false);
             assert_eq!(file["provider"], "claude", "what the person chose here wins");
+        }
+
+        #[test]
+        fn an_address_with_credentials_in_it_is_refused() {
+            assert!(has_userinfo("https://ana:secret@cloud.example.com/dav"));
+            assert!(!has_userinfo("https://cloud.example.com/dav?next=a@b"));
+            assert!(form(CloudKind::WebDav, "https://ana:pw@cloud.example.com/dav").account().is_err());
+            assert!(form(CloudKind::Folder, "/home/ana/me@work").account().is_ok());
         }
 
         #[test]

@@ -722,3 +722,5 @@ codigo	A real terminal, F5 to run, and language servers.	Pravi terminal, F5 za p
 	Use an https:// address. http:// works only for a server on your own network.	Koristite adresu s https://. http:// radi samo za server u vašoj mreži.
 	User name	Korisničko ime
 	WebDAV server	WebDAV server
+	Put the user name and password in their own fields, not in the address.	Korisničko ime i lozinku upišite u njihova polja, ne u adresu.
+	This server is not encrypted. Use it only on your own network.	Ovaj server nije šifriran. Koristite ga samo na vlastitoj mreži.

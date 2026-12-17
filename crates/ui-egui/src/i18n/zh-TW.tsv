@@ -729,3 +729,5 @@ codigo	A real terminal, F5 to run, and language servers.	真正的終端機，F5
 	Use an https:// address. http:// works only for a server on your own network.	請使用 https:// 位址。http:// 僅適用於您自己網路內的伺服器。
 	User name	使用者名稱
 	WebDAV server	WebDAV 伺服器
+	Put the user name and password in their own fields, not in the address.	請把使用者名稱和密碼填在各自的欄位，不要寫在位址中。
+	This server is not encrypted. Use it only on your own network.	此伺服器未加密。請僅在您自己的網路中使用。

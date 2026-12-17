@@ -760,3 +760,5 @@ codigo	A real terminal, F5 to run, and language servers.	Справжній те
 	Use an https:// address. http:// works only for a server on your own network.	Використовуйте адресу https://. Адреса http:// працює лише для сервера у вашій мережі.
 	User name	Ім'я користувача
 	WebDAV server	Сервер WebDAV
+	Put the user name and password in their own fields, not in the address.	Введіть ім'я користувача й пароль у їхні поля, а не в адресу.
+	This server is not encrypted. Use it only on your own network.	Цей сервер не зашифрований. Користуйтеся ним лише у власній мережі.

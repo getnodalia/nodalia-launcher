@@ -722,3 +722,5 @@ codigo	A real terminal, F5 to run, and language servers.	Un terminal adevărat, 
 	Use an https:// address. http:// works only for a server on your own network.	Folosește o adresă https://. http:// funcționează doar pentru un server din propria rețea.
 	User name	Nume de utilizator
 	WebDAV server	Server WebDAV
+	Put the user name and password in their own fields, not in the address.	Scrie numele de utilizator și parola în câmpurile lor, nu în adresă.
+	This server is not encrypted. Use it only on your own network.	Acest server nu este criptat. Folosește-l doar în propria rețea.
