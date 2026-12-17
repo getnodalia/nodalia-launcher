@@ -168,14 +168,14 @@ fn check_settings_layout() {
         h.get_by_label("Rendszerbeállítás szerint").scroll_to_me();
         h.run_steps(8);
         let theme = h.get_by_label("Rendszerbeállítás szerint").rect();
-        assert!(theme.bottom() < done.top(), "appearance controls must scroll above the fixed actions");
+        assert!(theme.top() > done.bottom(), "the sections scroll under the fixed header and its actions");
         h.get_all_by_label("Hiba bejelentése").last().unwrap().scroll_to_me();
         h.run_steps(8);
         // The footer has the same links as one 14px line of text, and the cards behind the modal
         // have Webhely and GitHub links; keep only the settings body's buttons (34px).
         let mut links = Vec::new();
         for label in ["Webhely", "GitHub", "Hiba bejelentése", "A Nodalia támogatása"] {
-            let candidates: Vec<_> = h.query_all_by_label(label).map(|n| n.rect()).filter(|r| r.bottom() < done.top() && r.height() > 20.0).collect();
+            let candidates: Vec<_> = h.query_all_by_label(label).map(|n| n.rect()).filter(|r| r.top() > done.bottom() && r.height() > 20.0).collect();
             assert_eq!(candidates.len(), 1, "{width}x{height}: settings link {label}: {candidates:?}");
             links.extend(candidates);
         }
@@ -186,10 +186,10 @@ fn check_settings_layout() {
             }
         }
         snapshot(&mut h, &format!("settings-hu-{width}x{height}-bottom"));
-        h.get_by_label("Nyelv").scroll_to_me();
+        // The section list also names it, so the picker is the one that scrolls into view.
+        h.get_all_by_label("Nyelv").last().unwrap().scroll_to_me();
         h.run_steps(8);
-        let language = h.get_by_label("Nyelv").rect();
-        assert!(screen.contains_rect(language), "the top of settings must remain reachable");
+        assert!(h.get_all_by_label("Nyelv").any(|n| screen.contains_rect(n.rect())), "the top of settings must remain reachable");
         snapshot(&mut h, &format!("settings-hu-{width}x{height}-top"));
     }
     h.get_by_label("Kész").click();

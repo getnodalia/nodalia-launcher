@@ -1,5 +1,5 @@
-//! The Settings dialog: a large card in the shape of the app page (see `sheet.rs`), with the
-//! groups of settings in boxes, two columns once the window is wide enough.
+//! Settings: a page in the pane beside the side bar, in the shape of an app's page, with a list
+//! of sections and the chosen section's groups of settings in boxes.
 
 use egui::{RichText, Ui, vec2};
 use nodalia_launcher_core::{Os, PackageKind};
@@ -48,87 +48,227 @@ fn combo_width(ui: &Ui, entries: &[String]) -> f32 {
     (widest + 2.0 * ui.spacing().button_padding.x + ui.spacing().icon_width + 12.0).max(160.0)
 }
 
+/// The parts Settings is divided into, named by the boxes they hold.
+#[derive(Clone, Copy, PartialEq, Eq, Default, Debug)]
+pub(crate) enum Section {
+    #[default]
+    Language,
+    Appearance,
+    Updates,
+    Install,
+    Background,
+    Community,
+}
+
+impl Section {
+    const ALL: [Section; 6] = [Section::Language, Section::Appearance, Section::Updates, Section::Install, Section::Background, Section::Community];
+
+    fn label(self) -> &'static str {
+        match self {
+            Section::Language => tl!("Language"),
+            Section::Appearance => tl!("Appearance"),
+            Section::Updates => tl!("Updates"),
+            Section::Install => tl!("Default install folder"),
+            Section::Background => tl!("Running in the background"),
+            Section::Community => tl!("Community"),
+        }
+    }
+}
+
 fn note(ui: &mut Ui, text: &str) {
     let t = Tokens::get(ui.ctx());
     ui.label(RichText::new(text).size(12.0).color(t.muted));
 }
 
 impl LauncherUi {
-    pub(crate) fn settings_dialog(&mut self, ui: &mut Ui, host: &mut dyn Host) -> bool {
-        let t = Tokens::get(ui.ctx());
-        let size = sheet::size(ui.ctx(), vec2(1000.0, 820.0), self.top_inset);
-        ui.set_width(size.x);
-        ui.set_max_height(size.y);
-        let hero_h =
-            sheet::hero(ui, Some(crate::icons::nodalia_mark()), tl!("Settings"), &format!("Nodalia Launcher {}", env!("CARGO_PKG_VERSION")), |_| {});
-
-        let quit_width = widgets::button_width(ui, tl!("Quit Nodalia Launcher"), 0.0);
-        let done_width = widgets::button_width(ui, tl!("Done"), 90.0);
-        let stack_actions = self.caps.manage_apps && quit_width + done_width + ui.spacing().item_spacing.x + 48.0 > size.x;
-        let footer_h = if stack_actions { 2.0 * theme::CONTROL_H + ui.spacing().item_spacing.y } else { theme::CONTROL_H } + 32.0;
-        let body_h = (size.y - hero_h - footer_h - 2.0).max(0.0);
-
-        let wide = size.x >= theme::DIALOG_COLUMNS_FROM;
-        let saved = sheet::accent_scroll(ui, &t, t.accent);
-        egui::ScrollArea::vertical().id_salt("settings-body").max_height(body_h).auto_shrink([false, true]).show(ui, |ui| {
-            *ui.visuals_mut() = saved;
-            egui::Frame::new().inner_margin(egui::Margin::same(theme::PAD as i8)).show(ui, |ui| {
-                ui.set_width(ui.available_width());
-                self.settings_contents(ui, host, wide);
-            });
-        });
-
-        let rule_y = ui.cursor().top();
-        ui.painter().hline(ui.max_rect().x_range(), rule_y, t.hairline());
+    /// Settings as a page in the pane beside the side bar, like an app's page: a rounded header
+    /// with Done and Quit, a column of sections at the left (chips in a narrow window) and the
+    /// chosen section's boxes at the right. True when it should close.
+    pub(crate) fn settings_page(&mut self, ctx: &egui::Context, host: &mut dyn Host) -> bool {
+        let t = Tokens::get(ctx);
+        let page = self.page_rect;
         let mut close = false;
-        egui::Frame::new().inner_margin(egui::Margin::symmetric(theme::PAD as i8, 16)).show(ui, |ui| {
-            ui.set_width(ui.available_width());
-            let quit = |ui: &mut Ui, host: &mut dyn Host| {
-                if self.caps.manage_apps && widgets::button(ui, tl!("Quit Nodalia Launcher"), Kind::Secondary, 0.0).clicked() {
-                    host.quit();
-                }
-            };
-            if stack_actions {
-                quit(ui, host);
-                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    close = widgets::button(ui, tl!("Done"), Kind::Primary, 90.0).clicked();
-                });
-            } else {
-                ui.horizontal(|ui| {
-                    quit(ui, host);
-                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        close = widgets::button(ui, tl!("Done"), Kind::Primary, 90.0).clicked();
+        egui::Area::new(egui::Id::unique("settings-page"))
+            .order(egui::Order::Foreground)
+            .fixed_pos(page.min)
+            .constrain(false)
+            .role(egui::Role::Dialog)
+            .accessible_name(tl!("Settings"))
+            .show(ctx, |ui| {
+                ui.set_min_size(page.size());
+                ui.set_max_size(page.size());
+                let pane = egui::Rect::from_min_max(page.min - vec2(24.0, 16.0), page.max + vec2(12.0, 16.0));
+                ui.painter().with_clip_rect(pane).rect_filled(pane, egui::CornerRadius::ZERO, t.bg);
+                let content_w = (page.width() - 14.0).clamp(1.0, 1120.0);
+                let side = ((page.width() - content_w) / 2.0).max(0.0);
+                ui.horizontal_top(|ui| {
+                    ui.spacing_mut().item_spacing.x = 0.0;
+                    ui.add_space(side);
+                    ui.vertical(|ui| {
+                        ui.set_width(content_w);
+                        ui.spacing_mut().item_spacing = vec2(8.0, 8.0);
+                        // The header and the section list stay put; only the sections scroll.
+                        close = self.settings_hero(ui, host, &t, content_w);
+                        ui.add_space(8.0);
+                        self.settings_sections(ui, host, &t, content_w >= theme::DIALOG_COLUMNS_FROM, page.bottom());
                     });
                 });
-            }
-        });
+            });
         close
     }
 
-    fn settings_contents(&mut self, ui: &mut Ui, host: &mut dyn Host, wide: bool) {
-        // The columns are drawn from two closures that both need `self` and `host`: the pieces
-        // are drawn one after the other, through a cell, never at the same time (were they ever,
-        // the second would be skipped rather than panic).
-        let state = std::cell::RefCell::new((&mut *self, host));
-        sheet::columns(
-            ui,
-            wide,
-            theme::COLUMN_GAP,
-            |ui| {
-                let Ok(mut state) = state.try_borrow_mut() else { return };
-                let (this, _) = &mut *state;
-                this.settings_language(ui);
-                this.settings_updates(ui);
-                this.settings_appearance(ui);
-            },
-            |ui| {
-                let Ok(mut state) = state.try_borrow_mut() else { return };
-                let (this, host) = &mut *state;
-                this.settings_install(ui, &mut **host);
-                this.settings_background(ui, &mut **host);
-                this.settings_community(ui);
-            },
-        );
+    /// The header: the mark, the title and version, and Quit and Done at the right.
+    fn settings_hero(&mut self, ui: &mut Ui, host: &mut dyn Host, t: &Tokens, width: f32) -> bool {
+        let mut close = false;
+        let stack = width < 560.0;
+        egui::Frame::new()
+            .fill(theme::tint(t.accent, if t.dark { 0.09 } else { 0.07 }))
+            .corner_radius(theme::R_PANEL)
+            .inner_margin(egui::Margin::symmetric(theme::PAD as i8, 18))
+            .show(ui, |ui| {
+                ui.set_width(ui.available_width());
+                let actions = |this: &mut Self, ui: &mut Ui, host: &mut dyn Host, close: &mut bool| {
+                    *close = widgets::button(ui, tl!("Done"), Kind::Primary, 90.0).clicked();
+                    if this.caps.manage_apps && widgets::button(ui, tl!("Quit Nodalia Launcher"), Kind::Secondary, 0.0).clicked() {
+                        host.quit();
+                    }
+                };
+                ui.horizontal(|ui| {
+                    ui.add(egui::Image::new(crate::icons::nodalia_mark()).fit_to_exact_size(vec2(44.0, 44.0)));
+                    ui.add_space(6.0);
+                    ui.vertical(|ui| {
+                        ui.spacing_mut().item_spacing.y = 4.0;
+                        ui.label(widgets::heading(tl!("Settings"), theme::SHEET_TITLE, t.ink_strong));
+                        widgets::caption(ui, &format!("Nodalia Launcher {}", env!("CARGO_PKG_VERSION")), t.faint);
+                    });
+                    if !stack {
+                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| actions(self, ui, host, &mut close));
+                    }
+                });
+                if stack {
+                    ui.add_space(8.0);
+                    ui.horizontal(|ui| actions(self, ui, host, &mut close));
+                }
+            });
+        close
+    }
+
+    /// The section list and the chosen section: a column of rows beside it, or chips above it.
+    fn settings_sections(&mut self, ui: &mut Ui, host: &mut dyn Host, t: &Tokens, wide: bool, bottom: f32) {
+        let sections: Vec<Section> = Section::ALL.into_iter().filter(|s| *s != Section::Install || self.caps.manage_apps).collect();
+        if !sections.contains(&self.settings_section) {
+            self.settings_section = Section::Language;
+        }
+        if wide {
+            let nav_w = 232.0;
+            ui.horizontal_top(|ui| {
+                ui.spacing_mut().item_spacing.x = theme::COLUMN_GAP;
+                ui.vertical(|ui| {
+                    ui.set_width(nav_w);
+                    egui::Frame::new().fill(t.panel).corner_radius(theme::R_PANEL).inner_margin(egui::Margin::same(10)).show(ui, |ui| {
+                        ui.set_width(nav_w - 20.0);
+                        ui.spacing_mut().item_spacing.y = 4.0;
+                        for s in &sections {
+                            self.section_row(ui, *s, t);
+                        }
+                    });
+                });
+                ui.vertical(|ui| {
+                    ui.set_width(ui.available_width());
+                    self.scrolling_sections(ui, host, t, bottom);
+                });
+            });
+        } else {
+            egui::ScrollArea::horizontal()
+                .id_salt("settings-chips")
+                .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden)
+                .show(ui, |ui| {
+                    ui.horizontal(|ui| {
+                        ui.spacing_mut().item_spacing.x = 6.0;
+                        for s in &sections {
+                            let selected = self.settings_section == *s;
+                            let label = s.label();
+                            let font = egui::FontId::new(13.0, theme::medium());
+                            let w = ui.fonts_mut(|f| f.layout_no_wrap(label.to_string(), font.clone(), t.ink)).size().x + 24.0;
+                            let (rect, resp) = ui.allocate_exact_size(vec2(w, 30.0), egui::Sense::click());
+                            let (fill, ink) = if selected {
+                                (t.accent_wash, t.accent_ink)
+                            } else if resp.hovered() {
+                                (t.control_hover, t.ink)
+                            } else {
+                                (t.control, t.muted)
+                            };
+                            ui.painter().rect_filled(rect, theme::R_PILL, fill);
+                            ui.painter().text(rect.center(), egui::Align2::CENTER_CENTER, label, font, ink);
+                            resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::Button, true, selected, label));
+                            if resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
+                                self.settings_section = *s;
+                            }
+                        }
+                    });
+                });
+            ui.add_space(8.0);
+            self.scrolling_sections(ui, host, t, bottom);
+        }
+    }
+
+    /// The sections in a scroll area that ends at `bottom`, its bar in the brand colour.
+    fn scrolling_sections(&mut self, ui: &mut Ui, host: &mut dyn Host, t: &Tokens, bottom: f32) {
+        let height = (bottom - ui.cursor().top()).max(80.0);
+        let saved = sheet::accent_scroll(ui, t, t.accent);
+        egui::ScrollArea::vertical().id_salt("settings-body").max_height(height).auto_shrink([false, false]).show(ui, |ui| {
+            *ui.visuals_mut() = saved;
+            ui.set_width(ui.available_width());
+            self.section_body(ui, host);
+        });
+    }
+
+    fn section_row(&mut self, ui: &mut Ui, section: Section, t: &Tokens) {
+        let selected = self.settings_section == section;
+        let label = section.label();
+        let (rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 40.0), egui::Sense::click());
+        let p = ui.painter();
+        if selected {
+            p.rect_filled(rect, theme::R_CONTROL, t.sunken);
+            p.rect_filled(
+                egui::Rect::from_center_size(egui::pos2(rect.left() + 2.0, rect.center().y), vec2(3.0, 16.0)),
+                egui::CornerRadius::same(2),
+                t.accent,
+            );
+        } else if resp.hovered() {
+            p.rect_filled(rect, theme::R_CONTROL, t.sunken.gamma_multiply(0.6));
+        }
+        let (ink, font) =
+            if selected { (t.ink_strong, egui::FontId::new(14.0, theme::semibold())) } else { (t.muted, egui::FontId::new(14.0, theme::medium())) };
+        let mut job = egui::text::LayoutJob::simple_singleline(label.to_string(), font, ink);
+        job.wrap = egui::text::TextWrapping { max_width: rect.width() - 32.0, max_rows: 1, break_anywhere: true, overflow_character: Some('…') };
+        let text = ui.fonts_mut(|f| f.layout_job(job));
+        ui.painter().galley(egui::pos2(rect.left() + 16.0, rect.center().y - text.size().y / 2.0), text, ink);
+        if resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
+            self.settings_section = section;
+            self.settings_jump = Some(section);
+        }
+    }
+
+    /// Every section, one under the other, each remembering where it was drawn so the list can
+    /// scroll to it. The section last chosen is scrolled to once.
+    fn section_body(&mut self, ui: &mut Ui, host: &mut dyn Host) {
+        let wanted = self.settings_jump.take();
+        for section in Section::ALL {
+            let top = ui.cursor().top();
+            match section {
+                Section::Language => self.settings_language(ui),
+                Section::Appearance => self.settings_appearance(ui),
+                Section::Updates => self.settings_updates(ui),
+                Section::Install => self.settings_install(ui, host),
+                Section::Background => self.settings_background(ui, host),
+                Section::Community => self.settings_community(ui),
+            }
+            if wanted == Some(section) {
+                let rect = egui::Rect::from_min_max(egui::pos2(ui.max_rect().left(), top), egui::pos2(ui.max_rect().right(), top + 1.0));
+                ui.scroll_to_rect(rect, Some(egui::Align::TOP));
+            }
+        }
     }
 
     /// The language picker. It changes the preference immediately but keeps this pass on a language

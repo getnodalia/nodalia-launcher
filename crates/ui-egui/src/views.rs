@@ -175,24 +175,34 @@ impl LauncherUi {
             // The main menu (NDL: Preferences, Keyboard shortcuts and About live here), then the
             // Nodalia wordmark exactly as supplied.
             let menu = widgets::nav_icon(ui, widgets::Glyph::Menu, tl!("Main menu"), h, false);
-            egui::Popup::menu(&menu).show(|ui| {
-                ui.set_min_width(220.0);
-                if ui.button(tl!("Settings")).clicked() {
+            let frame = egui::Frame::new().fill(t.panel).corner_radius(theme::R_PANEL).shadow(theme::shadow(&t)).inner_margin(egui::Margin::same(6));
+            egui::Popup::menu(&menu).frame(frame).show(|ui| {
+                ui.set_width(264.0);
+                ui.spacing_mut().item_spacing.y = 2.0;
+                if widgets::menu_row(ui, tl!("Settings"), &crate::platform_label("Ctrl+,", "⌘,")) {
                     self.dialog = Some(Dialog::Settings);
+                    ui.close();
                 }
-                if ui.button(tl!("Keyboard shortcuts")).clicked() {
+                if widgets::menu_row(ui, tl!("Keyboard shortcuts"), &crate::platform_label("Ctrl+/", "⌘/")) {
                     self.dialog = Some(Dialog::Shortcuts);
+                    ui.close();
                 }
-                if ui.button(tl!("About Nodalia Launcher")).clicked() {
+                if widgets::menu_row(ui, tl!("About Nodalia Launcher"), "") {
                     self.dialog = Some(Dialog::About);
+                    ui.close();
                 }
                 if self.caps.manage_apps {
-                    ui.separator();
-                    if ui.button(tl!("Check for updates")).clicked() {
+                    ui.add_space(4.0);
+                    let (line, _) = ui.allocate_exact_size(vec2(ui.available_width(), 1.0), Sense::hover());
+                    ui.painter().hline(line.x_range(), line.center().y, t.hairline());
+                    ui.add_space(4.0);
+                    if widgets::menu_row(ui, tl!("Check for updates"), &crate::platform_label("Ctrl+R", "⌘R")) {
                         self.act(crate::app::UiAction::CheckNow);
+                        ui.close();
                     }
-                    if ui.button(tl!("Quit Nodalia Launcher")).clicked() {
+                    if widgets::menu_row(ui, tl!("Quit Nodalia Launcher"), &crate::platform_label("Ctrl+Q", "⌘Q")) {
                         self.quit_requested = true;
+                        ui.close();
                     }
                 }
             });
