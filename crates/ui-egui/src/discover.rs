@@ -303,14 +303,11 @@ impl LauncherUi {
 
     /// A list of rows on one rounded panel, the surface the grid's cards and the table share.
     fn rows_panel(&mut self, ui: &mut Ui, t: &Tokens, body: impl FnOnce(&mut Self, &mut Ui)) {
-        egui::Frame::new().fill(t.panel).stroke(t.hairline()).corner_radius(theme::R_PANEL).inner_margin(egui::Margin::symmetric(4, 4)).show(
-            ui,
-            |ui| {
-                ui.set_width(ui.available_width());
-                ui.spacing_mut().item_spacing.y = 0.0;
-                body(self, ui);
-            },
-        );
+        egui::Frame::new().fill(t.panel).corner_radius(theme::R_PANEL).inner_margin(egui::Margin::symmetric(4, 4)).show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            ui.spacing_mut().item_spacing.y = 0.0;
+            body(self, ui);
+        });
     }
 
     /// The hairline under a row and the wash under the pointer.

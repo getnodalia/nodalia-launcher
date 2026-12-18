@@ -27,17 +27,25 @@ impl LauncherUi {
             }
             return;
         }
+        if let Dialog::Notes(id) = &dialog {
+            // Also a page: Close or Escape leaves it.
+            let close = self.notes_page(ctx, id) || ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Escape));
+            if close && matches!(self.dialog, Some(Dialog::Notes(_))) {
+                self.dialog = None;
+            }
+            return;
+        }
         // An area is laid out in the size it had last frame, so dialogs can't share one id: the
         // uninstall prompt would open as tall as Settings and never shrink (#88).
         // The large dialogs run their header to the card's edges; the small prompts keep a margin.
-        let large = matches!(dialog, Dialog::Settings | Dialog::Notes(_));
+        let large = matches!(dialog, Dialog::Settings);
         let modal_id = egui::Id::unique("dialog").with(dialog.key());
         // Below the macOS traffic lights: the dialog is centred in the window less their strip.
         let area = egui::Modal::default_area(modal_id).anchor(egui::Align2::CENTER_CENTER, vec2(0.0, self.top_inset / 2.0));
         let modal = egui::Modal::new(modal_id).area(area).frame(if large { crate::sheet::frame(&t) } else { crate::sheet::small_frame(&t) });
         let mut close = false;
         let response = match &mut dialog {
-            Dialog::Notes(id) => modal.show(ctx, |ui| close = self.notes_dialog(ui, id)),
+            Dialog::Notes(_) => return,
             Dialog::ConfirmUninstall(id) => modal.show(ctx, |ui| close = self.uninstall_dialog(ui, id)),
             Dialog::UnlockVersion { app, tag } => modal.show(ctx, |ui| close = self.unlock_version_dialog(ui, app, tag)),
             Dialog::Install { app, folder } => modal.show(ctx, |ui| close = self.install_dialog(ui, app, folder, host)),
@@ -159,42 +167,114 @@ impl LauncherUi {
         ui.add_space(14.0);
     }
 
-    /// An app's release notes: a large card like the app page, the notes in a scrolling body.
-    fn notes_dialog(&mut self, ui: &mut egui::Ui, id: &str) -> bool {
+    /// An app's release notes as a page over the pane, like Settings: a header with the app, the
+    /// version and its date, the notes in a scrolling panel, and where they weren't downloaded a
+    /// plain way to read them on GitHub. True when it should close.
+    pub(crate) fn notes_page(&mut self, ctx: &egui::Context, id: &str) -> bool {
         let Some(entry) = self.entry(id).cloned() else { return true };
         let Some(release) = entry.release().cloned() else { return true };
-        let t = Tokens::get(ui.ctx());
-        let size = crate::sheet::size(ui.ctx(), vec2(880.0, 760.0) * self.notes_zoom.max(1.0), self.top_inset);
-        ui.set_width(size.x);
-        ui.set_max_height(size.y);
-        let date = release.published_at.map(|d| fmt(tl!("Released {date}"), &[("date", &crate::views::date_text(d))])).unwrap_or_default();
-        let hero_h = crate::sheet::hero(ui, crate::icons::app(id), &format!("{} {}", entry.app.name, release.version_label()), &date, |_| {});
-        let footer_h = theme::CONTROL_H + 32.0;
-        let body_h = (size.y - hero_h - footer_h - 2.0).max(0.0);
-        let saved = crate::sheet::accent_scroll(ui, &t, t.accent);
-        egui::ScrollArea::vertical().id_salt("notes-body").max_height(body_h).auto_shrink([false, true]).show(ui, |ui| {
+        let t = Tokens::get(ctx);
+        let page = self.page_rect;
+        let mut close = false;
+        egui::Area::new(egui::Id::unique("notes-page"))
+            .order(egui::Order::Foreground)
+            .fixed_pos(page.min)
+            .constrain(false)
+            .role(egui::Role::Dialog)
+            .accessible_name(tl!("Release notes"))
+            .show(ctx, |ui| {
+                ui.set_min_size(page.size());
+                ui.set_max_size(page.size());
+                let pane = egui::Rect::from_min_max(page.min - vec2(24.0, 16.0), page.max + vec2(12.0, 16.0));
+                ui.painter().with_clip_rect(pane).rect_filled(pane, egui::CornerRadius::ZERO, t.bg);
+                let content_w = (page.width() - 14.0).clamp(1.0, 900.0);
+                let side = ((page.width() - content_w) / 2.0).max(0.0);
+                ui.horizontal_top(|ui| {
+                    ui.spacing_mut().item_spacing.x = 0.0;
+                    ui.add_space(side);
+                    ui.vertical(|ui| {
+                        ui.set_width(content_w);
+                        ui.spacing_mut().item_spacing = vec2(8.0, 8.0);
+                        let date =
+                            release.published_at.map(|d| fmt(tl!("Released {date}"), &[("date", &crate::views::date_text(d))])).unwrap_or_default();
+                        close = self.notes_header(ui, &t, id, &format!("{} {}", entry.app.name, release.version_label()), &date, &release.html_url);
+                        ui.add_space(8.0);
+                        self.notes_body(ui, &t, &release, page.bottom());
+                    });
+                });
+            });
+        close
+    }
+
+    fn notes_header(&mut self, ui: &mut egui::Ui, t: &Tokens, id: &str, title: &str, date: &str, url: &str) -> bool {
+        let mut close = false;
+        let stack = ui.available_width() < 560.0;
+        egui::Frame::new()
+            .fill(theme::tint(t.accent, if t.dark { 0.09 } else { 0.07 }))
+            .corner_radius(theme::R_PANEL)
+            .inner_margin(egui::Margin::symmetric(theme::PAD as i8, 18))
+            .show(ui, |ui| {
+                ui.set_width(ui.available_width());
+                let actions = |ui: &mut egui::Ui, close: &mut bool| {
+                    *close = widgets::button(ui, tl!("Close"), Kind::Primary, 90.0).clicked();
+                    if widgets::button(ui, tl!("Open on GitHub"), Kind::Secondary, 0.0).clicked() {
+                        widgets::open_external_link(ui.ctx(), url);
+                    }
+                };
+                ui.horizontal(|ui| {
+                    if let Some(icon) = crate::icons::app(id) {
+                        ui.add(egui::Image::new(icon).fit_to_exact_size(vec2(44.0, 44.0)));
+                        ui.add_space(6.0);
+                    }
+                    ui.vertical(|ui| {
+                        ui.spacing_mut().item_spacing.y = 4.0;
+                        ui.label(widgets::heading(title, theme::SHEET_TITLE, t.ink_strong));
+                        if !date.is_empty() {
+                            widgets::caption(ui, date, t.faint);
+                        }
+                    });
+                    if !stack {
+                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| actions(ui, &mut close));
+                    }
+                });
+                if stack {
+                    ui.add_space(8.0);
+                    ui.horizontal(|ui| actions(ui, &mut close));
+                }
+            });
+        close
+    }
+
+    fn notes_body(&mut self, ui: &mut egui::Ui, t: &Tokens, release: &nodalia_launcher_core::Release, bottom: f32) {
+        let height = (bottom - ui.cursor().top()).max(80.0);
+        let saved = crate::sheet::accent_scroll(ui, t, t.accent);
+        egui::ScrollArea::vertical().id_salt("notes-body").max_height(height).auto_shrink([false, false]).show(ui, |ui| {
             *ui.visuals_mut() = saved;
-            egui::Frame::new().inner_margin(egui::Margin::same(theme::PAD as i8)).show(ui, |ui| {
+            egui::Frame::new().fill(t.panel).corner_radius(theme::R_BOX).inner_margin(theme::BOX_MARGIN).show(ui, |ui| {
                 ui.set_width(ui.available_width());
                 if release.notes.is_empty() {
-                    ui.label(tl!("These notes weren't fetched (GitHub's request limit was reached). They're on the release page."));
+                    ui.add_space(24.0);
+                    ui.vertical_centered(|ui| {
+                        ui.label(widgets::heading(tl!("Release notes"), 18.0, t.ink_strong));
+                        ui.add_space(6.0);
+                        ui.add(
+                            egui::Label::new(
+                                RichText::new(tl!("These notes weren't fetched (GitHub's request limit was reached). They're on the release page."))
+                                    .color(t.muted),
+                            )
+                            .wrap(),
+                        );
+                        ui.add_space(14.0);
+                        if widgets::button(ui, tl!("Open on GitHub"), Kind::Primary, 0.0).clicked() {
+                            widgets::open_external_link(ui.ctx(), &release.html_url);
+                        }
+                    });
+                    ui.add_space(24.0);
                 } else {
                     crate::notes::show_scaled(ui, &release.notes, self.notes_zoom);
                 }
             });
         });
-        ui.painter().hline(ui.max_rect().x_range(), ui.cursor().top(), t.hairline());
-        let mut close = false;
-        egui::Frame::new().inner_margin(egui::Margin::symmetric(theme::PAD as i8, 16)).show(ui, |ui| {
-            ui.set_width(ui.available_width());
-            ui.horizontal(|ui| {
-                widgets::caption_link(ui, tl!("Open on GitHub"), &release.html_url);
-                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    close = widgets::button(ui, tl!("Close"), Kind::Secondary, 90.0).clicked();
-                });
-            });
-        });
-        close
     }
 
     /// Offers a new launcher version and returns whether the dialog should close. With self-update

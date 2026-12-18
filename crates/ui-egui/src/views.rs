@@ -13,7 +13,7 @@ use crate::app::{Dialog, LauncherUi, TitleBar};
 use crate::i18n::{current, fmt, t, tn, tr_ctx};
 use crate::model::{self, AppEntry};
 use crate::settings::{Filter, SortKey, ViewMode};
-use crate::theme::{self, Tokens, rgb, tint};
+use crate::theme::{self, Tokens, rgb};
 use crate::widgets::{self, Kind};
 
 /// Translate a relative timestamp ("just now", "5 min ago", …) into the current language.
@@ -278,23 +278,18 @@ impl LauncherUi {
     /// A banner over the toolbar when a newer Nodalia Launcher release is known: either the
     /// update-in-place controls, or a plain link when this build can't update itself.
     pub(crate) fn launcher_update_banner(&mut self, ui: &mut Ui, t: &Tokens, r: &nodalia_launcher_core::Release) {
-        egui::Frame::new()
-            .fill(t.accent_wash)
-            .stroke(Stroke::new(1.0, tint(t.accent, 0.5)))
-            .corner_radius(theme::R_PANEL)
-            .inner_margin(egui::Margin::symmetric(18, 10))
-            .show(ui, |ui| {
-                ui.horizontal(|ui| {
-                    widgets::tag(ui, tl!("Update"), t.accent, t.on_accent);
-                    ui.add_space(4.0);
-                    ui.label(
-                        RichText::new(fmt(tl!("Nodalia Launcher {version} is available."), &[("version", &r.version_label())]))
-                            .family(theme::medium())
-                            .color(t.ink_strong),
-                    );
-                    self.banner_actions(ui, t, r);
-                });
+        egui::Frame::new().fill(t.accent_wash).corner_radius(theme::R_PANEL).inner_margin(egui::Margin::symmetric(18, 10)).show(ui, |ui| {
+            ui.horizontal(|ui| {
+                widgets::tag(ui, tl!("Update"), t.accent, t.on_accent);
+                ui.add_space(4.0);
+                ui.label(
+                    RichText::new(fmt(tl!("Nodalia Launcher {version} is available."), &[("version", &r.version_label())]))
+                        .family(theme::medium())
+                        .color(t.ink_strong),
+                );
+                self.banner_actions(ui, t, r);
             });
+        });
     }
 
     /// The banner's right side: the download's progress and cancel while it runs, otherwise the
@@ -694,22 +689,19 @@ impl LauncherUi {
         let grip_w = self.grip_w(ui, ids);
         let pin_w = self.pin_slot_w(ui);
 
-        egui::Frame::new().fill(t.panel).stroke(t.hairline()).corner_radius(theme::R_PANEL).inner_margin(egui::Margin::symmetric(16, 0)).show(
-            ui,
-            |ui| {
-                TableBuilder::new(ui)
-                    .striped(false)
-                    .vscroll(false)
-                    .cell_layout(egui::Layout::left_to_right(egui::Align::Center))
-                    .column(Column::remainder().at_least(140.0).clip(true))
-                    .column(Column::exact(136.0))
-                    .column(Column::exact(144.0))
-                    .column(Column::exact(136.0))
-                    .column(Column::exact(TABLE_ACTIONS_W + 12.0 + grip_w + pin_w))
-                    .header(42.0, |header| self.table_header(header, &mut sort_clicked, &t, span, clip))
-                    .body(|body| self.table_rows(body, ids, &t, (title_h, tagline_h), now, (span, clip)));
-            },
-        );
+        egui::Frame::new().fill(t.panel).corner_radius(theme::R_PANEL).inner_margin(egui::Margin::symmetric(16, 0)).show(ui, |ui| {
+            TableBuilder::new(ui)
+                .striped(false)
+                .vscroll(false)
+                .cell_layout(egui::Layout::left_to_right(egui::Align::Center))
+                .column(Column::remainder().at_least(140.0).clip(true))
+                .column(Column::exact(136.0))
+                .column(Column::exact(144.0))
+                .column(Column::exact(136.0))
+                .column(Column::exact(TABLE_ACTIONS_W + 12.0 + grip_w + pin_w))
+                .header(42.0, |header| self.table_header(header, &mut sort_clicked, &t, span, clip))
+                .body(|body| self.table_rows(body, ids, &t, (title_h, tagline_h), now, (span, clip)));
+        });
         if let Some(k) = sort_clicked {
             if self.settings.sort == k {
                 self.settings.sort_descending = !self.settings.sort_descending;
@@ -1338,18 +1330,18 @@ impl LauncherUi {
         let manage = self.caps.manage_apps;
         let reveal = self.caps.reveal_label;
         widgets::more_menu(ui, entry.app.name, |ui| {
-            if ui.button(tl!("Choose version")).clicked() {
+            if widgets::menu_item(ui, tl!("Choose version"), false) {
                 self.open_versions(&id);
                 ui.close();
             }
-            if entry.release().is_some() && ui.button(tl!("Release notes")).clicked() {
+            if entry.release().is_some() && widgets::menu_item(ui, tl!("Release notes"), false) {
                 self.dialog = Some(Dialog::Notes(id.clone()));
                 ui.close();
             }
             // Only where Install would download: an up-to-date app would be reinstalled.
             let can_download_again =
                 manage && entry.ready && entry.paused.is_none() && matches!(status, AppStatus::Available | AppStatus::UpdateAvailable);
-            if can_download_again && ui.button(tl!("Download again")).clicked() {
+            if can_download_again && widgets::menu_item(ui, tl!("Download again"), false) {
                 self.act_command(Command::Cancel { app: id.clone() });
                 self.install_app(&id);
                 ui.close();
@@ -1364,9 +1356,9 @@ impl LauncherUi {
             }
             // The drawer shows the links as buttons, so its menu leaves them out (but keeps Hide).
             if links {
-                ui.separator();
+                widgets::menu_gap(ui);
                 let link = |ui: &mut Ui, label: &str, url: String| {
-                    if ui.button(label).clicked() {
+                    if widgets::menu_item(ui, label, false) {
                         widgets::open_external_link(ui.ctx(), &url);
                         ui.close();
                     }
@@ -1384,11 +1376,11 @@ impl LauncherUi {
     /// (they can still Unpin if somehow still pinned). Move up/down only where reordering is
     /// allowed (grid/table), same rule as the drag grip.
     fn menu_pin(&mut self, ui: &mut Ui, entry: &AppEntry, id: &str, allow_reorder: bool) {
-        ui.separator();
+        widgets::menu_gap(ui);
         let pinned = self.settings.is_pinned(entry.app.id);
         let hidden = self.settings.hidden.contains(entry.app.id);
         if pinned {
-            if ui.button(tl!("Unpin")).clicked() {
+            if widgets::menu_item(ui, tl!("Unpin"), false) {
                 self.settings.unpin_app(id);
                 ui.close();
             }
@@ -1402,14 +1394,14 @@ impl LauncherUi {
                 let down = self.settings.pinned_neighbor(id, 1, known).map(|j| j + 1);
                 for (slot, label) in [(up, tl!("Move up")), (down, tl!("Move down"))] {
                     if let Some(slot) = slot
-                        && ui.button(label).clicked()
+                        && widgets::menu_item(ui, label, false)
                     {
                         self.settings.reorder_pinned_to(id, slot);
                         ui.close();
                     }
                 }
             }
-        } else if !hidden && ui.button(tl!("Pin to top")).clicked() {
+        } else if !hidden && widgets::menu_item(ui, tl!("Pin to top"), false) {
             self.settings.pin_app(id);
             ui.close();
         }
@@ -1419,29 +1411,29 @@ impl LauncherUi {
     /// reinstall (where an install would go ahead), and uninstall (which asks first).
     fn menu_installed(&mut self, ui: &mut Ui, entry: &AppEntry, status: &AppStatus, reveal: &'static str) {
         let id = entry.app.id;
-        if ui.button(tl!("Open")).clicked() {
+        if widgets::menu_item(ui, tl!("Open"), false) {
             self.launch_app(id);
             ui.close();
         }
-        if ui.button(tl!("Launch options…")).clicked() {
+        if widgets::menu_item(ui, tl!("Launch options…"), false) {
             let flags = self.settings.launch_flags.get(id).cloned().unwrap_or_default();
             self.dialog = Some(Dialog::LaunchFlags { app: id.to_string(), flags });
             ui.close();
         }
-        if ui.button(t(reveal)).clicked() {
+        if widgets::menu_item(ui, t(reveal), false) {
             self.act_command(Command::Reveal { app: id.to_string() });
             ui.close();
         }
-        if self.caps.desktop_shortcuts && ui.button(tl!("Add desktop shortcut")).clicked() {
+        if self.caps.desktop_shortcuts && widgets::menu_item(ui, tl!("Add desktop shortcut"), false) {
             self.act_command(Command::CreateDesktopShortcut { app: id.to_string() });
             ui.close();
         }
-        if *status == AppStatus::UpToDate && entry.installs_here(self.platform) && ui.button(tl!("Reinstall")).clicked() {
+        if *status == AppStatus::UpToDate && entry.installs_here(self.platform) && widgets::menu_item(ui, tl!("Reinstall"), false) {
             self.install_app(id);
             ui.close();
         }
-        ui.separator();
-        if ui.button(RichText::new(tl!("Uninstall…")).color(Tokens::get(ui.ctx()).bad)).clicked() {
+        widgets::menu_gap(ui);
+        if widgets::menu_item(ui, tl!("Uninstall…"), true) {
             self.dialog = Some(Dialog::ConfirmUninstall(id.to_string()));
             ui.close();
         }
@@ -1462,9 +1454,9 @@ impl LauncherUi {
             })
             .collect();
         if !options.is_empty() {
-            ui.separator();
+            widgets::menu_gap(ui);
             for (label, url) in options {
-                if ui.button(label).clicked() {
+                if widgets::menu_item(ui, &label, false) {
                     widgets::open_external_link(ui.ctx(), &url);
                     ui.close();
                 }
@@ -1475,9 +1467,9 @@ impl LauncherUi {
     /// Hide — or unhide — the app, keeping the Hidden filter sane when the hidden set empties.
     /// Hiding also clears a pin so a hidden app cannot float back into the main list.
     fn menu_hide(&mut self, ui: &mut Ui, entry: &AppEntry, id: &str) {
-        ui.separator();
+        widgets::menu_gap(ui);
         let hidden = self.settings.hidden.contains(entry.app.id);
-        if ui.button(if hidden { tl!("Unhide App") } else { tl!("Hide App") }).clicked() {
+        if widgets::menu_item(ui, if hidden { tl!("Unhide App") } else { tl!("Hide App") }, false) {
             if hidden {
                 self.settings.hidden.remove(entry.app.id);
                 if self.settings.hidden.is_empty() && self.settings.filter == Filter::Hidden {
