@@ -3006,7 +3006,7 @@ dependencies = [
 
 [[package]]
 name = "nodalia-launcher"
-version = "0.19.0"
+version = "0.19.1"
 dependencies = [
  "eframe",
  "egui",
@@ -3033,7 +3033,7 @@ dependencies = [
 
 [[package]]
 name = "nodalia-launcher-core"
-version = "0.19.0"
+version = "0.19.1"
 dependencies = [
  "jiff",
  "semver",
@@ -3045,7 +3045,7 @@ dependencies = [
 
 [[package]]
 name = "nodalia-launcher-native"
-version = "0.19.0"
+version = "0.19.1"
 dependencies = [
  "dirs 6.0.0",
  "dunce",
@@ -3070,7 +3070,7 @@ dependencies = [
 
 [[package]]
 name = "nodalia-launcher-ui-egui"
-version = "0.19.0"
+version = "0.19.1"
 dependencies = [
  "egui",
  "egui_extras",
