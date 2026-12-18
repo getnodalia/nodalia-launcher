@@ -684,3 +684,43 @@ codigo	A real terminal, F5 to run, and language servers.	Истински тер
 	Only update at certain hours	Актуализиране само в определени часове
 	From	От
 	to	до
+	A key is saved in the keychain	Ключът се запазва в ключодържателя
+	AI assistant	AI асистент
+	API key	API ключ
+	Accounts	Акаунти
+	Add account	Добавяне на акаунт
+	Apply as it goes	Прилагане при промяна
+	Ask first	Питай първо
+	Changes to the document	Промени в документа
+	Checking the keychain…	Проверка на ключодържателя…
+	Choose the folder.	Изберете папката.
+	Cloud	Облак
+	Could not save: {detail}	Не може да се запази: {detail}
+	Default	По подразбиране
+	Edit	Редактиране
+	Enter the server address.	Въведете адреса на сървъра.
+	Folder	Папка
+	Leave empty to keep the saved password	Оставете празно, за да запазите паролата
+	Make default	Задаване по подразбиране
+	Model	Модел
+	No cloud yet. Connect your own WebDAV server (Nextcloud, ownCloud, a NAS) or a folder that another program keeps in sync.	Все още няма облак. Свържете собствен WebDAV сървър (Nextcloud, ownCloud, NAS) или папка, която друга програма поддържа синхронизирана.
+	No key saved	Няма запазен ключ
+	Password	Парола
+	Provider	Доставчик
+	Remove key	Премахване на ключа
+	Save key	Запазване на ключа
+	Server address	Адрес на сървъра
+	Set up your cloud and your AI assistant here once and every Nodalia app uses them. An app can still choose its own in its preferences.	Настройте облака и AI асистента тук веднъж и всяко приложение на Nodalia ще ги използва. Приложението може да избере свои в настройките си.
+	Show the assistant in the apps	Показване на асистента в приложенията
+	Synced folder	Синхронизирана папка
+	Test connection	Тест на връзката
+	The connection failed: {detail}	Връзката не успя: {detail}
+	The connection works.	Връзката работи.
+	The keychain is not available: the key lasts until the launcher closes	Ключодържателят не е достъпен: ключът важи до затварянето на стартера
+	The password could not be kept in the keychain: {detail}	Паролата не можа да се запази в ключодържателя: {detail}
+	The password stays in your system's keychain.	Паролата остава в ключодържателя на системата.
+	Use an https:// address. http:// works only for a server on your own network.	Използвайте адрес с https://. http:// работи само за сървър във вашата собствена мрежа.
+	User name	Потребителско име
+	WebDAV server	WebDAV сървър
+	Put the user name and password in their own fields, not in the address.	Сложете потребителското име и паролата в техните полета, не в адреса.
+	This server is not encrypted. Use it only on your own network.	Този сървър не е криптиран. Използвайте го само в собствената си мрежа.

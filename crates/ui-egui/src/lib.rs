@@ -16,6 +16,7 @@ macro_rules! tl {
     };
 }
 
+mod accounts;
 mod app;
 mod bar;
 mod card_parts;

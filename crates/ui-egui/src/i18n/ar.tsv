@@ -684,3 +684,43 @@ codigo	A real terminal, F5 to run, and language servers.	طرفية حقيقية
 	Only update at certain hours	التحديث في ساعات معينة فقط
 	From	من
 	to	إلى
+	A key is saved in the keychain	يُحفظ المفتاح في سلسلة المفاتيح
+	AI assistant	المساعد الذكي
+	API key	مفتاح API
+	Accounts	الحسابات
+	Add account	إضافة حساب
+	Apply as it goes	التطبيق تلقائياً
+	Ask first	السؤال أولاً
+	Changes to the document	التغييرات على المستند
+	Checking the keychain…	جارٍ التحقق من سلسلة المفاتيح…
+	Choose the folder.	اختر المجلد.
+	Cloud	السحابة
+	Could not save: {detail}	تعذّر الحفظ: {detail}
+	Default	افتراضي
+	Edit	تحرير
+	Enter the server address.	أدخل عنوان الخادم.
+	Folder	مجلد
+	Leave empty to keep the saved password	اتركه فارغاً للإبقاء على كلمة المرور المحفوظة
+	Make default	تعيين كافتراضي
+	Model	النموذج
+	No cloud yet. Connect your own WebDAV server (Nextcloud, ownCloud, a NAS) or a folder that another program keeps in sync.	لا توجد سحابة بعد. صِل خادم WebDAV الخاص بك (Nextcloud أو ownCloud أو NAS) أو مجلداً يحافظ على مزامنته برنامج آخر.
+	No key saved	لا يوجد مفتاح محفوظ
+	Password	كلمة المرور
+	Provider	المزوّد
+	Remove key	إزالة المفتاح
+	Save key	حفظ المفتاح
+	Server address	عنوان الخادم
+	Set up your cloud and your AI assistant here once and every Nodalia app uses them. An app can still choose its own in its preferences.	اضبط السحابة والمساعد الذكي هنا مرة واحدة، وستستخدمهما كل تطبيقات Nodalia. ما زال بإمكان أي تطبيق اختيار إعداداته الخاصة في تفضيلاته.
+	Show the assistant in the apps	عرض المساعد في التطبيقات
+	Synced folder	المجلد المتزامن
+	Test connection	اختبار الاتصال
+	The connection failed: {detail}	فشل الاتصال: {detail}
+	The connection works.	الاتصال يعمل.
+	The keychain is not available: the key lasts until the launcher closes	سلسلة المفاتيح غير متاحة: يبقى المفتاح حتى يُغلق المشغّل
+	The password could not be kept in the keychain: {detail}	تعذّر حفظ كلمة المرور في سلسلة المفاتيح: {detail}
+	The password stays in your system's keychain.	تبقى كلمة المرور في سلسلة المفاتيح الخاصة بنظامك.
+	Use an https:// address. http:// works only for a server on your own network.	استخدم عنواناً يبدأ بـ https://. ولا يعمل http:// إلا مع خادم على شبكتك المحلية.
+	User name	اسم المستخدم
+	WebDAV server	خادم WebDAV
+	Put the user name and password in their own fields, not in the address.	ضع اسم المستخدم وكلمة المرور في حقليهما، لا في العنوان.
+	This server is not encrypted. Use it only on your own network.	هذا الخادم غير مشفر. استخدمه فقط على شبكتك الخاصة.

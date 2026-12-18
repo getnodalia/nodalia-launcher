@@ -684,3 +684,43 @@ codigo	A real terminal, F5 to run, and language servers.	Gerçek bir terminal, �
 	Only update at certain hours	Yalnızca belirli saatlerde güncelle
 	From	Başlangıç
 	to	bitiş
+	A key is saved in the keychain	Anahtar anahtarlığa kaydedildi
+	AI assistant	Yapay zekâ asistanı
+	API key	API anahtarı
+	Accounts	Hesaplar
+	Add account	Hesap ekle
+	Apply as it goes	Değişiklikleri hemen uygula
+	Ask first	Önce sor
+	Changes to the document	Belgedeki değişiklikler
+	Checking the keychain…	Anahtarlık denetleniyor…
+	Choose the folder.	Klasörü seçin.
+	Cloud	Bulut
+	Could not save: {detail}	Kaydedilemedi: {detail}
+	Default	Varsayılan
+	Edit	Düzenle
+	Enter the server address.	Sunucu adresini girin.
+	Folder	Klasör
+	Leave empty to keep the saved password	Kayıtlı parolayı korumak için boş bırakın
+	Make default	Varsayılan yap
+	Model	Model
+	No cloud yet. Connect your own WebDAV server (Nextcloud, ownCloud, a NAS) or a folder that another program keeps in sync.	Henüz bulut yok. Kendi WebDAV sunucunuzu (Nextcloud, ownCloud, bir NAS) ya da başka bir program tarafından eşitlenen bir klasörü bağlayın.
+	No key saved	Kayıtlı anahtar yok
+	Password	Parola
+	Provider	Sağlayıcı
+	Remove key	Anahtarı kaldır
+	Save key	Anahtarı kaydet
+	Server address	Sunucu adresi
+	Set up your cloud and your AI assistant here once and every Nodalia app uses them. An app can still choose its own in its preferences.	Bulutunuzu ve yapay zekâ asistanınızı burada bir kez ayarlayın; her Nodalia uygulaması bunları kullanır. Bir uygulama yine de tercihlerinde kendisininkini seçebilir.
+	Show the assistant in the apps	Asistanı uygulamalarda göster
+	Synced folder	Eşitlenen klasör
+	Test connection	Bağlantıyı test et
+	The connection failed: {detail}	Bağlantı başarısız oldu: {detail}
+	The connection works.	Bağlantı çalışıyor.
+	The keychain is not available: the key lasts until the launcher closes	Anahtarlık kullanılamıyor: anahtar, başlatıcı kapanana kadar geçerli kalır
+	The password could not be kept in the keychain: {detail}	Parola anahtarlıkta saklanamadı: {detail}
+	The password stays in your system's keychain.	Parola sisteminizin anahtarlığında kalır.
+	Use an https:// address. http:// works only for a server on your own network.	https:// adresi kullanın. http:// yalnızca kendi ağınızdaki bir sunucu için çalışır.
+	User name	Kullanıcı adı
+	WebDAV server	WebDAV sunucusu
+	Put the user name and password in their own fields, not in the address.	Kullanıcı adını ve parolayı adrese değil, kendi alanlarına yazın.
+	This server is not encrypted. Use it only on your own network.	Bu sunucu şifreli değil. Yalnızca kendi ağınızda kullanın.

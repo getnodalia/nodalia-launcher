@@ -38,6 +38,8 @@ impl LauncherUi {
             (Item::Go(Dest::List(Filter::NotInstalled)), Self::dest_label(Dest::List(Filter::NotInstalled)).to_string()),
             (Item::Settings, tl!("Settings").to_string()),
         ];
+        #[cfg(not(target_arch = "wasm32"))]
+        commands.push((Item::Go(Dest::Accounts), Self::dest_label(Dest::Accounts).to_string()));
         if self.caps.manage_apps {
             commands.push((Item::CheckNow, tl!("Check for updates").to_string()));
         }
