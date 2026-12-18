@@ -13,7 +13,7 @@ use crate::app::{Dialog, LauncherUi, TitleBar};
 use crate::i18n::{current, fmt, t, tn, tr_ctx};
 use crate::model::{self, AppEntry};
 use crate::settings::{Filter, SortKey, ViewMode};
-use crate::theme::{self, Tokens, rgb, tint};
+use crate::theme::{self, Tokens, rgb};
 use crate::widgets::{self, Kind};
 
 /// Translate a relative timestamp ("just now", "5 min ago", …) into the current language.
@@ -278,23 +278,18 @@ impl LauncherUi {
     /// A banner over the toolbar when a newer Nodalia Launcher release is known: either the
     /// update-in-place controls, or a plain link when this build can't update itself.
     pub(crate) fn launcher_update_banner(&mut self, ui: &mut Ui, t: &Tokens, r: &nodalia_launcher_core::Release) {
-        egui::Frame::new()
-            .fill(t.accent_wash)
-            .stroke(Stroke::new(1.0, tint(t.accent, 0.5)))
-            .corner_radius(theme::R_PANEL)
-            .inner_margin(egui::Margin::symmetric(18, 10))
-            .show(ui, |ui| {
-                ui.horizontal(|ui| {
-                    widgets::tag(ui, tl!("Update"), t.accent, t.on_accent);
-                    ui.add_space(4.0);
-                    ui.label(
-                        RichText::new(fmt(tl!("Nodalia Launcher {version} is available."), &[("version", &r.version_label())]))
-                            .family(theme::medium())
-                            .color(t.ink_strong),
-                    );
-                    self.banner_actions(ui, t, r);
-                });
+        egui::Frame::new().fill(t.accent_wash).corner_radius(theme::R_PANEL).inner_margin(egui::Margin::symmetric(18, 10)).show(ui, |ui| {
+            ui.horizontal(|ui| {
+                widgets::tag(ui, tl!("Update"), t.accent, t.on_accent);
+                ui.add_space(4.0);
+                ui.label(
+                    RichText::new(fmt(tl!("Nodalia Launcher {version} is available."), &[("version", &r.version_label())]))
+                        .family(theme::medium())
+                        .color(t.ink_strong),
+                );
+                self.banner_actions(ui, t, r);
             });
+        });
     }
 
     /// The banner's right side: the download's progress and cancel while it runs, otherwise the
@@ -694,22 +689,19 @@ impl LauncherUi {
         let grip_w = self.grip_w(ui, ids);
         let pin_w = self.pin_slot_w(ui);
 
-        egui::Frame::new().fill(t.panel).stroke(t.hairline()).corner_radius(theme::R_PANEL).inner_margin(egui::Margin::symmetric(16, 0)).show(
-            ui,
-            |ui| {
-                TableBuilder::new(ui)
-                    .striped(false)
-                    .vscroll(false)
-                    .cell_layout(egui::Layout::left_to_right(egui::Align::Center))
-                    .column(Column::remainder().at_least(140.0).clip(true))
-                    .column(Column::exact(136.0))
-                    .column(Column::exact(144.0))
-                    .column(Column::exact(136.0))
-                    .column(Column::exact(TABLE_ACTIONS_W + 12.0 + grip_w + pin_w))
-                    .header(42.0, |header| self.table_header(header, &mut sort_clicked, &t, span, clip))
-                    .body(|body| self.table_rows(body, ids, &t, (title_h, tagline_h), now, (span, clip)));
-            },
-        );
+        egui::Frame::new().fill(t.panel).corner_radius(theme::R_PANEL).inner_margin(egui::Margin::symmetric(16, 0)).show(ui, |ui| {
+            TableBuilder::new(ui)
+                .striped(false)
+                .vscroll(false)
+                .cell_layout(egui::Layout::left_to_right(egui::Align::Center))
+                .column(Column::remainder().at_least(140.0).clip(true))
+                .column(Column::exact(136.0))
+                .column(Column::exact(144.0))
+                .column(Column::exact(136.0))
+                .column(Column::exact(TABLE_ACTIONS_W + 12.0 + grip_w + pin_w))
+                .header(42.0, |header| self.table_header(header, &mut sort_clicked, &t, span, clip))
+                .body(|body| self.table_rows(body, ids, &t, (title_h, tagline_h), now, (span, clip)));
+        });
         if let Some(k) = sort_clicked {
             if self.settings.sort == k {
                 self.settings.sort_descending = !self.settings.sort_descending;

@@ -1092,15 +1092,10 @@ impl LauncherUi {
                 .resizable(false)
                 .show_separator_line(false)
                 .show(ui, |ui| {
-                    egui::Frame::new()
-                        .fill(tokens.panel)
-                        .stroke(tokens.hairline())
-                        .corner_radius(theme::R_PANEL)
-                        .inner_margin(egui::Margin::same(10))
-                        .show(ui, |ui| {
-                            ui.set_min_height(ui.available_height());
-                            self.sidebar(ui);
-                        });
+                    egui::Frame::new().fill(tokens.panel).corner_radius(theme::R_PANEL).inner_margin(egui::Margin::same(10)).show(ui, |ui| {
+                        ui.set_min_height(ui.available_height());
+                        self.sidebar(ui);
+                    });
                 });
         }
         // The page keeps the side bar's margins: its top and bottom edges line up with the side bar island.
@@ -1355,18 +1350,13 @@ impl LauncherUi {
                 let mut dismiss = None;
                 for (i, toast) in self.toasts.iter().enumerate() {
                     let accent = if toast.error { t.bad } else { t.good };
-                    let r = egui::Frame::new()
-                        .fill(t.bg)
-                        .stroke(egui::Stroke::new(1.0, t.line_strong))
-                        .shadow(theme::shadow(&t))
-                        .inner_margin(egui::Margin::symmetric(14, 10))
-                        .show(ui, |ui| {
-                            ui.horizontal(|ui| {
-                                let (rect, _) = ui.allocate_exact_size(egui::vec2(6.0, 6.0), egui::Sense::hover());
-                                ui.painter().rect_filled(rect, egui::CornerRadius::ZERO, accent);
-                                ui.add(egui::Label::new(egui::RichText::new(crate::i18n::msg(&toast.text)).color(t.ink)).wrap());
-                            });
+                    let r = egui::Frame::new().fill(t.bg).shadow(theme::shadow(&t)).inner_margin(egui::Margin::symmetric(14, 10)).show(ui, |ui| {
+                        ui.horizontal(|ui| {
+                            let (rect, _) = ui.allocate_exact_size(egui::vec2(6.0, 6.0), egui::Sense::hover());
+                            ui.painter().rect_filled(rect, egui::CornerRadius::ZERO, accent);
+                            ui.add(egui::Label::new(egui::RichText::new(crate::i18n::msg(&toast.text)).color(t.ink)).wrap());
                         });
+                    });
                     if r.response.interact(egui::Sense::click()).clicked() {
                         dismiss = Some(i);
                     }

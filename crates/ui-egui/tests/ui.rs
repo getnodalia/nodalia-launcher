@@ -4245,3 +4245,37 @@ fn an_apps_menu_and_its_notes_page_are_drawn_in_ndl() {
     snapshot(&mut h, "notes-page-empty-dark");
     assert_eq!(h.get_all_by_label("Open on GitHub").count(), 2, "the header and the empty state both offer the release page");
 }
+
+#[test]
+fn the_remaining_dialogs_are_drawn_in_ndl() {
+    let (mut h, _) = harness(ViewMode::Grid, egui::Theme::Dark, true);
+    h.set_size(egui::vec2(1180.0, 760.0));
+    h.run_steps(4);
+    h.get_by_label("Main menu").click();
+    h.run_steps(2);
+    h.get_by_label("About Nodalia Launcher").click();
+    h.run_steps(4);
+    snapshot(&mut h, "dialog-about-dark");
+    h.key_press(egui::Key::Escape);
+    h.run_steps(3);
+    h.get_by_label("Main menu").click();
+    h.run_steps(2);
+    h.get_by_label("Keyboard shortcuts").click();
+    h.run_steps(4);
+    snapshot(&mut h, "dialog-shortcuts-dark");
+    h.key_press(egui::Key::Escape);
+    h.run_steps(3);
+    h.get_by_label("More actions for Lienzo").click();
+    h.run_steps(2);
+    h.get_by_label("Choose version").click();
+    h.run_steps(4);
+    snapshot(&mut h, "dialog-versions-dark");
+    h.key_press(egui::Key::Escape);
+    h.run_steps(3);
+    h.get_by_label("What's new").click();
+    h.run_steps(4);
+    snapshot(&mut h, "page-whats-new-dark");
+    h.get_by_label("Updates").click();
+    h.run_steps(4);
+    snapshot(&mut h, "page-updates-dark");
+}
