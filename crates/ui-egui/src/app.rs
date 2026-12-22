@@ -1305,11 +1305,14 @@ impl LauncherUi {
 
     /// Whether the app has a build for this computer's system.
     fn runs_here(&self, entry: &AppEntry) -> bool {
-        self.platform.is_none_or(|p| entry.app.runs_on(p.os))
+        self.platform.is_none_or(|p| entry.app.runs_on(p.os)) && entry.offered_here(self.platform)
     }
 
     /// Whether `entry` belongs in `filter`. Hidden apps stay out of every list except Hidden.
     pub(crate) fn in_filter(&self, entry: &AppEntry, filter: Filter) -> bool {
+        if !entry.offered_here(self.platform) {
+            return false;
+        }
         let hidden = self.settings.hidden.contains(entry.app.id);
         let status = entry.status(self.platform, self.caps.manage_apps);
         match filter {
@@ -1945,6 +1948,46 @@ mod tests {
         l.entries[2].latest = Some(release("v0.3.0", Some(1_800_000_000)));
         let (a, b, c) = (l.entries[0].app.id, l.entries[1].app.id, l.entries[2].app.id);
         assert_eq!(l.newest_releases(usize::MAX), vec![c, b, a]);
+    }
+
+    #[test]
+    fn an_app_with_no_package_for_this_system_is_not_listed() {
+        use nodalia_launcher_core::protocol::LatestRelease;
+        use nodalia_launcher_core::{Asset, Release};
+        let (mut l, _sent, _ctx) = launcher();
+        let Some(platform) = l.platform else { return };
+        let (gone, kept) = (l.entries[0].app.id, l.entries[1].app.id);
+        // Releases with no file for any system, and a loading app, which stays.
+        let bare = || LatestRelease::Found(Release { tag: "v1.0.0".into(), ..Release::default() });
+        l.entries[0].latest = Some(bare());
+        l.entries[1].latest = None;
+        assert!(!l.visible_ids().contains(&gone));
+        assert!(l.visible_ids().contains(&kept));
+        // The same release with a package for this system is listed again.
+        let stem = l.entries[0].app.id;
+        let mut listed = false;
+        for os in ["linux", "macos", "windows"] {
+            for arch in ["x86_64", "arm64", "aarch64", "x64"] {
+                for ext in ["AppImage", "dmg", "msi", "tar.gz", "zip"] {
+                    let mut release = Release { tag: "v1.0.0".into(), ..Release::default() };
+                    let name = format!("{stem}-1.0.0-desktop-{os}-{arch}.{ext}");
+                    release.assets.push(Asset { name, size: 1, url: "https://x/a".into(), sha256: None });
+                    l.entries[0].latest = Some(LatestRelease::Found(release));
+                    listed |= l.entries[0].has_download(Some(platform));
+                    if listed {
+                        break;
+                    }
+                }
+                if listed {
+                    break;
+                }
+            }
+            if listed {
+                break;
+            }
+        }
+        assert!(listed, "a package name for this system should be found");
+        assert!(l.visible_ids().contains(&gone));
     }
 
     #[test]

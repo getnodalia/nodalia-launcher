@@ -264,6 +264,7 @@ impl LauncherUi {
                 .iter()
                 .filter(|a| self.platform.is_none_or(|p| a.runs_on(p.os)))
                 .map(|a| a.id)
+                .filter(|i| self.entry(i).is_none_or(|e| e.offered_here(self.platform)))
                 .filter(|i| AppDetails::by_id(i).is_some())
                 .collect();
         }
