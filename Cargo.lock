@@ -3006,7 +3006,7 @@ dependencies = [
 
 [[package]]
 name = "nodalia-launcher"
-version = "0.20.1"
+version = "0.21.0"
 dependencies = [
  "eframe",
  "egui",
@@ -3033,7 +3033,7 @@ dependencies = [
 
 [[package]]
 name = "nodalia-launcher-core"
-version = "0.20.1"
+version = "0.21.0"
 dependencies = [
  "jiff",
  "semver",
@@ -3045,7 +3045,7 @@ dependencies = [
 
 [[package]]
 name = "nodalia-launcher-native"
-version = "0.20.1"
+version = "0.21.0"
 dependencies = [
  "dirs 6.0.0",
  "dunce",
@@ -3070,7 +3070,7 @@ dependencies = [
 
 [[package]]
 name = "nodalia-launcher-ui-egui"
-version = "0.20.1"
+version = "0.21.0"
 dependencies = [
  "egui",
  "egui_extras",
@@ -6361,7 +6361,7 @@ checksum = "ec7a2a501ed189703dba8b08142f057e887dfc4b2cc4db2d343ac6376ba3e0b9"
 
 [[package]]
 name = "xtask"
-version = "0.20.1"
+version = "0.21.0"
 dependencies = [
  "jiff",
  "semver",
