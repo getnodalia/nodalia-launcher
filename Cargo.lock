@@ -2984,6 +2984,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "nodalia-caption"
+version = "0.1.0-alpha.1"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=e862fd8e6151bde3903a45d0f659fd0087652011#e862fd8e6151bde3903a45d0f659fd0087652011"
+dependencies = [
+ "egui",
+ "windows-sys 0.59.0",
+]
+
+[[package]]
 name = "nodalia-cloud"
 version = "0.1.0-alpha.1"
 source = "git+https://github.com/getnodalia/nodalia-design?rev=b5378a90bc32c59e6dc5986a537f3a0938099504#b5378a90bc32c59e6dc5986a537f3a0938099504"
@@ -3006,7 +3015,7 @@ dependencies = [
 
 [[package]]
 name = "nodalia-launcher"
-version = "0.20.1"
+version = "0.20.2"
 dependencies = [
  "eframe",
  "egui",
@@ -3033,7 +3042,7 @@ dependencies = [
 
 [[package]]
 name = "nodalia-launcher-core"
-version = "0.20.1"
+version = "0.20.2"
 dependencies = [
  "jiff",
  "semver",
@@ -3045,7 +3054,7 @@ dependencies = [
 
 [[package]]
 name = "nodalia-launcher-native"
-version = "0.20.1"
+version = "0.20.2"
 dependencies = [
  "dirs 6.0.0",
  "dunce",
@@ -3070,7 +3079,7 @@ dependencies = [
 
 [[package]]
 name = "nodalia-launcher-ui-egui"
-version = "0.20.1"
+version = "0.20.2"
 dependencies = [
  "egui",
  "egui_extras",
@@ -3080,6 +3089,7 @@ dependencies = [
  "js-sys",
  "log",
  "nodalia-assistant",
+ "nodalia-caption",
  "nodalia-cloud",
  "nodalia-launcher-core",
  "nodalia-theme",
@@ -6361,7 +6371,7 @@ checksum = "ec7a2a501ed189703dba8b08142f057e887dfc4b2cc4db2d343ac6376ba3e0b9"
 
 [[package]]
 name = "xtask"
-version = "0.20.1"
+version = "0.20.2"
 dependencies = [
  "jiff",
  "semver",

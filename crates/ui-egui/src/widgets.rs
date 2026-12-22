@@ -205,8 +205,9 @@ fn let_the_button_go(ctx: &egui::Context) {
 #[cfg(not(all(unix, not(target_os = "macos"))))]
 fn let_the_button_go(_: &egui::Context) {}
 
-/// NDL's round window controls, `height` tall, for a right-to-left layout: they end up at the
-/// right of the header. They are drawn only where the launcher draws its own frame (Linux). Under a
+/// The window's buttons, `height` tall, for a right-to-left layout: they end up at the right of the
+/// header. They are drawn only where the launcher draws its own frame: NDL's round controls on
+/// Linux, and caption buttons in Windows' style (`nodalia_caption`) on Windows. Under a
 /// dialog egui ignores the header, so there they sit in a layer above the dialog's backdrop, as a
 /// system title bar does: the first click on Close closes the window, not the dialog.
 pub fn window_buttons(ui: &mut Ui, height: f32) {
@@ -216,11 +217,19 @@ pub fn window_buttons(ui: &mut Ui, height: f32) {
     let (mode, palette) =
         if t.dark { (nodalia_theme::Mode::Dark, &nodalia_theme::DARK) } else { (nodalia_theme::Mode::Light, &nodalia_theme::LIGHT) };
     let (focused, maximized) = ctx.input(|i| (i.focused, i.viewport().maximized.unwrap_or(false)));
-    let (rect, _) = ui.allocate_exact_size(vec2(window_controls::WIDTH + nodalia_theme::space::SM, height), Sense::hover());
+    let width = if nodalia_caption::WANTED { nodalia_caption::WIDTH } else { window_controls::WIDTH + nodalia_theme::space::SM };
+    let (rect, _) = ui.allocate_exact_size(vec2(width, height), Sense::hover());
     let slot = Rect::from_min_max(egui::pos2(rect.left(), rect.top()), egui::pos2(rect.right() - nodalia_theme::space::SM, rect.bottom()));
     let mut row = egui::UiBuilder::new().max_rect(slot).layout(egui::Layout::left_to_right(egui::Align::Center));
     if !ctx.memory(|m| m.is_above_modal_layer(ui.layer_id())) {
         row = row.layer_id(egui::LayerId::new(egui::Order::Tooltip, egui::Id::unique("window-buttons")));
+    }
+    if nodalia_caption::WANTED {
+        let labels = nodalia_caption::Labels { minimize: tl!("Minimize"), maximize: tl!("Maximize"), restore: tl!("Restore"), close: tl!("Close") };
+        if let Some(command) = ui.scope_builder(row, |ui| nodalia_caption::show(ui, rect, labels)).inner {
+            ctx.send_viewport_cmd(command);
+        }
+        return;
     }
     let labels = window_controls::Labels { minimize: tl!("Minimize"), maximize: tl!("Maximize"), restore: tl!("Restore"), close: tl!("Close") };
     let action = ui.scope_builder(row, |ui| window_controls::show(ui, slot, palette, mode, focused, maximized, labels)).inner;

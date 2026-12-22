@@ -13,6 +13,7 @@ workspace = true
 [dependencies]
 nodalia-launcher-core = { workspace = true }
 egui = { workspace = true }
+nodalia-caption = { workspace = true }
 nodalia-theme = { workspace = true }
 egui_extras = { workspace = true, features = ["image", "svg"] }
 image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }

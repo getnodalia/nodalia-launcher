@@ -83,7 +83,8 @@ settings file must produce an error the user can act on, never a panic.
 
 The interface is egui with `nodalia-theme` (NDL), pinned by `rev`. Colours come from the theme
 tokens (`theme::Tokens`), never from a literal. Round NDL window controls are drawn on **Linux
-only** (unless the person picks the desktop's own); macOS and Windows keep native controls. A
+only** (unless the person picks the desktop's own); macOS keeps its native controls and Windows gets
+Windows-style buttons in the launcher's own bar (`nodalia-caption`). A
 hamburger menu in the header holds Settings, Keyboard shortcuts and About; the light and dark
 selector lives only in Settings. **About has no Contributors or Models tabs.** On Linux the menu is
 exported over D-Bus to the shell's top bar (`linux_menu.rs`, shared entries in `ui-egui/src/menu.rs`).
