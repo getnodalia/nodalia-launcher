@@ -2441,7 +2441,7 @@ fn links_open_the_right_pages() {
     h.run_steps(6);
     // The footer's Nodalia links and each card's own pages.
     assert_eq!(click_opens(&mut h, "Report an issue").as_deref(), Some("https://github.com/getnodalia/nodalia-launcher/issues"));
-    assert_eq!(click_opens(&mut h, "Support").as_deref(), Some("https://buymeacoffee.com/danielmigueltejedor"));
+    assert_eq!(click_opens(&mut h, "Support").as_deref(), Some("https://getnodalia.com/sponsor/"));
     let github = all_opened(&mut h, "GitHub");
     assert!(github.contains(&"https://github.com/getnodalia".to_string()), "{github:?}");
     assert!(github.contains(&"https://github.com/getnodalia/lienzo".to_string()), "{github:?}");
