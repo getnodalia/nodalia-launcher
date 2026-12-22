@@ -45,7 +45,7 @@ impl LauncherUi {
         }
         commands.push((Item::Shortcuts, tl!("Keyboard shortcuts").to_string()));
         commands.push((Item::About, tl!("About Nodalia Launcher").to_string()));
-        let apps = self.entries.iter().filter(|e| self.platform.is_none_or(|p| e.app.runs_on(p.os))).filter(|e| {
+        let apps = self.entries.iter().filter(|e| self.platform.is_none_or(|p| e.app.runs_on(p.os)) && e.offered_here(self.platform)).filter(|e| {
             needle.is_empty()
                 || fold(e.app.name).contains(&needle)
                 || fold(e.app.tagline).contains(&needle)

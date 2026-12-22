@@ -60,6 +60,16 @@ impl AppEntry {
         }
     }
 
+    /// Whether the app belongs in the lists on this computer. An app whose latest release has no
+    /// package for this system (and that isn't installed here) isn't offered at all, rather than
+    /// listed as "Not available here". Unknown releases (still loading, offline, none yet) stay.
+    pub fn offered_here(&self, platform: Option<Platform>) -> bool {
+        if platform.is_none() || self.installed.is_some() {
+            return true;
+        }
+        self.release().is_none() || self.has_download(platform)
+    }
+
     /// The newer release an installed copy can't be updated to from here, so it isn't offered as
     /// an update. `None` unless a newer release is out, an install wouldn't go ahead, and the copy
     /// isn't one its repository updates (whose own latest the release feed doesn't know).
