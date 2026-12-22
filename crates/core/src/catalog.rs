@@ -141,8 +141,8 @@ pub const GITHUB_OWNER: &str = "getnodalia";
 pub const GITHUB_URL: &str = "https://github.com/getnodalia";
 /// Where bugs and ideas about the launcher go.
 pub const ISSUES_URL: &str = "https://github.com/getnodalia/nodalia-launcher/issues";
-/// Where to support the project.
-pub const DONATE_URL: &str = "https://buymeacoffee.com/danielmigueltejedor";
+/// The Nodalia Development Fund page used by the community and About links.
+pub const DONATE_URL: &str = "https://getnodalia.com/sponsor/";
 
 /// Nodalia Launcher itself, described like an app so it can update itself with the same
 /// machinery (asset names `nodalia-launcher-<ver>-…`, bundle id `dev.danielmiguelt.NodaliaLauncher`,
