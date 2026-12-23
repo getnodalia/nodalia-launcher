@@ -2970,7 +2970,8 @@ fn click_at(h: &mut Harness<'_, Option<LauncherUi>>, pos: egui::Pos2) -> Vec<egu
 }
 
 /// Above a dialog the caption buttons keep their place in Tab order (NDL's window controls take
-/// focus), and a click just beside them is still the backdrop's (#853).
+/// focus; Windows' style ones don't, as Windows' own never do), and a click just beside them is
+/// still the backdrop's (#853).
 #[test]
 fn settings_leaves_the_caption_buttons_working() {
     let (mut h, _) = harness_with_title_bar(events(), ViewMode::Grid, egui::Theme::Dark, true, 1.0, nodalia_launcher_ui_egui::TitleBar::Custom);
@@ -2983,7 +2984,8 @@ fn settings_leaves_the_caption_buttons_working() {
     };
     let caption = ["Minimize", "Maximize", "Close"];
     let reached: Vec<String> = (0..6).map(|_| tab(&mut h)).filter(|l| caption.contains(&l.as_str())).collect();
-    assert_eq!(reached, caption, "without a dialog Tab reaches them in the order they're drawn");
+    let expected: &[&str] = if cfg!(windows) { &[] } else { &caption };
+    assert_eq!(reached, expected, "without a dialog Tab reaches them in the order they're drawn, except on Windows");
     // Settings is a page: the caption buttons keep working over it.
     h.get_by_label("Main menu").click();
     h.run_steps(2);
@@ -3072,14 +3074,17 @@ fn a_press_on_the_window_edge_only_resizes() {
     // A key press still works with the pointer resting on the band, and so does a click below it.
     let x = h.get_by_label("Minimize").rect().center().x;
     press(&mut h, egui::pos2(x, 4.5));
-    h.get_by_label("Minimize").focus();
-    h.run_steps(2);
-    h.key_down(egui::Key::Enter);
-    h.step();
-    let asked: Vec<_> = h.output().viewport_output.values().flat_map(|v| v.commands.iter().cloned()).collect();
-    assert!(asked.contains(&Asked::Minimized(true)), "by key: {asked:?}");
-    h.key_up(egui::Key::Enter);
-    h.step();
+    // Windows' style buttons take no focus, so there is no key press to test there.
+    if !cfg!(windows) {
+        h.get_by_label("Minimize").focus();
+        h.run_steps(2);
+        h.key_down(egui::Key::Enter);
+        h.step();
+        let asked: Vec<_> = h.output().viewport_output.values().flat_map(|v| v.commands.iter().cloned()).collect();
+        assert!(asked.contains(&Asked::Minimized(true)), "by key: {asked:?}");
+        h.key_up(egui::Key::Enter);
+        h.step();
+    }
     for (label, want) in [("Minimize", Asked::Minimized(true)), ("Maximize", Asked::Maximized(true)), ("Close", Asked::Close)] {
         let centre = h.get_by_label(label).rect().center();
         let asked = press(&mut h, centre);
