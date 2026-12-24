@@ -1,21 +1,37 @@
 //! Looking strings up in the language the UI is drawn in.
 
+#[cfg(not(test))]
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use super::lang::{LANGUAGES, Lang};
 
 /// Index into [`LANGUAGES`] of the language the UI is drawn in this frame.
+#[cfg(not(test))]
 static CURRENT: AtomicUsize = AtomicUsize::new(0);
+
+// Tests run side by side in one process and any that draws the UI sets the language, so each
+// test thread keeps its own: one can't change the strings another is reading.
+#[cfg(test)]
+thread_local! {
+    static CURRENT: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
 
 /// Set the UI language for drawing (the shell calls this once per frame from the preference), so
 /// widgets can translate without every call site carrying a language around.
 pub fn set_current(lang: Lang) {
+    #[cfg(not(test))]
     CURRENT.store(lang.index(), Ordering::Relaxed);
+    #[cfg(test)]
+    CURRENT.set(lang.index());
 }
 
 /// The language the UI is drawn in.
 pub fn current() -> Lang {
-    LANGUAGES.get(CURRENT.load(Ordering::Relaxed)).map_or(Lang::EN, Lang)
+    #[cfg(not(test))]
+    let index = CURRENT.load(Ordering::Relaxed);
+    #[cfg(test)]
+    let index = CURRENT.get();
+    LANGUAGES.get(index).map_or(Lang::EN, Lang)
 }
 
 /// Does `lang` have a catalog entry for this plain string? (English never does: it is the source.)
