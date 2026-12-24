@@ -206,8 +206,8 @@ mod tests {
     }
 
     #[test]
-    fn suite_has_twenty_four_apps_with_unique_ids() {
-        assert_eq!(SUITE.len(), 24);
+    fn suite_has_twenty_five_apps_with_unique_ids() {
+        assert_eq!(SUITE.len(), 25);
         let mut ids: Vec<_> = SUITE.iter().map(|a| a.id).collect();
         ids.sort_unstable();
         ids.dedup();
@@ -227,7 +227,7 @@ mod tests {
         assert_eq!(in_suite(Suite::Development), ["codigo"]);
         assert_eq!(in_suite(Suite::Everyday), ["vinilo", "brujula"]);
         assert_eq!(SUITE.iter().filter(|a| a.suite == Suite::Office).count(), 5);
-        assert_eq!(SUITE.iter().filter(|a| a.suite == Suite::Creator).count(), 9);
+        assert_eq!(SUITE.iter().filter(|a| a.suite == Suite::Creator).count(), 10);
     }
 
     #[test]
@@ -271,6 +271,7 @@ pub fn search_words(id: &str) -> &'static str {
         "trama" => "interface design prototype mockups diseno de interfaces prototipo maquetas figma",
         "pliego" => "page layout magazine book publishing maquetacion revista libro publicacion indesign",
         "pulso" => "motion graphics effects compositing efectos composicion after effects",
+        "relieve" => "3d modeling sculpting materials render textures modelado 3d escultura materiales renderizado texturas blender",
         "orbe" => "game engine video games motor de juegos videojuegos godot unity 2d 3d",
         "letra" => "word processor documents letters writing procesador de textos documentos escribir cartas word docx",
         "celdas" => "spreadsheet tables formulas hoja de calculo tablas excel xlsx",
@@ -312,6 +313,7 @@ mod search_words_tests {
             ("photoshop", "lienzo"),
             ("autocad", "forja"),
             ("matlab", "abaco"),
+            ("blender", "relieve"),
             ("excel", "celdas"),
             ("cfd", "vortia"),
             ("jira", "hito"),

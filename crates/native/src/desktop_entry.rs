@@ -38,6 +38,7 @@ pub fn meta(app: &SuiteApp) -> (&'static str, Option<&'static str>) {
         "brujula" => ("Development;Debugger;", None),
         "codigo" => ("Development;IDE;TextEditor;", None),
         "orbe" => ("Development;IDE;Game;", Some("Orbe")),
+        "relieve" => ("Graphics;3DGraphics;", None),
         "circuito" => ("Engineering;Electronics;", None),
         "abaco" => ("Education;Science;Math;", None),
         _ => ("Graphics;", None),

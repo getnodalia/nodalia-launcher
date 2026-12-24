@@ -553,6 +553,39 @@ caption = "Schematic editor"
 dark = true
 
 [[apps]]
+id = "relieve"
+name = "Relieve"
+suite = "creator"
+tagline = "3D modelling and rendering"
+color = [150, 97, 47]
+ink_light = [126, 80, 38]
+ink_dark = [214, 154, 95]
+repo = "getnodalia/relieve"
+bundle = "dev.danielmiguelt.Relieve"
+mac_bundle_name = "Relieve"
+[apps.details]
+headline = "Model, paint and render in 3D."
+about = "Model and sculpt meshes, give them materials made with nodes or pictures, and render them, in a native app that reads and writes glTF, OBJ, STL and PLY."
+[[apps.details.features]]
+title = "Modelling and sculpting"
+text = "Edit mode, modifiers, booleans and eight sculpting brushes."
+[[apps.details.features]]
+title = "Materials and rendering"
+text = "Physically based materials, node textures and a path tracer."
+[[apps.details.features]]
+title = "Ready for your game"
+text = "Send a model straight into an Orbe project."
+[[apps.details.shots]]
+key = "materials"
+caption = "Materials"
+[[apps.details.shots]]
+key = "nodes"
+caption = "Material nodes"
+[[apps.details.shots]]
+key = "sculpt"
+caption = "Sculpting"
+
+[[apps]]
 id = "abaco"
 name = "Ábaco"
 suite = "engineering"

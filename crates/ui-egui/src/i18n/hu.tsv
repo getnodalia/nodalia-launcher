@@ -763,3 +763,15 @@ codigo	A real terminal, F5 to run, and language servers.	Valódi terminál, F5 a
 	WebDAV server	WebDAV-kiszolgáló
 	Put the user name and password in their own fields, not in the address.	A felhasználónevet és a jelszót a saját mezőjükbe írja, ne a címbe.
 	This server is not encrypted. Use it only on your own network.	Ez a kiszolgáló nincs titkosítva. Csak a saját hálózatán használja.
+relieve	3D modelling and rendering	3D modellezés és renderelés
+relieve	Model, paint and render in 3D.	Modellezzen, fessen és rendereljen 3D-ben.
+relieve	Model and sculpt meshes, give them materials made with nodes or pictures, and render them, in a native app that reads and writes glTF, OBJ, STL and PLY.	Modellezzen és faragjon hálókat, adjon nekik csomópontokból vagy képekből készült anyagokat, és renderelje őket egy natív alkalmazásban, amely glTF-, OBJ-, STL- és PLY-fájlokat olvas és ír.
+relieve	Modelling and sculpting	Modellezés és szobrászkodás
+relieve	Edit mode, modifiers, booleans and eight sculpting brushes.	Szerkesztő mód, módosítók, Boole-műveletek és nyolc szobrászecset.
+relieve	Materials and rendering	Anyagok és renderelés
+relieve	Physically based materials, node textures and a path tracer.	Fizikai alapú anyagok, csomópontos textúrák és útkövető renderelő.
+relieve	Ready for your game	Készen a játékához
+relieve	Send a model straight into an Orbe project.	Küldjön modellt egyenesen egy Orbe-projektbe.
+	Materials	Anyagok
+	Material nodes	Anyagcsomópontok
+	Sculpting	Szobrászkodás

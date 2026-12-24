@@ -724,3 +724,15 @@ codigo	A real terminal, F5 to run, and language servers.	En ekte terminal, F5 fo
 	WebDAV server	WebDAV-server
 	Put the user name and password in their own fields, not in the address.	Skriv brukernavn og passord i sine egne felt, ikke i adressen.
 	This server is not encrypted. Use it only on your own network.	Denne serveren er ikke kryptert. Bruk den bare på ditt eget nettverk.
+relieve	3D modelling and rendering	3D-modellering og rendering
+relieve	Model, paint and render in 3D.	Modeller, mal og render i 3D.
+relieve	Model and sculpt meshes, give them materials made with nodes or pictures, and render them, in a native app that reads and writes glTF, OBJ, STL and PLY.	Modeller og skulpter mesher, gi dem materialer laget med noder eller bilder, og render dem i en innebygd app som leser og skriver glTF, OBJ, STL og PLY.
+relieve	Modelling and sculpting	Modellering og skulptering
+relieve	Edit mode, modifiers, booleans and eight sculpting brushes.	Redigeringsmodus, modifikatorer, boolske operasjoner og åtte skulpteringspensler.
+relieve	Materials and rendering	Materialer og rendering
+relieve	Physically based materials, node textures and a path tracer.	Fysisk baserte materialer, nodeteksturer og en path tracer.
+relieve	Ready for your game	Klar for spillet ditt
+relieve	Send a model straight into an Orbe project.	Send en modell rett inn i et Orbe-prosjekt.
+	Materials	Materialer
+	Material nodes	Materialnoder
+	Sculpting	Skulptering

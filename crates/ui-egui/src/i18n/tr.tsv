@@ -724,3 +724,15 @@ codigo	A real terminal, F5 to run, and language servers.	Gerçek bir terminal, �
 	WebDAV server	WebDAV sunucusu
 	Put the user name and password in their own fields, not in the address.	Kullanıcı adını ve parolayı adrese değil, kendi alanlarına yazın.
 	This server is not encrypted. Use it only on your own network.	Bu sunucu şifreli değil. Yalnızca kendi ağınızda kullanın.
+relieve	3D modelling and rendering	3B modelleme ve işleme
+relieve	Model, paint and render in 3D.	3B olarak modelleyin, boyayın ve işleyin.
+relieve	Model and sculpt meshes, give them materials made with nodes or pictures, and render them, in a native app that reads and writes glTF, OBJ, STL and PLY.	Ağları modelleyin ve yontun, düğümlerle veya resimlerle yapılmış malzemeler verin ve işleyin; glTF, OBJ, STL ve PLY okuyup yazan yerel bir uygulamada.
+relieve	Modelling and sculpting	Modelleme ve yontma
+relieve	Edit mode, modifiers, booleans and eight sculpting brushes.	Düzenleme kipi, değiştiriciler, boole işlemleri ve sekiz yontma fırçası.
+relieve	Materials and rendering	Malzemeler ve işleme
+relieve	Physically based materials, node textures and a path tracer.	Fizik tabanlı malzemeler, düğüm dokuları ve bir yol izleyici.
+relieve	Ready for your game	Oyununuza hazır
+relieve	Send a model straight into an Orbe project.	Bir modeli doğrudan bir Orbe projesine gönderin.
+	Materials	Malzemeler
+	Material nodes	Malzeme düğümleri
+	Sculpting	Yontma
