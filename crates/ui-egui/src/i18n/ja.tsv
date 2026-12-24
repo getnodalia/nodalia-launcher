@@ -765,3 +765,15 @@ codigo	A real terminal, F5 to run, and language servers.	本物のターミナ�
 	WebDAV server	WebDAVサーバー
 	Put the user name and password in their own fields, not in the address.	ユーザー名とパスワードはアドレスではなく、それぞれの欄に入力してください。
 	This server is not encrypted. Use it only on your own network.	このサーバーは暗号化されていません。自分のネットワーク内でのみ使用してください。
+relieve	3D modelling and rendering	3Dモデリングとレンダリング
+relieve	Model, paint and render in 3D.	3Dでモデリング、ペイント、レンダリング。
+relieve	Model and sculpt meshes, give them materials made with nodes or pictures, and render them, in a native app that reads and writes glTF, OBJ, STL and PLY.	メッシュをモデリングしてスカルプトし、ノードや画像で作ったマテリアルを与えてレンダリングできる、glTF・OBJ・STL・PLYを読み書きするネイティブアプリです。
+relieve	Modelling and sculpting	モデリングとスカルプト
+relieve	Edit mode, modifiers, booleans and eight sculpting brushes.	編集モード、モディファイアー、ブーリアン、8種のスカルプトブラシ。
+relieve	Materials and rendering	マテリアルとレンダリング
+relieve	Physically based materials, node textures and a path tracer.	物理ベースのマテリアル、ノードテクスチャ、パストレーサー。
+relieve	Ready for your game	ゲーム制作に対応
+relieve	Send a model straight into an Orbe project.	モデルをOrbeのプロジェクトへ直接送れます。
+	Materials	マテリアル
+	Material nodes	マテリアルノード
+	Sculpting	スカルプト

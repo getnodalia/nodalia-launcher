@@ -11,7 +11,7 @@ Engineering rules for every Nodalia repository: [getnodalia/foundation](https://
 ## What this is
 
 Nodalia Launcher installs, updates and launches the **Nodalia apps** (Letra, Celdas, Lámina, Papel,
-Buzón, Hito, Ágora, Lienzo, Pluma, Pliego, Luz, Toma, Pulso, Ánima, Trama, Forja, Torno, Vortia,
+Buzón, Hito, Ágora, Lienzo, Pluma, Pliego, Luz, Toma, Pulso, Ánima, Trama, Forja, Torno, Vortia, Relieve,
 Vinilo, Brújula). It is written in **Rust only** (no JavaScript or TypeScript): the desktop app is
 native egui/eframe, with no Tauri, Electron or webview. The product name is **Nodalia Launcher** in
 user-facing text: UI, window titles, About, tray menu, notifications, installers, release names,

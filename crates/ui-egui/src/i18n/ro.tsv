@@ -724,3 +724,15 @@ codigo	A real terminal, F5 to run, and language servers.	Un terminal adevărat, 
 	WebDAV server	Server WebDAV
 	Put the user name and password in their own fields, not in the address.	Scrie numele de utilizator și parola în câmpurile lor, nu în adresă.
 	This server is not encrypted. Use it only on your own network.	Acest server nu este criptat. Folosește-l doar în propria rețea.
+relieve	3D modelling and rendering	Modelare și randare 3D
+relieve	Model, paint and render in 3D.	Modelați, pictați și randați în 3D.
+relieve	Model and sculpt meshes, give them materials made with nodes or pictures, and render them, in a native app that reads and writes glTF, OBJ, STL and PLY.	Modelați și sculptați mesh-uri, dați-le materiale făcute din noduri sau imagini și randați-le într-o aplicație nativă care citește și scrie glTF, OBJ, STL și PLY.
+relieve	Modelling and sculpting	Modelare și sculptare
+relieve	Edit mode, modifiers, booleans and eight sculpting brushes.	Mod de editare, modificatori, operații booleene și opt pensule de sculptare.
+relieve	Materials and rendering	Materiale și randare
+relieve	Physically based materials, node textures and a path tracer.	Materiale bazate pe fizică, texturi din noduri și un path tracer.
+relieve	Ready for your game	Pregătită pentru jocul dvs.
+relieve	Send a model straight into an Orbe project.	Trimiteți un model direct într-un proiect Orbe.
+	Materials	Materiale
+	Material nodes	Noduri de material
+	Sculpting	Sculptare

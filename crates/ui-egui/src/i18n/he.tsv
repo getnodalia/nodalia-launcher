@@ -724,3 +724,15 @@ codigo	A real terminal, F5 to run, and language servers.	מסוף אמיתי, F5
 	WebDAV server	שרת WebDAV
 	Put the user name and password in their own fields, not in the address.	הזינו את שם המשתמש והסיסמה בשדות שלהם, לא בכתובת.
 	This server is not encrypted. Use it only on your own network.	השרת הזה אינו מוצפן. השתמשו בו רק ברשת שלכם.
+relieve	3D modelling and rendering	מידול ורינדור בתלת־ממד
+relieve	Model, paint and render in 3D.	מדלו, צבעו ורנדרו בתלת־ממד.
+relieve	Model and sculpt meshes, give them materials made with nodes or pictures, and render them, in a native app that reads and writes glTF, OBJ, STL and PLY.	מדלו ופסלו רשתות, תנו להן חומרים מצמתים או מתמונות ורנדרו אותן, ביישום מקורי שקורא וכותב glTF, ‏OBJ, ‏STL ו־PLY.
+relieve	Modelling and sculpting	מידול ופיסול
+relieve	Edit mode, modifiers, booleans and eight sculpting brushes.	מצב עריכה, משנים, פעולות בוליאניות ושמונה מברשות פיסול.
+relieve	Materials and rendering	חומרים ורינדור
+relieve	Physically based materials, node textures and a path tracer.	חומרים מבוססי פיזיקה, טקסטורות צמתים ועוקב נתיבים.
+relieve	Ready for your game	מוכן למשחק שלכם
+relieve	Send a model straight into an Orbe project.	שלחו מודל ישירות לפרויקט Orbe.
+	Materials	חומרים
+	Material nodes	צמתי חומר
+	Sculpting	פיסול

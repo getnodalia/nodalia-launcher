@@ -766,3 +766,15 @@ codigo	A real terminal, F5 to run, and language servers.	ნამდვილ�
 	WebDAV server	WebDAV სერვერი
 	Put the user name and password in their own fields, not in the address.	მომხმარებლის სახელი და პაროლი ჩაწერეთ მათ ველებში და არა მისამართში.
 	This server is not encrypted. Use it only on your own network.	ეს სერვერი დაშიფრული არ არის. გამოიყენეთ მხოლოდ საკუთარ ქსელში.
+relieve	3D modelling and rendering	3D მოდელირება და რენდერი
+relieve	Model, paint and render in 3D.	მოდელირება, დახატვა და რენდერი 3D-ში.
+relieve	Model and sculpt meshes, give them materials made with nodes or pictures, and render them, in a native app that reads and writes glTF, OBJ, STL and PLY.	შექმენით და გამოძერწეთ ბადეები, მიანიჭეთ კვანძებით ან სურათებით შექმნილი მასალები და დაარენდერეთ ისინი ნატიურ აპში, რომელიც კითხულობს და წერს glTF, OBJ, STL და PLY ფაილებს.
+relieve	Modelling and sculpting	მოდელირება და ძერწვა
+relieve	Edit mode, modifiers, booleans and eight sculpting brushes.	რედაქტირების რეჟიმი, მოდიფიკატორები, ბულის ოპერაციები და ძერწვის რვა ფუნჯი.
+relieve	Materials and rendering	მასალები და რენდერი
+relieve	Physically based materials, node textures and a path tracer.	ფიზიკაზე დაფუძნებული მასალები, კვანძოვანი ტექსტურები და სხივის ტრასირება.
+relieve	Ready for your game	მზადაა თქვენი თამაშისთვის
+relieve	Send a model straight into an Orbe project.	გაგზავნეთ მოდელი პირდაპირ Orbe-ის პროექტში.
+	Materials	მასალები
+	Material nodes	მასალის კვანძები
+	Sculpting	ძერწვა

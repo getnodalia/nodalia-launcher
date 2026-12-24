@@ -12,7 +12,7 @@
 
 <p align="center">
   <b>One place to install, update and open every Nodalia app.</b><br>
-  Letra, Celdas, Lámina, Papel, Buzón, Hito, Ágora, Lienzo, Pluma, Pliego, Luz, Toma, Pulso, Ánima, Trama, Forja, Torno, Vortia, Vinilo and Brújula: the right build for your computer, kept up to date.
+  Letra, Celdas, Lámina, Papel, Buzón, Hito, Ágora, Lienzo, Pluma, Pliego, Luz, Toma, Pulso, Ánima, Trama, Forja, Torno, Vortia, Relieve, Vinilo and Brújula: the right build for your computer, kept up to date.
 </p>
 
 <p align="center">

@@ -724,3 +724,15 @@ codigo	A real terminal, F5 to run, and language servers.	طرفية حقيقية
 	WebDAV server	خادم WebDAV
 	Put the user name and password in their own fields, not in the address.	ضع اسم المستخدم وكلمة المرور في حقليهما، لا في العنوان.
 	This server is not encrypted. Use it only on your own network.	هذا الخادم غير مشفر. استخدمه فقط على شبكتك الخاصة.
+relieve	3D modelling and rendering	النمذجة والتصيير ثلاثي الأبعاد
+relieve	Model, paint and render in 3D.	انمذج وارسم وصيّر بثلاثة أبعاد.
+relieve	Model and sculpt meshes, give them materials made with nodes or pictures, and render them, in a native app that reads and writes glTF, OBJ, STL and PLY.	انمذج الشبكات وانحتها وامنحها خامات مصنوعة بالعقد أو بالصور ثم صيّرها، في تطبيق أصلي يقرأ ويكتب glTF وOBJ وSTL وPLY.
+relieve	Modelling and sculpting	النمذجة والنحت
+relieve	Edit mode, modifiers, booleans and eight sculpting brushes.	وضع التحرير والمعدِّلات والعمليات المنطقية وثماني فرش للنحت.
+relieve	Materials and rendering	الخامات والتصيير
+relieve	Physically based materials, node textures and a path tracer.	خامات قائمة على الفيزياء وإكساءات بالعقد ومتتبّع مسارات.
+relieve	Ready for your game	جاهز للعبتك
+relieve	Send a model straight into an Orbe project.	أرسل نموذجًا مباشرة إلى مشروع Orbe.
+	Materials	الخامات
+	Material nodes	عقد الخامة
+	Sculpting	النحت

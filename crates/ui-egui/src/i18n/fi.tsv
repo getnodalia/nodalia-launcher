@@ -724,3 +724,15 @@ codigo	A real terminal, F5 to run, and language servers.	Oikea pääte, F5 suori
 	WebDAV server	WebDAV-palvelin
 	Put the user name and password in their own fields, not in the address.	Kirjoita käyttäjänimi ja salasana omiin kenttiinsä, älä osoitteeseen.
 	This server is not encrypted. Use it only on your own network.	Tämä palvelin ei ole salattu. Käytä sitä vain omassa verkossasi.
+relieve	3D modelling and rendering	3D-mallinnus ja renderöinti
+relieve	Model, paint and render in 3D.	Mallinna, maalaa ja renderöi 3D:nä.
+relieve	Model and sculpt meshes, give them materials made with nodes or pictures, and render them, in a native app that reads and writes glTF, OBJ, STL and PLY.	Mallinna ja veistä verkkoja, anna niille solmuilla tai kuvilla tehdyt materiaalit ja renderöi ne natiivisovelluksessa, joka lukee ja kirjoittaa glTF-, OBJ-, STL- ja PLY-tiedostoja.
+relieve	Modelling and sculpting	Mallinnus ja veisto
+relieve	Edit mode, modifiers, booleans and eight sculpting brushes.	Muokkaustila, muokkaimet, boolen operaatiot ja kahdeksan veistosivellintä.
+relieve	Materials and rendering	Materiaalit ja renderöinti
+relieve	Physically based materials, node textures and a path tracer.	Fysiikkaan perustuvat materiaalit, solmutekstuurit ja polunseuranta.
+relieve	Ready for your game	Valmis pelillesi
+relieve	Send a model straight into an Orbe project.	Lähetä malli suoraan Orbe-projektiin.
+	Materials	Materiaalit
+	Material nodes	Materiaalisolmut
+	Sculpting	Veisto

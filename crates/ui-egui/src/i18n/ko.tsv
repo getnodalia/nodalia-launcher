@@ -724,3 +724,15 @@ codigo	A real terminal, F5 to run, and language servers.	진짜 터미널, F5로
 	WebDAV server	WebDAV 서버
 	Put the user name and password in their own fields, not in the address.	사용자 이름과 비밀번호는 주소가 아니라 각각의 입력란에 입력하세요.
 	This server is not encrypted. Use it only on your own network.	이 서버는 암호화되어 있지 않습니다. 자신의 네트워크에서만 사용하세요.
+relieve	3D modelling and rendering	3D 모델링 및 렌더링
+relieve	Model, paint and render in 3D.	3D로 모델링하고 칠하고 렌더링하세요.
+relieve	Model and sculpt meshes, give them materials made with nodes or pictures, and render them, in a native app that reads and writes glTF, OBJ, STL and PLY.	메시를 모델링하고 조각한 뒤 노드나 그림으로 만든 재질을 입혀 렌더링하는, glTF, OBJ, STL, PLY를 읽고 쓰는 네이티브 앱입니다.
+relieve	Modelling and sculpting	모델링과 조각
+relieve	Edit mode, modifiers, booleans and eight sculpting brushes.	편집 모드, 수정자, 불리언 연산, 조각 브러시 8종.
+relieve	Materials and rendering	재질과 렌더링
+relieve	Physically based materials, node textures and a path tracer.	물리 기반 재질, 노드 텍스처, 패스 트레이서.
+relieve	Ready for your game	게임 제작 준비 완료
+relieve	Send a model straight into an Orbe project.	모델을 Orbe 프로젝트로 바로 보냅니다.
+	Materials	재질
+	Material nodes	재질 노드
+	Sculpting	조각

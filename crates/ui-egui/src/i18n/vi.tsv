@@ -724,3 +724,15 @@ codigo	A real terminal, F5 to run, and language servers.	Một terminal thật, 
 	WebDAV server	Máy chủ WebDAV
 	Put the user name and password in their own fields, not in the address.	Hãy nhập tên người dùng và mật khẩu vào ô riêng, không nhập vào địa chỉ.
 	This server is not encrypted. Use it only on your own network.	Máy chủ này không được mã hóa. Chỉ dùng trong mạng của riêng bạn.
+relieve	3D modelling and rendering	Dựng hình và kết xuất 3D
+relieve	Model, paint and render in 3D.	Dựng hình, tô và kết xuất trong 3D.
+relieve	Model and sculpt meshes, give them materials made with nodes or pictures, and render them, in a native app that reads and writes glTF, OBJ, STL and PLY.	Dựng và điêu khắc lưới, gán vật liệu tạo từ nút hoặc ảnh rồi kết xuất, trong một ứng dụng gốc đọc và ghi glTF, OBJ, STL và PLY.
+relieve	Modelling and sculpting	Dựng hình và điêu khắc
+relieve	Edit mode, modifiers, booleans and eight sculpting brushes.	Chế độ chỉnh sửa, bộ biến đổi, phép boolean và tám cọ điêu khắc.
+relieve	Materials and rendering	Vật liệu và kết xuất
+relieve	Physically based materials, node textures and a path tracer.	Vật liệu dựa trên vật lý, họa tiết từ nút và bộ dò đường.
+relieve	Ready for your game	Sẵn sàng cho trò chơi của bạn
+relieve	Send a model straight into an Orbe project.	Gửi mô hình thẳng vào dự án Orbe.
+	Materials	Vật liệu
+	Material nodes	Nút vật liệu
+	Sculpting	Điêu khắc

@@ -724,3 +724,15 @@ codigo	A real terminal, F5 to run, and language servers.	Pravi terminal, F5 za p
 	WebDAV server	WebDAV server
 	Put the user name and password in their own fields, not in the address.	Korisničko ime i lozinku upišite u njihova polja, ne u adresu.
 	This server is not encrypted. Use it only on your own network.	Ovaj server nije šifriran. Koristite ga samo na vlastitoj mreži.
+relieve	3D modelling and rendering	3D modeliranje i renderiranje
+relieve	Model, paint and render in 3D.	Modelirajte, bojite i renderirajte u 3D-u.
+relieve	Model and sculpt meshes, give them materials made with nodes or pictures, and render them, in a native app that reads and writes glTF, OBJ, STL and PLY.	Modelirajte i vajajte mreže, dajte im materijale od čvorova ili slika i renderirajte ih u izvornoj aplikaciji koja čita i zapisuje glTF, OBJ, STL i PLY.
+relieve	Modelling and sculpting	Modeliranje i vajanje
+relieve	Edit mode, modifiers, booleans and eight sculpting brushes.	Način uređivanja, modifikatori, booleove operacije i osam četkica za vajanje.
+relieve	Materials and rendering	Materijali i renderiranje
+relieve	Physically based materials, node textures and a path tracer.	Fizikalno zasnovani materijali, teksture od čvorova i praćenje putanja.
+relieve	Ready for your game	Spremno za vašu igru
+relieve	Send a model straight into an Orbe project.	Pošaljite model direktno u Orbe projekat.
+	Materials	Materijali
+	Material nodes	Čvorovi materijala
+	Sculpting	Vajanje

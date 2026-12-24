@@ -736,3 +736,15 @@ codigo	A real terminal, F5 to run, and language servers.	真正的终端，F5 �
 	WebDAV server	WebDAV 服务器
 	Put the user name and password in their own fields, not in the address.	请把用户名和密码填在各自的栏里，不要写在地址中。
 	This server is not encrypted. Use it only on your own network.	此服务器未加密。请仅在您自己的网络中使用。
+relieve	3D modelling and rendering	3D 建模与渲染
+relieve	Model, paint and render in 3D.	用 3D 建模、上色和渲染。
+relieve	Model and sculpt meshes, give them materials made with nodes or pictures, and render them, in a native app that reads and writes glTF, OBJ, STL and PLY.	对网格建模和雕刻，为其赋予由节点或图片制作的材质并渲染；这是一款可读写 glTF、OBJ、STL 和 PLY 的原生应用。
+relieve	Modelling and sculpting	建模与雕刻
+relieve	Edit mode, modifiers, booleans and eight sculpting brushes.	编辑模式、修改器、布尔运算和八种雕刻笔刷。
+relieve	Materials and rendering	材质与渲染
+relieve	Physically based materials, node textures and a path tracer.	基于物理的材质、节点纹理和路径追踪器。
+relieve	Ready for your game	为你的游戏做好准备
+relieve	Send a model straight into an Orbe project.	将模型直接发送到 Orbe 项目。
+	Materials	材质
+	Material nodes	材质节点
+	Sculpting	雕刻
