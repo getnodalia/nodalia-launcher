@@ -1967,6 +1967,7 @@ dependencies = [
  "hashbrown 0.17.1",
  "log",
  "peniko",
+ "png 0.18.1",
  "skrifa",
  "smallvec",
  "vello_common",
@@ -2973,6 +2974,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "nodalia-arco"
+version = "1.250.0"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=48b31a2c56e357e1d02616ac48fe7f03220eba20#48b31a2c56e357e1d02616ac48fe7f03220eba20"
+dependencies = [
+ "epaint",
+]
+
+[[package]]
 name = "nodalia-assistant"
 version = "0.1.0-alpha.1"
 source = "git+https://github.com/getnodalia/nodalia-design?rev=b5378a90bc32c59e6dc5986a537f3a0938099504#b5378a90bc32c59e6dc5986a537f3a0938099504"
@@ -3088,6 +3097,7 @@ dependencies = [
  "jiff",
  "js-sys",
  "log",
+ "nodalia-arco",
  "nodalia-assistant",
  "nodalia-caption",
  "nodalia-cloud",
@@ -5426,6 +5436,7 @@ dependencies = [
  "guillotiere",
  "log",
  "peniko",
+ "png 0.18.1",
  "smallvec",
  "thiserror 2.0.21",
 ]
@@ -5439,6 +5450,7 @@ dependencies = [
  "bytemuck",
  "glifo",
  "hashbrown 0.17.1",
+ "png 0.18.1",
  "vello_common",
 ]
 

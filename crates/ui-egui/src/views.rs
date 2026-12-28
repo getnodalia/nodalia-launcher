@@ -595,7 +595,7 @@ impl LauncherUi {
                 // The name and what the app is share a centre with the icon, however many lines
                 // (one or two) the second one takes.
                 let tagline = tr_ctx(current(), app.id, app.tagline);
-                let name_h = ui.fonts_mut(|f| f.row_height(&FontId::new(TITLE_SIZE + 4.0, theme::display())));
+                let name_h = label_height(ui, FontId::new(TITLE_SIZE + 4.0, theme::display()));
                 let lines_h = crate::card_parts::blurb_height(ui, tagline, 2);
                 ui.add_space(((ICON - (name_h + GAP + lines_h)) / 2.0).max(0.0));
                 ui.horizontal(|ui| {
@@ -679,9 +679,8 @@ impl LauncherUi {
         let t = Tokens::get(ui.ctx());
         let now = self.backend.now();
         let mut sort_clicked = None;
-        let (title_h, tagline_h) = ui
-            .ctx()
-            .fonts_mut(|f| (f.row_height(&egui::FontId::new(TITLE_SIZE, theme::display())), f.row_height(&egui::FontId::proportional(TAGLINE_SIZE))));
+        let title_h = label_height(ui, FontId::new(TITLE_SIZE, theme::display()));
+        let tagline_h = label_height(ui, FontId::proportional(TAGLINE_SIZE));
         // Rows are divided by hairlines across the whole table, drawn from the first cell and
         // clipped to the scroll area.
         let clip = ui.clip_rect();
@@ -1578,6 +1577,12 @@ fn status_piece(ui: &mut Ui, spans: &[(&str, egui::Color32)], font: &FontId, lea
     }
     ui.painter().galley(egui::pos2(rect.left(), rect.center().y - galley.size().y / 2.0), galley, color);
     resp
+}
+
+/// Labels snap each line to the device pixel grid. Measure that height before
+/// centring a block, since rounding the sum of two raw font metrics can drift.
+fn label_height(ui: &Ui, font: FontId) -> f32 {
+    ui.fonts_mut(|f| f.layout_no_wrap("M".to_owned(), font, Color32::PLACEHOLDER)).size().y
 }
 
 /// How wide `text` is in `font`, with no limit on its line.

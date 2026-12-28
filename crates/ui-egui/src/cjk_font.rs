@@ -2,8 +2,8 @@
 //! no CJK glyphs, and a CJK font is too large to ship (10 MB or more), so the desktop build
 //! borrows the one every system that can show them already has. Desktop only.
 //!
-//! Georgian, Arabic, Hebrew and Korean (Hangul), which the bundled faces don't draw either,
-//! borrow their system face the same way.
+//! Arabic, Korean and any characters missing from Arco's Hebrew or Georgian coverage
+//! borrow a system face the same way.
 
 use std::path::{Path, PathBuf};
 
@@ -22,8 +22,8 @@ const MAX_FACES: u32 = 64;
 /// each name; the cap bounds the decoding a crafted name table can ask for.
 const MAX_NAME_RECORDS: usize = 256;
 
-/// The bundled body font (Inter), whose baseline a fallback face is nudged onto.
-const BODY_FONT: &[u8] = include_bytes!("../../../assets/fonts/Inter-Variable.ttf");
+/// Align fallback ink with the primary face used by the UI.
+const BODY_FONT: &[u8] = nodalia_arco::UI[0];
 
 /// `(ascent, ascent + |descent| + leading) / units_per_em` of face `index` in `data`.
 ///
@@ -692,18 +692,18 @@ mod tests {
     /// The bundled body font is found by its own family, in any ASCII case, and not by a prefix.
     #[test]
     fn face_index_finds_a_family_by_name() {
-        assert_eq!(face_index(BODY_FONT, "Inter"), Some(0));
-        assert_eq!(face_index(BODY_FONT, "inter"), Some(0));
-        assert_eq!(face_index(BODY_FONT, "Inte"), None);
+        assert_eq!(face_index(BODY_FONT, "Nodalia Arco"), Some(0));
+        assert_eq!(face_index(BODY_FONT, "nodalia arco"), Some(0));
+        assert_eq!(face_index(BODY_FONT, "Nodalia Arc"), None);
         assert_eq!(face_index(BODY_FONT, "PingFang SC"), None);
     }
 
-    /// The baseline nudge reads a face's ascent and height; the reference is Inter's.
+    /// The baseline nudge reads a face's ascent and height; the reference is Arco's.
     #[test]
     fn face_metrics_reads_font_metrics() {
         let (ascent, height) = face_metrics(BODY_FONT, 0);
-        assert!((ascent - 0.9688).abs() < 0.005, "{ascent}");
-        assert!((height - 1.21).abs() < 0.005, "{height}");
+        assert!((ascent - 0.970).abs() < 0.005, "{ascent}");
+        assert!((height - 1.230).abs() < 0.005, "{height}");
         assert_eq!(face_metrics(b"not a font", 0), (0.0, 0.0));
     }
 
@@ -735,7 +735,10 @@ mod tests {
             let pos = |c: char| glyphs.iter().find(|g| g.chr == c).map(|g| g.pos.y);
             // `pos.y` is the baseline before the nudge (which moves the ink, not `pos`).
             if let (Some(latin), Some(cjk)) = (pos('A'), pos(sample)) {
-                let rendered = cjk + y_offset_factor * size;
+                // Only ink drawn by the fallback gets its offset. Arco itself now covers
+                // the Georgian and Hebrew samples, even if a system face is installed.
+                let in_arco = FontRef::from_index(BODY_FONT, 0).unwrap().charmap().map(sample).is_some();
+                let rendered = if in_arco { cjk } else { cjk + y_offset_factor * size };
                 assert!((rendered - latin).abs() < 1.0, "{}: latin {latin}, cjk {rendered}, nudge {y_offset_factor}", lang.code());
             }
         }
