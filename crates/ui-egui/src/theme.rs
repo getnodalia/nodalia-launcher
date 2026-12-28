@@ -333,6 +333,7 @@ fn font_definitions(cjk: Option<Lang>) -> FontDefinitions {
             stack.push("CJK".to_owned());
         }
     }
+    nodalia_arco::install!(egui, fonts, UI);
     fonts
 }
 
