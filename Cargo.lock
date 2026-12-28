@@ -2987,7 +2987,7 @@ version = "0.1.0-alpha.1"
 source = "git+https://github.com/getnodalia/nodalia-design?rev=b5378a90bc32c59e6dc5986a537f3a0938099504#b5378a90bc32c59e6dc5986a537f3a0938099504"
 dependencies = [
  "keyring",
- "nodalia-secrets",
+ "nodalia-secrets 0.1.0-alpha.1 (git+https://github.com/getnodalia/nodalia-design?rev=b5378a90bc32c59e6dc5986a537f3a0938099504)",
  "serde_json",
  "ureq",
 ]
@@ -3004,13 +3004,22 @@ dependencies = [
 [[package]]
 name = "nodalia-cloud"
 version = "0.1.0-alpha.1"
-source = "git+https://github.com/getnodalia/nodalia-design?rev=b5378a90bc32c59e6dc5986a537f3a0938099504#b5378a90bc32c59e6dc5986a537f3a0938099504"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=81bb3fea81712d4bd0dd08200df46481f258293e#81bb3fea81712d4bd0dd08200df46481f258293e"
 dependencies = [
  "keyring",
- "nodalia-secrets",
- "quick-xml 0.38.4",
+ "nodalia-secrets 0.1.0-alpha.1 (git+https://github.com/getnodalia/nodalia-design?rev=81bb3fea81712d4bd0dd08200df46481f258293e)",
+ "quick-xml 0.41.0",
  "serde_json",
  "ureq",
+]
+
+[[package]]
+name = "nodalia-cloud-ui"
+version = "0.1.0-alpha.1"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=81bb3fea81712d4bd0dd08200df46481f258293e#81bb3fea81712d4bd0dd08200df46481f258293e"
+dependencies = [
+ "egui",
+ "nodalia-cloud",
 ]
 
 [[package]]
@@ -3101,6 +3110,7 @@ dependencies = [
  "nodalia-assistant",
  "nodalia-caption",
  "nodalia-cloud",
+ "nodalia-cloud-ui",
  "nodalia-launcher-core",
  "nodalia-theme",
  "serde",
@@ -3119,6 +3129,14 @@ dependencies = [
  "egui",
  "objc2 0.6.5",
  "objc2-app-kit 0.3.2",
+]
+
+[[package]]
+name = "nodalia-secrets"
+version = "0.1.0-alpha.1"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=81bb3fea81712d4bd0dd08200df46481f258293e#81bb3fea81712d4bd0dd08200df46481f258293e"
+dependencies = [
+ "security-framework",
 ]
 
 [[package]]
@@ -4040,15 +4058,6 @@ name = "quick-error"
 version = "2.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a993555f31e5a609f617c12db6250dedcac1b0a85076912c436e6fc9b2c8e6a3"
-
-[[package]]
-name = "quick-xml"
-version = "0.38.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b66c2058c55a409d601666cffe35f04333cf1013010882cec174a7467cd4e21c"
-dependencies = [
- "memchr",
-]
 
 [[package]]
 name = "quick-xml"

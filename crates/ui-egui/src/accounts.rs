@@ -51,8 +51,6 @@ mod native {
     use crate::theme::{self, Tokens};
     use crate::widgets::{self, Cell, Kind};
 
-    const ACCOUNT: &str = "https://cuenta.getnodalia.com/cuenta/";
-    const CREATE: &str = "https://cuenta.getnodalia.com/cuenta/#crear";
     const DAV: &str = "https://cuenta.getnodalia.com/dav/";
 
     /// A line under a form: what happened, and whether it was bad.
@@ -74,6 +72,7 @@ mod native {
     }
 
     impl Form {
+        #[cfg(test)]
         fn nodalia() -> Self {
             let mut form = Self::new(None);
             form.name = "Nodalia Cloud".into();
@@ -269,17 +268,12 @@ mod native {
         }
 
         fn cloud(&mut self, ui: &mut Ui, t: &Tokens, host: &mut dyn Host) {
-            if self.form.is_none() {
-                ui.horizontal_wrapped(|ui| {
-                    ui.label("Nodalia Cloud");
-                    if widgets::button(ui, tl!("Sign in"), Kind::Secondary, 0.0).clicked() {
-                        self.form = Some(Form::nodalia());
-                        self.notice = None;
-                        widgets::open_external_link(ui.ctx(), ACCOUNT);
-                    }
-                    widgets::caption_link(ui, tl!("Create account"), CREATE);
-                });
-                ui.add_space(10.0);
+            if self.form.is_none()
+                && self.busy.is_none()
+                && nodalia_cloud_ui::preferences(ui, "launcher", crate::i18n::current().code())
+            {
+                self.accounts = Accounts::load();
+                self.notice = None;
             }
             if self.accounts.accounts.is_empty() && self.form.is_none() {
                 ui.label(
