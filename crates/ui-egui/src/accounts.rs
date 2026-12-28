@@ -268,10 +268,7 @@ mod native {
         }
 
         fn cloud(&mut self, ui: &mut Ui, t: &Tokens, host: &mut dyn Host) {
-            if self.form.is_none()
-                && self.busy.is_none()
-                && nodalia_cloud_ui::preferences(ui, "launcher", crate::i18n::current().code())
-            {
+            if self.form.is_none() && self.busy.is_none() && nodalia_cloud_ui::preferences(ui, "launcher", crate::i18n::current().code()) {
                 self.accounts = Accounts::load();
                 self.notice = None;
             }
