@@ -230,10 +230,9 @@ mod native {
                 Ok(Outcome::Connected(result)) => {
                     self.busy = None;
                     match result {
-                        Err(detail) => self.notice = Some(Notice {
-                            text: fmt(tl!("The connection failed: {detail}"), &[("detail", &detail)]),
-                            bad: true,
-                        }),
+                        Err(detail) => {
+                            self.notice = Some(Notice { text: fmt(tl!("The connection failed: {detail}"), &[("detail", &detail)]), bad: true })
+                        }
                         Ok(account) => {
                             let id = account.id.clone();
                             if self.change_accounts(move |a| {
@@ -403,11 +402,7 @@ mod native {
                     }
                     field(ui, tl!("User name"), &mut form.user, "", false);
                     let hint = if form.editing.is_some() { tl!("Leave empty to keep the saved password") } else { "" };
-                    let key = if form.address.trim_end_matches('/') == DAV.trim_end_matches('/') {
-                        tl!("Device key")
-                    } else {
-                        tl!("Password")
-                    };
+                    let key = if form.address.trim_end_matches('/') == DAV.trim_end_matches('/') { tl!("Device key") } else { tl!("Password") };
                     field(ui, key, &mut form.password, hint, true);
                     ui.label(RichText::new(tl!("The password stays in your system's keychain.")).size(12.0).color(t.muted));
                 }
@@ -485,9 +480,7 @@ mod native {
                 }
             };
             let typed = form.password.clone();
-            if form.kind == CloudKind::WebDav && form.editing.is_none()
-                && account.address.trim_end_matches('/') == DAV.trim_end_matches('/')
-            {
+            if form.kind == CloudKind::WebDav && form.editing.is_none() && account.address.trim_end_matches('/') == DAV.trim_end_matches('/') {
                 let (tx, rx) = channel();
                 let ctx = self.ctx.clone();
                 std::thread::spawn(move || {
