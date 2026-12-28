@@ -51,6 +51,10 @@ mod native {
     use crate::theme::{self, Tokens};
     use crate::widgets::{self, Cell, Kind};
 
+    const ACCOUNT: &str = "https://cuenta.getnodalia.com/cuenta/";
+    const CREATE: &str = "https://cuenta.getnodalia.com/cuenta/#crear";
+    const DAV: &str = "https://cuenta.getnodalia.com/dav/";
+
     /// A line under a form: what happened, and whether it was bad.
     struct Notice {
         text: String,
@@ -70,6 +74,13 @@ mod native {
     }
 
     impl Form {
+        fn nodalia() -> Self {
+            let mut form = Self::new(None);
+            form.name = "Nodalia Cloud".into();
+            form.address = DAV.into();
+            form
+        }
+
         fn new(account: Option<&Account>) -> Form {
             match account {
                 Some(a) => Form {
@@ -105,6 +116,13 @@ mod native {
             }
             if self.kind == CloudKind::WebDav && has_userinfo(address) {
                 return Err(tl!("Put the user name and password in their own fields, not in the address."));
+            }
+            if let Some(old) = &self.editing
+                && self.kind == CloudKind::WebDav
+                && (old.address != address.trim_end_matches('/') || old.user != self.user.trim())
+                && self.password.is_empty()
+            {
+                return Err(tl!("Password"));
             }
             let name = if self.name.trim().is_empty() { default_name(self.kind, address) } else { self.name.trim().to_string() };
             let user = if self.kind == CloudKind::WebDav { self.user.as_str() } else { "" };
@@ -164,6 +182,7 @@ mod native {
     /// What a background thread found.
     enum Outcome {
         Tested(Result<(), String>),
+        Connected(Result<Account, String>),
         Saved(Result<(), String>),
     }
 
@@ -208,6 +227,27 @@ mod native {
             }
             let Some(rx) = &self.busy else { return };
             match rx.try_recv() {
+                Ok(Outcome::Connected(result)) => {
+                    self.busy = None;
+                    match result {
+                        Err(detail) => self.notice = Some(Notice {
+                            text: fmt(tl!("The connection failed: {detail}"), &[("detail", &detail)]),
+                            bad: true,
+                        }),
+                        Ok(account) => {
+                            let id = account.id.clone();
+                            if self.change_accounts(move |a| {
+                                if a.default_account().is_none() {
+                                    a.default = Some(id);
+                                }
+                                a.upsert(account);
+                            }) {
+                                self.form = None;
+                                self.notice = Some(Notice { text: tl!("The connection works.").into(), bad: false });
+                            }
+                        }
+                    }
+                }
                 Ok(Outcome::Tested(result)) => {
                     self.notice = Some(match result {
                         Ok(()) => Notice { text: tl!("The connection works.").to_string(), bad: false },
@@ -230,6 +270,18 @@ mod native {
         }
 
         fn cloud(&mut self, ui: &mut Ui, t: &Tokens, host: &mut dyn Host) {
+            if self.form.is_none() {
+                ui.horizontal_wrapped(|ui| {
+                    ui.label("Nodalia Cloud");
+                    if widgets::button(ui, tl!("Sign in"), Kind::Secondary, 0.0).clicked() {
+                        self.form = Some(Form::nodalia());
+                        self.notice = None;
+                        widgets::open_external_link(ui.ctx(), ACCOUNT);
+                    }
+                    widgets::caption_link(ui, tl!("Create account"), CREATE);
+                });
+                ui.add_space(10.0);
+            }
             if self.accounts.accounts.is_empty() && self.form.is_none() {
                 ui.label(
                     RichText::new(tl!(
@@ -351,7 +403,12 @@ mod native {
                     }
                     field(ui, tl!("User name"), &mut form.user, "", false);
                     let hint = if form.editing.is_some() { tl!("Leave empty to keep the saved password") } else { "" };
-                    field(ui, tl!("Password"), &mut form.password, hint, true);
+                    let key = if form.address.trim_end_matches('/') == DAV.trim_end_matches('/') {
+                        tl!("Device key")
+                    } else {
+                        tl!("Password")
+                    };
+                    field(ui, key, &mut form.password, hint, true);
                     ui.label(RichText::new(tl!("The password stays in your system's keychain.")).size(12.0).color(t.muted));
                 }
                 CloudKind::Folder => {
@@ -428,6 +485,24 @@ mod native {
                 }
             };
             let typed = form.password.clone();
+            if form.kind == CloudKind::WebDav && form.editing.is_none()
+                && account.address.trim_end_matches('/') == DAV.trim_end_matches('/')
+            {
+                let (tx, rx) = channel();
+                let ctx = self.ctx.clone();
+                std::thread::spawn(move || {
+                    let result = (|| {
+                        let backend = account.connect(Some(&typed)).map_err(|e| e.to_string())?;
+                        backend.list(&nodalia_cloud::CloudPath::root()).map_err(|e| e.to_string())?;
+                        secrets::set_password(&account.id, &typed).map_err(|e| e.to_string())?;
+                        Ok(account)
+                    })();
+                    let _ = tx.send(Outcome::Connected(result));
+                    ctx.request_repaint();
+                });
+                self.busy = Some(rx);
+                return;
+            }
             if form.kind == CloudKind::WebDav && !typed.is_empty() {
                 let (tx, rx) = channel();
                 let (id, ctx) = (account.id.clone(), self.ctx.clone());
@@ -590,6 +665,16 @@ mod native {
 
         fn form(kind: CloudKind, address: &str) -> Form {
             Form { editing: None, kind, name: String::new(), address: address.into(), user: "ana".into(), password: String::new() }
+        }
+
+        #[test]
+        fn hosted_account_is_explicit_and_never_retargets_a_saved_key() {
+            let a = Form::nodalia().account().unwrap();
+            assert_eq!(a.address, DAV.trim_end_matches('/'));
+            let mut edit = Form::new(Some(&a));
+            edit.address = "https://private.example/dav/".into();
+            assert!(edit.account().is_err());
+            assert!(Form::new(None).address.is_empty());
         }
 
         #[test]
