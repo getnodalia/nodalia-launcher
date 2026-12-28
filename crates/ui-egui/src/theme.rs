@@ -459,9 +459,10 @@ mod tests {
             (display(), "Nodalia-UI-Bold"),
         ] {
             assert!(fonts.font_data.contains_key(face));
+            assert!(fonts.families[&family].iter().any(|name| name == nodalia_arco::EMOJI_NAME));
             assert_eq!(fonts.families[&family].first().map(String::as_str), Some(face));
         }
-        assert_eq!(fonts.font_data.len(), 9 + 5, "unexpected extra faces: {:?}", fonts.font_data.keys().collect::<Vec<_>>());
+        assert_eq!(fonts.font_data.len(), 9 + 5 + 1, "unexpected extra faces: {:?}", fonts.font_data.keys().collect::<Vec<_>>());
         for family in [egui::FontFamily::Proportional, egui::FontFamily::Monospace, medium(), semibold(), display()] {
             let stack = fonts.families.get(&family).unwrap_or_else(|| panic!("family {family:?} missing"));
             assert_eq!(
@@ -486,7 +487,7 @@ mod tests {
         let fonts = font_definitions(None);
         assert_eq!(
             fonts.font_data.len(),
-            9 + 5,
+            9 + 5 + 1,
             "the coverage test is only meaningful for the bundled stack: {:?}",
             fonts.font_data.keys().collect::<Vec<_>>()
         );
