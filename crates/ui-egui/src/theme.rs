@@ -265,17 +265,17 @@ pub const DIALOG_TITLE: f32 = 22.0;
 pub const ICON_LINK_PAD: f32 = 6.0;
 pub const ICON_LINK_GAP: f32 = 2.0;
 
-/// Inter 500.
+/// Arco 500 with Inter 500 as fallback.
 pub fn medium() -> FontFamily {
     FontFamily::Name("medium".into())
 }
 
-/// Inter 600.
+/// Arco 600 with Inter 600 as fallback.
 pub fn semibold() -> FontFamily {
     FontFamily::Name("semibold".into())
 }
 
-/// Sora 600: titles and app names.
+/// Arco Bold for titles and app names, with Sora as fallback.
 pub fn display() -> FontFamily {
     FontFamily::Name("display".into())
 }
@@ -439,7 +439,7 @@ pub fn cjk_font_available(lang: Lang) -> bool {
 mod tests {
     use super::*;
 
-    /// The app's bundled font set is deliberate and bounded: Inter and Sora, egui's Latin
+    /// The app's bundled font set is deliberate and bounded: Arco, Inter and Sora, egui's Latin
     /// fallbacks, its small monochrome icon face and the two attributed monochrome emoji faces.
     /// The same function is used by the desktop and web builds, so this upper bound holds for both.
     #[test]
@@ -451,7 +451,17 @@ mod tests {
         for fallback in ["Ubuntu-Light", "Hack", "egui-icons", "NotoEmoji-Regular", "emoji-icon-font"] {
             assert!(fonts.font_data.contains_key(fallback), "missing egui fallback {fallback}");
         }
-        assert_eq!(fonts.font_data.len(), 9, "unexpected extra faces: {:?}", fonts.font_data.keys().collect::<Vec<_>>());
+        for (family, face) in [
+            (egui::FontFamily::Proportional, "Nodalia-UI-Regular"),
+            (egui::FontFamily::Monospace, "Nodalia-UI-Mono"),
+            (medium(), "Nodalia-UI-Medium"),
+            (semibold(), "Nodalia-UI-SemiBold"),
+            (display(), "Nodalia-UI-Bold"),
+        ] {
+            assert!(fonts.font_data.contains_key(face));
+            assert_eq!(fonts.families[&family].first().map(String::as_str), Some(face));
+        }
+        assert_eq!(fonts.font_data.len(), 9 + 5, "unexpected extra faces: {:?}", fonts.font_data.keys().collect::<Vec<_>>());
         for family in [egui::FontFamily::Proportional, egui::FontFamily::Monospace, medium(), semibold(), display()] {
             let stack = fonts.families.get(&family).unwrap_or_else(|| panic!("family {family:?} missing"));
             assert_eq!(
@@ -476,7 +486,7 @@ mod tests {
         let fonts = font_definitions(None);
         assert_eq!(
             fonts.font_data.len(),
-            9,
+            9 + 5,
             "the coverage test is only meaningful for the bundled stack: {:?}",
             fonts.font_data.keys().collect::<Vec<_>>()
         );
