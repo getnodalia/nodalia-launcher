@@ -76,7 +76,12 @@ impl LauncherUi {
         tiles(ui, rest.len(), 330.0, NEWS_TILE_H, |ui, i, rect| {
             let id = rest[i];
             let detail = self.entry(id).and_then(|e| e.release()).map(release_line).unwrap_or_default();
-            let what = self.release_excerpt(id);
+            let mut what = self.release_excerpt(id);
+            if what.is_empty()
+                && let Some(entry) = self.entry(id)
+            {
+                what = crate::i18n::tr_ctx(crate::i18n::current(), id, entry.app.tagline).to_owned();
+            }
             self.app_tile(ui, &t, ("news", id), rect, detail, what);
         });
         ui.add_space(28.0);
@@ -347,14 +352,16 @@ fn palette_button(controls: &mut Controls, ui: &mut Ui, t: &Tokens) -> bool {
     let (resp, clicked) = controls.show(ui, "", Action::Search, label, size);
     let rect = resp.rect;
     let p = ui.painter();
-    crate::icons::symbol(p, rect.left_center() + vec2(18.0, 0.0), 18.0, "search", t.muted, t.accent);
+    crate::icons::fixed_symbol(p, rect.left_center() + vec2(18.0, 0.0), 18.0, "search", t.muted, t.accent);
     let shortcut = crate::platform_label("Ctrl+K", "⌘K");
     let key = p.layout_no_wrap(shortcut, FontId::new(12.0, theme::medium()), t.faint);
-    let width = rect.width() - 54.0 - key.size().x;
-    p.galley(rect.right_center() - vec2(key.size().x + 14.0, key.size().y * 0.5), key, t.faint);
+    let width = rect.width() - 62.0 - key.size().x;
+    let key_rect = Rect::from_center_size(rect.right_center() - vec2(key.size().x * 0.5 + 14.0, 0.0), key.size() + vec2(12.0, 6.0));
+    p.rect_filled(key_rect, theme::R_SMALL, t.control);
+    p.galley(key_rect.center() - key.size() / 2.0, key, t.muted);
     let name = one_line(ui, label.to_owned(), FontId::proportional(13.5), t.muted, width);
     p.galley(rect.left_center() + vec2(34.0, -name.size().y * 0.5), name, t.muted);
-    resp.on_hover_text(label);
+    crate::nodui::hint(resp, label);
     clicked
 }
 
@@ -367,7 +374,7 @@ fn quick_launch(controls: &mut Controls, ui: &mut Ui, t: &Tokens, tile: Rect, ap
     let (resp, clicked) = controls.show(&mut child, app.id, Action::QuickLaunch, &label, hit.size());
     let ink = if resp.hovered() || resp.has_focus() { t.on_accent } else { t.accent_ink };
     crate::icons::symbol(ui.painter(), c, 18.0, "play", ink, ink);
-    resp.on_hover_text(label);
+    crate::nodui::hint(resp, &label);
     clicked
 }
 

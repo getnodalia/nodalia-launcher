@@ -33,7 +33,7 @@ pub fn view_toggle(ui: &mut Ui, view: &mut ViewMode, tips: [&str; 2]) {
             ViewMode::Grid => "grid-view",
             ViewMode::Table => "list-view",
         };
-        crate::icons::symbol(p, cell.center(), 19.0, icon, ink, t.accent);
+        crate::icons::fixed_symbol(p, cell.center(), 19.0, icon, ink, t.accent);
         resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::Button, true, on, tip));
         if resp.on_hover_text(tip).on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
             *view = mode;
@@ -58,4 +58,38 @@ pub fn refresh_button(ui: &mut Ui, tip: &str, busy: bool) -> egui::Response {
     crate::widgets::focus_ring(ui, &resp, theme::R_PILL, &t);
     let resp = resp.on_hover_text(tip);
     if busy { resp } else { resp.on_hover_cursor(egui::CursorIcon::PointingHand) }
+}
+
+/// Keep the text inset fixed while typing. The clear target occupies the trailing
+/// margin, so it never covers a character or makes the caret jump.
+pub(crate) fn search_field(ui: &mut Ui, query: &mut String, width: f32, t: &Tokens) {
+    let trailing = if query.is_empty() { 12 } else { 32 };
+    let field = ui.add(
+        egui::TextEdit::singleline(query)
+            .hint_text(tl!("Search apps"))
+            .desired_width(width)
+            .min_size(vec2(0.0, theme::CONTROL_H))
+            .align(egui::Align2::LEFT_CENTER)
+            .margin(egui::Margin { left: 34, right: trailing, top: 0, bottom: 0 }),
+    );
+    let rect = field.rect;
+    let ink = if field.has_focus() { t.accent_ink } else { t.muted };
+    crate::icons::fixed_symbol(ui.painter(), rect.left_center() + vec2(17.0, 0.0), 17.0, "search", ink, t.accent);
+    if !query.is_empty() {
+        let centre = rect.right_center() - vec2(17.0, 0.0);
+        let hit = Rect::from_center_size(centre, vec2(28.0, 28.0));
+        let clear = ui.interact(hit, field.id.with("clear"), Sense::click());
+        if clear.hovered() {
+            ui.painter().circle_filled(centre, 11.0, t.panel);
+        }
+        let label = tl!("Clear search");
+        crate::icons::fixed_symbol(ui.painter(), centre, 15.0, "close", t.ink, t.accent);
+        crate::widgets::focus_ring(ui, &clear, theme::R_PILL, t);
+        clear.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, label));
+        if clear.on_hover_cursor(egui::CursorIcon::PointingHand).on_hover_text(label).clicked() {
+            query.clear();
+            field.request_focus();
+        }
+    }
+    field.accessible_name(tl!("Search apps"));
 }

@@ -4173,6 +4173,33 @@ fn frame_times() {
 }
 
 #[test]
+fn clearing_a_search_restores_the_selected_list() {
+    for view in [ViewMode::Grid, ViewMode::Table] {
+        let (mut h, _) = harness(view, egui::Theme::Light, true);
+        h.run_steps(6);
+        let all = h.state().as_ref().unwrap().visible_ids_for_test();
+        h.state_mut().as_mut().unwrap().set_search_for_test("Lienzo");
+        h.run_steps(4);
+        assert!(h.state().as_ref().unwrap().visible_ids_for_test().len() < all.len());
+        h.get_by_role_and_label(egui::accesskit::Role::Button, "Clear search").click();
+        h.run_steps(4);
+        assert_eq!(h.state().as_ref().unwrap().visible_ids_for_test(), all);
+        assert!(h.query_by_label("Clear search").is_none());
+    }
+}
+
+#[test]
+fn update_preview_opens_notes_without_sending_an_install() {
+    let (mut h, sent) = harness(ViewMode::Grid, egui::Theme::Dark, true);
+    h.run_steps(6);
+    sent.borrow_mut().clear();
+    h.get_by_role_and_label(egui::accesskit::Role::Button, "Lienzo · Release notes").click();
+    h.run_steps(6);
+    h.get_by_label("Open on GitHub");
+    assert_eq!(launches_and_installs(&sent, "lienzo"), (0, 0));
+}
+
+#[test]
 fn continue_opens_the_installed_version_once_without_updating() {
     let (mut h, sent) = harness(ViewMode::Grid, egui::Theme::Light, true);
     h.run_steps(6);

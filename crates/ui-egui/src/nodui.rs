@@ -91,6 +91,19 @@ impl Controls {
         }
         button.colors.set(colors);
         let resp = button.host.show(ui, size).on_hover_cursor(egui::CursorIcon::PointingHand);
+        // A retained button is an accessibility child of the host. NodUI handles
+        // focus and clicks on that child, but only the outer scroll area can move it.
+        if ui.input(|input| {
+            input.events.iter().any(|e| matches!(e, egui::Event::AccessKitActionRequest(r) if r.action == egui::accesskit::Action::ScrollIntoView))
+        }) {
+            for node in button.host.core().semantics() {
+                let child = resp.id.with(node.id.to_u64());
+                if ui.input(|i| i.has_accesskit_action_request(child, egui::accesskit::Action::ScrollIntoView)) {
+                    resp.scroll_to_me_animation(Some(egui::Align::Center), egui::style::ScrollAnimation::none());
+                    break;
+                }
+            }
+        }
         let active = button.triggered.replace(false) && ui.is_enabled() && !ui.is_sizing_pass();
         widgets::focus_ring(ui, &resp, theme::R_PILL, &t);
         (resp, active)
@@ -105,6 +118,18 @@ impl Controls {
         ui.painter().galley(resp.rect.center() - galley.size() / 2.0, galley, ink);
         (resp, active)
     }
+}
+
+/// The host is an unnamed group around the actual accessible button. Keep
+/// tooltip text as a description without giving the group a second button name.
+pub(crate) fn hint(response: Response, text: &str) -> Response {
+    if response.ctx.has_accesskit_node(response.id) {
+        response.ctx.accesskit_node_builder(response.id, |node| node.set_description(text));
+    }
+    response.on_hover_ui(|ui| {
+        ui.set_max_width(ui.spacing().tooltip_width);
+        ui.label(text);
+    })
 }
 
 #[cfg(test)]

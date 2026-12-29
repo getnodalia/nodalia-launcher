@@ -1168,9 +1168,19 @@ impl LauncherUi {
                     // Escape must run even when search/filter leaves no rows (grid/table skipped).
                     self.clear_pin_drag_on_escape(ui);
                     if ids.is_empty() {
-                        ui.add_space(40.0);
+                        ui.add_space(52.0);
                         ui.vertical_centered(|ui| {
-                            crate::widgets::caption(ui, tl!("No apps match"), tokens.muted);
+                            let (slot, _) = ui.allocate_exact_size(egui::vec2(56.0, 56.0), egui::Sense::hover());
+                            ui.painter().circle_filled(slot.center(), 28.0, tokens.panel);
+                            crate::icons::symbol(ui.painter(), slot.center(), 28.0, "search", tokens.muted, tokens.accent);
+                            ui.add_space(6.0);
+                            ui.label(crate::widgets::heading(tl!("No apps match"), 18.0, tokens.ink_strong));
+                            if !self.search.is_empty() {
+                                ui.add_space(6.0);
+                                if crate::widgets::button(ui, tl!("Clear search"), crate::widgets::Kind::Primary, 0.0).clicked() {
+                                    self.search.clear();
+                                }
+                            }
                         });
                     } else {
                         match self.settings.view {
@@ -1250,7 +1260,7 @@ impl LauncherUi {
 
     /// Whether the app on screen under `id` is installed on this computer.
     pub(crate) fn is_installed(&self, id: &str) -> bool {
-        self.entry(id).is_some_and(|e| e.status(self.platform, self.caps.manage_apps).is_installed())
+        self.overview().status(id).is_some_and(|status| status.is_installed())
     }
 
     /// Whether `entry` belongs in `filter`. Hidden apps stay out of every list except Hidden.
@@ -1427,6 +1437,7 @@ mod tests {
         ui.handle(Event::Installable { app: "lienzo".into(), installable: true });
         let (summary, order) = (ui.overview(), ui.visible_order());
         assert_eq!(summary.updates, ["lienzo"]);
+        assert_eq!(summary.status("lienzo"), Some(&nodalia_launcher_core::AppStatus::UpdateAvailable));
         assert_eq!(order.as_slice(), ["lienzo"]);
         ui.handle(Event::Progress { app: "lienzo".into(), phase: JobPhase::Installing });
         assert!(Rc::ptr_eq(&summary, &ui.overview()));
@@ -1444,6 +1455,7 @@ mod tests {
         ui.handle(Event::Detected { app: "lienzo".into(), installed: lienzo_at("0.6.0") });
         assert!(ui.visible_order().is_empty());
         assert_eq!(ui.count(Filter::Updates), 0);
+        assert_eq!(ui.overview().status("lienzo"), Some(&nodalia_launcher_core::AppStatus::UpToDate));
     }
 
     #[test]

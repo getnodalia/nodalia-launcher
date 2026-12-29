@@ -259,25 +259,53 @@ impl LauncherUi {
     /// installs them all.
     pub(crate) fn updates_strip(&mut self, ui: &mut Ui, t: &Tokens, updates: usize) {
         let overview = self.overview();
-        egui::Frame::new().fill(t.accent_wash).corner_radius(theme::R_PANEL).inner_margin(egui::Margin::symmetric(16, 10)).show(ui, |ui| {
+        let action =
+            if updates == 1 { tl!("Update 1 app").to_string() } else { fmt(tl!("Update all ({count})"), &[("count", &updates.to_string())]) };
+        let text = fmt(tl!("Updates ready: {count}"), &[("count", &updates.to_string())]);
+        egui::Frame::new().fill(t.accent_wash).corner_radius(theme::R_PANEL).inner_margin(egui::Margin::symmetric(14, 10)).show(ui, |ui| {
             ui.set_width(ui.available_width());
             ui.horizontal(|ui| {
                 ui.spacing_mut().item_spacing.x = 4.0;
-                for &id in overview.updates.iter().take(5) {
-                    if let Some(icon) = crate::icons::app_image(ui.ctx(), id, true) {
-                        ui.add(icon.fit_to_exact_size(vec2(28.0, 28.0)).corner_radius(8));
+                // Reserve the action first. Long translations and narrow windows give up
+                // previews before they give up the action or its accessible label.
+                let action_w = widgets::button_width(ui, &action, 0.0);
+                let label_w = widgets::text_galley(ui, &text, 14.0, theme::semibold(), 0.0, t.ink_strong).size().x;
+                let slots = ((ui.available_width() - action_w - label_w - 28.0) / 38.0).clamp(0.0, 5.0) as usize;
+                for &id in overview.updates.iter().take(slots) {
+                    if let Some(app) = nodalia_launcher_core::SuiteApp::by_id(id) {
+                        let (rect, response) = ui.allocate_exact_size(vec2(34.0, 34.0), Sense::click());
+                        let label = format!("{} · {}", app.name, tl!("Release notes"));
+                        if response.hovered() {
+                            ui.painter().rect_filled(rect, theme::R_CONTROL, t.panel);
+                        }
+                        if let Some(icon) = crate::icons::app_image(ui.ctx(), id, true) {
+                            icon.paint_at(ui, rect);
+                        }
+                        widgets::focus_ring(ui, &response, theme::R_CONTROL, t);
+                        response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, &label));
+                        if response.on_hover_cursor(egui::CursorIcon::PointingHand).on_hover_text(label).clicked() {
+                            self.dialog = Some(Dialog::Notes(id.to_owned()));
+                        }
                     }
                 }
-                ui.add_space(10.0);
-                let text = fmt(tl!("Updates ready: {count}"), &[("count", &updates.to_string())]);
-                ui.add(egui::Label::new(RichText::new(text).size(14.0).family(theme::semibold()).color(t.ink_strong)).truncate());
-                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| self.update_all_button(ui, updates));
+                if slots > 0 {
+                    ui.add_space(6.0);
+                }
+                let room = (ui.available_width() - action_w - 12.0).max(0.0);
+                if room > 24.0 {
+                    ui.add_sized(
+                        vec2(room.min(label_w.ceil() + 2.0), theme::CONTROL_H),
+                        egui::Label::new(RichText::new(text).size(14.0).family(theme::semibold()).color(t.ink_strong))
+                            .halign(egui::Align::Min)
+                            .truncate(),
+                    );
+                }
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| self.update_all_button(ui, &action));
             });
         });
     }
 
-    /// A banner over the toolbar when a newer Nodalia Launcher release is known: either the
-    /// update-in-place controls, or a plain link when this build can't update itself.
+    /// The launcher's own update, separate from the catalog.
     pub(crate) fn launcher_update_banner(&mut self, ui: &mut Ui, t: &Tokens, r: &nodalia_launcher_core::Release) {
         egui::Frame::new().fill(t.accent_wash).corner_radius(theme::R_PANEL).inner_margin(egui::Margin::symmetric(18, 10)).show(ui, |ui| {
             ui.horizontal(|ui| {
@@ -349,28 +377,22 @@ impl LauncherUi {
         let mut compact = false;
         ui.horizontal(|ui| {
             self.page_title(ui, t, shown);
-            // The full row (sort picker, 200 px search, check button, view switch) needs about 660 px beside
-            // the heading; with less, it would be painted over the heading's count.
+            // Measure the actual title including its translated label and result count.
             let room = ui.available_width();
-            compact = room < theme::TOOLBAR_COMPACT_BELOW + 60.0;
+            compact = room < theme::TOOLBAR_COMPACT_BELOW;
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 // Right to left: the view switch at the far right, then the search.
                 crate::bar::view_toggle(ui, &mut self.settings.view, [tl!("Show apps as cards"), tl!("Show apps as a table")]);
                 ui.add_space(4.0);
-                ui.add(
-                    egui::TextEdit::singleline(&mut self.search)
-                        .hint_text(tl!("Search apps"))
-                        .desired_width(if compact { (room - 146.0).clamp(92.0, 224.0) } else { 200.0 })
-                        .min_size(vec2(0.0, theme::CONTROL_H))
-                        .align(egui::Align2::LEFT_CENTER)
-                        .margin(vec2(10.0, 0.0)),
-                )
-                .accessible_name(tl!("Search apps"));
+                let field_width = if compact { (room - 140.0).clamp(96.0, 242.0) } else { 222.0 };
+                crate::bar::search_field(ui, &mut self.search, field_width, t);
                 if self.settings.view == ViewMode::Grid && !compact {
                     self.sort_picker(ui);
                     // The caption only where it fits beside the filters (longer in some languages).
                     let sort = tl!("Sort");
-                    if widgets::caption_galley(ui, sort, t.faint).size().x + ui.spacing().item_spacing.x <= ui.available_width() {
+                    if widgets::caption_galley(ui, sort, t.faint).size().x + theme::CONTROL_H + 3.0 * ui.spacing().item_spacing.x
+                        <= ui.available_width()
+                    {
                         widgets::caption(ui, sort, t.faint);
                     }
                 }
@@ -403,7 +425,8 @@ impl LauncherUi {
     fn sort_picker(&mut self, ui: &mut Ui) {
         egui::ComboBox::from_id_salt("sort")
             .selected_text(RichText::new(grid_sort_label(grid_sort_now(&self.settings))).size(13.0))
-            .width(190.0)
+            .width(186.0)
+            .truncate()
             .show_ui(ui, |ui| {
                 let current = grid_sort_now(&self.settings);
                 for choice in GRID_SORTS {
@@ -420,9 +443,8 @@ impl LauncherUi {
     /// Update every eligible app; used in the compact and full-width toolbars. With batched
     /// updates on, one command installs them together: behind one permission prompt where the
     /// platform asks for one, instead of one prompt per app.
-    fn update_all_button(&mut self, ui: &mut Ui, updates: usize) {
-        let label = if updates == 1 { tl!("Update 1 app").to_string() } else { fmt(tl!("Update all ({count})"), &[("count", &updates.to_string())]) };
-        if widgets::button(ui, &label, Kind::Primary, 0.0).clicked() {
+    fn update_all_button(&mut self, ui: &mut Ui, label: &str) {
+        if widgets::button(ui, label, Kind::Primary, 0.0).clicked() {
             let ids: Vec<String> =
                 self.entries.iter().filter(|e| self.in_filter(e, Filter::Updates) && e.job.is_none()).map(|e| e.app.id.to_string()).collect();
             if self.settings.updates_batched() {
@@ -559,7 +581,7 @@ impl LauncherUi {
         let lift = ui.ctx().animate_bool_with_time(ui.scope_id().with(("card-hover", id)), hovered, wipe);
         // An app that is not installed is drawn in greys (icon, name, version, accent), and in its
         // colours while the pointer is over its card.
-        let status = entry.status(self.platform, self.caps.manage_apps);
+        let status = self.overview().status(entry.app.id).cloned().unwrap_or_else(|| entry.status(self.platform, self.caps.manage_apps));
         let installed = status.is_installed();
         let in_colour = installed || hovered;
         // The text and accent use the theme's muted grey; the icon is a grey copy of itself.
@@ -817,11 +839,12 @@ impl LauncherUi {
         let grip_w = self.grip_w(body.ui_mut(), ids);
         let pin_w = self.pin_slot_w(body.ui_mut());
         let all = widgets::keep_offscreen(body.ui_mut()) || self.pin_dragging.is_some();
+        let overview = self.overview();
         let rows: Vec<_> = ids
             .iter()
             .filter_map(|&id| {
                 let entry = self.snapshot(id)?;
-                let status = entry.status(self.platform, self.caps.manage_apps);
+                let status = overview.status(id).cloned().unwrap_or_else(|| entry.status(self.platform, self.caps.manage_apps));
                 let height = self.table_row_h(body.ui_mut(), &entry, &status);
                 Some((entry, status, height))
             })
@@ -830,7 +853,7 @@ impl LauncherUi {
             let i = row.index();
             let Some((entry, status, _)) = rows.get(i) else { return };
             let id = entry.app.id;
-            row.col(|ui| self.table_app_cell(ui, entry, id, i < last, t, (fonts.0, fonts.1, rule.0, rule.1)));
+            row.col(|ui| self.table_app_cell(ui, entry, status, i < last, t, (fonts.0, fonts.1, rule.0, rule.1)));
             row.col(|ui| self.table_status_cell(ui, entry, status, t));
             row.col(|ui| self.table_version_cell(ui, entry, status, t));
             row.col(|ui| self.table_released_cell(ui, entry, now, t));
@@ -863,11 +886,12 @@ impl LauncherUi {
         &mut self,
         ui: &mut Ui,
         entry: &AppEntry,
-        id: &'static str,
+        status: &AppStatus,
         rule: bool,
         t: &Tokens,
         meta: (f32, f32, egui::emath::Rangef, egui::Rect),
     ) {
+        let id = entry.app.id;
         let (title_h, tagline_h, span, clip) = meta;
         if rule {
             Self::table_rule(ui, t, span, clip);
@@ -883,9 +907,10 @@ impl LauncherUi {
                 self.detail = Some(id.to_string());
             }
         }
-        let installed = entry.status(self.platform, self.caps.manage_apps).is_installed();
+        let installed = status.is_installed();
         // Keep the name fixed while the icon decodes.
-        let (slot, _) = ui.allocate_exact_size(vec2(38.0, 38.0), Sense::hover());
+        let (slot, icon_response) = ui.allocate_exact_size(vec2(38.0, 38.0), Sense::hover());
+        icon_response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Image, true, fmt(tl!("{name} icon"), &[("name", entry.app.name)])));
         if ui.is_rect_visible(slot)
             && let Some(icon) = crate::icons::app_image(ui.ctx(), entry.app.id, installed)
         {
@@ -997,7 +1022,7 @@ impl LauncherUi {
             return response;
         }
         let text = Self::sizes_text(&self.download_sizes(entry));
-        if text.is_empty() { response } else { response.on_hover_text(text) }
+        if text.is_empty() { response } else { crate::nodui::hint(response, &text) }
     }
 
     fn primary_action(&self, entry: &AppEntry, status: &AppStatus) -> Primary {

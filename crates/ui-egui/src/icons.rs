@@ -23,6 +23,39 @@ pub(crate) fn symbol(p: &Painter, centre: Pos2, size: f32, name: &str, ink: Colo
     }
 }
 
+/// Retain the pixel-aligned meshes of stationary controls between frames. Each
+/// name has one slot per window, so scrolling or changing scale cannot grow it.
+/// Replaying through the current painter also applies the current clip rectangle.
+pub(crate) fn fixed_symbol(p: &Painter, centre: Pos2, size: f32, name: &'static str, ink: Color32, accent: Color32) {
+    use std::sync::Arc;
+    #[derive(Clone)]
+    struct Cached {
+        style: (Pos2, f32, f32, Color32, Color32, bool),
+        shapes: Arc<[egui::Shape]>,
+    }
+
+    if p.opacity() != 1.0 || !p.is_visible() {
+        return symbol(p, centre, size, name, ink, accent);
+    }
+    let ctx = p.ctx();
+    let key = egui::Id::NULL.with(("launcher-symbol", name));
+    let style = (centre, size, p.pixels_per_point(), ink, accent, ctx.global_style().visuals.dark_mode);
+    if let Some(hit) = ctx.data(|d| d.get_temp::<Cached>(key))
+        && hit.style == style
+    {
+        p.extend(hit.shapes.iter().cloned());
+        return;
+    }
+    let layer = p.layer_id();
+    let start = ctx.graphics(|g| g.get(layer).map_or(0, |list| list.next_idx().0));
+    symbol(p, centre, size, name, ink, accent);
+    let shapes: Arc<[_]> =
+        ctx.graphics(|g| g.get(layer).into_iter().flat_map(|list| list.all_entries().skip(start)).map(|item| item.shape.clone()).collect());
+    if !shapes.is_empty() {
+        ctx.data_mut(|d| d.insert_temp(key, Cached { style, shapes }));
+    }
+}
+
 /// The 128 px icon of a Nodalia app ([`catalog::app_icon_png`](nodalia_launcher_core::catalog::app_icon_png)).
 pub fn app(id: &str) -> Option<ImageSource<'static>> {
     let png = nodalia_launcher_core::catalog::app_icon_png(id)?;

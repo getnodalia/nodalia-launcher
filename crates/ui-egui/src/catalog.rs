@@ -54,6 +54,7 @@ pub(crate) fn includes(filter: Filter, hidden: bool, status: &AppStatus) -> bool
 
 #[derive(Default, PartialEq)]
 pub(crate) struct Overview {
+    status: HashMap<Id, AppStatus>,
     all: usize,
     hidden: usize,
     pub(crate) installed: Vec<Id>,
@@ -67,6 +68,7 @@ impl Overview {
         let mut result = Self::default();
         let mut releases = Vec::new();
         for row in rows {
+            result.status.insert(row.id, row.status.clone());
             if hidden.contains(row.id) {
                 result.hidden += 1;
                 continue;
@@ -86,6 +88,12 @@ impl Overview {
         releases.sort_unstable();
         result.newest = releases.into_iter().map(|(_, id)| id).collect();
         result
+    }
+
+    /// The same platform and version decision used for the filters and counters.
+    /// Rows outside the current catalog (e.g. open details) can still ask the model.
+    pub(crate) fn status(&self, id: &str) -> Option<&AppStatus> {
+        self.status.get(id)
     }
 
     fn count(&self, filter: Filter) -> usize {

@@ -194,7 +194,7 @@ impl LauncherUi {
         }
         crate::widgets::focus_ring(ui, &resp, theme::R_CONTROL, t);
         let ink = if selected { t.accent_ink } else { t.muted };
-        crate::icons::symbol(p, rect.left_center() + vec2(22.0, 0.0), 20.0, dest.symbol(), ink, t.accent);
+        crate::icons::fixed_symbol(p, rect.left_center() + vec2(22.0, 0.0), 20.0, dest.symbol(), ink, t.accent);
         let font = if selected { FontId::new(14.0, theme::semibold()) } else { FontId::new(14.0, theme::medium()) };
         // The number gets its own column on the right; the label takes what is left and is cut
         // with an ellipsis instead of running underneath it.
@@ -255,7 +255,7 @@ impl LauncherUi {
                     };
                     ui.painter().rect_filled(rect, theme::R_PILL, fill);
                     crate::widgets::focus_ring(ui, &resp, theme::R_PILL, &t);
-                    crate::icons::symbol(ui.painter(), rect.left_center() + vec2(17.0, 0.0), 16.0, dest.symbol(), ink, t.accent);
+                    crate::icons::fixed_symbol(ui.painter(), rect.left_center() + vec2(17.0, 0.0), 16.0, dest.symbol(), ink, t.accent);
                     ui.painter().galley(rect.left_center() + vec2(31.0, -galley.size().y / 2.0), galley, ink);
                     resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::Button, true, selected, label));
                     if resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
@@ -271,7 +271,10 @@ impl LauncherUi {
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = 10.0;
             ui.label(RichText::new(Self::dest_label(self.dest())).font(FontId::new(24.0, theme::display())).color(t.ink_strong));
-            ui.label(RichText::new(shown.to_string()).size(14.0).color(t.faint));
+            egui::Frame::new().fill(t.accent_wash).corner_radius(theme::R_PILL).inner_margin(egui::Margin::symmetric(9, 3)).show(ui, |ui| {
+                ui.spacing_mut().interact_size.y = 0.0;
+                ui.label(RichText::new(shown.to_string()).font(FontId::new(13.0, theme::semibold())).color(t.accent_ink));
+            });
         });
     }
 }
@@ -299,7 +302,7 @@ mod tests {
             for size in [16.0, 20.0] {
                 let mut frame = ctx.run_ui(Default::default(), |ui| {
                     let t = Tokens::get(ui.ctx());
-                    crate::icons::symbol(ui.painter(), egui::pos2(32.0, 32.0), size, name, t.ink, t.accent);
+                    crate::icons::fixed_symbol(ui.painter(), egui::pos2(32.0, 32.0), size, name, t.ink, t.accent);
                 });
                 frame.textures_delta.clear();
                 assert!(frame.shapes.iter().any(|s| matches!(s.shape, egui::Shape::Mesh(_))), "{name} missing at {size}");
