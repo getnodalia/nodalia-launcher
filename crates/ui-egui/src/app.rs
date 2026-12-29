@@ -1,18 +1,18 @@
 //! [`LauncherUi`]: state, event handling and the page layout.
 
+use std::rc::Rc;
 use std::time::Duration;
 
 use nodalia_launcher_core::protocol::{
     Backend, BackendOptions, CANCELLED, Capabilities, Command, Event, INSTALL_CANCELLED, JobPhase, LatestRelease, PAUSED, Source,
 };
 use nodalia_launcher_core::release::Release;
-use nodalia_launcher_core::status::AppStatus;
 use nodalia_launcher_core::{Arch, PackageKind, Platform};
 
 use crate::i18n::set_current;
 use crate::model::AppEntry;
 use crate::motion;
-use crate::settings::{Filter, Settings, SortKey, ViewMode};
+use crate::settings::{Filter, Settings, ViewMode};
 use crate::theme::{self, Tokens};
 
 /// Who draws the window's title bar.
@@ -159,7 +159,10 @@ impl Dialog {
 pub struct LauncherUi {
     pub(crate) backend: Box<dyn Backend>,
     pub settings: Settings,
-    pub(crate) entries: Vec<AppEntry>,
+    pub(crate) entries: Vec<Rc<AppEntry>>,
+    pub(crate) controls: crate::nodui::Controls,
+    pub(crate) excerpts: std::collections::HashMap<&'static str, (crate::i18n::Lang, String)>,
+    pub(crate) catalog: crate::catalog::Catalog,
     pub(crate) caps: Capabilities,
     pub(crate) platform: Option<Platform>,
     pub(crate) checking: bool,
@@ -325,7 +328,15 @@ impl LauncherUi {
         Self {
             backend,
             settings,
-            entries: nodalia_launcher_core::catalog::SUITE.iter().filter(|a| platform.is_none_or(|p| a.runs_on(p.os))).map(AppEntry::new).collect(),
+            entries: nodalia_launcher_core::catalog::SUITE
+                .iter()
+                .filter(|a| platform.is_none_or(|p| a.runs_on(p.os)))
+                .map(AppEntry::new)
+                .map(Rc::new)
+                .collect(),
+            controls: Default::default(),
+            excerpts: Default::default(),
+            catalog: crate::catalog::Catalog::new(),
             caps,
             platform,
             checking: false,
@@ -388,6 +399,8 @@ impl LauncherUi {
     pub fn attach(&mut self, ctx: &egui::Context) {
         theme::install_fonts(ctx, self.cjk_font);
         egui_extras::install_image_loaders(ctx);
+        #[cfg(target_os = "linux")]
+        crate::icons::load_nodalix_icons(ctx);
         self.fonts_ready = false;
         self.applied_theme = None;
         self.applied_motion = None;
@@ -411,7 +424,7 @@ impl LauncherUi {
     /// Installed apps with an update waiting (the tray shows the count). Hidden apps are left out,
     /// so the badge matches the Updates list.
     pub fn update_count(&self) -> usize {
-        self.entries.iter().filter(|e| self.in_filter(e, Filter::Updates)).count()
+        self.count(Filter::Updates)
     }
 
     /// Something is downloading or installing, the launcher's own update included: quitting now
@@ -556,33 +569,47 @@ impl LauncherUi {
     }
 
     pub(crate) fn entry(&self, id: &str) -> Option<&AppEntry> {
-        self.entries.iter().find(|e| e.app.id == id)
+        self.entries.iter().find(|e| e.app.id == id).map(Rc::as_ref)
+    }
+
+    /// A frame can hold the entry while issuing an action, without copying the release and all its assets.
+    pub(crate) fn snapshot(&self, id: &str) -> Option<Rc<AppEntry>> {
+        self.entries.iter().find(|e| e.app.id == id).cloned()
     }
 
     fn entry_mut(&mut self, id: &str) -> Option<&mut AppEntry> {
-        self.entries.iter_mut().find(|e| e.app.id == id)
+        self.entries.iter_mut().find(|e| e.app.id == id).map(Rc::make_mut)
     }
 
     /// Sends the backend the settings it needs and, when it changed, the order of the apps on
     /// screen. Runs every frame; only changes are sent.
     pub(crate) fn configure(&mut self) {
-        let options = BackendOptions {
-            kinds: self.settings.preferred_kinds.clone(),
-            prereleases: self.settings.prereleases,
-            versions: self.settings.versions.clone(),
-            launcher_version: self.settings.launcher_version.clone(),
-            simultaneous_downloads: self.settings.simultaneous_downloads,
-            install_locations: self.settings.install_locations.clone(),
-        };
-        if self.sent_options.as_ref() != Some(&options) {
+        let s = &self.settings;
+        if !self.sent_options.as_ref().is_some_and(|o| {
+            o.kinds == s.preferred_kinds
+                && o.prereleases == s.prereleases
+                && o.versions == s.versions
+                && o.launcher_version == s.launcher_version
+                && o.simultaneous_downloads == s.simultaneous_downloads
+                && o.install_locations == s.install_locations
+        }) {
+            let options = BackendOptions {
+                kinds: self.settings.preferred_kinds.clone(),
+                prereleases: self.settings.prereleases,
+                versions: self.settings.versions.clone(),
+                launcher_version: self.settings.launcher_version.clone(),
+                simultaneous_downloads: self.settings.simultaneous_downloads,
+                install_locations: self.settings.install_locations.clone(),
+            };
+
             self.backend.send(Command::Configure(options.clone()));
             self.sent_options = Some(options);
         }
         // Only the apps on screen: the backend puts any other app after them, in suite order.
-        let order = self.visible_ids();
-        if order != self.sent_order {
+        let order = self.visible_order();
+        if order.as_ref() != &self.sent_order {
             self.backend.send(Command::DownloadOrder(order.iter().map(|id| id.to_string()).collect()));
-            self.sent_order = order;
+            self.sent_order = order.as_ref().clone();
         }
     }
 
@@ -681,6 +708,10 @@ impl LauncherUi {
 
     /// Returns whether app state changed.
     fn handle(&mut self, event: Event) -> bool {
+        // Only these events change visibility, order or status. LauncherUpdate can refresh capabilities.
+        if matches!(event, Event::Latest { .. } | Event::Detected { .. } | Event::Installable { .. } | Event::LauncherUpdate(_)) {
+            self.catalog.invalidate();
+        }
         match event {
             Event::Latest { app, latest } => {
                 self.on_latest(app, latest);
@@ -772,6 +803,7 @@ impl LauncherUi {
             && !(matches!(latest, LatestRelease::Failed(_)) && matches!(e.latest, Some(LatestRelease::Found(_))))
         {
             e.latest = Some(latest);
+            self.excerpts.remove(app.as_str());
         }
     }
 
@@ -1069,25 +1101,26 @@ impl LauncherUi {
             self.applied_motion = Some(self.reduce_motion);
         }
         let tokens = Tokens::get(&ctx);
+        let canvas = tokens.canvas();
         if self.entries.iter().any(|e| e.job.is_some()) || self.checking {
             ctx.request_repaint_after(Duration::from_millis(50));
         }
 
         // The bars' separator lines are the hairlines under the header and over the footer.
         egui::Panel::top("header")
-            .frame(egui::Frame::new().fill(tokens.bg))
+            .frame(egui::Frame::new().fill(canvas))
             .exact_size(crate::views::HEADER_H)
             .resizable(false)
             .show(ui, |ui| self.header(ui, bar));
         egui::Panel::bottom("footer")
-            .frame(egui::Frame::new().fill(tokens.bg).inner_margin(egui::Margin::symmetric(20, 0)))
+            .frame(egui::Frame::new().fill(canvas).inner_margin(egui::Margin::symmetric(20, 0)))
             .exact_size(crate::views::FOOTER_H)
             .resizable(false)
             .show(ui, |ui| self.footer(ui));
         let narrow = ui.available_width() < crate::sidebar::NARROW_BELOW;
         if !narrow {
             egui::Panel::left("sidebar")
-                .frame(egui::Frame::new().fill(tokens.bg).inner_margin(egui::Margin { left: 16, right: 0, top: 16, bottom: 16 }))
+                .frame(egui::Frame::new().fill(canvas).inner_margin(egui::Margin { left: 16, right: 0, top: 16, bottom: 16 }))
                 .exact_size(crate::sidebar::SIDEBAR_W)
                 .resizable(false)
                 .show_separator_line(false)
@@ -1105,14 +1138,14 @@ impl LauncherUi {
             egui::Rect::from_min_max(min, (r.max - egui::vec2(12.0, 16.0)).max(min + egui::vec2(1.0, 1.0)))
         };
         egui::CentralPanel::default()
-            .frame(egui::Frame::new().fill(tokens.bg).inner_margin(egui::Margin { left: 24, right: 24, top: 18, bottom: 0 }))
+            .frame(egui::Frame::new().fill(canvas).inner_margin(egui::Margin { left: 24, right: 24, top: 18, bottom: 0 }))
             .show(ui, |ui| {
                 if self.home || self.news || self.accounts {
                     if narrow {
                         self.chips(ui);
                         ui.add_space(12.0);
                     }
-                    egui::ScrollArea::vertical().auto_shrink(false).show(ui, |ui| {
+                    egui::ScrollArea::vertical().id_salt(("page", self.accounts, self.news)).auto_shrink(false).show(ui, |ui| {
                         if self.accounts {
                             self.accounts_page(ui, host);
                         } else if self.news {
@@ -1123,7 +1156,7 @@ impl LauncherUi {
                     });
                     return;
                 }
-                let ids = self.visible_ids();
+                let ids = self.visible_order();
                 self.toolbar(ui, ids.len(), narrow);
                 ui.add_space(18.0);
                 // The table is wider than a narrow window: let it scroll sideways too.
@@ -1210,80 +1243,6 @@ impl LauncherUi {
         self.search = needle.to_string();
     }
 
-    /// The ids to show, filtered and sorted. Pinned apps stay first in the user's pin order;
-    /// the active sort (and the grid's installed / not-installed split) applies only to the rest.
-    pub(crate) fn visible_ids(&self) -> Vec<&'static str> {
-        let needle = fold(self.search.trim());
-        let mut list: Vec<(usize, &AppEntry)> = self
-            .entries
-            .iter()
-            .enumerate()
-            .filter(|(_, e)| {
-                self.in_filter(e, self.settings.filter)
-                    && self.suite.is_none_or(|suite| e.app.suite == suite)
-                    && self.platform.is_none_or(|p| e.app.runs_on(p.os))
-                    && (needle.is_empty()
-                        || fold(e.app.name).contains(&needle)
-                        || fold(e.app.tagline).contains(&needle)
-                        || nodalia_launcher_core::catalog::matches_search_words(e.app.id, &needle))
-            })
-            .collect();
-        let platform = self.platform;
-        let manage = self.caps.manage_apps;
-        // The grid offers its own few orders (`views::grid_sort_now`); the table sorts by its columns.
-        let grid = self.settings.view == ViewMode::Grid;
-        let (sort, desc) = if grid { crate::views::grid_sort_now(&self.settings) } else { (self.settings.sort, self.settings.sort_descending) };
-        let dir = |o: std::cmp::Ordering| if desc { o.reverse() } else { o };
-        // Empty cells (not installed, no release) go last whichever way the column sorts.
-        let opt = |a: Option<std::cmp::Ordering>, a_some: bool, b_some: bool| match (a_some, b_some) {
-            (true, true) => dir(a.unwrap_or(std::cmp::Ordering::Equal)),
-            (true, false) => std::cmp::Ordering::Less,
-            (false, true) => std::cmp::Ordering::Greater,
-            (false, false) => std::cmp::Ordering::Equal,
-        };
-        let installed = |e: &AppEntry| e.installed.as_ref().and_then(|i| i.version.clone());
-        let latest = |e: &AppEntry| e.release().and_then(|r| r.version.clone());
-        let (mut pinned, mut rest) = list.into_iter().partition::<Vec<_>, _>(|(_, e)| self.settings.is_pinned(e.app.id));
-        // Keep the user's pin order, skipping ids that are not in the filtered set.
-        pinned.sort_by_key(|(_, e)| self.settings.pinned.iter().position(|p| p == e.app.id).unwrap_or(usize::MAX));
-        rest.sort_by(|(ia, a), (ib, b)| {
-            let ord = match sort {
-                SortKey::Suite => dir(ia.cmp(ib)),
-                SortKey::Name => dir(fold(a.app.name).cmp(&fold(b.app.name))),
-                SortKey::Status => {
-                    dir(crate::model::status_rank(&a.status(platform, manage)).cmp(&crate::model::status_rank(&b.status(platform, manage))))
-                }
-                SortKey::Installed => {
-                    let (x, y) = (installed(a), installed(b));
-                    opt(x.as_ref().zip(y.as_ref()).map(|(x, y)| x.cmp_precedence(y)), x.is_some(), y.is_some())
-                }
-                SortKey::Latest => {
-                    let (x, y) = (latest(a), latest(b));
-                    opt(x.as_ref().zip(y.as_ref()).map(|(x, y)| x.cmp_precedence(y)), x.is_some(), y.is_some())
-                }
-                SortKey::Frequent => {
-                    let opened = |e: &AppEntry| self.settings.launches.get(e.app.id).copied().unwrap_or(0);
-                    dir(opened(a).cmp(&opened(b)))
-                }
-                SortKey::Released => {
-                    let at = |e: &AppEntry| e.release().and_then(|r| r.published_at);
-                    let (x, y) = (at(a), at(b));
-                    opt(x.zip(y).map(|(x, y)| x.cmp(&y)), x.is_some(), y.is_some())
-                }
-            };
-            // Ties keep suite order.
-            ord.then(ia.cmp(ib))
-        });
-        // The grid shows installed apps first among the unpinned set, then the rest under
-        // "Not installed" (the sort holds within each group; the sort is stable).
-        if grid {
-            rest.sort_by_key(|(_, e)| !e.status(platform, manage).is_installed());
-        }
-        list = pinned;
-        list.append(&mut rest);
-        list.into_iter().map(|(_, e)| e.app.id).collect()
-    }
-
     /// Opens an app with its launch flags, and counts it for "Frequently used".
     pub(crate) fn launch_app(&mut self, id: &str) {
         self.act(UiAction::Launch(id.to_string()));
@@ -1294,20 +1253,6 @@ impl LauncherUi {
         self.entry(id).is_some_and(|e| e.status(self.platform, self.caps.manage_apps).is_installed())
     }
 
-    pub(crate) fn count(&self, filter: Filter) -> usize {
-        self.entries.iter().filter(|e| self.in_filter(e, filter) && self.runs_here(e)).count()
-    }
-
-    /// How many shown apps belong to `suite` (hidden ones and ones for other systems left out).
-    pub(crate) fn count_suite(&self, suite: nodalia_launcher_core::Suite) -> usize {
-        self.entries.iter().filter(|e| e.app.suite == suite && self.in_filter(e, Filter::All) && self.runs_here(e)).count()
-    }
-
-    /// Whether the app has a build for this computer's system.
-    fn runs_here(&self, entry: &AppEntry) -> bool {
-        self.platform.is_none_or(|p| entry.app.runs_on(p.os)) && entry.offered_here(self.platform)
-    }
-
     /// Whether `entry` belongs in `filter`. Hidden apps stay out of every list except Hidden.
     pub(crate) fn in_filter(&self, entry: &AppEntry, filter: Filter) -> bool {
         if !entry.offered_here(self.platform) {
@@ -1315,13 +1260,7 @@ impl LauncherUi {
         }
         let hidden = self.settings.hidden.contains(entry.app.id);
         let status = entry.status(self.platform, self.caps.manage_apps);
-        match filter {
-            Filter::Hidden => hidden,
-            Filter::All => !hidden,
-            Filter::Installed => !hidden && status.is_installed(),
-            Filter::Updates => !hidden && status == AppStatus::UpdateAvailable,
-            Filter::NotInstalled => !hidden && !status.is_installed(),
-        }
+        crate::catalog::includes(filter, hidden, &status)
     }
 
     /// Draws the toasts and dismisses a clicked one. Drains messages queued since the last drawing
@@ -1475,6 +1414,72 @@ mod tests {
             origin: None,
             installation: None,
         })
+    }
+
+    #[test]
+    fn catalog_reuses_progress_frames_and_tracks_the_entire_update_lifecycle() {
+        let (mut ui, _, _) = launcher();
+        ui.settings.filter = Filter::Updates;
+        assert!(ui.visible_order().is_empty());
+        ui.handle(Event::Detected { app: "lienzo".into(), installed: lienzo_at("0.5.0") });
+        let latest = LatestRelease::Found(Release { version: nodalia_launcher_core::version::parse("0.6.0"), ..Release::default() });
+        ui.handle(Event::Latest { app: "lienzo".into(), latest });
+        ui.handle(Event::Installable { app: "lienzo".into(), installable: true });
+        let (summary, order) = (ui.overview(), ui.visible_order());
+        assert_eq!(summary.updates, ["lienzo"]);
+        assert_eq!(order.as_slice(), ["lienzo"]);
+        ui.handle(Event::Progress { app: "lienzo".into(), phase: JobPhase::Installing });
+        assert!(Rc::ptr_eq(&summary, &ui.overview()));
+        assert!(Rc::ptr_eq(&order, &ui.visible_order()));
+        ui.search = "no such application".into();
+        assert!(ui.visible_order().is_empty());
+        assert!(Rc::ptr_eq(&summary, &ui.overview()));
+        ui.search.clear();
+        ui.settings.hidden.insert("lienzo".into());
+        assert_eq!(ui.count(Filter::Hidden), 1);
+        assert!(ui.visible_order().is_empty());
+        assert!(ui.newest_releases(1).is_empty());
+        ui.settings.hidden.clear();
+        assert_eq!(ui.count(Filter::Updates), 1);
+        ui.handle(Event::Detected { app: "lienzo".into(), installed: lienzo_at("0.6.0") });
+        assert!(ui.visible_order().is_empty());
+        assert_eq!(ui.count(Filter::Updates), 0);
+    }
+
+    #[test]
+    fn release_summaries_follow_edits_to_the_same_tag() {
+        let (mut ui, _, _) = launcher();
+        let latest = |notes: &str| Event::Latest {
+            app: "lienzo".into(),
+            latest: LatestRelease::Found(Release { tag: "v1.0".into(), notes: notes.into(), ..Release::default() }),
+        };
+        ui.handle(latest("- First"));
+        assert_eq!(ui.release_excerpt("lienzo"), "First");
+        ui.handle(latest("- Corrected"));
+        assert_eq!(ui.release_excerpt("lienzo"), "Corrected");
+        ui.handle(Event::Latest { app: "lienzo".into(), latest: LatestRelease::None });
+        assert!(ui.release_excerpt("lienzo").is_empty());
+    }
+
+    #[test]
+    fn reversing_catalog_order_and_pinning_keep_the_queue_in_sync() {
+        use crate::settings::SortKey;
+        let (mut ui, _, _) = launcher();
+        ui.settings.view = ViewMode::Table;
+        ui.settings.sort = SortKey::Suite;
+        ui.settings.sort_descending = false;
+        let mut forward = ui.visible_ids();
+        forward.reverse();
+        ui.settings.sort_descending = true;
+        assert_eq!(forward, ui.visible_ids());
+        ui.settings.pinned.push("lienzo".into());
+        assert_eq!(ui.visible_ids().first(), Some(&"lienzo"));
+        ui.settings.pinned.clear();
+        ui.settings.sort = SortKey::Frequent;
+        ui.settings.launches.insert("letra".into(), 5);
+        assert_eq!(ui.visible_ids().first(), Some(&"letra"));
+        ui.settings.launches.insert("luz".into(), 6);
+        assert_eq!(ui.visible_ids().first(), Some(&"luz"));
     }
 
     #[test]
@@ -1939,14 +1944,11 @@ mod tests {
         use nodalia_launcher_core::Release;
         use nodalia_launcher_core::protocol::LatestRelease;
         let (mut l, _sent, _ctx) = launcher();
-        for e in &mut l.entries {
-            e.latest = None;
-        }
-        let release = |tag: &str, at: Option<i64>| LatestRelease::Found(Release { tag: tag.into(), published_at: at, ..Release::default() });
-        l.entries[0].latest = Some(release("v0.1.0", None));
-        l.entries[1].latest = Some(release("v0.2.0", Some(1_700_000_000)));
-        l.entries[2].latest = Some(release("v0.3.0", Some(1_800_000_000)));
         let (a, b, c) = (l.entries[0].app.id, l.entries[1].app.id, l.entries[2].app.id);
+        for (app, tag, published_at) in [(a, "v0.1.0", None), (b, "v0.2.0", Some(1_700_000_000)), (c, "v0.3.0", Some(1_800_000_000))] {
+            let latest = LatestRelease::Found(Release { tag: tag.into(), published_at, ..Release::default() });
+            l.handle(Event::Latest { app: app.into(), latest });
+        }
         assert_eq!(l.newest_releases(usize::MAX), vec![c, b, a]);
     }
 
@@ -1955,38 +1957,15 @@ mod tests {
         use nodalia_launcher_core::protocol::LatestRelease;
         use nodalia_launcher_core::{Asset, Release};
         let (mut l, _sent, _ctx) = launcher();
-        let Some(platform) = l.platform else { return };
-        let (gone, kept) = (l.entries[0].app.id, l.entries[1].app.id);
-        // Releases with no file for any system, and a loading app, which stays.
-        let bare = || LatestRelease::Found(Release { tag: "v1.0.0".into(), ..Release::default() });
-        l.entries[0].latest = Some(bare());
-        l.entries[1].latest = None;
+        l.platform = Some(Platform { os: nodalia_launcher_core::Os::MacOs, arch: Arch::Arm64 });
+        let (gone, kept) = ("lienzo", "letra");
+        let mut release = Release { tag: "v1.0.0".into(), ..Release::default() };
+        l.handle(Event::Latest { app: gone.into(), latest: LatestRelease::Found(release.clone()) });
         assert!(!l.visible_ids().contains(&gone));
         assert!(l.visible_ids().contains(&kept));
-        // The same release with a package for this system is listed again.
-        let stem = l.entries[0].app.id;
-        let mut listed = false;
-        for os in ["linux", "macos", "windows"] {
-            for arch in ["x86_64", "arm64", "aarch64", "x64"] {
-                for ext in ["AppImage", "dmg", "msi", "tar.gz", "zip"] {
-                    let mut release = Release { tag: "v1.0.0".into(), ..Release::default() };
-                    let name = format!("{stem}-1.0.0-desktop-{os}-{arch}.{ext}");
-                    release.assets.push(Asset { name, size: 1, url: "https://x/a".into(), sha256: None });
-                    l.entries[0].latest = Some(LatestRelease::Found(release));
-                    listed |= l.entries[0].has_download(Some(platform));
-                    if listed {
-                        break;
-                    }
-                }
-                if listed {
-                    break;
-                }
-            }
-            if listed {
-                break;
-            }
-        }
-        assert!(listed, "a package name for this system should be found");
+        // A subsequent event for the same tag can add a package for this platform.
+        release.assets.push(Asset { name: "lienzo-1.0.0-macos-universal.dmg".into(), size: 1, url: "https://x/a".into(), sha256: None });
+        l.handle(Event::Latest { app: gone.into(), latest: LatestRelease::Found(release) });
         assert!(l.visible_ids().contains(&gone));
     }
 

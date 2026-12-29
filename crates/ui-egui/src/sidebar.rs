@@ -5,7 +5,7 @@
 //! Invariants: one destination is selected at a time; choosing a list leaves the suite filter and
 //! choosing a suite shows all of its apps; every number is the count the list would show.
 
-use egui::{Color32, CornerRadius, FontId, Pos2, Rect, RichText, Sense, Stroke, Ui, vec2};
+use egui::{Color32, FontId, Rect, RichText, Sense, Ui, vec2};
 use nodalia_launcher_core::Suite;
 
 use crate::app::LauncherUi;
@@ -31,29 +31,33 @@ pub(crate) enum Dest {
     Suite(Suite),
 }
 
-/// The drawn symbol before a row (shapes, so no font has to carry them).
-#[derive(Clone, Copy)]
-enum Icon {
-    Discover,
-    News,
-    Accounts,
-    Apps,
-    Installed,
-    Updates,
-    Download,
-    Hidden,
-    Suite(Suite),
+impl Dest {
+    fn symbol(self) -> &'static str {
+        match self {
+            Self::Discover => "sparkle",
+            Self::News => "file-text",
+            Self::Accounts => "user",
+            Self::List(Filter::All) => "grid-view",
+            Self::List(Filter::Installed) => "check-square",
+            Self::List(Filter::Updates) => "upload",
+            Self::List(Filter::NotInstalled) => "download",
+            Self::List(Filter::Hidden) => "eye-off",
+            Self::Suite(Suite::Office) => "book",
+            Self::Suite(Suite::Creator) => "palette",
+            Self::Suite(Suite::Engineering) => "cube",
+            Self::Suite(Suite::Enterprise) => "users",
+            Self::Suite(Suite::Development) => "code",
+            Self::Suite(Suite::Everyday) => "home",
+        }
+    }
 }
-
-/// One sidebar row: where it goes and its icon.
-type Row = (Dest, Icon);
 
 /// The side bar's rows: the lists at the top, the suites under their heading, and the rows pinned
 /// to the bottom of the island (the place for destinations that are not lists of apps).
 pub(crate) struct Rows {
-    lists: Vec<Row>,
-    suites: Vec<Row>,
-    pinned: Vec<Row>,
+    lists: Vec<Dest>,
+    suites: Vec<Dest>,
+    pinned: Vec<Dest>,
 }
 
 impl LauncherUi {
@@ -120,19 +124,19 @@ impl LauncherUi {
     /// there only while an app is hidden, since it is the way back to it.
     fn destinations(&self) -> Rows {
         let mut lists = vec![
-            (Dest::Discover, Icon::Discover),
-            (Dest::List(Filter::All), Icon::Apps),
-            (Dest::List(Filter::Installed), Icon::Installed),
-            (Dest::List(Filter::Updates), Icon::Updates),
-            (Dest::News, Icon::News),
-            (Dest::List(Filter::NotInstalled), Icon::Download),
+            Dest::Discover,
+            Dest::List(Filter::All),
+            Dest::List(Filter::Installed),
+            Dest::List(Filter::Updates),
+            Dest::News,
+            Dest::List(Filter::NotInstalled),
         ];
         if !self.settings.hidden.is_empty() {
-            lists.push((Dest::List(Filter::Hidden), Icon::Hidden));
+            lists.push(Dest::List(Filter::Hidden));
         }
-        let suites = Suite::ALL.into_iter().filter(|s| self.count_suite(*s) > 0).map(|s| (Dest::Suite(s), Icon::Suite(s))).collect();
+        let suites = Suite::ALL.into_iter().filter(|s| self.count_suite(*s) > 0).map(Dest::Suite).collect();
         // The accounts are the desktop's: a browser has no keychain to keep them in.
-        let pinned = if cfg!(target_arch = "wasm32") { Vec::new() } else { vec![(Dest::Accounts, Icon::Accounts)] };
+        let pinned = if cfg!(target_arch = "wasm32") { Vec::new() } else { vec![Dest::Accounts] };
         Rows { lists, suites, pinned }
     }
 
@@ -141,25 +145,33 @@ impl LauncherUi {
         let t = Tokens::get(ui.ctx());
         ui.spacing_mut().item_spacing.y = 2.0;
         let Rows { lists, suites, pinned } = self.destinations();
-        for (dest, icon) in lists {
-            self.sidebar_row(ui, dest, icon, &t);
-        }
-        if !suites.is_empty() {
-            ui.add_space(16.0);
-            ui.horizontal(|ui| {
-                ui.add_space(10.0);
-                crate::widgets::caption(ui, tl!("Suites"), t.faint);
-            });
-            ui.add_space(4.0);
-            for (dest, icon) in suites {
-                self.sidebar_row(ui, dest, icon, &t);
-            }
-        }
+        // A short laptop window can lose the final suites below the fold. Reserve
+        // the account action, and only scroll the navigation above it.
+        let reserve = if pinned.is_empty() { 0.0 } else { ROW_H + 24.0 };
+        egui::ScrollArea::vertical().id_salt("navigation").max_height((ui.available_height() - reserve).max(ROW_H)).auto_shrink([false, true]).show(
+            ui,
+            |ui| {
+                for dest in lists {
+                    self.sidebar_row(ui, dest, &t);
+                }
+                if !suites.is_empty() {
+                    ui.add_space(16.0);
+                    ui.horizontal(|ui| {
+                        ui.add_space(10.0);
+                        crate::widgets::caption(ui, tl!("Suites"), t.faint);
+                    });
+                    ui.add_space(4.0);
+                    for dest in suites {
+                        self.sidebar_row(ui, dest, &t);
+                    }
+                }
+            },
+        );
         if !pinned.is_empty() {
             // From the bottom up, so the rows keep to the island's foot whatever its height.
             ui.with_layout(egui::Layout::bottom_up(egui::Align::Min), |ui| {
-                for (dest, icon) in pinned.into_iter().rev() {
-                    self.sidebar_row(ui, dest, icon, &t);
+                for dest in pinned.into_iter().rev() {
+                    self.sidebar_row(ui, dest, &t);
                 }
                 ui.add_space(6.0);
                 let y = ui.cursor().bottom();
@@ -169,26 +181,20 @@ impl LauncherUi {
         }
     }
 
-    fn sidebar_row(&mut self, ui: &mut Ui, dest: Dest, icon: Icon, t: &Tokens) {
+    fn sidebar_row(&mut self, ui: &mut Ui, dest: Dest, t: &Tokens) {
         let label = Self::dest_label(dest);
         let count = self.dest_count(dest);
         let selected = self.dest() == dest;
         let (rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), ROW_H), Sense::click());
         let p = ui.painter();
         if selected {
-            p.rect_filled(rect, theme::R_CONTROL, t.sunken);
-            // The accent marks where you are: a short bar on the row's edge.
-            p.rect_filled(Rect::from_center_size(egui::pos2(rect.left() + 2.0, rect.center().y), vec2(3.0, 16.0)), CornerRadius::same(2), t.accent);
+            p.rect_filled(rect, theme::R_CONTROL, t.accent_wash);
         } else if resp.hovered() {
             p.rect_filled(rect, theme::R_CONTROL, t.sunken.gamma_multiply(0.6));
         }
-        let ink = if selected { t.ink_strong } else { t.muted };
-        paint_icon(
-            p,
-            Rect::from_center_size(egui::pos2(rect.left() + 22.0, rect.center().y), vec2(18.0, 18.0)),
-            icon,
-            if selected { t.accent_ink } else { ink },
-        );
+        crate::widgets::focus_ring(ui, &resp, theme::R_CONTROL, t);
+        let ink = if selected { t.accent_ink } else { t.muted };
+        crate::icons::symbol(p, rect.left_center() + vec2(22.0, 0.0), 20.0, dest.symbol(), ink, t.accent);
         let font = if selected { FontId::new(14.0, theme::semibold()) } else { FontId::new(14.0, theme::medium()) };
         // The number gets its own column on the right; the label takes what is left and is cut
         // with an ellipsis instead of running underneath it.
@@ -232,14 +238,14 @@ impl LauncherUi {
         egui::ScrollArea::horizontal().id_salt("chips").scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden).show(ui, |ui| {
             ui.horizontal(|ui| {
                 ui.spacing_mut().item_spacing.x = 6.0;
-                for (dest, _) in lists.into_iter().chain(suites).chain(pinned) {
+                for dest in lists.into_iter().chain(suites).chain(pinned) {
                     let selected = self.dest() == dest;
                     let label = Self::dest_label(dest);
                     let count = self.dest_count(dest);
                     let text =
                         if matches!(dest, Dest::Discover | Dest::News | Dest::Accounts) { label.to_string() } else { format!("{label}  {count}") };
-                    let galley = ui.fonts_mut(|f| f.layout_no_wrap(text, FontId::new(13.0, theme::medium()), t.ink));
-                    let (rect, resp) = ui.allocate_exact_size(vec2(galley.size().x + 24.0, 30.0), Sense::click());
+                    let galley = ui.fonts_mut(|f| f.layout_delayed_color(text, FontId::new(13.0, theme::medium()), f32::INFINITY));
+                    let (rect, resp) = ui.allocate_exact_size(vec2(galley.size().x + 44.0, 30.0), Sense::click());
                     let (fill, ink) = if selected {
                         (t.accent_wash, t.accent_ink)
                     } else if resp.hovered() {
@@ -248,18 +254,9 @@ impl LauncherUi {
                         (t.control, t.muted)
                     };
                     ui.painter().rect_filled(rect, theme::R_PILL, fill);
-                    let galley = ui.fonts_mut(|f| {
-                        f.layout_no_wrap(
-                            if matches!(dest, Dest::Discover | Dest::News | Dest::Accounts) {
-                                label.to_string()
-                            } else {
-                                format!("{label}  {count}")
-                            },
-                            FontId::new(13.0, theme::medium()),
-                            ink,
-                        )
-                    });
-                    ui.painter().galley(rect.center() - galley.size() / 2.0, galley, ink);
+                    crate::widgets::focus_ring(ui, &resp, theme::R_PILL, &t);
+                    crate::icons::symbol(ui.painter(), rect.left_center() + vec2(17.0, 0.0), 16.0, dest.symbol(), ink, t.accent);
+                    ui.painter().galley(rect.left_center() + vec2(31.0, -galley.size().y / 2.0), galley, ink);
                     resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::Button, true, selected, label));
                     if resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
                         self.go(dest);
@@ -285,104 +282,30 @@ fn count_fits(name_w: f32, number_w: f32, room: f32) -> bool {
     name_w <= room - (number_w + 14.0).max(22.0) - 8.0
 }
 
-/// Paints `icon` centred in `rect`.
-fn paint_icon(p: &egui::Painter, rect: Rect, icon: Icon, color: Color32) {
-    let m = rect.center();
-    let stroke = Stroke::new(1.6, color);
-    match icon {
-        Icon::Discover => {
-            // A four-pointed star: a place to start.
-            let r = 7.5;
-            let pts = [(0.0, -r), (1.8, -1.8), (r, 0.0), (1.8, 1.8), (0.0, r), (-1.8, 1.8), (-r, 0.0), (-1.8, -1.8)];
-            let mut path: Vec<Pos2> = pts.iter().map(|(x, y)| m + vec2(*x, *y)).collect();
-            path.push(path[0]);
-            p.add(egui::Shape::line(path, stroke));
-        }
-        Icon::News => {
-            // A page with lines of text.
-            p.rect_stroke(Rect::from_center_size(m, vec2(14.0, 16.0)), CornerRadius::same(2), stroke, egui::StrokeKind::Inside);
-            for dy in [-3.5, 0.0, 3.5] {
-                p.line_segment([m + vec2(-3.6, dy), m + vec2(3.6, dy)], stroke);
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn every_destination_has_a_distinct_system_drawing() {
+        let fixed = [Dest::Discover, Dest::News, Dest::Accounts];
+        let lists = [Filter::All, Filter::Installed, Filter::Updates, Filter::NotInstalled, Filter::Hidden];
+        let ctx = egui::Context::default();
+        let mut seen = std::collections::BTreeSet::new();
+        for dest in fixed.into_iter().chain(lists.map(Dest::List)).chain(Suite::ALL.map(Dest::Suite)) {
+            let name = dest.symbol();
+            assert!(seen.insert(name), "{dest:?} repeats {name}");
+            assert!(nodalia_theme::icons::suite::get(name).is_some(), "{name}");
+            for size in [16.0, 20.0] {
+                let mut frame = ctx.run_ui(Default::default(), |ui| {
+                    let t = Tokens::get(ui.ctx());
+                    crate::icons::symbol(ui.painter(), egui::pos2(32.0, 32.0), size, name, t.ink, t.accent);
+                });
+                frame.textures_delta.clear();
+                assert!(frame.shapes.iter().any(|s| matches!(s.shape, egui::Shape::Mesh(_))), "{name} missing at {size}");
             }
-        }
-        Icon::Accounts => {
-            // A person: head and shoulders.
-            p.circle_stroke(m + vec2(0.0, -2.8), 3.6, stroke);
-            p.add(egui::Shape::line(
-                vec![m + vec2(-6.8, 7.0), m + vec2(-6.0, 3.0), m + vec2(0.0, 1.6), m + vec2(6.0, 3.0), m + vec2(6.8, 7.0)],
-                stroke,
-            ));
-        }
-        Icon::Apps => {
-            for (dx, dy) in [(-4.2, -4.2), (4.2, -4.2), (-4.2, 4.2), (4.2, 4.2)] {
-                p.rect_filled(Rect::from_center_size(m + vec2(dx, dy), vec2(6.0, 6.0)), CornerRadius::same(2), color);
-            }
-        }
-        Icon::Installed => {
-            p.circle_stroke(m, 7.5, stroke);
-            p.add(egui::Shape::line(vec![m + vec2(-3.4, 0.2), m + vec2(-0.8, 2.8), m + vec2(3.6, -2.6)], stroke));
-        }
-        Icon::Updates => {
-            p.circle_stroke(m, 7.5, stroke);
-            p.add(egui::Shape::line(vec![m + vec2(-3.2, -0.4), m + vec2(0.0, -3.6), m + vec2(3.2, -0.4)], stroke));
-            p.line_segment([m + vec2(0.0, -3.4), m + vec2(0.0, 3.8)], stroke);
-        }
-        Icon::Download => {
-            p.add(egui::Shape::line(vec![m + vec2(-7.0, 1.0), m + vec2(-7.0, 6.0), m + vec2(7.0, 6.0), m + vec2(7.0, 1.0)], stroke));
-            p.add(egui::Shape::line(vec![m + vec2(-3.4, -1.6), m + vec2(0.0, 2.0), m + vec2(3.4, -1.6)], stroke));
-            p.line_segment([m + vec2(0.0, -7.0), m + vec2(0.0, 1.6)], stroke);
-        }
-        Icon::Hidden => {
-            let eye: Vec<Pos2> = (0..=16)
-                .map(|i| {
-                    let x = -8.0 + 16.0 * i as f32 / 16.0;
-                    let y = -4.2 * (1.0 - (x / 8.0) * (x / 8.0));
-                    m + vec2(x, y)
-                })
-                .collect();
-            let lower: Vec<Pos2> = eye.iter().map(|q| egui::pos2(q.x, 2.0 * m.y - q.y)).collect();
-            p.add(egui::Shape::line(eye, stroke));
-            p.add(egui::Shape::line(lower, stroke));
-            p.line_segment([m + vec2(-6.0, 6.0), m + vec2(6.0, -6.0)], stroke);
-        }
-        Icon::Suite(Suite::Office) => {
-            // A sheet ruled into cells.
-            p.rect_stroke(Rect::from_center_size(m, vec2(15.0, 14.0)), CornerRadius::same(3), stroke, egui::StrokeKind::Inside);
-            p.line_segment([m + vec2(-6.6, -1.6), m + vec2(6.6, -1.6)], stroke);
-            p.line_segment([m + vec2(-1.6, -1.6), m + vec2(-1.6, 6.2)], stroke);
-        }
-        Icon::Suite(Suite::Creator) => {
-            // A pen at work: the stroke and the mark it leaves.
-            p.line_segment([m + vec2(-2.0, 2.0), m + vec2(6.2, -6.2)], Stroke::new(2.6, color));
-            p.add(egui::Shape::convex_polygon(vec![m + vec2(-6.6, 6.6), m + vec2(-4.6, 1.4), m + vec2(-1.4, 4.6)], color, Stroke::NONE));
-        }
-        Icon::Suite(Suite::Engineering) => {
-            // A set square.
-            p.add(egui::Shape::closed_line(vec![m + vec2(-6.6, -6.6), m + vec2(-6.6, 6.6), m + vec2(6.6, 6.6)], stroke));
-            p.add(egui::Shape::closed_line(vec![m + vec2(-3.2, 0.2), m + vec2(-3.2, 3.2), m + vec2(-0.2, 3.2)], Stroke::new(1.2, color)));
-        }
-        Icon::Suite(Suite::Enterprise) => {
-            // A briefcase.
-            p.rect_stroke(Rect::from_center_size(m + vec2(0.0, 1.6), vec2(15.0, 10.4)), CornerRadius::same(2), stroke, egui::StrokeKind::Inside);
-            p.add(egui::Shape::line(vec![m + vec2(-2.8, -3.6), m + vec2(-2.8, -6.4), m + vec2(2.8, -6.4), m + vec2(2.8, -3.6)], stroke));
-            p.line_segment([m + vec2(-6.6, 1.2), m + vec2(6.6, 1.2)], Stroke::new(1.2, color));
-        }
-        Icon::Suite(Suite::Development) => {
-            // Angle brackets.
-            p.add(egui::Shape::line(vec![m + vec2(-2.6, -5.0), m + vec2(-7.2, 0.0), m + vec2(-2.6, 5.0)], stroke));
-            p.add(egui::Shape::line(vec![m + vec2(2.6, -5.0), m + vec2(7.2, 0.0), m + vec2(2.6, 5.0)], stroke));
-        }
-        Icon::Suite(Suite::Everyday) => {
-            // A house.
-            p.add(egui::Shape::line(vec![m + vec2(-7.4, -0.4), m + vec2(0.0, -7.0), m + vec2(7.4, -0.4)], stroke));
-            p.add(egui::Shape::line(vec![m + vec2(-5.2, -1.6), m + vec2(-5.2, 6.6), m + vec2(5.2, 6.6), m + vec2(5.2, -1.6)], stroke));
         }
     }
-}
-
-#[cfg(test)]
-mod count_tests {
-    use super::count_fits;
 
     #[test]
     fn a_number_never_takes_the_room_its_name_needs() {

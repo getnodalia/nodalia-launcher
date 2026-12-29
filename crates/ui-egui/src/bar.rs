@@ -3,7 +3,7 @@
 //! Invariants: every colour comes from [`Tokens`]; the icons are drawn with the painter, so no
 //! font or image has to carry them; nothing here owns state, the caller passes the value in.
 
-use egui::{CornerRadius, Rect, Sense, Ui, vec2};
+use egui::{Rect, Sense, Ui, vec2};
 
 use crate::settings::ViewMode;
 use crate::theme::{self, Tokens};
@@ -28,19 +28,12 @@ pub fn view_toggle(ui: &mut Ui, view: &mut ViewMode, tips: [&str; 2]) {
         };
         let p = ui.painter();
         p.rect_filled(cell, theme::R_PILL, fill);
-        let c = cell.center();
-        match mode {
-            ViewMode::Grid => {
-                for (dx, dy) in [(-1.0, -1.0), (1.0, -1.0), (-1.0, 1.0), (1.0, 1.0)] {
-                    p.rect_filled(Rect::from_center_size(c + vec2(dx * 3.5, dy * 3.5), vec2(5.5, 5.5)), CornerRadius::same(2), ink);
-                }
-            }
-            ViewMode::Table => {
-                for dy in [-4.5, 0.0, 4.5] {
-                    p.rect_filled(Rect::from_center_size(c + vec2(0.0, dy), vec2(14.0, 2.0)), CornerRadius::same(1), ink);
-                }
-            }
-        }
+        crate::widgets::focus_ring(ui, &resp, theme::R_PILL, &t);
+        let icon = match mode {
+            ViewMode::Grid => "grid-view",
+            ViewMode::Table => "list-view",
+        };
+        crate::icons::symbol(p, cell.center(), 19.0, icon, ink, t.accent);
         resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::Button, true, on, tip));
         if resp.on_hover_text(tip).on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
             *view = mode;
@@ -62,6 +55,7 @@ pub fn refresh_button(ui: &mut Ui, tip: &str, busy: bool) -> egui::Response {
         crate::widgets::paint_glyph(p, rect, crate::widgets::Glyph::Refresh, if hovered { t.ink_strong } else { t.muted });
     }
     resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, !busy, tip));
+    crate::widgets::focus_ring(ui, &resp, theme::R_PILL, &t);
     let resp = resp.on_hover_text(tip);
     if busy { resp } else { resp.on_hover_cursor(egui::CursorIcon::PointingHand) }
 }

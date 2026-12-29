@@ -4118,6 +4118,72 @@ fn the_redesigned_shell_in_both_themes() {
     }
 }
 
+/// Compare CPU time before tessellation on identical fixtures without a GPU, network or filesystem.
+/// Run with cargo test -p nodalia-launcher-ui-egui --test ui frame_times -- --ignored --nocapture
+#[test]
+#[ignore = "manual timing, no machine-dependent threshold"]
+fn frame_times() {
+    struct Still;
+    impl Host for Still {
+        fn reduce_motion(&self) -> bool {
+            true
+        }
+    }
+    for page in ["grid", "table", "discover", "search", "detail"] {
+        let ctx = egui::Context::default();
+        let mut fixtures = events();
+        fixtures.retain(|e| !matches!(e, Event::Progress { .. } | Event::Paused { .. } | Event::ReadyToInstall { .. }));
+        let backend =
+            Fake { sent: Default::default(), events: fixtures, manage: true, downloads: Default::default(), clock: Rc::new(Cell::new(NOW)) };
+        let settings = Settings {
+            view: if page == "table" { ViewMode::Table } else { ViewMode::Grid },
+            theme: nodalia_launcher_ui_egui::theme::ThemeChoice::Light,
+            language: "es".into(),
+            notify: false,
+            ..Default::default()
+        };
+        let mut app = LauncherUi::new(&ctx, Box::new(backend), settings);
+        match page {
+            "discover" => app.show_discover(),
+            "search" => app.set_search_for_test("a"),
+            "detail" => app.open_app("lienzo"),
+            _ => {}
+        }
+        let mut samples = Vec::with_capacity(300);
+        for n in 0..340 {
+            let start = std::time::Instant::now();
+            let input = egui::RawInput {
+                screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1180.0, 800.0))),
+                time: Some(f64::from(n) / 60.0),
+                ..Default::default()
+            };
+            let mut out = ctx.run_ui(input, |ui| {
+                app.logic(ui.ctx(), &mut Still);
+                app.ui(ui, &mut Still);
+            });
+            std::hint::black_box(out.shapes.len());
+            out.textures_delta.clear();
+            if n >= 40 {
+                samples.push(start.elapsed().as_micros());
+            }
+        }
+        samples.sort_unstable();
+        println!("{page} median {} us, p95 {} us", samples[150], samples[285]);
+    }
+}
+
+#[test]
+fn continue_opens_the_installed_version_once_without_updating() {
+    let (mut h, sent) = harness(ViewMode::Grid, egui::Theme::Light, true);
+    h.run_steps(6);
+    h.state_mut().as_mut().expect("launcher").show_discover();
+    h.run_steps(6);
+    sent.borrow_mut().clear();
+    h.get_by_label("Open Lienzo").click();
+    h.run_steps(4);
+    assert_eq!(launches_and_installs(&sent, "lienzo"), (1, 0));
+}
+
 #[test]
 fn discover_lists_continue_new_releases_and_suites_and_opens_a_suite() {
     for (theme, name) in [(egui::Theme::Dark, "discover-dark"), (egui::Theme::Light, "discover-light")] {

@@ -10,7 +10,7 @@ license file next to them.
 
 | Path | Title | Author | Source | License |
 |---|---|---|---|---|
-| `assets/brand/` (all files) | The Nodalia mark and wordmarks, and their tray / menu-bar renders | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/logo/`, identical to `nodalia-web`'s `assets/`; the PNG renders are made from the SVGs unmodified | MIT OR Apache-2.0 |
+| `assets/brand/` (all files) | The Nodalia mark and wordmarks, and their tray / menu-bar renders | The Nodalia contributors | [Nodalia Arco brand originals](https://github.com/getnodalia/foundation/tree/e511df343e346e5fba29d2f6377e296996760975/brand/logo/), with PNG renders of the unmodified SVGs | MIT OR Apache-2.0 |
 | `assets/app-icon/` (all files) | Nodalia Launcher app icon: the Nodalia mark on its dark tile | The Nodalia contributors | Rendered from `assets/brand/nodalia-mark.svg` by `packaging/icons.sh` and `cargo xtask ico` / `cargo xtask icns` | MIT OR Apache-2.0 |
 | `packaging/macos/dmg/` (all files) | macOS DMG window background and layout | The Nodalia contributors | Original work, see [`packaging/macos/dmg/README.md`](packaging/macos/dmg/README.md); drawn with `draw_background.py` in nodalia-design's DMG-window layout | MIT OR Apache-2.0 |
 | `assets/fonts/Inter-Variable.ttf` | Inter 4.001, variable (body text) | The Inter Project Authors (Rasmus Andersson) | Google Fonts, <https://github.com/google/fonts/tree/main/ofl/inter> (`Inter[opsz,wght].ttf`, renamed) | OFL-1.1, [`assets/fonts/OFL-Inter.txt`](assets/fonts/OFL-Inter.txt) |
@@ -24,37 +24,37 @@ license file next to them.
 
 ## Nodalia app icons
 
-The launcher shows each app with that app's own icon. They are copied from the Nodalia brand set
-(which collects each app's repository), downscaled to 128 px. Refresh them from there, never
-redraw them.
+The 128 px tiles are rendered from the [Nodalix system artwork](https://github.com/getnodalia/foundation/tree/e511df343e346e5fba29d2f6377e296996760975/brand/app-icons/linux-theme/)
+in Foundation, including each tile's original transparent margin and shadow. Match each
+catalog bundle ID to its SVG in that directory.
 
 | Path | Title | Author | Source | License |
 |---|---|---|---|---|
-| `assets/app-icons/letra.png` | Letra app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/celdas.png` | Celdas app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/lamina.png` | Lamina app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/papel.png` | Papel app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/buzon.png` | Buzon app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/hito.png` | Hito app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/agora.png` | Agora app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/lienzo.png` | Lienzo app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/pluma.png` | Pluma app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/pliego.png` | Pliego app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/luz.png` | Luz app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/toma.png` | Toma app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/pulso.png` | Pulso app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/anima.png` | Anima app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/trama.png` | Trama app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/forja.png` | Forja app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/torno.png` | Torno app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/vortia.png` | Vortia app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/vinilo.png` | Vinilo app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/brujula.png` | Brujula app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/codigo.png` | Codigo app icon, 128 px | The Nodalia contributors | [`getnodalia/codigo`](https://github.com/getnodalia/codigo) `assets/icons/hicolor/128x128/apps/dev.danielmiguelt.Codigo.png` (the app's icon: a public-domain portrait of Alan Turing), unchanged | MIT OR Apache-2.0 |
-| `assets/app-icons/orbe.png` | Orbe app icon, 128 px | The Nodalia contributors | [`getnodalia/orbe`](https://github.com/getnodalia/orbe) `assets/icons/hicolor/128x128/apps/dev.danielmiguelt.Orbe.png` (the app's icon: a public-domain portrait of John von Neumann), unchanged | MIT OR Apache-2.0 |
-| `assets/app-icons/circuito.png` | Circuito app icon, 128 px | The Nodalia contributors | [`getnodalia/circuito`](https://github.com/getnodalia/circuito) `assets/icons/hicolor/128x128/apps/dev.danielmiguelt.Circuito.png` (the app's icon: a public-domain portrait of Gustav Kirchhoff), unchanged | MIT OR Apache-2.0 |
-| `assets/app-icons/abaco.png` | Abaco app icon, 128 px | The Nodalia contributors | [`getnodalia/abaco`](https://github.com/getnodalia/abaco) `assets/icons/hicolor/128x128/apps/dev.danielmiguelt.Abaco.png` (the app's icon: a public-domain portrait of Carl Friedrich Gauss), unchanged | MIT OR Apache-2.0 |
-| `assets/app-icons/relieve.png` | Relieve app icon, 128 px | The Nodalia contributors | [`getnodalia/relieve`](https://github.com/getnodalia/relieve) `assets/icons/hicolor/128x128/apps/dev.danielmiguelt.Relieve.png` (the app's icon: a public-domain portrait of Michelangelo), unchanged | MIT OR Apache-2.0 |
+| `assets/app-icons/letra.png` | Letra app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Letra.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/celdas.png` | Celdas app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Celdas.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/lamina.png` | Lamina app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Lamina.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/papel.png` | Papel app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Papel.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/buzon.png` | Buzon app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Buzon.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/hito.png` | Hito app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Hito.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/agora.png` | Agora app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Agora.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/lienzo.png` | Lienzo app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Lienzo.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/pluma.png` | Pluma app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Pluma.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/pliego.png` | Pliego app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Pliego.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/luz.png` | Luz app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Luz.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/toma.png` | Toma app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Toma.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/pulso.png` | Pulso app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Pulso.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/anima.png` | Anima app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Anima.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/trama.png` | Trama app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Trama.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/forja.png` | Forja app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Forja.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/torno.png` | Torno app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Torno.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/vortia.png` | Vortia app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Vortia.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/vinilo.png` | Vinilo app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Vinilo.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/brujula.png` | Brujula app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Brujula.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/codigo.png` | Codigo app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Codigo.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/orbe.png` | Orbe app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Orbe.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/circuito.png` | Circuito app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Circuito.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/abaco.png` | Abaco app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Abaco.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/relieve.png` | Relieve app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Relieve.svg` | MIT OR Apache-2.0 |
 | `assets/screens/<app>/*.jpg` | Screenshots of each Nodalia app on its details page, 1200×750, light and dark | The Nodalia contributors | Screenshots of the running apps, taken from [`getnodalia/nodalia-web`](https://github.com/getnodalia/nodalia-web) `assets/screens/` and each app's `docs/screenshots/`, normalised with `scripts/make-screen.py`; they show only Nodalia apps and original or openly licensed sample content | MIT OR Apache-2.0 |
 
 ## Nodalia Arco 1.250

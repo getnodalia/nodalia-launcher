@@ -1,5 +1,5 @@
 //! Colours, type and shapes in the Nodalia Design Language (NDL): rounded surfaces, hairline rules,
-//! Sora display type and Inter body text. The colours are `nodalia-theme`'s palettes; widgets read
+//! Arco display and body text. The colours are `nodalia-theme`'s palettes; widgets read
 //! [`Tokens::get`] and nothing hard-codes a colour.
 
 use std::sync::Arc;
@@ -127,6 +127,11 @@ impl Tokens {
 
     pub fn get(ctx: &egui::Context) -> Self {
         if ctx.theme() == egui::Theme::Dark { Self::DARK } else { Self::LIGHT }
+    }
+
+    /// A lighter canvas in daylight keeps the panels distinct without a heavy grey backdrop.
+    pub fn canvas(&self) -> Color32 {
+        if self.dark { self.bg } else { self.bg.lerp_to_gamma(self.panel, 0.54) }
     }
 
     pub fn hairline(&self) -> Stroke {
