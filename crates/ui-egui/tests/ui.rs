@@ -4118,58 +4118,79 @@ fn the_redesigned_shell_in_both_themes() {
     }
 }
 
-/// Compare CPU time before tessellation on identical fixtures without a GPU, network or filesystem.
 /// Run with cargo test -p nodalia-launcher-ui-egui --test ui frame_times -- --ignored --nocapture
+/// Idle frames measure UI preparation only. Wheel frames also include tessellation, but no GPU.
 #[test]
 #[ignore = "manual timing, no machine-dependent threshold"]
 fn frame_times() {
-    struct Still;
-    impl Host for Still {
-        fn reduce_motion(&self) -> bool {
-            true
-        }
-    }
     for page in ["grid", "table", "discover", "search", "detail"] {
-        let ctx = egui::Context::default();
-        let mut fixtures = events();
-        fixtures.retain(|e| !matches!(e, Event::Progress { .. } | Event::Paused { .. } | Event::ReadyToInstall { .. }));
-        let backend =
-            Fake { sent: Default::default(), events: fixtures, manage: true, downloads: Default::default(), clock: Rc::new(Cell::new(NOW)) };
-        let settings = Settings {
-            view: if page == "table" { ViewMode::Table } else { ViewMode::Grid },
-            theme: nodalia_launcher_ui_egui::theme::ThemeChoice::Light,
-            language: "es".into(),
-            notify: false,
+        measure_frames(page, false);
+    }
+    for page in ["grid", "table", "detail"] {
+        measure_frames(page, true);
+    }
+}
+
+fn measure_frames(page: &str, scrolling: bool) {
+    let mut host = OsMotion(Rc::new(Cell::new(!scrolling)));
+    let height = if scrolling { 620.0 } else { 800.0 };
+    let ctx = egui::Context::default();
+    let mut fixtures = events();
+    fixtures.retain(|e| !matches!(e, Event::Progress { .. } | Event::Paused { .. } | Event::ReadyToInstall { .. }));
+    let backend = Fake { sent: Default::default(), events: fixtures, manage: true, downloads: Default::default(), clock: Rc::new(Cell::new(NOW)) };
+    let settings = Settings {
+        view: if page == "table" { ViewMode::Table } else { ViewMode::Grid },
+        theme: nodalia_launcher_ui_egui::theme::ThemeChoice::Light,
+        language: "es".into(),
+        notify: false,
+        ..Default::default()
+    };
+    let mut app = LauncherUi::new(&ctx, Box::new(backend), settings);
+    match page {
+        "discover" => app.show_discover(),
+        "search" => app.set_search_for_test("a"),
+        "detail" => app.open_app("lienzo"),
+        _ => {}
+    }
+    let mut samples = Vec::with_capacity(300);
+    for n in 0..340 {
+        let start = std::time::Instant::now();
+        let mut input = egui::RawInput {
+            screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1180.0, height))),
+            time: Some(f64::from(n) / 60.0),
             ..Default::default()
         };
-        let mut app = LauncherUi::new(&ctx, Box::new(backend), settings);
-        match page {
-            "discover" => app.show_discover(),
-            "search" => app.set_search_for_test("a"),
-            "detail" => app.open_app("lienzo"),
-            _ => {}
-        }
-        let mut samples = Vec::with_capacity(300);
-        for n in 0..340 {
-            let start = std::time::Instant::now();
-            let input = egui::RawInput {
-                screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1180.0, 800.0))),
-                time: Some(f64::from(n) / 60.0),
-                ..Default::default()
-            };
-            let mut out = ctx.run_ui(input, |ui| {
-                app.logic(ui.ctx(), &mut Still);
-                app.ui(ui, &mut Still);
+        if scrolling {
+            // Reverse every 28 frames so that the sample includes both directions.
+            let y = if (n / 28) % 2 == 0 { -2.0 } else { 2.0 };
+            input.events.push(egui::Event::PointerMoved(egui::pos2(871.0, 408.0)));
+            input.events.push(egui::Event::MouseWheel {
+                unit: egui::MouseWheelUnit::Line,
+                delta: egui::vec2(0.0, y),
+                phase: egui::TouchPhase::Move,
+                modifiers: egui::Modifiers::NONE,
+                source: egui::MouseWheelSource::Wheel,
             });
-            std::hint::black_box(out.shapes.len());
-            out.textures_delta.clear();
-            if n >= 40 {
-                samples.push(start.elapsed().as_micros());
-            }
+            app.raw_input(&ctx, &mut input);
         }
-        samples.sort_unstable();
-        println!("{page} median {} us, p95 {} us", samples[150], samples[285]);
+        let mut out = ctx.run_ui(input, |ui| {
+            app.logic(ui.ctx(), &mut host);
+            app.ui(ui, &mut host);
+        });
+        if scrolling {
+            let primitives = ctx.tessellate(std::mem::take(&mut out.shapes), out.pixels_per_point);
+            std::hint::black_box(primitives.len());
+        } else {
+            std::hint::black_box(out.shapes.len());
+        }
+        out.textures_delta.clear();
+        if n >= 40 {
+            samples.push(start.elapsed().as_micros());
+        }
     }
+    samples.sort_unstable();
+    let mode = if scrolling { "wheel + tessellation" } else { "idle" };
+    println!("{page} ({mode}) median {} us, p95 {} us", samples[150], samples[285]);
 }
 
 #[test]
