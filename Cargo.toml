@@ -37,8 +37,8 @@ jiff = "0.2"
 nodalia-theme = { git = "https://github.com/getnodalia/nodalia-design", rev = "a384b5cb520c81ac2157c93c5a263c35a5c80ed9", features = ["creator"] }
 nodalia-caption = { git = "https://github.com/getnodalia/nodalia-design", rev = "000fba1a5442f962e57dbd81fa456542a847516a" }
 nodalia-update = { git = "https://github.com/getnodalia/nodalia-design", rev = "ab812bf438e0b089d6bf0ef39e7925a4dc9f7b00", features = ["egui"] }
-nodalia-cloud = { git = "https://github.com/getnodalia/nodalia-design", rev = "cb29af750f03546e6056a7de9bfa78ca71e8e04b" }
-nodalia-cloud-ui = { git = "https://github.com/getnodalia/nodalia-design", rev = "cb29af750f03546e6056a7de9bfa78ca71e8e04b" }
+nodalia-cloud = { git = "https://github.com/getnodalia/nodalia-design", rev = "268888c7e0d7b21922feac9e083f64dff336e489" }
+nodalia-cloud-ui = { git = "https://github.com/getnodalia/nodalia-design", rev = "268888c7e0d7b21922feac9e083f64dff336e489" }
 nodalia-assistant = { git = "https://github.com/getnodalia/nodalia-design", rev = "b5378a90bc32c59e6dc5986a537f3a0938099504" }
 nodalia-quit = { version = "0.1.0", git = "https://github.com/getnodalia/foundation", rev = "7e52986747f361f86799feaaacc5af8281bdcaa5", features = ["egui"] }
 
