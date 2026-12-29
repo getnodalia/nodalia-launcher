@@ -1,0 +1,61 @@
+name: Native cloud previews
+on:
+  push:
+    branches: [test/cloud-native-previews]
+permissions:
+  contents: read
+concurrency:
+  group: cloud-native-previews
+  cancel-in-progress: true
+jobs:
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: nodalia-launcher
+            revision: 1df54df9f74c1b8cae1277662b056335cad5e308
+    env:
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
+      WGPU_BACKEND: vulkan
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: getnodalia/${{ matrix.app }}
+          ref: ${{ matrix.revision }}
+          persist-credentials: false
+          path: host
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: getnodalia/foundation
+          ref: d4f57e6b31d7c7526b539f7aaaa07312c9908bb8
+          persist-credentials: false
+          path: fonts
+      - name: Install native rendering dependencies
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends pkg-config libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev libxrandr-dev libxi-dev libgtk-3-dev libfontconfig1-dev libfreetype-dev mesa-vulkan-drivers libasound2-dev libgl1-mesa-dev libdbus-1-dev
+      - name: Render offscreen with synthetic data
+        working-directory: host
+        env:
+          NODALIA_FONTS_DIR: ${{ github.workspace }}/fonts
+          CRAFT_FONTS_DIR: ${{ github.workspace }}/fonts
+          NODALIA_LAUNCHER_SNAPSHOTS: ${{ github.workspace }}/images
+          APP: ${{ matrix.app }}
+        run: |
+          export XDG_RUNTIME_DIR=$(mktemp -d)
+          mkdir -p ../images
+          bash ../tests/cloud-visual.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: visual-${{ matrix.app }}
+          path: images/*.png
+          retention-days: 2
+          if-no-files-found: error
