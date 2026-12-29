@@ -16,13 +16,13 @@ jobs:
       matrix:
         include:
           - app: nodalia-launcher
-            revision: 518922e39ba33791b6857fd36d7e0c970ed30690
+            revision: 9d8c80d80cf37cd2552d9e8f4813a675f753d444
           - app: letra
-            revision: cc3d10f573cc39422326fcbc4f220698848d5fa1
+            revision: 4bc31ec66867b86d790f3ca968a789387efdb199
           - app: celdas
-            revision: e02635743f39791cfeb8b03d78578b19ef0f201b
+            revision: 17bdb8a2b7712b93bad184b6df9c481e02994607
           - app: lamina
-            revision: 5c53080dedb8f06f0a20d964a15294a41292888e
+            revision: fea535810a2ab6595b9777124e9051ff08065ede
     env:
       CARGO_PROFILE_DEV_DEBUG: '0'
       CARGO_PROFILE_TEST_DEBUG: '0'
