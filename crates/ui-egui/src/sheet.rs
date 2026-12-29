@@ -1,14 +1,14 @@
 //! The shape the launcher's large dialogs (Settings, release notes) share, so they sit
 //! beside the app page as one family: a card that nearly fills the window, a header with a wash of
-//! the brand colour under a 2 px rule, a body that scrolls (the bar in the brand colour), and
+//! the brand colour under a 2 px rule, a scrollable body, and
 //! sections laid out in two columns once there is room.
 //!
 //! Invariants: every colour comes from [`Tokens`]; nothing here owns state; the card is never
 //! larger than the window, and a window too narrow for two columns gets one.
 
-use egui::{Color32, Frame, Ui};
+use egui::{Frame, Ui};
 
-use crate::theme::{self, Tokens, tint};
+use crate::theme::{self, Tokens};
 use crate::widgets;
 
 /// The modal's frame: no inner margin, so the header can run to the edges.
@@ -21,20 +21,14 @@ pub(crate) fn small_frame(t: &Tokens) -> Frame {
     Frame::new().fill(t.bg).corner_radius(theme::R_PANEL).shadow(crate::theme::shadow(t)).inner_margin(theme::PAD as i8)
 }
 
-/// A solid scroll bar in `bar` (the brand colour, or an app's on its page) on a tint of it, so it
-/// stands out from the page; egui's floating one is invisible until the pointer is over it.
-/// Returns the visuals to put back inside the scroll area's contents (the bar's colours are for the
-/// bar alone).
-pub(crate) fn accent_scroll(ui: &mut Ui, t: &Tokens, bar: Color32) -> egui::Visuals {
-    ui.spacing_mut().scroll = egui::style::ScrollStyle::solid();
-    ui.spacing_mut().scroll.bar_width = 10.0;
-    let page = ui.visuals().clone();
-    let v = ui.visuals_mut();
-    v.extreme_bg_color = t.bg.blend(tint(bar, if t.dark { 0.14 } else { 0.10 }));
-    v.widgets.inactive.bg_fill = bar.gamma_multiply(0.8);
-    v.widgets.hovered.bg_fill = bar;
-    v.widgets.active.bg_fill = bar;
-    page
+/// Keep the suite capsule clear of the last control in each row. Preserve the
+/// current motion policy, including when it changes while the sheet is open.
+pub(crate) fn scroll(ui: &mut Ui, area: egui::ScrollArea, active: bool, draw: impl FnOnce(&mut Ui)) {
+    let mut style = nodalia_theme::for_egui::capsule_scroll_style();
+    style.kinetic = ui.spacing().scroll.kinetic;
+    let margin = egui::Margin { right: (style.bar_width + style.bar_outer_margin + ui.spacing().item_spacing.y) as i8, ..Default::default() };
+    ui.spacing_mut().scroll = style;
+    crate::nodui::page(ui, area.content_margin(margin), active, draw);
 }
 
 /// A titled box: a rounded surface with a small heading, for one group of settings.

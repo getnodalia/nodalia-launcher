@@ -45,22 +45,16 @@ impl LauncherUi {
         }
         commands.push((Item::Shortcuts, tl!("Keyboard shortcuts").to_string()));
         commands.push((Item::About, tl!("About Nodalia Launcher").to_string()));
-        let apps = self.entries.iter().filter(|e| self.platform.is_none_or(|p| e.app.runs_on(p.os)) && e.offered_here(self.platform)).filter(|e| {
-            needle.is_empty()
-                || fold(e.app.name).contains(&needle)
-                || fold(e.app.tagline).contains(&needle)
-                || nodalia_launcher_core::catalog::matches_search_words(e.app.id, &needle)
-        });
+        let apps = self.palette_matches(&needle);
+        let app = |(id, name, _): (&'static str, &str, bool)| (Item::App(id), name.to_string());
         if needle.is_empty() {
-            // Nothing typed: the places first, so the palette is also a map.
             out.extend(commands.into_iter().take(4));
-            out.extend(apps.map(|e| (Item::App(e.app.id), e.app.name.to_string())));
+            out.extend(apps.into_iter().take(MAX_RESULTS.saturating_sub(out.len())).map(app));
         } else {
-            // A name beats everything else a search matched; then the commands, then the rest.
-            let (named, other): (Vec<_>, Vec<_>) = apps.partition(|e| fold(e.app.name).starts_with(&needle));
-            out.extend(named.into_iter().map(|e| (Item::App(e.app.id), e.app.name.to_string())));
+            // A name beats everything else a search matched, then commands, then the rest.
+            out.extend(apps.iter().copied().filter(|a| a.2).take(MAX_RESULTS).map(app));
             out.extend(commands.into_iter().filter(|(_, label)| fold(label).contains(&needle)));
-            out.extend(other.into_iter().map(|e| (Item::App(e.app.id), e.app.name.to_string())));
+            out.extend(apps.into_iter().filter(|a| !a.2).take(MAX_RESULTS.saturating_sub(out.len())).map(app));
         }
         out.truncate(MAX_RESULTS);
         out

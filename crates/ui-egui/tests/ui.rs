@@ -4118,6 +4118,120 @@ fn the_redesigned_shell_in_both_themes() {
     }
 }
 
+/// Run with cargo test -p nodalia-launcher-ui-egui --test ui frame_times -- --ignored --nocapture
+/// Idle frames measure UI preparation only. Wheel frames also include tessellation, but no GPU.
+#[test]
+#[ignore = "manual timing, no machine-dependent threshold"]
+fn frame_times() {
+    for page in ["grid", "table", "discover", "search", "detail"] {
+        measure_frames(page, false);
+    }
+    for page in ["grid", "table", "detail"] {
+        measure_frames(page, true);
+    }
+}
+
+fn measure_frames(page: &str, scrolling: bool) {
+    let mut host = OsMotion(Rc::new(Cell::new(!scrolling)));
+    let height = if scrolling { 620.0 } else { 800.0 };
+    let ctx = egui::Context::default();
+    let mut fixtures = events();
+    fixtures.retain(|e| !matches!(e, Event::Progress { .. } | Event::Paused { .. } | Event::ReadyToInstall { .. }));
+    let backend = Fake { sent: Default::default(), events: fixtures, manage: true, downloads: Default::default(), clock: Rc::new(Cell::new(NOW)) };
+    let settings = Settings {
+        view: if page == "table" { ViewMode::Table } else { ViewMode::Grid },
+        theme: nodalia_launcher_ui_egui::theme::ThemeChoice::Light,
+        language: "es".into(),
+        notify: false,
+        ..Default::default()
+    };
+    let mut app = LauncherUi::new(&ctx, Box::new(backend), settings);
+    match page {
+        "discover" => app.show_discover(),
+        "search" => app.set_search_for_test("a"),
+        "detail" => app.open_app("lienzo"),
+        _ => {}
+    }
+    let mut samples = Vec::with_capacity(300);
+    for n in 0..340 {
+        let start = std::time::Instant::now();
+        let mut input = egui::RawInput {
+            screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1180.0, height))),
+            time: Some(f64::from(n) / 60.0),
+            ..Default::default()
+        };
+        if scrolling {
+            // Reverse every 28 frames so that the sample includes both directions.
+            let y = if (n / 28) % 2 == 0 { -2.0 } else { 2.0 };
+            input.events.push(egui::Event::PointerMoved(egui::pos2(871.0, 408.0)));
+            input.events.push(egui::Event::MouseWheel {
+                unit: egui::MouseWheelUnit::Line,
+                delta: egui::vec2(0.0, y),
+                phase: egui::TouchPhase::Move,
+                modifiers: egui::Modifiers::NONE,
+                source: egui::MouseWheelSource::Wheel,
+            });
+            app.raw_input(&ctx, &mut input);
+        }
+        let mut out = ctx.run_ui(input, |ui| {
+            app.logic(ui.ctx(), &mut host);
+            app.ui(ui, &mut host);
+        });
+        if scrolling {
+            let primitives = ctx.tessellate(std::mem::take(&mut out.shapes), out.pixels_per_point);
+            std::hint::black_box(primitives.len());
+        } else {
+            std::hint::black_box(out.shapes.len());
+        }
+        out.textures_delta.clear();
+        if n >= 40 {
+            samples.push(start.elapsed().as_micros());
+        }
+    }
+    samples.sort_unstable();
+    let mode = if scrolling { "wheel + tessellation" } else { "idle" };
+    println!("{page} ({mode}) median {} us, p95 {} us", samples[150], samples[285]);
+}
+
+#[test]
+fn clearing_a_search_restores_the_selected_list() {
+    for view in [ViewMode::Grid, ViewMode::Table] {
+        let (mut h, _) = harness(view, egui::Theme::Light, true);
+        h.run_steps(6);
+        let all = h.state().as_ref().unwrap().visible_ids_for_test();
+        h.state_mut().as_mut().unwrap().set_search_for_test("Lienzo");
+        h.run_steps(4);
+        assert!(h.state().as_ref().unwrap().visible_ids_for_test().len() < all.len());
+        h.get_by_role_and_label(egui::accesskit::Role::Button, "Clear search").click();
+        h.run_steps(4);
+        assert_eq!(h.state().as_ref().unwrap().visible_ids_for_test(), all);
+        assert!(h.query_by_label("Clear search").is_none());
+    }
+}
+
+#[test]
+fn update_preview_opens_notes_without_sending_an_install() {
+    let (mut h, sent) = harness(ViewMode::Grid, egui::Theme::Dark, true);
+    h.run_steps(6);
+    sent.borrow_mut().clear();
+    h.get_by_role_and_label(egui::accesskit::Role::Button, "Lienzo · Release notes").click();
+    h.run_steps(6);
+    h.get_by_label("Open on GitHub");
+    assert_eq!(launches_and_installs(&sent, "lienzo"), (0, 0));
+}
+
+#[test]
+fn continue_opens_the_installed_version_once_without_updating() {
+    let (mut h, sent) = harness(ViewMode::Grid, egui::Theme::Light, true);
+    h.run_steps(6);
+    h.state_mut().as_mut().expect("launcher").show_discover();
+    h.run_steps(6);
+    sent.borrow_mut().clear();
+    h.get_by_label("Open Lienzo").click();
+    h.run_steps(4);
+    assert_eq!(launches_and_installs(&sent, "lienzo"), (1, 0));
+}
+
 #[test]
 fn discover_lists_continue_new_releases_and_suites_and_opens_a_suite() {
     for (theme, name) in [(egui::Theme::Dark, "discover-dark"), (egui::Theme::Light, "discover-light")] {

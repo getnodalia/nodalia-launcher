@@ -1,5 +1,5 @@
 //! Colours, type and shapes in the Nodalia Design Language (NDL): rounded surfaces, hairline rules,
-//! Sora display type and Inter body text. The colours are `nodalia-theme`'s palettes; widgets read
+//! Arco display and body text. The colours are `nodalia-theme`'s palettes; widgets read
 //! [`Tokens::get`] and nothing hard-codes a colour.
 
 use std::sync::Arc;
@@ -129,6 +129,11 @@ impl Tokens {
         if ctx.theme() == egui::Theme::Dark { Self::DARK } else { Self::LIGHT }
     }
 
+    /// A lighter canvas in daylight keeps the panels distinct without a heavy grey backdrop.
+    pub fn canvas(&self) -> Color32 {
+        if self.dark { self.bg } else { self.bg.lerp_to_gamma(self.panel, 0.54) }
+    }
+
     pub fn hairline(&self) -> Stroke {
         Stroke::new(1.0, self.line)
     }
@@ -251,8 +256,8 @@ pub const PAD: f32 = 24.0;
 pub const COLUMN_GAP: f32 = 32.0;
 /// Padding inside a box: a group of settings, a feature, a release fact.
 pub const BOX_MARGIN: egui::Margin = egui::Margin::symmetric(14, 12);
-/// Below this width the toolbar moves the sort and "Update all" to a second row.
-pub const TOOLBAR_COMPACT_BELOW: f32 = 600.0;
+/// Space beside the heading for refresh, sort, search and view, including their gaps.
+pub const TOOLBAR_COMPACT_BELOW: f32 = 552.0;
 /// From this width the large dialogs read in two columns.
 pub const DIALOG_COLUMNS_FROM: f32 = 760.0;
 /// From this width the app page reads in two columns (its pictures need the room).

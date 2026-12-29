@@ -142,10 +142,8 @@ impl LauncherUi {
 
     /// The card: the panel's chrome and the scrollable page inside it, at `panel`.
     fn details_page(&mut self, ctx: &egui::Context, details: &AppDetails, id: &str, panel: Rect, k: f32, t: &Tokens) {
-        let entry = self.entry(id).cloned();
+        let entry = self.snapshot(id);
         let Some(entry) = entry else { return };
-        let content_w = (panel.width() - 14.0).clamp(1.0, PAGE_MAX_W);
-        let wide = content_w >= theme::PAGE_COLUMNS_FROM;
         let (previous, next) = self.neighbour_apps(id);
         egui::Area::new(Id::unique("details-drawer"))
             .order(Order::Foreground)
@@ -161,12 +159,10 @@ impl LauncherUi {
 
                 ui.set_min_size(panel.size());
                 ui.set_max_size(panel.size());
-                // A bar that stays on screen says there is more below the fold; in the app's colour.
-                let page_visuals = crate::sheet::accent_scroll(ui, t, t.app_ink(entry.app));
-                // One scroll position per app, so the next app opens at its top.
-                egui::ScrollArea::vertical().id_salt(("details-scroll", id.to_string())).auto_shrink([false, false]).show(ui, |ui| {
-                    // The bar's colours are for the bar alone.
-                    *ui.visuals_mut() = page_visuals;
+                let area = egui::ScrollArea::vertical().id_salt(("details-scroll", id));
+                crate::sheet::scroll(ui, area, self.dialog.is_none() && !self.detail_zoom, |ui| {
+                    let content_w = ui.available_width().clamp(1.0, PAGE_MAX_W);
+                    let wide = content_w >= theme::PAGE_COLUMNS_FROM;
                     let side = ((ui.available_width() - content_w) / 2.0).max(0.0);
                     ui.horizontal_top(|ui| {
                         ui.spacing_mut().item_spacing.x = 0.0;
@@ -363,9 +359,9 @@ impl LauncherUi {
         let app = entry.app;
         let hero_w = ui.available_width();
         ui.horizontal(|ui| {
-            if let Some(icon) = crate::icons::app(app.id) {
+            if let Some(icon) = crate::icons::app_image(ui.ctx(), app.id, true) {
                 // Decorative: the wordmark beside it carries the app name.
-                ui.add(egui::Image::new(icon).fit_to_exact_size(vec2(ICON, ICON)));
+                ui.add(icon.fit_to_exact_size(vec2(ICON, ICON)));
             }
             ui.add_space(8.0);
             // Beside the buttons when the page is wide: the text keeps what they leave.
@@ -598,11 +594,7 @@ fn step_button(ui: &mut Ui, left: bool, tip: &str, t: &Tokens) -> bool {
     let (fill, ink) = if resp.hovered() { (t.control_hover, t.ink_strong) } else { (t.control, t.muted) };
     let painter = ui.painter();
     painter.rect_filled(rect, theme::R_PILL, fill);
-    let (c, s) = (rect.center(), if left { -1.0 } else { 1.0 });
-    painter.add(egui::Shape::line(
-        vec![pos2(c.x - s * 3.0, c.y - 5.5), pos2(c.x + s * 3.0, c.y), pos2(c.x - s * 3.0, c.y + 5.5)],
-        Stroke::new(1.75, ink),
-    ));
+    crate::icons::symbol(painter, rect.center(), 19.0, if left { "chevron-left" } else { "chevron-right" }, ink, ink);
     resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, tip));
     resp.on_hover_cursor(egui::CursorIcon::PointingHand).on_hover_text(tip).clicked()
 }
@@ -649,9 +641,7 @@ fn arrow_button(ui: &mut Ui, rect: Rect, id: Id, left: bool, tip: &str, t: &Toke
     let (fill, ink) = if resp.hovered() { (t.invert_bg, t.invert_fg) } else { (t.bg.gamma_multiply(0.92), t.ink) };
     let painter = ui.painter();
     painter.rect_filled(rect, theme::R_PILL, fill);
-    let (c, s) = (rect.center(), if left { -1.0 } else { 1.0 });
-    let points = vec![pos2(c.x - s * 3.5, c.y - 6.0), pos2(c.x + s * 3.5, c.y), pos2(c.x - s * 3.5, c.y + 6.0)];
-    painter.add(egui::Shape::line(points, Stroke::new(1.75, ink)));
+    crate::icons::symbol(painter, rect.center(), 19.0, if left { "chevron-left" } else { "chevron-right" }, ink, ink);
     resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, tip));
     resp.on_hover_cursor(egui::CursorIcon::PointingHand).on_hover_text(tip).clicked()
 }
