@@ -2987,7 +2987,7 @@ version = "0.1.0-alpha.1"
 source = "git+https://github.com/getnodalia/nodalia-design?rev=b5378a90bc32c59e6dc5986a537f3a0938099504#b5378a90bc32c59e6dc5986a537f3a0938099504"
 dependencies = [
  "keyring",
- "nodalia-secrets",
+ "nodalia-secrets 0.1.0-alpha.1 (git+https://github.com/getnodalia/nodalia-design?rev=b5378a90bc32c59e6dc5986a537f3a0938099504)",
  "serde_json",
  "ureq",
 ]
@@ -3004,13 +3004,24 @@ dependencies = [
 [[package]]
 name = "nodalia-cloud"
 version = "0.1.0-alpha.1"
-source = "git+https://github.com/getnodalia/nodalia-design?rev=b5378a90bc32c59e6dc5986a537f3a0938099504#b5378a90bc32c59e6dc5986a537f3a0938099504"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=268888c7e0d7b21922feac9e083f64dff336e489#268888c7e0d7b21922feac9e083f64dff336e489"
 dependencies = [
  "keyring",
- "nodalia-secrets",
- "quick-xml 0.38.4",
+ "nodalia-secrets 0.1.0-alpha.1 (git+https://github.com/getnodalia/nodalia-design?rev=268888c7e0d7b21922feac9e083f64dff336e489)",
+ "quick-xml 0.41.0",
  "serde_json",
  "ureq",
+]
+
+[[package]]
+name = "nodalia-cloud-ui"
+version = "0.1.0-alpha.1"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=268888c7e0d7b21922feac9e083f64dff336e489#268888c7e0d7b21922feac9e083f64dff336e489"
+dependencies = [
+ "egui",
+ "nodalia-cloud",
+ "nodalia-theme 0.1.0-alpha.1 (git+https://github.com/getnodalia/nodalia-design?rev=011120c7b1f10d776bd5383918013b0120861979)",
+ "rfd",
 ]
 
 [[package]]
@@ -3101,8 +3112,9 @@ dependencies = [
  "nodalia-assistant",
  "nodalia-caption",
  "nodalia-cloud",
+ "nodalia-cloud-ui",
  "nodalia-launcher-core",
- "nodalia-theme",
+ "nodalia-theme 0.1.0-alpha.1 (git+https://github.com/getnodalia/nodalia-design?rev=a384b5cb520c81ac2157c93c5a263c35a5c80ed9)",
  "serde",
  "serde_json",
  "skrifa",
@@ -3124,9 +3136,25 @@ dependencies = [
 [[package]]
 name = "nodalia-secrets"
 version = "0.1.0-alpha.1"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=268888c7e0d7b21922feac9e083f64dff336e489#268888c7e0d7b21922feac9e083f64dff336e489"
+dependencies = [
+ "security-framework",
+]
+
+[[package]]
+name = "nodalia-secrets"
+version = "0.1.0-alpha.1"
 source = "git+https://github.com/getnodalia/nodalia-design?rev=b5378a90bc32c59e6dc5986a537f3a0938099504#b5378a90bc32c59e6dc5986a537f3a0938099504"
 dependencies = [
  "security-framework",
+]
+
+[[package]]
+name = "nodalia-theme"
+version = "0.1.0-alpha.1"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=011120c7b1f10d776bd5383918013b0120861979#011120c7b1f10d776bd5383918013b0120861979"
+dependencies = [
+ "egui",
 ]
 
 [[package]]
@@ -4040,15 +4068,6 @@ name = "quick-error"
 version = "2.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a993555f31e5a609f617c12db6250dedcac1b0a85076912c436e6fc9b2c8e6a3"
-
-[[package]]
-name = "quick-xml"
-version = "0.38.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b66c2058c55a409d601666cffe35f04333cf1013010882cec174a7467cd4e21c"
-dependencies = [
- "memchr",
-]
 
 [[package]]
 name = "quick-xml"
