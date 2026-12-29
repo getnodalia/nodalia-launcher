@@ -132,9 +132,93 @@ pub(crate) fn hint(response: Response, text: &str) -> Response {
     })
 }
 
+/// Keep the horizontal handle below the chips, clear of their click targets.
+pub(crate) fn strip(ui: &mut Ui, id: &'static str, draw: impl FnOnce(&mut Ui)) {
+    let style = ui.spacing().scroll;
+    let margin = egui::Margin { bottom: (style.bar_width + style.bar_outer_margin) as i8, ..Default::default() };
+    egui::ScrollArea::horizontal().id_salt(id).content_margin(margin).show(ui, draw);
+}
+
+/// Page the frontmost surface only. Let NodUI handle the wheel, touch, momentum and
+/// bar drag. Keyboard requests use the same animation policy as a section jump.
+pub(crate) fn page(ui: &mut Ui, area: egui::ScrollArea, active: bool, draw: impl FnOnce(&mut Ui)) {
+    use egui::{Key, Modifiers};
+    area.animated(ui.style().animation_time > 0.0).auto_shrink(false).show_viewport(ui, |ui, viewport| {
+        draw(ui);
+        let keys = [Key::PageDown, Key::PageUp, Key::Home, Key::End];
+        if !active || !ui.input(|i| keys.iter().any(|key| i.key_pressed(*key))) || ui.ctx().text_edit_focused() || ui.ctx().any_popup_open() {
+            return;
+        }
+        let step = viewport.height() * 0.9;
+        let delta = ui.input_mut(|i| {
+            if i.consume_key(Modifiers::NONE, Key::PageDown) {
+                -step
+            } else if i.consume_key(Modifiers::NONE, Key::PageUp) {
+                step
+            } else if i.consume_key(Modifiers::NONE, Key::Home) {
+                viewport.top()
+            } else if i.consume_key(Modifiers::NONE, Key::End) {
+                viewport.bottom() - ui.min_size().y.max(viewport.bottom())
+            } else {
+                0.0
+            }
+        });
+        if delta != 0.0 {
+            ui.scroll_with_delta(vec2(0.0, delta));
+        }
+    });
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn only_the_front_page_moves_and_its_capsule_can_be_dragged() {
+        use egui::{Event, Key, Modifiers, PointerButton, Pos2, Rect};
+        let ctx = egui::Context::default();
+        crate::motion::apply(&ctx, true);
+        let frame = |active, events| {
+            let input = egui::RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(320.0, 200.0))), events, ..Default::default() };
+            let mut offset = 0.0;
+            let mut handle = Pos2::ZERO;
+            ctx.run_ui(input, |ui| {
+                let rect = ui.available_rect_before_wrap();
+                let style = nodalia_theme::for_egui::capsule_scroll_style();
+                handle = rect.right_top() + vec2(-style.bar_outer_margin - style.bar_width / 2.0, 14.0);
+                crate::sheet::scroll(ui, egui::ScrollArea::vertical(), active, |ui| {
+                    offset = rect.top() - ui.cursor().top();
+                    assert!(!ui.spacing().scroll.kinetic.rubber_band);
+                    assert!(ui.max_rect().right() < handle.x);
+                    ui.set_min_height(1000.0);
+                });
+            })
+            .drop_without_applying_deltas();
+            (offset, handle)
+        };
+        let key = |key| vec![Event::Key { key, physical_key: None, pressed: true, repeat: false, modifiers: Modifiers::NONE }];
+        let idle = || frame(true, vec![]);
+        idle();
+        frame(false, key(Key::PageDown));
+        assert_eq!(idle().0, 0.0);
+        frame(true, key(Key::PageDown));
+        let page = idle().0;
+        assert!(page > 100.0 && page < 200.0);
+        frame(true, key(Key::End));
+        assert!(idle().0 >= 800.0);
+        frame(true, key(Key::Home));
+        let (top, start) = idle();
+        assert_eq!(top, 0.0);
+        let button = |pos, pressed| Event::PointerButton { pos, button: PointerButton::Primary, pressed, modifiers: Modifiers::NONE };
+        let end = start + vec2(0.0, 90.0);
+        frame(true, vec![Event::PointerMoved(start), button(start, true)]);
+        frame(true, vec![Event::PointerMoved(end)]);
+        frame(true, vec![button(end, false)]);
+        let dragged = idle().0;
+        assert!(dragged > page);
+        frame(true, key(Key::PageUp));
+        assert_eq!(idle().0, dragged - page);
+    }
 
     #[test]
     fn an_idle_control_reuses_its_tree_and_only_activates_when_enabled() {

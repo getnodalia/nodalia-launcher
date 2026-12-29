@@ -247,9 +247,8 @@ impl LauncherUi {
 
     fn notes_body(&mut self, ui: &mut egui::Ui, t: &Tokens, release: &nodalia_launcher_core::Release, bottom: f32) {
         let height = (bottom - ui.cursor().top()).max(80.0);
-        let saved = crate::sheet::accent_scroll(ui, t, t.accent);
-        egui::ScrollArea::vertical().id_salt("notes-body").max_height(height).auto_shrink([false, false]).show(ui, |ui| {
-            *ui.visuals_mut() = saved;
+        let area = egui::ScrollArea::vertical().id_salt(("notes-body", release.html_url.as_str(), release.tag.as_str())).max_height(height);
+        crate::sheet::scroll(ui, area, true, |ui| {
             egui::Frame::new().fill(t.panel).corner_radius(theme::R_BOX).inner_margin(theme::BOX_MARGIN).show(ui, |ui| {
                 ui.set_width(ui.available_width());
                 if release.notes.is_empty() {

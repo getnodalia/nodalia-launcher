@@ -235,7 +235,7 @@ impl LauncherUi {
     pub(crate) fn chips(&mut self, ui: &mut Ui) {
         let t = Tokens::get(ui.ctx());
         let Rows { lists, suites, pinned } = self.destinations();
-        egui::ScrollArea::horizontal().id_salt("chips").scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden).show(ui, |ui| {
+        crate::nodui::strip(ui, "chips", |ui| {
             ui.horizontal(|ui| {
                 ui.spacing_mut().item_spacing.x = 6.0;
                 for dest in lists.into_iter().chain(suites).chain(pinned) {

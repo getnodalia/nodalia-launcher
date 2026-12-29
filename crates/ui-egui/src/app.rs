@@ -1137,15 +1137,23 @@ impl LauncherUi {
             let min = r.min + egui::vec2(24.0, 16.0);
             egui::Rect::from_min_max(min, (r.max - egui::vec2(12.0, 16.0)).max(min + egui::vec2(1.0, 1.0)))
         };
+        // The floating handle lives in the right gutter, clear of the cards and their menus.
+        const GUTTER: i8 = 16;
         egui::CentralPanel::default()
-            .frame(egui::Frame::new().fill(canvas).inner_margin(egui::Margin { left: 24, right: 24, top: 18, bottom: 0 }))
+            .frame(egui::Frame::new().fill(canvas).inner_margin(egui::Margin { left: 24, right: 24 - GUTTER, top: 18, bottom: 0 }))
             .show(ui, |ui| {
+                let content_width = (ui.available_width() - f32::from(GUTTER)).max(1.0);
+                let margin = egui::Margin { right: GUTTER, ..Default::default() };
                 if self.home || self.news || self.accounts {
                     if narrow {
-                        self.chips(ui);
+                        ui.scope(|ui| {
+                            ui.set_width(content_width);
+                            self.chips(ui);
+                        });
                         ui.add_space(12.0);
                     }
-                    egui::ScrollArea::vertical().id_salt(("page", self.accounts, self.news)).auto_shrink(false).show(ui, |ui| {
+                    let area = egui::ScrollArea::vertical().id_salt(("page", self.accounts, self.news));
+                    crate::nodui::page(ui, area.content_margin(margin), self.dialog.is_none() && self.detail_shown.is_none(), |ui| {
                         if self.accounts {
                             self.accounts_page(ui, host);
                         } else if self.news {
@@ -1157,14 +1165,18 @@ impl LauncherUi {
                     return;
                 }
                 let ids = self.visible_order();
-                self.toolbar(ui, ids.len(), narrow);
+                ui.scope(|ui| {
+                    ui.set_width(content_width);
+                    self.toolbar(ui, ids.len(), narrow);
+                });
                 ui.add_space(18.0);
                 // The table is wider than a narrow window: let it scroll sideways too.
                 let scroll = match self.settings.view {
                     ViewMode::Grid => egui::ScrollArea::vertical(),
                     ViewMode::Table => egui::ScrollArea::both(),
                 };
-                scroll.auto_shrink(false).show(ui, |ui| {
+                let scroll = scroll.id_salt(("catalog", self.settings.view == ViewMode::Table));
+                crate::nodui::page(ui, scroll.content_margin(margin), self.dialog.is_none() && self.detail_shown.is_none(), |ui| {
                     // Escape must run even when search/filter leaves no rows (grid/table skipped).
                     self.clear_pin_drag_on_escape(ui);
                     if ids.is_empty() {

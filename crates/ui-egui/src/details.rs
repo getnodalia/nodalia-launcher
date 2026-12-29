@@ -144,8 +144,6 @@ impl LauncherUi {
     fn details_page(&mut self, ctx: &egui::Context, details: &AppDetails, id: &str, panel: Rect, k: f32, t: &Tokens) {
         let entry = self.snapshot(id);
         let Some(entry) = entry else { return };
-        let content_w = (panel.width() - 14.0).clamp(1.0, PAGE_MAX_W);
-        let wide = content_w >= theme::PAGE_COLUMNS_FROM;
         let (previous, next) = self.neighbour_apps(id);
         egui::Area::new(Id::unique("details-drawer"))
             .order(Order::Foreground)
@@ -161,12 +159,10 @@ impl LauncherUi {
 
                 ui.set_min_size(panel.size());
                 ui.set_max_size(panel.size());
-                // A bar that stays on screen says there is more below the fold; in the app's colour.
-                let page_visuals = crate::sheet::accent_scroll(ui, t, t.app_ink(entry.app));
-                // One scroll position per app, so the next app opens at its top.
-                egui::ScrollArea::vertical().id_salt(("details-scroll", id.to_string())).auto_shrink([false, false]).show(ui, |ui| {
-                    // The bar's colours are for the bar alone.
-                    *ui.visuals_mut() = page_visuals;
+                let area = egui::ScrollArea::vertical().id_salt(("details-scroll", id));
+                crate::sheet::scroll(ui, area, self.dialog.is_none() && !self.detail_zoom, |ui| {
+                    let content_w = ui.available_width().clamp(1.0, PAGE_MAX_W);
+                    let wide = content_w >= theme::PAGE_COLUMNS_FROM;
                     let side = ((ui.available_width() - content_w) / 2.0).max(0.0);
                     ui.horizontal_top(|ui| {
                         ui.spacing_mut().item_spacing.x = 0.0;
