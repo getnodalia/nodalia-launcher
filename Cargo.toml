@@ -34,6 +34,8 @@ log = "0.4"
 # All date/time conversion goes through jiff (no hand-rolled calendar code beyond the 400-year range extension; AGENTS.md).
 jiff = "0.2"
 # The Nodalia Design Language for egui, and the update flow the apps share (the launcher updates itself with it).
+# Nodalia's own typefaces: the interface is drawn in Nodalia Arco.
+nodalia-arco = { git = "https://github.com/getnodalia/nodalia-design", rev = "3d989dea7be34935298499a29b784ec4d9ae8a40" }
 nodalia-theme = { git = "https://github.com/getnodalia/nodalia-design", rev = "a384b5cb520c81ac2157c93c5a263c35a5c80ed9", features = ["creator"] }
 nodalia-caption = { git = "https://github.com/getnodalia/nodalia-design", rev = "000fba1a5442f962e57dbd81fa456542a847516a" }
 nodalia-update = { git = "https://github.com/getnodalia/nodalia-design", rev = "ab812bf438e0b089d6bf0ef39e7925a4dc9f7b00", features = ["egui"] }

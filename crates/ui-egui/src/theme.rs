@@ -1,10 +1,9 @@
 //! Colours, type and shapes in the Nodalia Design Language (NDL): rounded surfaces, hairline rules,
-//! Sora display type and Inter body text. The colours are `nodalia-theme`'s palettes; widgets read
+//! Nodalia Arco type. The colours are `nodalia-theme`'s palettes; widgets read
 //! [`Tokens::get`] and nothing hard-codes a colour.
 
 use std::sync::Arc;
 
-use egui::epaint::text::VariationCoords;
 use egui::{Color32, CornerRadius, FontData, FontDefinitions, FontFamily, FontId, FontTweak, Stroke, TextStyle};
 use nodalia_theme::for_egui::{self, Appearance};
 use nodalia_theme::{Accent, Mode, Palette, Rgba};
@@ -220,7 +219,7 @@ pub fn shadow(t: &Tokens) -> egui::epaint::Shadow {
 /// Height of buttons, inputs and filter cells.
 pub const CONTROL_H: f32 = 34.0;
 
-/// Captions: 11 px Inter 500.
+/// Captions: 11 px Arco Medium.
 pub const CAPTION_SIZE: f32 = 11.0;
 /// Button text.
 pub const BUTTON_SIZE: f32 = 13.0;
@@ -265,25 +264,22 @@ pub const DIALOG_TITLE: f32 = 22.0;
 pub const ICON_LINK_PAD: f32 = 6.0;
 pub const ICON_LINK_GAP: f32 = 2.0;
 
-/// Inter 500.
+/// Arco Medium.
 pub fn medium() -> FontFamily {
     FontFamily::Name("medium".into())
 }
 
-/// Inter 600.
+/// Arco SemiBold.
 pub fn semibold() -> FontFamily {
     FontFamily::Name("semibold".into())
 }
 
-/// Sora 600: titles and app names.
+/// Arco Bold: titles and app names.
 pub fn display() -> FontFamily {
     FontFamily::Name("display".into())
 }
 
-/// A font registered under `name`: its file, its variation coordinates and its family.
-type Face<'a> = (&'a str, &'static [u8], &'a [([u8; 4], f32)], FontFamily);
-
-/// Registers Inter and Sora, each at the weights it is used at.
+/// Registers Nodalia Arco, at the weights it is used at.
 /// `cjk`: the CJK language to draw, whose system font is added behind everything else, or `None`
 /// for a language that needs no CJK font.
 pub fn install_fonts(ctx: &egui::Context, cjk: Option<Lang>) {
@@ -298,30 +294,30 @@ pub fn install_fonts(ctx: &egui::Context, cjk: Option<Lang>) {
 /// rather than font glyphs. The one optional extra is a system CJK face, added only when the
 /// desktop selected a CJK language; neither a CJK face nor a system-font provider is bundled.
 fn font_definitions(cjk: Option<Lang>) -> FontDefinitions {
-    const INTER: &[u8] = include_bytes!("../../../assets/fonts/Inter-Variable.ttf");
-    const SORA: &[u8] = include_bytes!("../../../assets/fonts/Sora-Variable.ttf");
     let mut fonts = FontDefinitions::default();
     // egui's own Latin faces and the small monochrome icon face stay behind ours.
     let fallback: Vec<String> = fonts.families.get(&FontFamily::Proportional).cloned().unwrap_or_default();
-    let faces: [Face<'_>; 4] = [
-        ("Inter", INTER, &[(*b"wght", 400.0), (*b"opsz", 14.0)], FontFamily::Proportional),
-        ("Inter-Medium", INTER, &[(*b"wght", 500.0), (*b"opsz", 14.0)], medium()),
-        ("Inter-SemiBold", INTER, &[(*b"wght", 600.0), (*b"opsz", 14.0)], semibold()),
-        ("Sora-Display", SORA, &[(*b"wght", 600.0)], display()),
-    ];
-    for (name, bytes, coords, family) in faces {
+    let [regular, medium_face, semibold_face, bold] = nodalia_arco::UI;
+    for (name, bytes, family) in [
+        ("Arco", regular, FontFamily::Proportional),
+        ("Arco-Medium", medium_face, medium()),
+        ("Arco-SemiBold", semibold_face, semibold()),
+        ("Arco-Bold", bold, display()),
+    ] {
         // No subpixel binning: these fonts carry no hinting instructions, so a glyph drawn at a
         // fractional x smears each stem across two pixels, leaving small text blurry at 100 %.
-        let tweak = FontTweak { coords: VariationCoords::new(coords.iter().copied()), subpixel_binning: Some(false), ..Default::default() };
+        let tweak = FontTweak { subpixel_binning: Some(false), ..Default::default() };
         fonts.font_data.insert(name.to_owned(), Arc::new(FontData::from_static(bytes).tweak(tweak)));
         let mut stack = vec![name.to_owned()];
         stack.extend(fallback.iter().cloned());
         fonts.families.insert(family, stack);
     }
-    // Sora, the heading face, lacks the Vietnamese letters with stacked diacritics (ạ ế ệ ử …);
-    // Inter at the same weight draws them, ahead of egui's fallbacks.
-    if let Some(stack) = fonts.families.get_mut(&display()) {
-        stack.insert(1, "Inter-SemiBold".to_owned());
+    // Korean, Arabic and Armenian in Arco's own drawing, right behind it.
+    nodalia_arco::scripts!(egui, fonts);
+    for (name, _) in nodalia_arco::SCRIPTS.into_iter().chain(nodalia_arco::SCRIPTS_STRONG) {
+        if let Some(data) = fonts.font_data.get_mut(name) {
+            Arc::make_mut(data).tweak.subpixel_binning = Some(false);
+        }
     }
     // The CJK face, behind everything else, from the system: only when asked for, as the font is
     // large.
@@ -392,8 +388,7 @@ impl CjkFontOverride {
     /// test can prove the font gate installed a face without faking CJK coverage or depending on
     /// the machine.
     pub(crate) fn available(lang: Lang) -> Self {
-        const INTER: &[u8] = include_bytes!("../../../assets/fonts/Inter-Variable.ttf");
-        Self::install(lang, Some(Arc::new(FontData::from_static(INTER))))
+        Self::install(lang, Some(Arc::new(FontData::from_static(nodalia_arco::UI[0]))))
     }
 
     /// The system has no face for `lang`.
@@ -438,19 +433,22 @@ pub fn cjk_font_available(lang: Lang) -> bool {
 mod tests {
     use super::*;
 
-    /// The app's bundled font set is deliberate and bounded: Inter and Sora, egui's Latin
+    /// Arco in four weights, egui's five faces, and Arco's Korean, Arabic and Armenian ones.
+    const BUNDLED_FACES: usize = 9 + nodalia_arco::SCRIPTS.len() + nodalia_arco::SCRIPTS_STRONG.len() + nodalia_arco::SCRIPTS_MONO.len();
+
+    /// The app's bundled font set is deliberate and bounded: Nodalia Arco, egui's Latin
     /// fallbacks, its small monochrome icon face and the two attributed monochrome emoji faces.
     /// The same function is used by the desktop and web builds, so this upper bound holds for both.
     #[test]
     fn production_fonts_are_latin_plus_attributed_monochrome_fallbacks() {
         let fonts = font_definitions(None);
-        for expected in ["Inter", "Inter-Medium", "Inter-SemiBold", "Sora-Display"] {
+        for expected in ["Arco", "Arco-Medium", "Arco-SemiBold", "Arco-Bold"] {
             assert!(fonts.font_data.contains_key(expected), "missing bundled face {expected}: {:?}", fonts.font_data.keys().collect::<Vec<_>>());
         }
         for fallback in ["Ubuntu-Light", "Hack", "egui-icons", "NotoEmoji-Regular", "emoji-icon-font"] {
             assert!(fonts.font_data.contains_key(fallback), "missing egui fallback {fallback}");
         }
-        assert_eq!(fonts.font_data.len(), 9, "unexpected extra faces: {:?}", fonts.font_data.keys().collect::<Vec<_>>());
+        assert_eq!(fonts.font_data.len(), BUNDLED_FACES, "unexpected extra faces: {:?}", fonts.font_data.keys().collect::<Vec<_>>());
         for family in [egui::FontFamily::Proportional, egui::FontFamily::Monospace, medium(), semibold(), display()] {
             let stack = fonts.families.get(&family).unwrap_or_else(|| panic!("family {family:?} missing"));
             assert_eq!(
@@ -470,12 +468,13 @@ mod tests {
         use egui::{FontFamily, FontId};
         const DYNAMIC_TEXT: &str = concat!(
             "What's Changed: Faster exports 🚀 and fewer bugs 🐛 — New templates 🎨, ",
-            "warnings ⚠ and a celebration 🎉 — Nodalia news: ✨ ✅ ❌ 💡 🔒"
+            "warnings ⚠ and a celebration 🎉 — Nodalia news: ✨ ✅ ❌ 💡 🔒 — ",
+            "모두 저장 · حفظ الكل · پەسەندکردن · Պահպանել"
         );
         let fonts = font_definitions(None);
         assert_eq!(
             fonts.font_data.len(),
-            9,
+            BUNDLED_FACES,
             "the coverage test is only meaningful for the bundled stack: {:?}",
             fonts.font_data.keys().collect::<Vec<_>>()
         );

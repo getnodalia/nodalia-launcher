@@ -2973,6 +2973,11 @@ dependencies = [
 ]
 
 [[package]]
+name = "nodalia-arco"
+version = "1.301.0"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=3d989dea7be34935298499a29b784ec4d9ae8a40#3d989dea7be34935298499a29b784ec4d9ae8a40"
+
+[[package]]
 name = "nodalia-assistant"
 version = "0.1.0-alpha.1"
 source = "git+https://github.com/getnodalia/nodalia-design?rev=b5378a90bc32c59e6dc5986a537f3a0938099504#b5378a90bc32c59e6dc5986a537f3a0938099504"
@@ -3088,6 +3093,7 @@ dependencies = [
  "jiff",
  "js-sys",
  "log",
+ "nodalia-arco",
  "nodalia-assistant",
  "nodalia-caption",
  "nodalia-cloud",

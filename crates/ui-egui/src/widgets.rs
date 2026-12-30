@@ -24,7 +24,7 @@ pub fn text_galley(ui: &Ui, text: &str, size: f32, family: egui::FontFamily, spa
     ui.painter().layout_job(egui::text::LayoutJob::single_section(text.to_owned(), format))
 }
 
-/// A caption: 11 px Inter medium.
+/// A caption: 11 px Arco Medium.
 pub fn caption_galley(ui: &Ui, text: &str, color: Color32) -> Arc<Galley> {
     text_galley(ui, text, theme::CAPTION_SIZE, theme::medium(), 0.0, color)
 }
@@ -643,7 +643,7 @@ pub enum Glyph {
 
 /// Paints one of the launcher's symbols with the painter, centred in `rect`.
 ///
-/// These are shapes rather than font characters: the bundled Inter and Sora faces
+/// These are shapes rather than font characters: the bundled Arco faces
 /// have no gear or refresh symbol. The app enables egui's monochrome emoji fonts for arbitrary
 /// release-note/feed text, but these fixed controls stay painter-drawn so their geometry and
 /// accessible names do not depend on font selection.

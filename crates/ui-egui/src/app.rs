@@ -1784,7 +1784,7 @@ mod tests {
         use crate::i18n::Lang;
         use egui_kittest::kittest::Queryable;
 
-        // Available: the system "has" a Chinese face. The seam's face is the real bundled Inter,
+        // Available: the system "has" a Chinese face. The seam's face is the real bundled Arco,
         // which has no CJK glyphs, so the gate can install a face without faking coverage.
         {
             let _fonts = crate::theme::CjkFontOverride::available(Lang::ZH_CN);
@@ -1793,11 +1793,10 @@ mod tests {
             open_language_picker(&mut h);
             select_chinese_in_its_settings_frame(&mut h);
             let marker = crate::theme::cjk_font(Lang::ZH_CN).expect("the seam answers with the bundled face");
-            let inter: &[u8] = include_bytes!("../../../assets/fonts/Inter-Variable.ttf");
-            assert_eq!(marker.bytes(), inter, "the available marker must be the real Inter face, not a CJK face");
+            assert_eq!(marker.bytes(), nodalia_arco::UI[0], "the available marker must be the real Arco face, not a CJK face");
 
             // Exactly one gate pass: it installs the face and draws nothing. We stop here and do
-            // not run the following pass, which would panic on missing Chinese glyphs in the Inter stand-in.
+            // not run the following pass, which would panic on missing Chinese glyphs in the Arco stand-in.
             h.step();
             {
                 let launcher = h.state().as_ref().expect("harness state");

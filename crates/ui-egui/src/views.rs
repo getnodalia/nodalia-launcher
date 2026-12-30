@@ -1,5 +1,5 @@
 //! The header, toolbar, footer, the grid of cards and the table, drawn in the Nodalia Design
-//! Language: rounded cards, hairlines, pill controls and Inter and Sora type.
+//! Language: rounded cards, hairlines, pill controls and Nodalia Arco type.
 
 use egui::{Color32, CornerRadius, FontId, Rect, RichText, Sense, Stroke, Ui, vec2};
 use nodalia_launcher_core::catalog::{DONATE_URL, GITHUB_URL, ISSUES_URL, WEBSITE_URL};
@@ -679,9 +679,9 @@ impl LauncherUi {
         let t = Tokens::get(ui.ctx());
         let now = self.backend.now();
         let mut sort_clicked = None;
-        let (title_h, tagline_h) = ui
-            .ctx()
-            .fonts_mut(|f| (f.row_height(&egui::FontId::new(TITLE_SIZE, theme::display())), f.row_height(&egui::FontId::proportional(TAGLINE_SIZE))));
+        // The heights as laid out: the layout rounds a line to whole pixels, the font's own metric doesn't.
+        let line_h = |font| ui.painter().layout_no_wrap("A".to_owned(), font, t.ink).size().y;
+        let (title_h, tagline_h) = (line_h(FontId::new(TITLE_SIZE, theme::display())), line_h(FontId::proportional(TAGLINE_SIZE)));
         // Rows are divided by hairlines across the whole table, drawn from the first cell and
         // clipped to the scroll area.
         let clip = ui.clip_rect();
