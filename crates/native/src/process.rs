@@ -652,10 +652,21 @@ fn running_executables() -> Vec<PathBuf> {
         } else {
             linux_executables()
         }
+    } else if cfg!(target_os = "freebsd") {
+        // FreeBSD ps reports the command name. procstat's binary view has the actual path,
+        // with no need to read process arguments or environments.
+        capture("/usr/bin/procstat", &["--libxo=json", "-ab"], Duration::from_secs(10)).map(|out| freebsd_executables(&out)).unwrap_or_default()
     } else {
-        // `comm=` is the full path of the executable on macOS and the BSDs, never its arguments.
+        // On macOS comm= is the executable path, never its arguments.
         capture("/bin/ps", &["-axo", "comm="], Duration::from_secs(10)).map(|out| lines_as_paths(&out)).unwrap_or_default()
     }
+}
+
+/// libxo keys binary records by PID. Paths may contain spaces and missing paths are "-".
+fn freebsd_executables(out: &str) -> Vec<PathBuf> {
+    let Ok(report) = serde_json::from_str::<serde_json::Value>(out) else { return Vec::new() };
+    let Some(processes) = report.pointer("/procstat/binary").and_then(serde_json::Value::as_object) else { return Vec::new() };
+    processes.values().filter_map(|record| record.get("pathname")?.as_str()).filter(|path| path.starts_with('/')).map(PathBuf::from).collect()
 }
 
 fn lines_as_paths(out: &str) -> Vec<PathBuf> {
@@ -814,7 +825,20 @@ mod tests {
     }
 
     #[test]
-    fn an_appimage_is_found_through_the_variable_it_was_started_with() {
+    fn procstat_matches_only_absolute_executable_paths() {
+        let report = r#"{"procstat":{"binary":{
+            "11":{"command":"torno","pathname":"/usr/local/Apps (work)/Torno/bin/torno"},
+            "12":{"command":"/tmp/torno","pathname":"-"},
+            "13":{"command":"torno"},
+            "14":{"pathname":"torno"}
+        }}}"#;
+        assert_eq!(freebsd_executables(report), [PathBuf::from("/usr/local/Apps (work)/Torno/bin/torno")]);
+        assert!(freebsd_executables("{}").is_empty());
+        assert!(freebsd_executables("truncated").is_empty());
+    }
+
+    #[test]
+    fn only_linux_treats_the_appimage_variable_as_the_running_image() {
         let dir = root("appimage");
         std::fs::create_dir_all(&dir).unwrap();
         let image = dir.join("Torno-1.0-x86_64.AppImage");
@@ -827,7 +851,9 @@ mod tests {
             .spawn()
             .unwrap();
         let _probe = Probe(child);
-        assert!(is_running(&image));
+        // The Linux runtime mounts the file. On other platforms an inherited variable
+        // must not make an unrelated executable count as the installed application.
+        assert_eq!(is_running(&image), cfg!(target_os = "linux"));
         assert!(!is_running(&dir.join("Torno-2.0-x86_64.AppImage")));
     }
 }

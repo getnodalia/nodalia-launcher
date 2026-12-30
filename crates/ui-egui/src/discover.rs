@@ -5,12 +5,13 @@
 //! surface as the grid's cards.
 //!
 //! Invariants: nothing here is invented: every row is an app of the catalog with the version and
-//! date its release really has; a click opens that app's page or the suite's list.
+//! date its release really has. Only installed apps with no active job get a quick launch button.
 
 use egui::{FontFamily, FontId, Rect, RichText, Sense, Ui, vec2};
 use nodalia_launcher_core::Suite;
 
 use crate::app::LauncherUi;
+use crate::nodui::{Action, Controls};
 use crate::settings::Filter;
 use crate::theme::{self, Tokens};
 use crate::widgets;
@@ -31,21 +32,7 @@ const NEWEST: usize = 5;
 impl LauncherUi {
     /// The apps whose newest release is the most recent, newest first.
     pub(crate) fn newest_releases(&self, limit: usize) -> Vec<&'static str> {
-        // A release whose date is unknown is listed after the dated ones, never left out.
-        let mut found: Vec<(i64, &'static str)> = self
-            .entries
-            .iter()
-            .filter(|e| self.in_filter(e, Filter::All))
-            .filter(|e| e.release().is_some())
-            .map(|e| (e.release().and_then(|r| r.published_at).unwrap_or(i64::MIN), e.app.id))
-            .collect();
-        found.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(b.1)));
-        found.into_iter().take(limit).map(|(_, id)| id).collect()
-    }
-
-    /// The installed apps, in the catalog's order.
-    pub(crate) fn installed_ids(&self) -> Vec<&'static str> {
-        self.entries.iter().filter(|e| self.in_filter(e, Filter::Installed)).map(|e| e.app.id).collect()
+        self.overview().newest.iter().copied().take(limit).collect()
     }
 
     /// Draws the Discover page: the newest release on a wide card with its picture, then the
@@ -53,7 +40,14 @@ impl LauncherUi {
     pub(crate) fn discover(&mut self, ui: &mut Ui) {
         let t = Tokens::get(ui.ctx());
         ui.add_space(4.0);
-        ui.label(RichText::new(tl!("Discover")).font(FontId::new(30.0, theme::display())).color(t.ink_strong));
+        ui.horizontal(|ui| {
+            ui.label(RichText::new(tl!("Discover")).font(FontId::new(30.0, theme::display())).color(t.ink_strong));
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                if ui.available_width() >= 160.0 && palette_button(&mut self.controls, ui, &t) {
+                    self.dialog = Some(crate::app::Dialog::Palette { query: String::new(), selected: 0 });
+                }
+            });
+        });
         ui.add_space(12.0);
         let updates = self.count(Filter::Updates);
         if updates > 0 {
@@ -65,7 +59,8 @@ impl LauncherUi {
             self.lead_card(ui, &t, lead);
             ui.add_space(28.0);
         }
-        let installed = self.installed_ids();
+        let overview = self.overview();
+        let installed = &overview.installed;
         self.section(ui, &t, tl!("Continue"));
         if installed.is_empty() {
             ui.label(RichText::new(tl!("Nothing installed yet")).size(14.0).color(t.muted));
@@ -77,15 +72,16 @@ impl LauncherUi {
         });
         ui.add_space(28.0);
         self.section(ui, &t, tl!("New releases"));
-        let code = crate::i18n::current().code();
-        let rest: Vec<&'static str> = newest.iter().skip(1).copied().collect();
+        let rest = newest.get(1..).unwrap_or_default();
         tiles(ui, rest.len(), 330.0, NEWS_TILE_H, |ui, i, rect| {
             let id = rest[i];
-            let (detail, what) = self
-                .entry(id)
-                .and_then(|e| e.release())
-                .map(|r| (release_line(r), excerpt(&crate::notes::normalise(&r.notes, code))))
-                .unwrap_or_default();
+            let detail = self.entry(id).and_then(|e| e.release()).map(release_line).unwrap_or_default();
+            let mut what = self.release_excerpt(id);
+            if what.is_empty()
+                && let Some(entry) = self.entry(id)
+            {
+                what = crate::i18n::tr_ctx(crate::i18n::current(), id, entry.app.tagline).to_owned();
+            }
             self.app_tile(ui, &t, ("news", id), rect, detail, what);
         });
         ui.add_space(28.0);
@@ -95,16 +91,32 @@ impl LauncherUi {
         ui.add_space(24.0);
     }
 
+    /// Reuse the localised summary between Discover and News. The next release event
+    /// evicts it even if the publisher only changed the notes and kept the same tag.
+    pub(crate) fn release_excerpt(&mut self, id: &'static str) -> String {
+        let lang = crate::i18n::current();
+        if let Some((cached, text)) = self.excerpts.get(id)
+            && *cached == lang
+        {
+            return text.clone();
+        }
+        let Some(release) = self.entry(id).and_then(|e| e.release()) else { return String::new() };
+        let text = excerpt(&crate::notes::normalise(&release.notes, lang.code()));
+        self.excerpts.insert(id, (lang, text.clone()));
+        text
+    }
+
     /// The newest release, wide: the app's icon and name, the version and the first change, the
     /// app's own buttons, and its main picture where the window has the room. The card wears a flat
     /// wash of the app's colour.
     fn lead_card(&mut self, ui: &mut Ui, t: &Tokens, id: &'static str) {
-        let Some(entry) = self.entry(id).cloned() else { return };
+        let Some(entry) = self.snapshot(id) else { return };
         let app = entry.app;
         let (rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), LEAD_H), Sense::click());
         let colour = theme::rgb(app.color);
         let lift = ui.ctx().animate_bool_with_time(ui.scope_id().with("lead-hover"), resp.hovered(), if self.reduce_motion { 0.0 } else { 0.2 });
         ui.painter().rect_filled(rect, theme::R_PANEL, t.panel.lerp_to_gamma(colour, if t.dark { 0.14 } else { 0.10 } + 0.04 * lift));
+        widgets::focus_ring(ui, &resp, theme::R_PANEL, t);
         resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, crate::i18n::fmt(tl!("{name} details"), &[("name", app.name)])));
         if resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
             self.detail = Some(id.to_string());
@@ -115,6 +127,7 @@ impl LauncherUi {
         let shot = nodalia_launcher_core::details::AppDetails::by_id(id).and_then(|d| d.shots.first().map(|s| s.stem(dark)));
         let pad = 28.0;
         let mut text_right = rect.right() - pad;
+        let mut show_inline_icon = true;
         if let Some(stem) = shot.filter(|_| rect.width() >= 760.0) {
             let asked = egui::Id::unique(("lead-picture", id, dark));
             if !ui.ctx().data_mut(|d| std::mem::replace(d.get_temp_mut_or_default::<bool>(asked), true)) {
@@ -127,9 +140,10 @@ impl LauncherUi {
                     egui::Image::new(src).corner_radius(theme::R_BOX).alt_text(app.name).paint_at(ui, pic);
                 }
                 None => {
-                    ui.painter().rect_filled(pic, theme::R_BOX, t.bg.gamma_multiply(0.35));
                     if let Some(icon) = crate::icons::app_image(ui.ctx(), id, true) {
-                        icon.paint_at(ui, Rect::from_center_size(pic.center(), vec2(72.0, 72.0)));
+                        // One large product icon stands in for an unavailable preview.
+                        icon.paint_at(ui, Rect::from_center_size(pic.center(), vec2(156.0, 156.0)));
+                        show_inline_icon = false;
                     }
                 }
             }
@@ -143,10 +157,10 @@ impl LauncherUi {
         widgets::caption(ui, tl!("Newest release"), t.app_ink(app));
         ui.add_space(8.0);
         ui.horizontal(|ui| {
-            if let Some(icon) = crate::icons::app_image(ui.ctx(), id, true) {
+            if show_inline_icon && let Some(icon) = crate::icons::app_image(ui.ctx(), id, true) {
                 ui.add(icon.fit_to_exact_size(vec2(56.0, 56.0)));
+                ui.add_space(6.0);
             }
-            ui.add_space(6.0);
             ui.vertical(|ui| {
                 ui.spacing_mut().item_spacing.y = 0.0;
                 ui.add(egui::Label::new(widgets::heading(app.name, 30.0, t.ink_strong)).selectable(false).truncate());
@@ -155,8 +169,10 @@ impl LauncherUi {
             });
         });
         ui.add_space(8.0);
-        let what = entry.release().map(|r| excerpt(&crate::notes::normalise(&r.notes, crate::i18n::current().code()))).filter(|w| !w.is_empty());
-        let what = what.unwrap_or_else(|| crate::i18n::tr_ctx(crate::i18n::current(), app.id, app.tagline).to_string());
+        let mut what = self.release_excerpt(id);
+        if what.is_empty() {
+            what = crate::i18n::tr_ctx(crate::i18n::current(), app.id, app.tagline).to_string();
+        }
         crate::card_parts::blurb(ui, &what, t.ink, 2);
         let status = entry.status(self.platform, self.caps.manage_apps);
         let width = inner.width().min(380.0);
@@ -168,15 +184,21 @@ impl LauncherUi {
     /// One app on a tile: its icon, its name, `detail` (a version, a date) and, on a taller tile,
     /// `what` changed. A click opens its page.
     fn app_tile(&mut self, ui: &mut Ui, t: &Tokens, (section, id): (&'static str, &'static str), rect: Rect, detail: String, what: String) {
-        let Some(app) = self.entry(id).map(|e| e.app) else { return };
-        let resp = ui.interact(rect, ui.scope_id().with(("tile", section, id)), Sense::click());
+        let Some(entry) = self.entry(id) else { return };
+        let app = entry.app;
+        let quick = section == "continue" && self.caps.manage_apps && entry.installed.is_some() && entry.job.is_none() && rect.width() >= 176.0;
+        let mut details = rect;
+        if quick {
+            details.set_right(rect.right() - 50.0);
+        }
+        let resp = ui.interact(details, ui.scope_id().with(("tile", section, id)), Sense::click());
         tile_chrome(ui, t, rect, &resp, Some(theme::rgb(app.color)));
         let icon = Rect::from_min_size(rect.min + vec2(14.0, (rect.height() - TILE_ICON) / 2.0), vec2(TILE_ICON, TILE_ICON));
         if let Some(image) = crate::icons::app_image(ui.ctx(), id, true) {
             image.paint_at(ui, icon);
         }
         let left = icon.right() + 12.0;
-        let room = (rect.right() - 14.0 - left).max(0.0);
+        let room = (details.right() - 10.0 - left).max(0.0);
         let rows: Vec<(String, FontId, egui::Color32)> = [
             Some((app.name.to_string(), FontId::new(15.0, theme::semibold()), t.ink_strong)),
             (!what.is_empty()).then(|| (what, FontId::new(13.0, FontFamily::Proportional), t.ink)),
@@ -198,6 +220,9 @@ impl LauncherUi {
         if resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
             self.detail = Some(id.to_string());
         }
+        if quick && quick_launch(&mut self.controls, ui, t, rect, app) {
+            self.launch_app(id);
+        }
     }
 
     /// One suite on a tile: its name, how many apps it holds and their icons; a click shows them.
@@ -210,10 +235,10 @@ impl LauncherUi {
         ui.painter().galley(egui::pos2(rect.right() - 16.0 - count_w, rect.top() + 17.0), count, t.faint);
         let name = one_line(ui, label.to_string(), FontId::new(17.0, theme::display()), t.ink_strong, (rect.width() - 44.0 - count_w).max(0.0));
         ui.painter().galley(rect.min + vec2(16.0, 14.0), name, t.ink_strong);
-        let ids: Vec<&'static str> =
-            self.entries.iter().filter(|e| e.app.suite == suite && self.in_filter(e, Filter::All)).map(|e| e.app.id).collect();
+        let overview = self.overview();
+        let Some(ids) = overview.suites.get(&suite) else { return };
         let mut x = rect.left() + 16.0;
-        for id in ids {
+        for &id in ids {
             let slot = Rect::from_min_size(egui::pos2(x, rect.bottom() - 16.0 - 30.0), vec2(30.0, 30.0));
             if slot.right() > rect.right() - 16.0 {
                 break;
@@ -241,27 +266,26 @@ impl LauncherUi {
             ui.label(RichText::new(tl!("No release published yet")).color(t.muted));
             return;
         }
-        let code = crate::i18n::current().code();
+        let keep = widgets::keep_offscreen(ui);
         self.rows_panel(ui, &t, |this, ui| {
             for id in ids {
-                let Some(r) = this.entry(id).and_then(|e| e.release()) else { continue };
-                let version = r.version.as_ref().map_or_else(|| r.tag.clone(), |v| v.to_string());
-                let detail = match r.published_at {
-                    Some(at) => format!("{version} · {}", crate::views::date_text(at)),
-                    None => version,
-                };
-                let excerpt = excerpt(&crate::notes::normalise(&r.notes, code));
-                this.news_row(ui, &t, id, detail, excerpt);
+                let (rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), NEWS_ROW_H), Sense::click());
+                if keep || ui.is_rect_visible(rect) {
+                    this.news_row(ui, &t, id, rect, resp);
+                }
             }
         });
         ui.add_space(24.0);
     }
 
     /// One release: the app's icon and name, its version and date, and what changed.
-    fn news_row(&mut self, ui: &mut Ui, t: &Tokens, id: &'static str, detail: String, excerpt: String) {
-        let Some(app) = self.entry(id).map(|e| e.app) else { return };
-        let (rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), NEWS_ROW_H), Sense::click());
+    fn news_row(&mut self, ui: &mut Ui, t: &Tokens, id: &'static str, rect: Rect, resp: egui::Response) {
+        let Some(entry) = self.entry(id) else { return };
+        let app = entry.app;
+        let detail = entry.release().map(release_line).unwrap_or_default();
+        let excerpt = self.release_excerpt(id);
         self.row_chrome(ui, t, rect, &resp);
+        widgets::focus_ring(ui, &resp, theme::R_CONTROL, t);
         let icon = Rect::from_center_size(egui::pos2(rect.left() + 12.0 + ICON / 2.0, rect.center().y), vec2(ICON, ICON));
         if let Some(image) = crate::icons::app_image(ui.ctx(), id, true) {
             image.paint_at(ui, icon);
@@ -321,6 +345,39 @@ impl LauncherUi {
     }
 }
 
+/// The title bar shortcut also works on touch devices without a keyboard.
+fn palette_button(controls: &mut Controls, ui: &mut Ui, t: &Tokens) -> bool {
+    let label = tl!("Search apps and commands");
+    let size = vec2(ui.available_width().min(326.0), theme::CONTROL_H);
+    let (resp, clicked) = controls.show(ui, "", Action::Search, label, size);
+    let rect = resp.rect;
+    let p = ui.painter();
+    crate::icons::fixed_symbol(p, rect.left_center() + vec2(18.0, 0.0), 18.0, "search", t.muted, t.accent);
+    let shortcut = crate::platform_label("Ctrl+K", "⌘K");
+    let key = p.layout_no_wrap(shortcut, FontId::new(12.0, theme::medium()), t.faint);
+    let width = rect.width() - 62.0 - key.size().x;
+    let key_rect = Rect::from_center_size(rect.right_center() - vec2(key.size().x * 0.5 + 14.0, 0.0), key.size() + vec2(12.0, 6.0));
+    p.rect_filled(key_rect, theme::R_SMALL, t.control);
+    p.galley(key_rect.center() - key.size() / 2.0, key, t.muted);
+    let name = one_line(ui, label.to_owned(), FontId::proportional(13.5), t.muted, width);
+    p.galley(rect.left_center() + vec2(34.0, -name.size().y * 0.5), name, t.muted);
+    crate::nodui::hint(resp, label);
+    clicked
+}
+
+/// Keep Open and Details disjoint. Both are reachable by keyboard and assistive technology.
+fn quick_launch(controls: &mut Controls, ui: &mut Ui, t: &Tokens, tile: Rect, app: &nodalia_launcher_core::SuiteApp) -> bool {
+    let c = tile.right_center() - vec2(28.0, 0.0);
+    let hit = Rect::from_center_size(c, vec2(theme::CONTROL_H, theme::CONTROL_H));
+    let label = format!("{} {}", tl!("Open"), app.name);
+    let mut child = ui.new_child(egui::UiBuilder::new().id_salt(("quick-launch", app.id)).max_rect(hit));
+    let (resp, clicked) = controls.show(&mut child, app.id, Action::QuickLaunch, &label, hit.size());
+    let ink = if resp.hovered() || resp.has_focus() { t.on_accent } else { t.accent_ink };
+    crate::icons::symbol(ui.painter(), c, 18.0, "play", ink, ink);
+    crate::nodui::hint(resp, &label);
+    clicked
+}
+
 /// A release in one line: its version and the day it came out.
 fn release_line(r: &nodalia_launcher_core::Release) -> String {
     let version = r.version.as_ref().map_or_else(|| r.tag.clone(), |v| v.to_string());
@@ -348,9 +405,13 @@ fn tiles(ui: &mut Ui, n: usize, min_w: f32, h: f32, mut tile: impl FnMut(&mut Ui
     let w = (width - (cols as f32 - 1.0) * TILE_GAP) / cols as f32;
     let rows = n.div_ceil(cols);
     let (area, _) = ui.allocate_exact_size(vec2(width, rows as f32 * h + (rows as f32 - 1.0) * TILE_GAP), Sense::hover());
+    let keep = widgets::keep_offscreen(ui);
     for i in 0..n {
         let min = area.min + vec2((i % cols) as f32 * (w + TILE_GAP), (i / cols) as f32 * (h + TILE_GAP));
-        tile(ui, i, Rect::from_min_size(min, vec2(w, h)));
+        let rect = Rect::from_min_size(min, vec2(w, h));
+        if keep || ui.is_rect_visible(rect) {
+            tile(ui, i, rect);
+        }
     }
 }
 
@@ -363,16 +424,21 @@ fn tile_chrome(ui: &Ui, t: &Tokens, rect: Rect, resp: &egui::Response, colour: O
         (false, _) => t.panel,
     };
     ui.painter().rect(rect, theme::R_PANEL, fill, t.hairline(), egui::StrokeKind::Inside);
+    widgets::focus_ring(ui, resp, theme::R_PANEL, t);
 }
 
 /// The first line of what changed: the first line of the notes that is not a heading, with the
 /// list bullet and the Markdown marks taken off.
 fn excerpt(notes: &str) -> String {
+    use crate::notes::{Line, classify};
     notes
         .lines()
-        .map(str::trim)
-        .find(|l| !l.is_empty() && !l.starts_with('#') && !l.starts_with('|') && !l.starts_with("Sumas"))
-        .map(|l| l.trim_start_matches(['-', '*', ' ']).replace(['*', '`'], ""))
+        .find_map(|line| match classify(line) {
+            Line::Bullet(text, _) | Line::Text(text) if !text.starts_with('|') && !text.starts_with("Sumas") => {
+                Some(text.trim_start_matches(['-', '*', ' ']).replace(['*', '`'], ""))
+            }
+            _ => None,
+        })
         .unwrap_or_default()
 }
 
@@ -383,6 +449,7 @@ mod tests {
     #[test]
     fn the_excerpt_skips_headings_and_marks() {
         assert_eq!(excerpt("### Fixes\n\n- **False \"running\".** The launcher `now` counts."), "False \"running\". The launcher now counts.");
+        assert_eq!(excerpt("- Faster previews in https://github.com/getnodalia/x/pull/42"), "Faster previews");
         assert_eq!(excerpt(""), "");
         assert_eq!(excerpt("## Only a heading"), "");
     }

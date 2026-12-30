@@ -44,7 +44,10 @@ or system tray.
   app, Windows MSI).
 - **Always at hand.** Open any app from one window, or from the tray and menu-bar icon. On Linux
   its menu also shows in the desktop's top bar over D-Bus.
-- **Native.** egui on wgpu. No Electron, no web view.
+- **Native.** [NodUI](https://github.com/getnodalia/nodui) on wgpu. The reactive catalog drives discovery,
+  search, the sidebar, the grid, the table and download order. NodUI retains the main Open,
+  Install and Download buttons, quick launch and the command shortcut between frames.
+  Its egui-compatible host supplies windowing, text input, menus, dialogs and accessibility.
 
 Every download comes only from Nodalia's release pages on GitHub and is verified against its
 published SHA-256 before it is installed. A running app is never replaced.

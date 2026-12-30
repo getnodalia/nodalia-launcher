@@ -1,6 +1,6 @@
 [package]
 name = "nodalia-launcher-ui-egui"
-description = "Nodalia Launcher's egui interface, shared by the desktop and web builds"
+description = "Nodalia Launcher's NodUI interface, shared by the desktop and web builds"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -11,6 +11,8 @@ publish = false
 workspace = true
 
 [dependencies]
+nodui-core = { workspace = true }
+nodui-host = { workspace = true }
 nodalia-launcher-core = { workspace = true }
 egui = { workspace = true }
 nodalia-caption = { workspace = true }

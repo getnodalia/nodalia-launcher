@@ -507,7 +507,10 @@ mod tests {
             let pos = |c: char| glyphs.iter().find(|g| g.chr == c).map(|g| g.pos.y);
             // `pos.y` is the baseline before the nudge (which moves the ink, not `pos`).
             if let (Some(latin), Some(cjk)) = (pos('A'), pos(sample)) {
-                let rendered = cjk + y_offset_factor * size;
+                // Only ink drawn by the fallback gets its offset. Arco itself now covers
+                // the Georgian and Hebrew samples, even if a system face is installed.
+                let in_arco = FontRef::from_index(BODY_FONT, 0).unwrap().charmap().map(sample).is_some();
+                let rendered = if in_arco { cjk } else { cjk + y_offset_factor * size };
                 assert!((rendered - latin).abs() < 1.0, "{}: latin {latin}, cjk {rendered}, nudge {y_offset_factor}", lang.code());
             }
         }

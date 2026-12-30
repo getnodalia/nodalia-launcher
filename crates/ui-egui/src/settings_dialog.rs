@@ -175,49 +175,45 @@ impl LauncherUi {
                 });
                 ui.vertical(|ui| {
                     ui.set_width(ui.available_width());
-                    self.scrolling_sections(ui, host, t, bottom);
+                    self.scrolling_sections(ui, host, bottom);
                 });
             });
         } else {
-            egui::ScrollArea::horizontal()
-                .id_salt("settings-chips")
-                .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden)
-                .show(ui, |ui| {
-                    ui.horizontal(|ui| {
-                        ui.spacing_mut().item_spacing.x = 6.0;
-                        for s in &sections {
-                            let selected = self.settings_section == *s;
-                            let label = s.label();
-                            let font = egui::FontId::new(13.0, theme::medium());
-                            let w = ui.fonts_mut(|f| f.layout_no_wrap(label.to_string(), font.clone(), t.ink)).size().x + 24.0;
-                            let (rect, resp) = ui.allocate_exact_size(vec2(w, 30.0), egui::Sense::click());
-                            let (fill, ink) = if selected {
-                                (t.accent_wash, t.accent_ink)
-                            } else if resp.hovered() {
-                                (t.control_hover, t.ink)
-                            } else {
-                                (t.control, t.muted)
-                            };
-                            ui.painter().rect_filled(rect, theme::R_PILL, fill);
-                            ui.painter().text(rect.center(), egui::Align2::CENTER_CENTER, label, font, ink);
-                            resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::Button, true, selected, label));
-                            if resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
-                                self.settings_section = *s;
-                            }
+            crate::nodui::strip(ui, "settings-chips", |ui| {
+                ui.horizontal(|ui| {
+                    ui.spacing_mut().item_spacing.x = 6.0;
+                    for s in &sections {
+                        let selected = self.settings_section == *s;
+                        let label = s.label();
+                        let font = egui::FontId::new(13.0, theme::medium());
+                        let w = ui.fonts_mut(|f| f.layout_no_wrap(label.to_string(), font.clone(), t.ink)).size().x + 24.0;
+                        let (rect, resp) = ui.allocate_exact_size(vec2(w, 30.0), egui::Sense::click());
+                        let (fill, ink) = if selected {
+                            (t.accent_wash, t.accent_ink)
+                        } else if resp.hovered() {
+                            (t.control_hover, t.ink)
+                        } else {
+                            (t.control, t.muted)
+                        };
+                        ui.painter().rect_filled(rect, theme::R_PILL, fill);
+                        ui.painter().text(rect.center(), egui::Align2::CENTER_CENTER, label, font, ink);
+                        resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::Button, true, selected, label));
+                        if resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
+                            self.settings_section = *s;
                         }
-                    });
+                    }
                 });
+            });
             ui.add_space(8.0);
-            self.scrolling_sections(ui, host, t, bottom);
+            self.scrolling_sections(ui, host, bottom);
         }
     }
 
-    /// The sections in a scroll area that ends at `bottom`, its bar in the brand colour.
-    fn scrolling_sections(&mut self, ui: &mut Ui, host: &mut dyn Host, t: &Tokens, bottom: f32) {
+    /// The sections scroll below the fixed header.
+    fn scrolling_sections(&mut self, ui: &mut Ui, host: &mut dyn Host, bottom: f32) {
         let height = (bottom - ui.cursor().top()).max(80.0);
-        let saved = sheet::accent_scroll(ui, t, t.accent);
-        egui::ScrollArea::vertical().id_salt("settings-body").max_height(height).auto_shrink([false, false]).show(ui, |ui| {
-            *ui.visuals_mut() = saved;
+        let area = egui::ScrollArea::vertical().id_salt("settings-body").max_height(height);
+        sheet::scroll(ui, area, true, |ui| {
             ui.set_width(ui.available_width());
             self.section_body(ui, host);
         });

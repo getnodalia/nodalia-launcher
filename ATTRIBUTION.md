@@ -10,7 +10,7 @@ license file next to them.
 
 | Path | Title | Author | Source | License |
 |---|---|---|---|---|
-| `assets/brand/` (all files) | The Nodalia mark and wordmarks, and their tray / menu-bar renders | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/logo/`, identical to `nodalia-web`'s `assets/`; the PNG renders are made from the SVGs unmodified | MIT OR Apache-2.0 |
+| `assets/brand/` (all files) | The Nodalia mark and wordmarks, and their tray / menu-bar renders | The Nodalia contributors | [Nodalia Arco brand originals](https://github.com/getnodalia/foundation/tree/e511df343e346e5fba29d2f6377e296996760975/brand/logo/), with PNG renders of the unmodified SVGs | MIT OR Apache-2.0 |
 | `assets/app-icon/` (all files) | Nodalia Launcher app icon: the Nodalia mark on its dark tile | The Nodalia contributors | Rendered from `assets/brand/nodalia-mark.svg` by `packaging/icons.sh` and `cargo xtask ico` / `cargo xtask icns` | MIT OR Apache-2.0 |
 | `packaging/macos/dmg/` (all files) | macOS DMG window background and layout | The Nodalia contributors | Original work, see [`packaging/macos/dmg/README.md`](packaging/macos/dmg/README.md); drawn with `draw_background.py` in nodalia-design's DMG-window layout | MIT OR Apache-2.0 |
 | `nodalia-arco` (Cargo dependency, no file here) | Nodalia Arco and Arco Mono, with their Korean, Arabic and Armenian faces (the interface) | Nodalia contributors | [nodalia-design](https://github.com/getnodalia/nodalia-design) `packages/typography/arco`, from foundation `nodalia/fonts` | OFL-1.1 |
@@ -25,35 +25,179 @@ license file next to them.
 
 ## Nodalia app icons
 
-The launcher shows each app with that app's own icon. They are copied from the Nodalia brand set
-(which collects each app's repository), downscaled to 128 px. Refresh them from there, never
-redraw them.
+The 128 px tiles are rendered from the [Nodalix system artwork](https://github.com/getnodalia/foundation/tree/e511df343e346e5fba29d2f6377e296996760975/brand/app-icons/linux-theme/)
+in Foundation, including each tile's original transparent margin and shadow. Match each
+catalog bundle ID to its SVG in that directory.
 
 | Path | Title | Author | Source | License |
 |---|---|---|---|---|
-| `assets/app-icons/letra.png` | Letra app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/celdas.png` | Celdas app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/lamina.png` | Lamina app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/papel.png` | Papel app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/buzon.png` | Buzon app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/hito.png` | Hito app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/agora.png` | Agora app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/lienzo.png` | Lienzo app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/pluma.png` | Pluma app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/pliego.png` | Pliego app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/luz.png` | Luz app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/toma.png` | Toma app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/pulso.png` | Pulso app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/anima.png` | Anima app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/trama.png` | Trama app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/forja.png` | Forja app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/torno.png` | Torno app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/vortia.png` | Vortia app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/vinilo.png` | Vinilo app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/brujula.png` | Brujula app icon, 128 px | The Nodalia contributors | [`getnodalia/foundation`](https://github.com/getnodalia/foundation) `brand/app-icons/` (each app's repository is the source), downscaled | MIT OR Apache-2.0 |
-| `assets/app-icons/codigo.png` | Codigo app icon, 128 px | The Nodalia contributors | [`getnodalia/codigo`](https://github.com/getnodalia/codigo) `assets/icons/hicolor/128x128/apps/dev.danielmiguelt.Codigo.png` (the app's icon: a public-domain portrait of Alan Turing), unchanged | MIT OR Apache-2.0 |
-| `assets/app-icons/orbe.png` | Orbe app icon, 128 px | The Nodalia contributors | [`getnodalia/orbe`](https://github.com/getnodalia/orbe) `assets/icons/hicolor/128x128/apps/dev.danielmiguelt.Orbe.png` (the app's icon: a public-domain portrait of John von Neumann), unchanged | MIT OR Apache-2.0 |
-| `assets/app-icons/circuito.png` | Circuito app icon, 128 px | The Nodalia contributors | [`getnodalia/circuito`](https://github.com/getnodalia/circuito) `assets/icons/hicolor/128x128/apps/dev.danielmiguelt.Circuito.png` (the app's icon: a public-domain portrait of Gustav Kirchhoff), unchanged | MIT OR Apache-2.0 |
-| `assets/app-icons/abaco.png` | Abaco app icon, 128 px | The Nodalia contributors | [`getnodalia/abaco`](https://github.com/getnodalia/abaco) `assets/icons/hicolor/128x128/apps/dev.danielmiguelt.Abaco.png` (the app's icon: a public-domain portrait of Carl Friedrich Gauss), unchanged | MIT OR Apache-2.0 |
-| `assets/app-icons/relieve.png` | Relieve app icon, 128 px | The Nodalia contributors | [`getnodalia/relieve`](https://github.com/getnodalia/relieve) `assets/icons/hicolor/128x128/apps/dev.danielmiguelt.Relieve.png` (the app's icon: a public-domain portrait of Michelangelo), unchanged | MIT OR Apache-2.0 |
+| `assets/app-icons/letra.png` | Letra app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Letra.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/celdas.png` | Celdas app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Celdas.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/lamina.png` | Lamina app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Lamina.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/papel.png` | Papel app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Papel.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/buzon.png` | Buzon app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Buzon.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/hito.png` | Hito app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Hito.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/agora.png` | Agora app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Agora.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/lienzo.png` | Lienzo app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Lienzo.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/pluma.png` | Pluma app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Pluma.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/pliego.png` | Pliego app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Pliego.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/luz.png` | Luz app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Luz.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/toma.png` | Toma app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Toma.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/pulso.png` | Pulso app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Pulso.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/anima.png` | Anima app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Anima.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/trama.png` | Trama app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Trama.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/forja.png` | Forja app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Forja.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/torno.png` | Torno app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Torno.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/vortia.png` | Vortia app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Vortia.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/vinilo.png` | Vinilo app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Vinilo.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/brujula.png` | Brujula app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Brujula.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/codigo.png` | Codigo app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Codigo.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/orbe.png` | Orbe app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Orbe.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/circuito.png` | Circuito app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Circuito.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/abaco.png` | Abaco app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Abaco.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/relieve.png` | Relieve app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Relieve.svg` | MIT OR Apache-2.0 |
 | `assets/screens/<app>/*.jpg` | Screenshots of each Nodalia app on its details page, 1200×750, light and dark | The Nodalia contributors | Screenshots of the running apps, taken from [`getnodalia/nodalia-web`](https://github.com/getnodalia/nodalia-web) `assets/screens/` and each app's `docs/screenshots/`, normalised with `scripts/make-screen.py`; they show only Nodalia apps and original or openly licensed sample content | MIT OR Apache-2.0 |
+
+## Nodalia Arco 1.250, Arco Mono 1.310
+
+Interface typefaces by The Nodalia Project Authors. [Foundation](https://github.com/getnodalia/foundation/tree/0c41421d1a217f16a18f9a32880b49d112cf9420/fonts) supplies the static UI and monospace fonts under SIL OFL 1.1. Include the following licence with redistributed application assets.
+
+Copyright 2026 The Nodalia Project Authors (https://github.com/getnodalia/foundation)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION AND CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+## Nodalia Emoji 1.0
+
+Nodalia Emoji 1.0 by The Nodalia Project Authors uses the same SIL OFL 1.1 licence as Arco. The [Nodalia Design adapter](https://github.com/getnodalia/nodalia-design/tree/e115cb22e4e54606663efa1d3e023f11930dbf6b/packages/gtk/crate/fonts/nodalia-emoji) bundles the Foundation colour font. Keep the OFL and Unicode data notices with the distributed fonts.
+
+UNICODE LICENSE V3
+
+COPYRIGHT AND PERMISSION NOTICE
+
+Copyright © 2001-2024 Unicode, Inc.
+
+NOTICE TO USER: Carefully read the following legal agreement. BY
+DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
+SOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT
+DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of data files and any associated documentation (the "Data Files") or
+software and any associated documentation (the "Software") to deal in the
+Data Files or Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, and/or sell
+copies of the Data Files or Software, and to permit persons to whom the
+Data Files or Software are furnished to do so, provided that either (a)
+this copyright and permission notice appear with all copies of the Data
+Files or Software, or (b) this copyright and permission notice appear in
+associated Documentation.
+
+THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF
+THIRD PARTY RIGHTS.
+
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE
+BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,
+OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA
+FILES OR SOFTWARE.
+
+Except as contained in this notice, the name of a copyright holder shall
+not be used in advertising or otherwise to promote the sale, use or other
+dealings in these Data Files or Software without prior written
+authorization of the copyright holder.
+
+SPDX-License-Identifier: Unicode-3.0

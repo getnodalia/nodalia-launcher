@@ -20,6 +20,7 @@ mod accounts;
 mod app;
 mod bar;
 mod card_parts;
+mod catalog;
 #[cfg(not(target_arch = "wasm32"))]
 mod cjk_font;
 mod details;
@@ -32,6 +33,7 @@ mod local_time;
 pub mod menu;
 pub mod model;
 mod motion;
+mod nodui;
 mod notes;
 mod palette;
 pub mod settings;

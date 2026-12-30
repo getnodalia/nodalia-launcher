@@ -641,99 +641,25 @@ pub enum Glyph {
     PinFilled,
 }
 
-/// Paints one of the launcher's symbols with the painter, centred in `rect`.
-///
-/// These are shapes rather than font characters: the bundled Arco faces
-/// have no gear or refresh symbol. The app enables egui's monochrome emoji fonts for arbitrary
-/// release-note/feed text, but these fixed controls stay painter-drawn so their geometry and
-/// accessible names do not depend on font selection.
+/// Keep the outline for an unpinned app and the solid NDL drawing for a pinned one.
 pub fn paint_glyph(p: &egui::Painter, rect: Rect, glyph: Glyph, color: Color32) {
-    p.extend(glyph_shapes(rect, glyph, color));
-}
-
-/// The shapes [`paint_glyph`] draws for `glyph`, centred in `rect`.
-///
-/// Separated from painting so a test can inspect the actual geometry: every shape must stay
-/// inside the button it belongs to, at both control sizes.
-fn glyph_shapes(rect: Rect, glyph: Glyph, color: Color32) -> Vec<egui::Shape> {
-    let m = rect.center();
-    match glyph {
-        Glyph::Pause => [-3.0, 3.0]
-            .into_iter()
-            .map(|dx| egui::Shape::rect_filled(Rect::from_center_size(m + vec2(dx, 0.0), vec2(2.5, 10.0)), CornerRadius::ZERO, color))
-            .collect(),
-        Glyph::Close => {
-            let s = 4.5;
-            vec![
-                egui::Shape::line_segment([m + vec2(-s, -s), m + vec2(s, s)], Stroke::new(1.5, color)),
-                egui::Shape::line_segment([m + vec2(-s, s), m + vec2(s, -s)], Stroke::new(1.5, color)),
-            ]
+    let side = (rect.width().min(rect.height()) - 2.0).clamp(0.0, 19.0);
+    let name = match glyph {
+        Glyph::Pause => "pause",
+        Glyph::Close => "close",
+        Glyph::Menu => "menu",
+        Glyph::Refresh => "refresh",
+        Glyph::Lock => "lock",
+        Glyph::Grip => "drag-handle",
+        Glyph::Pin | Glyph::PinFilled => "bookmark",
+    };
+    if glyph == Glyph::Pin {
+        use nodalia_theme::icons;
+        if let Some(icon) = icons::get(name) {
+            icons::paint(p, Rect::from_center_size(rect.center(), vec2(side, side)), icon, icons::Style::regular(color));
         }
-        Glyph::Menu => [-4.5, 0.0, 4.5]
-            .into_iter()
-            .map(|dy| egui::Shape::line_segment([m + vec2(-6.0, dy), m + vec2(6.0, dy)], Stroke::new(1.6, color)))
-            .collect(),
-        Glyph::Refresh => {
-            let stroke = Stroke::new(1.5, color);
-            let radius = 6.0;
-            let start = -std::f32::consts::FRAC_PI_2;
-            let points: Vec<egui::Pos2> = (0..=12)
-                .map(|i| {
-                    let angle = start + std::f32::consts::TAU * 0.78 * i as f32 / 12.0;
-                    m + vec2(angle.cos(), angle.sin()) * radius
-                })
-                .collect();
-            let tip = m + vec2(start.cos(), start.sin()) * radius;
-            vec![
-                egui::Shape::line(points, stroke),
-                egui::Shape::convex_polygon(vec![tip + vec2(-2.4, -0.6), tip + vec2(1.6, -3.0), tip + vec2(1.2, 1.8)], color, Stroke::NONE),
-            ]
-        }
-        Glyph::Lock => {
-            let stroke = Stroke::new(1.4, color);
-            vec![
-                egui::Shape::line(
-                    vec![m + vec2(-3.0, -1.0), m + vec2(-3.0, -5.0), m + vec2(0.0, -6.0), m + vec2(3.0, -5.0), m + vec2(3.0, -1.0)],
-                    stroke,
-                ),
-                egui::Shape::rect_stroke(
-                    Rect::from_min_max(m + vec2(-5.0, -1.0), m + vec2(5.0, 6.0)),
-                    CornerRadius::ZERO,
-                    stroke,
-                    egui::StrokeKind::Inside,
-                ),
-                egui::Shape::line_segment([m + vec2(0.0, 1.0), m + vec2(0.0, 3.5)], stroke),
-            ]
-        }
-        Glyph::Grip => {
-            let mut shapes = Vec::with_capacity(6);
-            for (dx, dy) in [(-3.0, -3.5), (3.0, -3.5), (-3.0, 0.0), (3.0, 0.0), (-3.0, 3.5), (3.0, 3.5)] {
-                shapes.push(egui::Shape::circle_filled(m + vec2(dx, dy), 1.35, color));
-            }
-            shapes
-        }
-        Glyph::Pin | Glyph::PinFilled => {
-            // Bookmark ribbon with a V cut at the bottom — reads clearly at CONTROL_H.
-            let half_w = 4.2;
-            let top = m.y - 6.5;
-            let notch_y = m.y + 3.0;
-            let tip = egui::pos2(m.x, m.y + 6.5);
-            let left = m.x - half_w;
-            let right = m.x + half_w;
-            let tl = egui::pos2(left, top);
-            let tr = egui::pos2(right, top);
-            let bl = egui::pos2(left, notch_y);
-            let br = egui::pos2(right, notch_y);
-            if glyph == Glyph::PinFilled {
-                // Fill is convex-only: body rect + tip triangle (the outline path is concave).
-                vec![
-                    egui::Shape::rect_filled(Rect::from_min_max(tl, br), CornerRadius::ZERO, color),
-                    egui::Shape::convex_polygon(vec![bl, br, tip], color, Stroke::NONE),
-                ]
-            } else {
-                vec![egui::Shape::closed_line(vec![tl, tr, br, tip, bl], Stroke::new(1.5, color))]
-            }
-        }
+    } else {
+        crate::icons::symbol(p, rect.center(), side, name, color, Tokens::get(p.ctx()).accent);
     }
 }
 
@@ -808,12 +734,10 @@ pub fn inline_glyph_button(ui: &mut Ui, glyph: Glyph, tip: &str) -> Response {
 /// dots are not a name a screen reader can use, so the button is named after the app.
 pub fn more_menu<R>(ui: &mut Ui, app_name: &str, add_contents: impl FnOnce(&mut Ui) -> R) {
     let t = Tokens::get(ui.ctx());
-    let btn = egui::Button::new(RichText::new("…").size(15.0).color(t.muted))
-        .fill(t.control)
-        .stroke(Stroke::NONE)
-        .corner_radius(theme::R_PILL)
-        .min_size(vec2(theme::CONTROL_H, theme::CONTROL_H));
+    let btn =
+        egui::Button::new("").fill(t.control).stroke(Stroke::NONE).corner_radius(theme::R_PILL).min_size(vec2(theme::CONTROL_H, theme::CONTROL_H));
     let response = ui.add(btn).on_hover_cursor(egui::CursorIcon::PointingHand);
+    crate::icons::symbol(ui.painter(), response.rect.center(), 19.0, "more-horizontal", t.muted, t.accent);
     // The same rounded panel as the main menu: borderless rows, groups split by a hairline.
     let frame = egui::Frame::new().fill(t.panel).corner_radius(theme::R_PANEL).shadow(theme::shadow(&t)).inner_margin(egui::Margin::same(6));
     egui::Popup::menu(&response).frame(frame).show(|ui| {
@@ -895,6 +819,25 @@ pub(crate) fn menu_row(ui: &mut Ui, label: &str, shortcut: &str) -> bool {
     }
     resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, label));
     resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked()
+}
+
+/// Preserve all controls when assistive technology or keyboard navigation needs to
+/// reach outside the current viewport. A popup or drag must keep its source alive too.
+pub(crate) fn keep_offscreen(ui: &Ui) -> bool {
+    let ctx = ui.ctx();
+    ui.is_sizing_pass()
+        || ctx.has_accesskit_node(egui::accesskit_root_id())
+        || ctx.memory(|m| m.focused().is_some())
+        || egui::Popup::is_any_open(ctx)
+        || ctx.dragged_id().is_some()
+        || ctx.input(|i| i.key_pressed(egui::Key::Tab))
+}
+
+/// A common keyboard focus ring, independent of hover and reduced-motion preferences.
+pub(crate) fn focus_ring(ui: &Ui, resp: &egui::Response, radius: egui::CornerRadius, t: &Tokens) {
+    if resp.has_focus() {
+        ui.painter().rect_stroke(resp.rect, radius, egui::Stroke::new(2.0, t.accent_ink), egui::StrokeKind::Inside);
+    }
 }
 
 #[cfg(test)]
@@ -1158,9 +1101,12 @@ mod tests {
         assert!(resize(egui::pos2(500.0, 2.0), egui::pos2(500.0, 22.0)), "with the release never arriving, the next press must still start one");
     }
 
-    /// The drawn glyphs replace the old `⚙`/`⟳` text (which 0.37 no longer has a fallback font
-    /// for). Their geometry is production code: every shape must stay inside the control, at both
-    /// the tool-button and header-cell sizes, or a click target would draw outside its hit rect.
+    fn glyph_shapes(rect: Rect, glyph: Glyph, color: Color32) -> Vec<egui::Shape> {
+        let mut frame = egui::Context::default().run_ui(Default::default(), |ui| paint_glyph(ui.painter(), rect, glyph, color));
+        frame.textures_delta.clear();
+        frame.shapes.into_iter().map(|clipped| clipped.shape).filter(|s| !matches!(s, egui::Shape::Noop)).collect()
+    }
+
     #[test]
     fn every_painter_glyph_stays_inside_its_control() {
         for glyph in [Glyph::Pause, Glyph::Close, Glyph::Menu, Glyph::Refresh, Glyph::Lock, Glyph::Grip, Glyph::Pin, Glyph::PinFilled] {
@@ -1267,25 +1213,13 @@ mod tests {
     #[test]
     fn each_glyph_has_its_own_shapes() {
         let rect = Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(crate::theme::CONTROL_H, crate::theme::CONTROL_H));
-        let box_of = |glyph: Glyph| {
-            let union = glyph_shapes(rect, glyph, Color32::WHITE)
-                .into_iter()
-                .map(|shape| shape.visual_bounding_rect())
-                .reduce(|a, b| a.union(b))
-                .expect("every glyph draws at least one shape");
-            [union.min.x.to_bits(), union.min.y.to_bits(), union.max.x.to_bits(), union.max.y.to_bits()]
-        };
-        // PinFilled is outline vs fill of Pin — may differ by stroke width; treat Pin as the
-        // representative and require every other glyph pair to differ.
-        let distinct = [Glyph::Pause, Glyph::Close, Glyph::Menu, Glyph::Refresh, Glyph::Lock, Glyph::Grip, Glyph::Pin];
-        let bounds: Vec<_> = distinct.iter().map(|g| (*g, box_of(*g))).collect();
-        for (i, (ga, a)) in bounds.iter().enumerate() {
-            for (gb, b) in &bounds[i + 1..] {
-                assert_ne!(a, b, "{ga:?} and {gb:?} share one bounding box");
+        let glyphs = [Glyph::Pause, Glyph::Close, Glyph::Menu, Glyph::Refresh, Glyph::Lock, Glyph::Grip, Glyph::Pin, Glyph::PinFilled];
+        let shapes = glyphs.map(|g| (g, glyph_shapes(rect, g, Color32::WHITE)));
+        for (i, (ga, a)) in shapes.iter().enumerate() {
+            for (gb, b) in &shapes[i + 1..] {
+                assert_ne!(a, b, "{ga:?} and {gb:?} share one drawing");
             }
         }
-        // PinFilled still draws (covered by every_painter_glyph_stays_inside_its_control).
-        let _ = box_of(Glyph::PinFilled);
     }
 
     #[test]

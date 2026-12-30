@@ -13,6 +13,12 @@ pub(crate) const RECHECK_EVERY: f64 = 1.0;
 pub(crate) fn apply(ctx: &egui::Context, reduce: bool) {
     let stock = egui::Style::default();
     ctx.all_styles_mut(|style| {
+        let kinetic = &mut style.spacing.scroll.kinetic;
+        *kinetic = stock.spacing.scroll.kinetic;
+        if reduce {
+            kinetic.rubber_band = false;
+            kinetic.decay_time = 0.0;
+        }
         style.animation_time = if reduce { 0.0 } else { stock.animation_time };
         style.scroll_animation = if reduce { egui::style::ScrollAnimation::none() } else { stock.scroll_animation };
     });
@@ -168,11 +174,15 @@ mod tests {
         let stock = egui::Style::default();
         apply(&ctx, true);
         for theme in [egui::Theme::Dark, egui::Theme::Light] {
+            let kinetic = ctx.style_of(theme).spacing.scroll.kinetic;
+            assert!(!kinetic.rubber_band);
+            assert_eq!(kinetic.decay_time, 0.0);
             assert_eq!(ctx.style_of(theme).animation_time, 0.0);
             assert_eq!(ctx.style_of(theme).scroll_animation, egui::style::ScrollAnimation::none());
         }
         apply(&ctx, false);
         for theme in [egui::Theme::Dark, egui::Theme::Light] {
+            assert_eq!(ctx.style_of(theme).spacing.scroll.kinetic, stock.spacing.scroll.kinetic);
             assert_eq!(ctx.style_of(theme).animation_time, stock.animation_time);
             assert_eq!(ctx.style_of(theme).scroll_animation, stock.scroll_animation);
         }

@@ -147,13 +147,13 @@ impl LauncherUi {
 
     /// Draws the optional icon beside a heading and an optional subtitle. The icon is decorative so
     /// assistive technology hears the title once, and an empty subtitle is omitted.
-    fn title(ui: &mut egui::Ui, icon: Option<egui::ImageSource<'static>>, title: &str, subtitle: &str) {
+    fn title(ui: &mut egui::Ui, icon: Option<egui::Image<'static>>, title: &str, subtitle: &str) {
         let t = Tokens::get(ui.ctx());
         ui.horizontal(|ui| {
             if let Some(icon) = icon {
                 // The heading beside it carries the title; an icon with the same accessible
                 // name would announce the dialog title twice.
-                ui.add(egui::Image::new(icon).fit_to_exact_size(vec2(40.0, 40.0)));
+                ui.add(icon.fit_to_exact_size(vec2(40.0, 40.0)));
             }
             ui.add_space(4.0);
             ui.vertical(|ui| {
@@ -171,7 +171,7 @@ impl LauncherUi {
     /// version and its date, the notes in a scrolling panel, and where they weren't downloaded a
     /// plain way to read them on GitHub. True when it should close.
     pub(crate) fn notes_page(&mut self, ctx: &egui::Context, id: &str) -> bool {
-        let Some(entry) = self.entry(id).cloned() else { return true };
+        let Some(entry) = self.snapshot(id) else { return true };
         let Some(release) = entry.release().cloned() else { return true };
         let t = Tokens::get(ctx);
         let page = self.page_rect;
@@ -222,8 +222,8 @@ impl LauncherUi {
                     }
                 };
                 ui.horizontal(|ui| {
-                    if let Some(icon) = crate::icons::app(id) {
-                        ui.add(egui::Image::new(icon).fit_to_exact_size(vec2(44.0, 44.0)));
+                    if let Some(icon) = crate::icons::app_image(ui.ctx(), id, true) {
+                        ui.add(icon.fit_to_exact_size(vec2(44.0, 44.0)));
                         ui.add_space(6.0);
                     }
                     ui.vertical(|ui| {
@@ -247,9 +247,8 @@ impl LauncherUi {
 
     fn notes_body(&mut self, ui: &mut egui::Ui, t: &Tokens, release: &nodalia_launcher_core::Release, bottom: f32) {
         let height = (bottom - ui.cursor().top()).max(80.0);
-        let saved = crate::sheet::accent_scroll(ui, t, t.accent);
-        egui::ScrollArea::vertical().id_salt("notes-body").max_height(height).auto_shrink([false, false]).show(ui, |ui| {
-            *ui.visuals_mut() = saved;
+        let area = egui::ScrollArea::vertical().id_salt(("notes-body", release.html_url.as_str(), release.tag.as_str())).max_height(height);
+        crate::sheet::scroll(ui, area, true, |ui| {
             egui::Frame::new().fill(t.panel).corner_radius(theme::R_BOX).inner_margin(theme::BOX_MARGIN).show(ui, |ui| {
                 ui.set_width(ui.available_width());
                 if release.notes.is_empty() {
@@ -284,7 +283,7 @@ impl LauncherUi {
         let t = Tokens::get(ui.ctx());
         ui.set_width(480.0f32.min(ui.ctx().content_rect().width() - 80.0));
         let title = fmt(tl!("Nodalia Launcher {version} is available."), &[("version", &r.version_label())]);
-        Self::title(ui, Some(crate::icons::nodalia_mark()), &title, "");
+        Self::title(ui, Some(egui::Image::new(crate::icons::nodalia_mark())), &title, "");
         let message = if self.caps.self_update {
             tl!("A new version is available. Would you like to relaunch with the updated version?")
         } else {
@@ -326,10 +325,10 @@ impl LauncherUi {
     /// when the app entry has disappeared. It queues `Uninstall` only on confirmation and explains
     /// the removal differently for each install source.
     fn uninstall_dialog(&mut self, ui: &mut egui::Ui, id: &str) -> bool {
-        let Some(entry) = self.entry(id).cloned() else { return true };
+        let Some(entry) = self.snapshot(id) else { return true };
         let t = Tokens::get(ui.ctx());
         ui.set_width(420.0);
-        Self::title(ui, crate::icons::app(id), &fmt(tl!("Uninstall {name}?"), &[("name", entry.app.name)]), "");
+        Self::title(ui, crate::icons::app_image(ui.ctx(), id, true), &fmt(tl!("Uninstall {name}?"), &[("name", entry.app.name)]), "");
         let how = match entry.installed.as_ref().map(|i| i.source) {
             Some(nodalia_launcher_core::InstallSource::MacApp) => tl!("The app will be moved to the Trash. Your documents and settings stay."),
             Some(nodalia_launcher_core::InstallSource::Msi) => {
@@ -363,7 +362,7 @@ impl LauncherUi {
         let Some(app) = self.entry(id).map(|e| e.app) else { return true };
         let t = Tokens::get(ui.ctx());
         ui.set_width(460.0f32.min(ui.ctx().content_rect().width() - 80.0));
-        Self::title(ui, crate::icons::app(id), &fmt(tl!("{name} launch options"), &[("name", app.name)]), "");
+        Self::title(ui, crate::icons::app_image(ui.ctx(), id, true), &fmt(tl!("{name} launch options"), &[("name", app.name)]), "");
         let label = ui.label(tl!("Flags added each time the app is opened"));
         ui.add(egui::TextEdit::singleline(flags).id_salt("launch_flags").hint_text("--flag \"…\"").desired_width(f32::INFINITY))
             .labelled_by(label.id);
@@ -400,7 +399,7 @@ impl LauncherUi {
         let Some(app) = self.entry(id).map(|e| e.app) else { return true };
         let t = Tokens::get(ui.ctx());
         ui.set_width(440.0f32.min(ui.ctx().content_rect().width() - 80.0));
-        Self::title(ui, crate::icons::app(id), tl!("Replace what's there?"), "");
+        Self::title(ui, crate::icons::app_image(ui.ctx(), id, true), tl!("Replace what's there?"), "");
         ui.label(
             RichText::new(fmt(tl!("{path} already exists. Installing {name} will overwrite it."), &[("path", path), ("name", app.name)]))
                 .color(t.muted),
