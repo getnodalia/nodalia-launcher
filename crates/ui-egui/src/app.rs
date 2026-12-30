@@ -1820,56 +1820,30 @@ mod tests {
             }
             h.get_by_label_contains("No font for this language was found");
         }
-        arabic_hebrew_and_korean_wait_for_the_font_gate();
+        arabic_hebrew_and_korean_need_no_system_font();
     }
 
-    /// Arabic, Hebrew and Korean go through the same font gate as Chinese: the selection frame stays
-    /// in English, the next pass installs the face when the system has one, and without one the
-    /// interface stays in English with the notice. The picker names them in English meanwhile.
-    /// Called from the Chinese test above, not a `#[test]` of its own: the UI language is
-    /// process-wide, so two tests driving the font gate at once would see each other's language.
-    fn arabic_hebrew_and_korean_wait_for_the_font_gate() {
+    /// Arabic, Hebrew and Korean are drawn by the bundled Arco: the picker offers them by their own
+    /// name, and choosing one switches the interface on a system that has no font for them, with no
+    /// face installed and no notice. Called from the Chinese test above, not a `#[test]` of its own:
+    /// the UI language is process-wide, so two tests switching it at once would see each other's.
+    fn arabic_hebrew_and_korean_need_no_system_font() {
         use crate::i18n::Lang;
         use egui_kittest::kittest::Queryable;
 
-        for (lang, english) in [(Lang::AR, "Arabic"), (Lang::HE, "Hebrew"), (Lang::KO, "Korean")] {
-            let select = |h: &mut Harness<'static, Option<LauncherUi>>| {
-                h.get_by_label(english).click_accesskit();
-                for _ in 0..4 {
-                    h.step();
-                    let launcher = h.state().as_ref().expect("harness state");
-                    if launcher.settings.language == lang.code() {
-                        assert_eq!(crate::i18n::current(), Lang::EN, "{english}: the selection frame must still draw English");
-                        assert_eq!(launcher.cjk_font, None, "{english}: the selection frame must not install a face yet");
-                        return;
-                    }
-                }
-                panic!("the picker click must select {english}");
-            };
-            {
-                let _fonts = crate::theme::CjkFontOverride::available(lang);
-                let mut h = cjk_picker_harness();
-                h.run_steps(8);
-                open_language_picker(&mut h);
-                select(&mut h);
-                h.step();
-                let launcher = h.state().as_ref().expect("harness state");
-                assert_eq!(launcher.cjk_font, Some(lang), "{english}: the gate must install the face");
-                assert!(!crate::i18n::drew_cjk(), "{english}: the gate pass must not draw its text");
-            }
-            {
-                let _fonts = crate::theme::CjkFontOverride::unavailable(lang);
-                let mut h = cjk_picker_harness();
-                h.run_steps(8);
-                open_language_picker(&mut h);
-                select(&mut h);
-                h.run_steps(3);
-                let launcher = h.state().as_ref().expect("harness state");
-                assert_eq!(crate::i18n::current(), Lang::EN, "{english}: without a face, frames stay English");
-                assert_eq!(launcher.cjk_font, None, "{english}: without a face, the gate installs nothing");
-                h.get_by_label_contains("No font for this language was found");
-            }
+        for lang in [Lang::AR, Lang::HE, Lang::KO] {
+            let _fonts = crate::theme::CjkFontOverride::unavailable(lang);
+            let mut h = cjk_picker_harness();
+            h.run_steps(8);
+            open_language_picker(&mut h);
+            h.get_by_label(lang.name()).click_accesskit();
+            h.run_steps(4);
+            let launcher = h.state().as_ref().expect("harness state");
+            assert_eq!(launcher.settings.language, lang.code());
+            assert_eq!(crate::i18n::current(), lang, "{}: the interface must switch", lang.code());
+            assert_eq!(launcher.cjk_font, None, "{}: no system face is needed", lang.code());
         }
+        crate::i18n::set_current(Lang::EN);
     }
 
     /// The strict policy the regression relies on really rejects CJK text without its face.

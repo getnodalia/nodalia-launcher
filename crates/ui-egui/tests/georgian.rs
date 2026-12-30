@@ -1,6 +1,5 @@
 //! The Georgian UI, in its own test binary: the UI language is process-wide, so it can't share one
-//! with the English UI tests. Georgian is drawn with the system's Georgian font; where there is
-//! none (minimal Linux installs), the UI stays in English and says why.
+//! with the English UI tests. Nodalia Arco draws Georgian, so no system font is needed.
 //! `NODALIA_LAUNCHER_SNAPSHOTS=<dir>` also saves screenshots (run with `-- --test-threads=1`).
 
 use std::cell::{Cell, RefCell};
@@ -147,7 +146,6 @@ fn snapshot(h: &mut Harness<'_, Option<LauncherUi>>, name: &str) {
 // One test: the UI language is process-wide.
 #[test]
 fn georgian_switches_persists_and_keeps_install_actions() {
-    use nodalia_launcher_ui_egui::i18n::Lang;
     let (mut h, sent) = harness_language(ViewMode::Grid, egui::Theme::Dark, true, "en");
     h.run_steps(6);
     h.get_by_label("Main menu").click();
@@ -156,22 +154,11 @@ fn georgian_switches_persists_and_keeps_install_actions() {
     h.run_steps(3);
     h.get_by_value("English").click();
     h.run_steps(2);
-    // Opening Settings doesn't load the Georgian font: the picker names it in English.
-    assert!(!nodalia_launcher_ui_egui::theme::cjk_font_loaded(Lang::KA));
     // The list is long enough to scroll, so the option may be out of view: click it through
     // accesskit, which reaches widgets that aren't visible.
-    h.get_by_label("Georgian").click_accesskit();
+    h.get_by_label("ქართული").click_accesskit();
     h.run_steps(3);
-    if !nodalia_launcher_ui_egui::theme::cjk_font_available(Lang::KA) {
-        // No font for Georgian: choosing it keeps the UI in English, and Settings says why.
-        assert_eq!(h.state().as_ref().unwrap().settings.language, "ka");
-        h.get_by_label_contains("No font for this language was found");
-        h.get_by_label("Notify me when an installed app has an update");
-        snapshot(&mut h, "settings-ka-no-font");
-        return;
-    }
-    // Choosing it loaded the font: now the picker shows both names.
-    h.get_by_value("Georgian (ქართული)");
+    h.get_by_value("ქართული");
     h.get_by_label("შეტყობინება, როცა დაინსტალირებულ აპლიკაციას განახლება აქვს");
     snapshot(&mut h, "settings-ka-dark");
     let settings = h.state().as_ref().unwrap().settings.clone();
@@ -179,7 +166,7 @@ fn georgian_switches_persists_and_keeps_install_actions() {
     let saved = serde_json::to_string(&settings).unwrap();
     let restored: Settings = serde_json::from_str(&saved).unwrap();
     assert_eq!(restored.language, "ka");
-    // The font switch re-lays out the sheet for a frame or two: click Done through accesskit, which
+    // The language switch re-lays out the sheet for a frame or two: click Done through accesskit, which
     // doesn't depend on where the button was last drawn.
     h.get_by_label("მზადაა").click_accesskit();
     h.run_steps(3);

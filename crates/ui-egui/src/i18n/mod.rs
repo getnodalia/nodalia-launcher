@@ -8,7 +8,7 @@
 //!    catalog, cover every UI literal and plural key; the tests enforce that claim. A translation
 //!    that isn't finished yet starts with `complete_menus: false`: it still shows in
 //!    Preferences, strings without a row fall back to English, and the completeness tests
-//!    skip it until every row is done. A CJK, Georgian, Arabic or Hebrew language also sets
+//!    skip it until every row is done. A language the bundled faces can't draw also sets
 //!    `script` and takes its system font from `crate::cjk_font`. A right-to-left language needs no
 //!    other work: egui's text layout runs the bidirectional pass, so catalogs keep logical order.
 //!

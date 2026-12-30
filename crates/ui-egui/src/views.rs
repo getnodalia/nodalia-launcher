@@ -1564,19 +1564,21 @@ pub(crate) fn launcher_asset(
 fn status_piece(ui: &mut Ui, spans: &[(&str, egui::Color32)], font: &FontId, lead: f32, max_width: f32, label: &str) -> egui::Response {
     let separator = lead != STATE_LEAD;
     let mut job = egui::text::LayoutJob::default();
-    for (i, (text, color)) in spans.iter().enumerate() {
-        job.append(text, if i == 0 { lead } else { 0.0 }, egui::TextFormat { font_id: font.clone(), color: *color, ..Default::default() });
+    // The room for the dot stays outside the text: a leading space in the job goes before its first
+    // letter, which in Arabic and Hebrew is at the right, and the dot would cover the last one.
+    for (text, color) in spans {
+        job.append(text, 0.0, egui::TextFormat { font_id: font.clone(), color: *color, ..Default::default() });
     }
-    job.wrap = egui::text::TextWrapping::truncate_at_width(max_width.max(0.0));
+    job.wrap = egui::text::TextWrapping::truncate_at_width((max_width - lead).max(0.0));
     let galley = ui.painter().layout_job(job);
-    let (rect, resp) = ui.allocate_exact_size(galley.size().max(vec2(0.0, 18.0)), Sense::hover());
+    let (rect, resp) = ui.allocate_exact_size((galley.size() + vec2(lead, 0.0)).max(vec2(0.0, 18.0)), Sense::hover());
     resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Label, true, label));
     let color = spans.first().map_or(egui::Color32::PLACEHOLDER, |(_, c)| *c);
     if separator {
         let faint = Tokens::get(ui.ctx()).faint;
         ui.painter().circle_filled(egui::pos2(rect.left() + lead / 2.0, rect.center().y), 1.4, faint);
     }
-    ui.painter().galley(egui::pos2(rect.left(), rect.center().y - galley.size().y / 2.0), galley, color);
+    ui.painter().galley(egui::pos2(rect.left() + lead, rect.center().y - galley.size().y / 2.0), galley, color);
     resp
 }
 
@@ -1611,6 +1613,32 @@ mod tests {
 
     fn platform() -> Platform {
         Platform { os: nodalia_launcher_core::Os::Linux, arch: Arch::X64 }
+    }
+
+    /// The dot before a status keeps its room whichever way the text runs: with Arabic and Hebrew,
+    /// written right to left, it used to cover the last letter.
+    #[test]
+    fn a_status_never_runs_under_its_dot() {
+        for text in ["Available", "متاح للتثبيت", "זמין להתקנה"] {
+            let ctx = egui::Context::default();
+            theme::install_fonts(&ctx, None);
+            let mut left = 0.0;
+            let mut output = ctx.run_ui(egui::RawInput::default(), |ui| {
+                let font = FontId::new(12.5, theme::medium());
+                left = status_piece(ui, &[(text, egui::Color32::WHITE)], &font, STATE_LEAD, 300.0, text).rect.left();
+            });
+            output.textures_delta.clear();
+            let ink: Vec<f32> = output
+                .shapes
+                .iter()
+                .filter_map(|s| match &s.shape {
+                    egui::Shape::Text(t) => Some(t.pos.x + t.galley.mesh_bounds.left()),
+                    _ => None,
+                })
+                .collect();
+            assert_eq!(ink.len(), 1, "{text}");
+            assert!(ink.iter().all(|x| *x >= left + STATE_LEAD - 1.0), "{text}: starts at {ink:?}, its dot at {left}");
+        }
     }
 
     #[test]

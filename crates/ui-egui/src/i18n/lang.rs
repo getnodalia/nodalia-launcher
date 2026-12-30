@@ -5,27 +5,22 @@ use std::sync::OnceLock;
 use super::catalog::Catalog;
 use super::detect::system_lang;
 
-/// The writing system a language is drawn in, and so the system font it needs. Languages that
-/// share one can share a face; Simplified and Traditional Chinese do not (they want different
-/// faces), so each script is its own. The bundled faces have no CJK, Georgian, Arabic or Hebrew
-/// glyphs, so a language with a script borrows a system font for it (`crate::theme::cjk_font`).
-/// Arabic and Hebrew are written right to left; egui's text layout runs the bidirectional pass
-/// itself, so their strings are stored in logical order like every other catalog.
+/// A writing system the bundled faces don't draw, and so the system font a language written in it
+/// needs. Simplified and Traditional Chinese want different faces, so each is its own. Nodalia Arco
+/// draws every other script the interface uses, Korean, Arabic, Hebrew and Georgian included, so
+/// those languages have no script here. Arabic and Hebrew are written right to left; egui's text
+/// layout runs the bidirectional pass itself, so their strings are stored in logical order like
+/// every other catalog.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Script {
     Chinese,
     TraditionalChinese,
     Japanese,
-    Georgian,
-    Arabic,
-    Hebrew,
-    Korean,
 }
 
 impl Script {
-    /// Every script a language can be written in.
-    pub const ALL: [Script; 7] =
-        [Script::Chinese, Script::TraditionalChinese, Script::Japanese, Script::Georgian, Script::Arabic, Script::Hebrew, Script::Korean];
+    /// Every script that needs a system font.
+    pub const ALL: [Script; 3] = [Script::Chinese, Script::TraditionalChinese, Script::Japanese];
 }
 
 /// One supported UI language.
@@ -38,7 +33,7 @@ pub struct LangInfo {
     /// The language's name in English, shown instead where its own script can't be drawn.
     pub english_name: &'static str,
     /// The writing system this language is drawn in, or `None` if it needs no system font
-    /// (CJK, Georgian, Arabic, Hebrew).
+    /// (every language but Chinese and Japanese).
     pub script: Option<Script>,
     /// Catalog file contents (empty for the built-in English).
     pub source: &'static str,
@@ -278,7 +273,7 @@ pub static LANGUAGES: [LangInfo; 30] = [
         code: "ka",
         name: "ქართული",
         english_name: "Georgian",
-        script: Some(Script::Georgian),
+        script: None,
         source: include_str!("ka.tsv"),
         plural: plural_one_other,
         plural_forms: 2,
@@ -300,7 +295,7 @@ pub static LANGUAGES: [LangInfo; 30] = [
         code: "ar",
         name: "العربية",
         english_name: "Arabic",
-        script: Some(Script::Arabic),
+        script: None,
         source: include_str!("ar.tsv"),
         plural: plural_arabic,
         plural_forms: 6,
@@ -355,7 +350,7 @@ pub static LANGUAGES: [LangInfo; 30] = [
         code: "he",
         name: "עברית",
         english_name: "Hebrew",
-        script: Some(Script::Hebrew),
+        script: None,
         source: include_str!("he.tsv"),
         plural: plural_hebrew,
         plural_forms: 3,
@@ -388,7 +383,7 @@ pub static LANGUAGES: [LangInfo; 30] = [
         code: "ko",
         name: "한국어",
         english_name: "Korean",
-        script: Some(Script::Korean),
+        script: None,
         source: include_str!("ko.tsv"),
         plural: plural_none,
         plural_forms: 1,
@@ -572,7 +567,7 @@ impl Lang {
         self.0.english_name
     }
 
-    /// Does drawing this language need a font from the system (CJK, Georgian, Arabic, Hebrew)?
+    /// Does drawing this language need a font from the system (Chinese and Japanese)?
     pub fn needs_cjk_font(self) -> bool {
         self.0.script.is_some()
     }

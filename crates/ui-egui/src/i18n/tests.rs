@@ -542,32 +542,6 @@ fn system_font_covers_japanese_in_every_ui_family() {
     }
 }
 
-/// With a system Georgian font installed, every UI family can draw the whole Georgian catalog.
-/// Machines without one (the web, minimal Linux installs) skip this.
-#[test]
-fn system_font_covers_georgian_in_every_ui_family() {
-    use egui::{FontFamily, FontId};
-    if !crate::theme::cjk_font_available(Lang::KA) {
-        return;
-    }
-    let ctx = egui::Context::default();
-    crate::theme::install_fonts(&ctx, Some(Lang::KA));
-    let mut output = ctx.run_ui(egui::RawInput::default(), |_| {});
-    output.textures_delta.clear();
-    let text: String = Lang::KA
-        .0
-        .source
-        .lines()
-        .filter_map(|line| line.split('\t').nth(2))
-        .flat_map(str::chars)
-        .filter(|c| ('\u{10d0}'..='\u{10ff}').contains(c))
-        .collect();
-    assert!(text.chars().count() > 1000);
-    for family in [FontFamily::Proportional, FontFamily::Monospace, crate::theme::medium(), crate::theme::semibold(), crate::theme::display()] {
-        ctx.fonts_mut(|fonts| assert!(fonts.has_glyphs(&FontId::new(14.0, family.clone()), &text), "missing glyph in {family:?}"));
-    }
-}
-
 /// Every language the Launcher targets, by code, is registered once, and English is the fallback
 /// ahead of all of them.
 #[test]
@@ -587,13 +561,13 @@ fn all_target_languages_are_registered() {
     }
     // Only the scripts the bundled faces can't draw ask for a system font.
     for (code, script) in [
-        ("ar", Some(Script::Arabic)),
-        ("he", Some(Script::Hebrew)),
-        ("ko", Some(Script::Korean)),
-        ("ka", Some(Script::Georgian)),
         ("ja", Some(Script::Japanese)),
         ("zh-CN", Some(Script::Chinese)),
         ("zh-TW", Some(Script::TraditionalChinese)),
+        ("ar", None),
+        ("he", None),
+        ("ko", None),
+        ("ka", None),
         ("sr", None),
         ("bg", None),
         ("vi", None),
@@ -773,39 +747,11 @@ fn catalog_text(lang: Lang, keep: impl Fn(char) -> bool) -> String {
     lang.0.source.lines().filter_map(|line| line.split('\t').nth(2)).flat_map(str::chars).filter(|c| keep(*c)).collect()
 }
 
-/// With a system font for Arabic, Hebrew or Korean installed, every UI family can draw the whole
-/// catalog. Machines without one (the web, minimal Linux installs) skip the language.
+/// Every language but Chinese and Japanese needs no system font: the bundled faces draw every letter
+/// of its catalog, Korean, Arabic, Hebrew and Georgian included, in every family. Fails if a
+/// language is registered that the bundle can't draw.
 #[test]
-fn system_fonts_cover_arabic_hebrew_and_korean_in_every_ui_family() {
-    use egui::{FontFamily, FontId};
-    let ranges: [(Lang, &[(char, char)]); 3] = [
-        (Lang::AR, &[('\u{0600}', '\u{06ff}'), ('\u{0750}', '\u{077f}'), ('\u{fb50}', '\u{fdff}'), ('\u{fe70}', '\u{feff}')]),
-        (Lang::HE, &[('\u{0590}', '\u{05ff}')]),
-        (Lang::KO, &[('\u{1100}', '\u{11ff}'), ('\u{3130}', '\u{318f}'), ('\u{ac00}', '\u{d7af}')]),
-    ];
-    for (lang, ranges) in ranges {
-        if !crate::theme::cjk_font_available(lang) {
-            continue;
-        }
-        let ctx = egui::Context::default();
-        crate::theme::install_fonts(&ctx, Some(lang));
-        let mut output = ctx.run_ui(egui::RawInput::default(), |_| {});
-        output.textures_delta.clear();
-        let text = catalog_text(lang, |c| ranges.iter().any(|(from, to)| (*from..=*to).contains(&c)));
-        assert!(text.chars().count() > 500, "{}: {}", lang.code(), text.chars().count());
-        for family in [FontFamily::Proportional, FontFamily::Monospace, crate::theme::medium(), crate::theme::semibold(), crate::theme::display()] {
-            ctx.fonts_mut(|fonts| {
-                assert!(fonts.has_glyphs(&FontId::new(14.0, family.clone()), &text), "{}: missing glyph in {family:?}", lang.code());
-            });
-        }
-    }
-}
-
-/// Vietnamese and Serbian (Cyrillic), among the other Latin and Cyrillic languages, need no system
-/// font: the bundled faces draw every character of their catalogs in each family that carries
-/// interface text. Fails if a language is registered that the bundle can't draw.
-#[test]
-fn bundled_fonts_draw_the_latin_and_cyrillic_catalogs() {
+fn bundled_fonts_draw_every_catalog_but_chinese_and_japanese() {
     use egui::{FontFamily, FontId};
     let ctx = egui::Context::default();
     crate::theme::install_fonts(&ctx, None);
@@ -814,7 +760,7 @@ fn bundled_fonts_draw_the_latin_and_cyrillic_catalogs() {
     let mut checked = 0;
     for lang in Lang::all().filter(|l| !l.needs_cjk_font() && !l.0.source.is_empty()) {
         let text = catalog_text(lang, |c| !c.is_ascii() && c.is_alphabetic());
-        for family in [FontFamily::Proportional, crate::theme::medium(), crate::theme::semibold(), crate::theme::display()] {
+        for family in [FontFamily::Proportional, FontFamily::Monospace, crate::theme::medium(), crate::theme::semibold(), crate::theme::display()] {
             ctx.fonts_mut(|fonts| {
                 let font_id = FontId::new(14.0, family.clone());
                 let missing: String =
@@ -824,7 +770,10 @@ fn bundled_fonts_draw_the_latin_and_cyrillic_catalogs() {
         }
         checked += 1;
     }
-    assert!(checked >= 22, "only {checked} languages checked");
+    assert!(checked >= 26, "only {checked} languages checked");
+    for lang in [Lang::AR, Lang::HE, Lang::KA, Lang::KO] {
+        assert!(!lang.needs_cjk_font(), "{} is drawn by the bundled faces", lang.code());
+    }
     // Vietnamese stacks several diacritics on one letter; make sure those are really in the text.
     let vi = catalog_text(Lang::VI, |c| !c.is_ascii());
     for c in ['ế', 'ệ', 'ơ', 'ư', 'ạ', 'ả', 'ờ', 'đ'] {
@@ -846,14 +795,9 @@ fn language_labels_come_from_the_registry() {
     assert_eq!(Settings::language_label(Lang::ZH_TW.code(), Some(Lang::ZH_TW)), "Traditional Chinese (Taiwan) (繁體中文)");
     assert_eq!(Settings::language_label(Lang::JA.code(), Some(Lang::ZH_CN)), "Japanese");
     assert_eq!(Settings::language_label(Lang::JA.code(), Some(Lang::JA)), "Japanese (日本語)");
-    assert_eq!(Settings::language_label(Lang::KA.code(), None), "Georgian");
-    assert_eq!(Settings::language_label(Lang::KA.code(), Some(Lang::KA)), "Georgian (ქართული)");
-    // Arabic, Hebrew and Korean follow the same rule as Georgian: named in English until their face
-    // is the one in the font stack.
-    for (lang, english, own) in [(Lang::AR, "Arabic", "العربية"), (Lang::HE, "Hebrew", "עברית"), (Lang::KO, "Korean", "한국어")] {
-        assert_eq!(Settings::language_label(lang.code(), None), english);
-        assert_eq!(Settings::language_label(lang.code(), Some(Lang::KA)), english);
-        assert_eq!(Settings::language_label(lang.code(), Some(lang)), format!("{english} ({own})"));
+    // Arco draws Georgian, Arabic, Hebrew and Korean, so each goes by its own name.
+    for (lang, own) in [(Lang::KA, "ქართული"), (Lang::AR, "العربية"), (Lang::HE, "עברית"), (Lang::KO, "한국어")] {
+        assert_eq!(Settings::language_label(lang.code(), None), own);
     }
     // Serbian is Cyrillic and Vietnamese Latin: both are drawn by the bundled faces, by their own name.
     assert_eq!(Settings::language_label(Lang::SR.code(), None), "Српски");

@@ -312,9 +312,13 @@ fn font_definitions(cjk: Option<Lang>) -> FontDefinitions {
         stack.extend(fallback.iter().cloned());
         fonts.families.insert(family, stack);
     }
+    // Code in release notes: Arco's monospaced sister, ahead of egui's own.
+    let tweak = FontTweak { subpixel_binning: Some(false), ..Default::default() };
+    fonts.font_data.insert("Arco-Mono".to_owned(), Arc::new(FontData::from_static(nodalia_arco::MONO).tweak(tweak)));
+    fonts.families.entry(FontFamily::Monospace).or_default().insert(0, "Arco-Mono".to_owned());
     // Korean, Arabic and Armenian in Arco's own drawing, right behind it.
     nodalia_arco::scripts!(egui, fonts);
-    for (name, _) in nodalia_arco::SCRIPTS.into_iter().chain(nodalia_arco::SCRIPTS_STRONG) {
+    for (name, _) in nodalia_arco::SCRIPTS.into_iter().chain(nodalia_arco::SCRIPTS_STRONG).chain(nodalia_arco::SCRIPTS_MONO) {
         if let Some(data) = fonts.font_data.get_mut(name) {
             Arc::make_mut(data).tweak.subpixel_binning = Some(false);
         }
@@ -433,8 +437,8 @@ pub fn cjk_font_available(lang: Lang) -> bool {
 mod tests {
     use super::*;
 
-    /// Arco in four weights, egui's five faces, and Arco's Korean, Arabic and Armenian ones.
-    const BUNDLED_FACES: usize = 9 + nodalia_arco::SCRIPTS.len() + nodalia_arco::SCRIPTS_STRONG.len() + nodalia_arco::SCRIPTS_MONO.len();
+    /// Arco in four weights, Arco Mono, egui's five faces, and Arco's Korean, Arabic and Armenian ones.
+    const BUNDLED_FACES: usize = 10 + nodalia_arco::SCRIPTS.len() + nodalia_arco::SCRIPTS_STRONG.len() + nodalia_arco::SCRIPTS_MONO.len();
 
     /// The app's bundled font set is deliberate and bounded: Nodalia Arco, egui's Latin
     /// fallbacks, its small monochrome icon face and the two attributed monochrome emoji faces.
