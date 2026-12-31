@@ -79,8 +79,8 @@ switches at once. To try a language without changing the setting, start the app 
 `NODALIA_LAUNCHER_LOCALE=es`. App names stay as published. Arabic and Hebrew are laid out right
 to left.
 
-The CJK languages (Chinese, Japanese, Korean), Georgian, Arabic and Hebrew are drawn with the
-system's own font; where the system has none, the interface stays in English and Settings says why. See
+Every language is drawn in Nodalia Arco, the Launcher's own typeface, except Chinese and Japanese,
+which use the system's own font; where the system has none, the interface stays in English and Settings says why. See
 [`docs/localization-zh-hant.md`](docs/localization-zh-hant.md) for the Traditional Chinese details.
 
 ## Where apps are installed

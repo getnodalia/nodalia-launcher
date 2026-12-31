@@ -13,8 +13,9 @@ license file next to them.
 | `assets/brand/` (all files) | The Nodalia mark and wordmarks, and their tray / menu-bar renders | The Nodalia contributors | [Nodalia Arco brand originals](https://github.com/getnodalia/foundation/tree/e511df343e346e5fba29d2f6377e296996760975/brand/logo/), with PNG renders of the unmodified SVGs | MIT OR Apache-2.0 |
 | `assets/app-icon/` (all files) | Nodalia Launcher app icon: the Nodalia mark on its dark tile | The Nodalia contributors | Rendered from `assets/brand/nodalia-mark.svg` by `packaging/icons.sh` and `cargo xtask ico` / `cargo xtask icns` | MIT OR Apache-2.0 |
 | `packaging/macos/dmg/` (all files) | macOS DMG window background and layout | The Nodalia contributors | Original work, see [`packaging/macos/dmg/README.md`](packaging/macos/dmg/README.md); drawn with `draw_background.py` in nodalia-design's DMG-window layout | MIT OR Apache-2.0 |
-| `assets/fonts/Inter-Variable.ttf` | Inter 4.001, variable (body text) | The Inter Project Authors (Rasmus Andersson) | Google Fonts, <https://github.com/google/fonts/tree/main/ofl/inter> (`Inter[opsz,wght].ttf`, renamed) | OFL-1.1, [`assets/fonts/OFL-Inter.txt`](assets/fonts/OFL-Inter.txt) |
-| `assets/fonts/Sora-Variable.ttf` | Sora, variable (titles and app names) | The Sora Project Authors | [sora-xor/sora-font](https://github.com/sora-xor/sora-font), via nodalia-design `packages/fonts` | OFL-1.1, [`assets/fonts/OFL-Sora.txt`](assets/fonts/OFL-Sora.txt) |
+| `nodalia-arco` (Cargo dependency, no file here) | Nodalia Arco and Arco Mono, with their Korean, Arabic and Armenian faces (the interface) | Nodalia contributors | [nodalia-design](https://github.com/getnodalia/nodalia-design) `packages/typography/arco`, from foundation `nodalia/fonts` | OFL-1.1 |
+| `assets/fonts/Inter-Variable.ttf` | Inter 4.001, variable (tests and installer artwork) | The Inter Project Authors (Rasmus Andersson) | Google Fonts, <https://github.com/google/fonts/tree/main/ofl/inter> (`Inter[opsz,wght].ttf`, renamed) | OFL-1.1, [`assets/fonts/OFL-Inter.txt`](assets/fonts/OFL-Inter.txt) |
+| `assets/fonts/Sora-Variable.ttf` | Sora, variable (installer artwork) | The Sora Project Authors | [sora-xor/sora-font](https://github.com/sora-xor/sora-font), via nodalia-design `packages/fonts` | OFL-1.1, [`assets/fonts/OFL-Sora.txt`](assets/fonts/OFL-Sora.txt) |
 | `crates/core/tests/fixtures/*-release.json` | Trimmed GitHub release responses used as parser fixtures | The Nodalia contributors | Real release metadata of Nodalia apps, reduced to the fields the parser reads | MIT OR Apache-2.0 |
 | (dependency) `epaint_default_fonts/fonts/NotoEmoji-Regular.ttf` | Noto Emoji Regular, monochrome emoji fallback for arbitrary release-note, feed and alert text | The Noto Project Authors (Google) | Bundled transitively by `egui 0.37`'s `monochrome_emoji_fonts` feature from `epaint_default_fonts`; <https://github.com/getnodalia/egui/tree/6d518fc799681571963842f95b55a6b68431b15a/crates/epaint_default_fonts/fonts> | SIL OFL 1.1, `epaint_default_fonts/fonts/OFL.txt`; see also the dependency `README` and egui `README.md` |
 | (dependency) `epaint_default_fonts/fonts/emoji-icon-font.ttf` | emoji-icon-font, monochrome symbol/emoji fallback | John Slegers | Bundled transitively by `egui 0.37`'s `monochrome_emoji_fonts` feature from `epaint_default_fonts`; <https://github.com/jslegers/emoji-icon-font> | MIT, Copyright (c) 2014 John Slegers, `epaint_default_fonts/fonts/emoji-icon-font-mit-license.txt` |
@@ -57,9 +58,9 @@ catalog bundle ID to its SVG in that directory.
 | `assets/app-icons/relieve.png` | Relieve app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Relieve.svg` | MIT OR Apache-2.0 |
 | `assets/screens/<app>/*.jpg` | Screenshots of each Nodalia app on its details page, 1200×750, light and dark | The Nodalia contributors | Screenshots of the running apps, taken from [`getnodalia/nodalia-web`](https://github.com/getnodalia/nodalia-web) `assets/screens/` and each app's `docs/screenshots/`, normalised with `scripts/make-screen.py`; they show only Nodalia apps and original or openly licensed sample content | MIT OR Apache-2.0 |
 
-## Nodalia Arco 1.250
+## Nodalia Arco 1.250, Arco Mono 1.320
 
-Interface typefaces by The Nodalia Project Authors. [Foundation](https://github.com/getnodalia/foundation/tree/230b07dc968cd1d6dcfa50edc93f8310b3ea815a/fonts) supplies the static UI and monospace fonts under SIL OFL 1.1. Include the following licence with redistributed application assets.
+Interface typefaces by The Nodalia Project Authors. [Foundation](https://github.com/getnodalia/foundation/tree/0c41421d1a217f16a18f9a32880b49d112cf9420/fonts) supplies the static UI and monospace fonts under SIL OFL 1.1. Include the following licence with redistributed application assets.
 
 Copyright 2026 The Nodalia Project Authors (https://github.com/getnodalia/foundation)
 
@@ -157,7 +158,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 ## Nodalia Emoji 1.0
 
-Nodalia Emoji 1.0 by The Nodalia Project Authors uses the same SIL OFL 1.1 licence as Arco. The [Nodalia Design adapter](https://github.com/getnodalia/nodalia-design/tree/48b31a2c56e357e1d02616ac48fe7f03220eba20/packages/gtk/crate/fonts/nodalia-emoji) bundles the Foundation colour font. Keep the OFL and Unicode data notices with the distributed fonts.
+Nodalia Emoji 1.0 by The Nodalia Project Authors uses the same SIL OFL 1.1 licence as Arco. The [Nodalia Design adapter](https://github.com/getnodalia/nodalia-design/tree/9b0cbafc101ee15a931d1e24282c58ba44459e0b/packages/gtk/crate/fonts/nodalia-emoji) bundles the Foundation colour font. Keep the OFL and Unicode data notices with the distributed fonts.
 
 UNICODE LICENSE V3
 

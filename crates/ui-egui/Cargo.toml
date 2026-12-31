@@ -11,12 +11,12 @@ publish = false
 workspace = true
 
 [dependencies]
-nodalia-arco = { git = "https://github.com/getnodalia/nodalia-design", rev = "48b31a2c56e357e1d02616ac48fe7f03220eba20", features = ["color-emoji"] }
 nodui-core = { workspace = true }
 nodui-host = { workspace = true }
 nodalia-launcher-core = { workspace = true }
 egui = { workspace = true }
 nodalia-caption = { workspace = true }
+nodalia-arco = { workspace = true }
 nodalia-theme = { workspace = true }
 egui_extras = { workspace = true, features = ["image", "svg"] }
 image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }

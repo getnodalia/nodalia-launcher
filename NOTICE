@@ -13,6 +13,8 @@ Third-party material
 This product bundles third-party material under its own licenses, listed below. The per-file
 list (author, source, license) is in ATTRIBUTION.md.
 
+Nodalia Arco fonts (the nodalia-arco crate) - SIL Open Font License 1.1. Copyright 2026 The Nodalia Project Authors
+(https://github.com/getnodalia/foundation).
 Inter font (assets/fonts/Inter-Variable.ttf) - SIL Open Font License 1.1. See assets/fonts/OFL-Inter.txt.
 Sora font (assets/fonts/Sora-Variable.ttf) - SIL Open Font License 1.1. See assets/fonts/OFL-Sora.txt.
 Nodalia app icons (assets/app-icons/*.png) - from each app's repository

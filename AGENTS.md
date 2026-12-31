@@ -38,7 +38,7 @@ packaging/                              macOS, Windows, Linux and FreeBSD packag
 assets/brand/                           the Nodalia mark and wordmarks
 assets/app-icon/                        the launcher's own icon (master SVG, renders, tray icons)
 assets/app-icons/                       the Nodalia apps' icons, 128 px
-assets/fonts/                           Inter and Sora (OFL-1.1)
+assets/fonts/                           Inter (tests) and Sora (installer artwork), OFL-1.1; the interface uses `nodalia-arco`
 ```
 
 Layering: `core` depends on no other workspace crate and must build for `wasm32-unknown-unknown`.

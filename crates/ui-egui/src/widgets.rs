@@ -24,7 +24,7 @@ pub fn text_galley(ui: &Ui, text: &str, size: f32, family: egui::FontFamily, spa
     ui.painter().layout_job(egui::text::LayoutJob::single_section(text.to_owned(), format))
 }
 
-/// A caption: 11 px Inter medium.
+/// A caption: 11 px Arco Medium.
 pub fn caption_galley(ui: &Ui, text: &str, color: Color32) -> Arc<Galley> {
     text_galley(ui, text, theme::CAPTION_SIZE, theme::medium(), 0.0, color)
 }
