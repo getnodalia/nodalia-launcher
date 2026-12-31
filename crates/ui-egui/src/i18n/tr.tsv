@@ -737,3 +737,14 @@ relieve	Send a model straight into an Orbe project.	Bir modeli doğrudan bir Orb
 	Materials	Malzemeler
 	Material nodes	Malzeme düğümleri
 	Sculpting	Yontma
+onda	Music production and audio editing	Müzik prodüksiyonu ve ses düzenleme
+onda	Record, arrange and mix your music.	Müziğinizi kaydedin, düzenleyin ve miksleyin.
+onda	Record audio, write MIDI and mix in a native app with its own audio engine, built-in instruments and effects, CLAP plug-ins and surround up to 9.1.6.	Kendi ses motoru, yerleşik enstrüman ve efektleri, CLAP eklentileri ve 9.1.6’ya kadar surround desteği olan yerel bir uygulamada ses kaydedin, MIDI yazın ve miks yapın.
+onda	Arrange and edit	Aranje ve düzenleme
+onda	Audio and MIDI tracks, a piano roll, automation and a score you can export to MusicXML.	Ses ve MIDI kanalları, piano roll, otomasyon ve MusicXML’e aktarılabilen bir nota.
+onda	Instruments and effects	Enstrümanlar ve efektler
+onda	Synthesisers, a sampler, a drum kit and thirteen effects of its own, plus CLAP plug-ins.	Synthesizer’lar, bir sampler, bir davul seti, kendine ait on üç efekt ve CLAP eklentileri.
+onda	Mix and export	Miks ve dışa aktarma
+onda	Buses, sends and meters; export WAV, AIFF or FLAC, stems and loudness readings.	Bus’lar, send’ler ve göstergeler; WAV, AIFF veya FLAC olarak dışa aktarma, ayrı kanallar ve ses yüksekliği ölçümleri.
+	Arrangement	Aranje
+	Mixer	Mikser

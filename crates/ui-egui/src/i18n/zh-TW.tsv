@@ -744,3 +744,14 @@ relieve	Send a model straight into an Orbe project.	將模型直接傳送到 Orb
 	Materials	材質
 	Material nodes	材質節點
 	Sculpting	雕刻
+onda	Music production and audio editing	音樂製作與音訊編輯
+onda	Record, arrange and mix your music.	錄製、編曲並混音你的音樂。
+onda	Record audio, write MIDI and mix in a native app with its own audio engine, built-in instruments and effects, CLAP plug-ins and surround up to 9.1.6.	在原生應用程式中錄音、編寫 MIDI 並混音：自行開發的音訊引擎、內建樂器與效果器、CLAP 外掛，以及最高 9.1.6 的環繞聲。
+onda	Arrange and edit	編曲與編輯
+onda	Audio and MIDI tracks, a piano roll, automation and a score you can export to MusicXML.	音訊與 MIDI 音軌、鋼琴卷簾、自動化，以及可匯出為 MusicXML 的樂譜。
+onda	Instruments and effects	樂器與效果器
+onda	Synthesisers, a sampler, a drum kit and thirteen effects of its own, plus CLAP plug-ins.	合成器、取樣器、鼓組和十三種自有效果器，並支援 CLAP 外掛。
+onda	Mix and export	混音與匯出
+onda	Buses, sends and meters; export WAV, AIFF or FLAC, stems and loudness readings.	匯流排、傳送與音量表；匯出 WAV、AIFF 或 FLAC、分軌以及響度讀數。
+	Arrangement	編曲
+	Mixer	混音台

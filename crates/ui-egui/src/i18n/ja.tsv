@@ -778,3 +778,14 @@ relieve	Send a model straight into an Orbe project.	モデルをOrbeのプロジ
 	Materials	マテリアル
 	Material nodes	マテリアルノード
 	Sculpting	スカルプト
+onda	Music production and audio editing	音楽制作とオーディオ編集
+onda	Record, arrange and mix your music.	録音、アレンジ、ミックスをこれひとつで。
+onda	Record audio, write MIDI and mix in a native app with its own audio engine, built-in instruments and effects, CLAP plug-ins and surround up to 9.1.6.	独自のオーディオエンジン、内蔵の音源とエフェクト、CLAP プラグイン、最大 9.1.6 のサラウンドを備えたネイティブアプリで、録音、MIDI 入力、ミックスができます。
+onda	Arrange and edit	アレンジと編集
+onda	Audio and MIDI tracks, a piano roll, automation and a score you can export to MusicXML.	オーディオと MIDI のトラック、ピアノロール、オートメーション、MusicXML に書き出せる楽譜。
+onda	Instruments and effects	音源とエフェクト
+onda	Synthesisers, a sampler, a drum kit and thirteen effects of its own, plus CLAP plug-ins.	シンセサイザー、サンプラー、ドラムキット、13 種類の独自エフェクトに加え、CLAP プラグインも使えます。
+onda	Mix and export	ミックスと書き出し
+onda	Buses, sends and meters; export WAV, AIFF or FLAC, stems and loudness readings.	バス、センド、メーター。WAV・AIFF・FLAC、ステム書き出しとラウドネス測定。
+	Arrangement	アレンジ
+	Mixer	ミキサー
