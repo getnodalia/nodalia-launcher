@@ -56,6 +56,7 @@ catalog bundle ID to its SVG in that directory.
 | `assets/app-icons/circuito.png` | Circuito app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Circuito.svg` | MIT OR Apache-2.0 |
 | `assets/app-icons/abaco.png` | Abaco app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Abaco.svg` | MIT OR Apache-2.0 |
 | `assets/app-icons/relieve.png` | Relieve app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Relieve.svg` | MIT OR Apache-2.0 |
+| `assets/app-icons/onda.png` | Onda app icon, 128 px | The Nodalia contributors | `dev.danielmiguelt.Onda` icon in [`getnodalia/onda`](https://github.com/getnodalia/onda) `assets/icons/` | MIT OR Apache-2.0 |
 | `assets/screens/<app>/*.jpg` | Screenshots of each Nodalia app on its details page, 1200×750, light and dark | The Nodalia contributors | Screenshots of the running apps, taken from [`getnodalia/nodalia-web`](https://github.com/getnodalia/nodalia-web) `assets/screens/` and each app's `docs/screenshots/`, normalised with `scripts/make-screen.py`; they show only Nodalia apps and original or openly licensed sample content | MIT OR Apache-2.0 |
 
 ## Nodalia Arco 1.250, Arco Mono 1.320

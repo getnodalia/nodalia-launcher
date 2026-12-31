@@ -775,3 +775,14 @@ relieve	Send a model straight into an Orbe project.	Отправляйте мо�
 	Materials	Материалы
 	Material nodes	Узлы материала
 	Sculpting	Скульптинг
+onda	Music production and audio editing	Создание музыки и редактирование звука
+onda	Record, arrange and mix your music.	Записывайте, аранжируйте и сводите музыку.
+onda	Record audio, write MIDI and mix in a native app with its own audio engine, built-in instruments and effects, CLAP plug-ins and surround up to 9.1.6.	Записывайте звук, пишите MIDI и сводите в нативном приложении с собственным аудиодвижком, встроенными инструментами и эффектами, плагинами CLAP и объёмным звуком вплоть до 9.1.6.
+onda	Arrange and edit	Аранжировка и монтаж
+onda	Audio and MIDI tracks, a piano roll, automation and a score you can export to MusicXML.	Аудио- и MIDI-дорожки, пианоролл, автоматизация и партитура с экспортом в MusicXML.
+onda	Instruments and effects	Инструменты и эффекты
+onda	Synthesisers, a sampler, a drum kit and thirteen effects of its own, plus CLAP plug-ins.	Синтезаторы, сэмплер, ударная установка и тринадцать собственных эффектов, а также плагины CLAP.
+onda	Mix and export	Сведение и экспорт
+onda	Buses, sends and meters; export WAV, AIFF or FLAC, stems and loudness readings.	Шины, посылы и индикаторы уровня; экспорт в WAV, AIFF или FLAC, отдельные дорожки и измерение громкости.
+	Arrangement	Аранжировка
+	Mixer	Микшер

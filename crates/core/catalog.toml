@@ -586,6 +586,38 @@ key = "sculpt"
 caption = "Sculpting"
 
 [[apps]]
+id = "onda"
+name = "Onda"
+suite = "creator"
+tagline = "Music production and audio editing"
+color = [10, 130, 139]
+ink_light = [8, 103, 110]
+ink_dark = [44, 198, 209]
+repo = "getnodalia/onda"
+bundle = "dev.danielmiguelt.Onda"
+mac_bundle_name = "Onda"
+[apps.details]
+headline = "Record, arrange and mix your music."
+about = "Record audio, write MIDI and mix in a native app with its own audio engine, built-in instruments and effects, CLAP plug-ins and surround up to 9.1.6."
+[[apps.details.features]]
+title = "Arrange and edit"
+text = "Audio and MIDI tracks, a piano roll, automation and a score you can export to MusicXML."
+[[apps.details.features]]
+title = "Instruments and effects"
+text = "Synthesisers, a sampler, a drum kit and thirteen effects of its own, plus CLAP plug-ins."
+[[apps.details.features]]
+title = "Mix and export"
+text = "Buses, sends and meters; export WAV, AIFF or FLAC, stems and loudness readings."
+[[apps.details.shots]]
+key = "main"
+caption = "Arrangement"
+dark = true
+[[apps.details.shots]]
+key = "mixer"
+caption = "Mixer"
+dark = true
+
+[[apps]]
 id = "abaco"
 name = "Ábaco"
 suite = "engineering"

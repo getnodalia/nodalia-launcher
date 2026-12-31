@@ -776,3 +776,14 @@ relieve	Send a model straight into an Orbe project.	Küldjön modellt egyenesen 
 	Materials	Anyagok
 	Material nodes	Anyagcsomópontok
 	Sculpting	Szobrászkodás
+onda	Music production and audio editing	Zenekészítés és hangszerkesztés
+onda	Record, arrange and mix your music.	Rögzítsd, hangszereld és keverd a zenédet.
+onda	Record audio, write MIDI and mix in a native app with its own audio engine, built-in instruments and effects, CLAP plug-ins and surround up to 9.1.6.	Rögzíts hangot, írj MIDI-t és keverj egy natív alkalmazásban, saját hangmotorral, beépített hangszerekkel és effektekkel, CLAP bővítményekkel és akár 9.1.6-os térhatású hanggal.
+onda	Arrange and edit	Hangszerelés és szerkesztés
+onda	Audio and MIDI tracks, a piano roll, automation and a score you can export to MusicXML.	Hang- és MIDI-sávok, piano roll, automatizálás és MusicXML-be exportálható kotta.
+onda	Instruments and effects	Hangszerek és effektek
+onda	Synthesisers, a sampler, a drum kit and thirteen effects of its own, plus CLAP plug-ins.	Szintetizátorok, sampler, dobfelszerelés és tizenhárom saját effekt, valamint CLAP bővítmények.
+onda	Mix and export	Keverés és exportálás
+onda	Buses, sends and meters; export WAV, AIFF or FLAC, stems and loudness readings.	Buszok, küldések és szintmérők; exportálás WAV, AIFF vagy FLAC formátumba, külön sávok és hangosságmérés.
+	Arrangement	Hangszerelés
+	Mixer	Keverő

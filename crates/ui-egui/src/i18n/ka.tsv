@@ -779,3 +779,14 @@ relieve	Send a model straight into an Orbe project.	გაგზავნეთ 
 	Materials	მასალები
 	Material nodes	მასალის კვანძები
 	Sculpting	ძერწვა
+onda	Music production and audio editing	მუსიკის შექმნა და აუდიოს რედაქტირება
+onda	Record, arrange and mix your music.	ჩაწერეთ, დააწყვეთ და შეურიეთ თქვენი მუსიკა.
+onda	Record audio, write MIDI and mix in a native app with its own audio engine, built-in instruments and effects, CLAP plug-ins and surround up to 9.1.6.	ჩაწერეთ აუდიო, დაწერეთ MIDI და შეურიეთ ნატიურ აპში საკუთარი აუდიო ძრავით, ჩაშენებული ინსტრუმენტებითა და ეფექტებით, CLAP მოდულებითა და 9.1.6-მდე მოცულობითი ხმით.
+onda	Arrange and edit	არანჟირება და რედაქტირება
+onda	Audio and MIDI tracks, a piano roll, automation and a score you can export to MusicXML.	აუდიო და MIDI ბილიკები, piano roll, ავტომატიზაცია და პარტიტურა, რომლის MusicXML-ში ექსპორტიც შეგიძლიათ.
+onda	Instruments and effects	ინსტრუმენტები და ეფექტები
+onda	Synthesisers, a sampler, a drum kit and thirteen effects of its own, plus CLAP plug-ins.	სინთეზატორები, სემპლერი, დასარტყმელები და ცამეტი საკუთარი ეფექტი, აგრეთვე CLAP მოდულები.
+onda	Mix and export	მიქსი და ექსპორტი
+onda	Buses, sends and meters; export WAV, AIFF or FLAC, stems and loudness readings.	სალტეები, გაგზავნები და საზომები; ექსპორტი WAV, AIFF ან FLAC ფორმატში, ცალკეული ბილიკები და ხმის სიმაღლის გაზომვები.
+	Arrangement	არანჟირება
+	Mixer	მიქშერი

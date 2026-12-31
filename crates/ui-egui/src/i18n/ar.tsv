@@ -737,3 +737,14 @@ relieve	Send a model straight into an Orbe project.	أرسل نموذجًا مب
 	Materials	الخامات
 	Material nodes	عقد الخامة
 	Sculpting	النحت
+onda	Music production and audio editing	إنتاج الموسيقى وتحرير الصوت
+onda	Record, arrange and mix your music.	سجّل موسيقاك ووزّعها وامزجها.
+onda	Record audio, write MIDI and mix in a native app with its own audio engine, built-in instruments and effects, CLAP plug-ins and surround up to 9.1.6.	سجّل الصوت واكتب MIDI وامزج في تطبيق أصلي بمحرّك صوت خاص به، مع آلات ومؤثرات مدمجة وإضافات CLAP وصوت محيطي حتى 9.1.6.
+onda	Arrange and edit	التوزيع والتحرير
+onda	Audio and MIDI tracks, a piano roll, automation and a score you can export to MusicXML.	مسارات صوت وMIDI ولفافة بيانو وأتمتة ومدوّنة موسيقية يمكن تصديرها إلى MusicXML.
+onda	Instruments and effects	الآلات والمؤثرات
+onda	Synthesisers, a sampler, a drum kit and thirteen effects of its own, plus CLAP plug-ins.	مركِّبات صوت ومُعيِّن عيّنات وطقم طبول وثلاثة عشر مؤثرًا خاصًا به، إضافةً إلى إضافات CLAP.
+onda	Mix and export	المزج والتصدير
+onda	Buses, sends and meters; export WAV, AIFF or FLAC, stems and loudness readings.	نواقل وإرسالات ومقاييس؛ تصدير WAV أو AIFF أو FLAC ومسارات منفصلة وقراءات الجهارة.
+	Arrangement	التوزيع
+	Mixer	المازج

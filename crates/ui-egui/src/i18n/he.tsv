@@ -737,3 +737,14 @@ relieve	Send a model straight into an Orbe project.	שלחו מודל ישירו
 	Materials	חומרים
 	Material nodes	צמתי חומר
 	Sculpting	פיסול
+onda	Music production and audio editing	הפקה מוזיקלית ועריכת שמע
+onda	Record, arrange and mix your music.	הקליטו, עבדו ומקססו את המוזיקה שלכם.
+onda	Record audio, write MIDI and mix in a native app with its own audio engine, built-in instruments and effects, CLAP plug-ins and surround up to 9.1.6.	הקליטו שמע, כתבו MIDI ובצעו מיקס ביישום מקורי עם מנוע שמע משלו, כלי נגינה ואפקטים מובנים, תוספי CLAP וצליל היקפי עד 9.1.6.
+onda	Arrange and edit	עיבוד ועריכה
+onda	Audio and MIDI tracks, a piano roll, automation and a score you can export to MusicXML.	ערוצי שמע ו־MIDI, פסנתר־רול, אוטומציה ותווים שאפשר לייצא ל־MusicXML.
+onda	Instruments and effects	כלי נגינה ואפקטים
+onda	Synthesisers, a sampler, a drum kit and thirteen effects of its own, plus CLAP plug-ins.	סינתסייזרים, סמפלר, מערכת תופים ושלושה־עשר אפקטים משלו, ובנוסף תוספי CLAP.
+onda	Mix and export	מיקס וייצוא
+onda	Buses, sends and meters; export WAV, AIFF or FLAC, stems and loudness readings.	ערוצי בס, שליחות ומדים; ייצוא ל־WAV,‏ AIFF או FLAC, ערוצים נפרדים ומדידות עוצמה.
+	Arrangement	עיבוד
+	Mixer	מיקסר

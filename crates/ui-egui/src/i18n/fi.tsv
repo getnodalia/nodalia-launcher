@@ -737,3 +737,14 @@ relieve	Send a model straight into an Orbe project.	Lähetä malli suoraan Orbe-
 	Materials	Materiaalit
 	Material nodes	Materiaalisolmut
 	Sculpting	Veisto
+onda	Music production and audio editing	Musiikin tuotanto ja äänen editointi
+onda	Record, arrange and mix your music.	Äänitä, sovita ja miksaa musiikkisi.
+onda	Record audio, write MIDI and mix in a native app with its own audio engine, built-in instruments and effects, CLAP plug-ins and surround up to 9.1.6.	Äänitä ääntä, kirjoita MIDIä ja miksaa natiivisovelluksessa, jossa on oma äänimoottori, mukana tulevat soittimet ja efektit, CLAP-liitännäiset ja surround-ääni 9.1.6 asti.
+onda	Arrange and edit	Sovitus ja editointi
+onda	Audio and MIDI tracks, a piano roll, automation and a score you can export to MusicXML.	Ääni- ja MIDI-raidat, piano roll, automaatio ja nuotinnos, jonka voi viedä MusicXML-muotoon.
+onda	Instruments and effects	Soittimet ja efektit
+onda	Synthesisers, a sampler, a drum kit and thirteen effects of its own, plus CLAP plug-ins.	Syntetisaattorit, sampleri, rumpusetti ja kolmetoista omaa efektiä sekä CLAP-liitännäiset.
+onda	Mix and export	Miksaus ja vienti
+onda	Buses, sends and meters; export WAV, AIFF or FLAC, stems and loudness readings.	Väylät, lähetykset ja mittarit; vienti WAV-, AIFF- tai FLAC-muotoon, erilliset raidat ja äänekkyysmittaukset.
+	Arrangement	Sovitus
+	Mixer	Mikseri

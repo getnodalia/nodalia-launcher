@@ -737,3 +737,14 @@ relieve	Send a model straight into an Orbe project.	모델을 Orbe 프로젝트�
 	Materials	재질
 	Material nodes	재질 노드
 	Sculpting	조각
+onda	Music production and audio editing	음악 제작 및 오디오 편집
+onda	Record, arrange and mix your music.	음악을 녹음하고 편곡하고 믹스하세요.
+onda	Record audio, write MIDI and mix in a native app with its own audio engine, built-in instruments and effects, CLAP plug-ins and surround up to 9.1.6.	자체 오디오 엔진, 내장 악기와 이펙트, CLAP 플러그인, 최대 9.1.6 서라운드를 갖춘 네이티브 앱에서 오디오를 녹음하고 MIDI를 작성하고 믹스하세요.
+onda	Arrange and edit	편곡 및 편집
+onda	Audio and MIDI tracks, a piano roll, automation and a score you can export to MusicXML.	오디오 및 MIDI 트랙, 피아노 롤, 오토메이션, MusicXML로 내보낼 수 있는 악보.
+onda	Instruments and effects	악기와 이펙트
+onda	Synthesisers, a sampler, a drum kit and thirteen effects of its own, plus CLAP plug-ins.	신시사이저, 샘플러, 드럼 키트와 자체 이펙트 13종, 그리고 CLAP 플러그인.
+onda	Mix and export	믹스 및 내보내기
+onda	Buses, sends and meters; export WAV, AIFF or FLAC, stems and loudness readings.	버스, 센드, 미터. WAV, AIFF, FLAC, 스템 내보내기와 라우드니스 측정.
+	Arrangement	편곡
+	Mixer	믹서

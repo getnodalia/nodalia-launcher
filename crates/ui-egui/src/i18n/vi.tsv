@@ -737,3 +737,14 @@ relieve	Send a model straight into an Orbe project.	Gửi mô hình thẳng vào
 	Materials	Vật liệu
 	Material nodes	Nút vật liệu
 	Sculpting	Điêu khắc
+onda	Music production and audio editing	Sản xuất âm nhạc và chỉnh sửa âm thanh
+onda	Record, arrange and mix your music.	Thu âm, phối khí và trộn nhạc của bạn.
+onda	Record audio, write MIDI and mix in a native app with its own audio engine, built-in instruments and effects, CLAP plug-ins and surround up to 9.1.6.	Thu âm thanh, viết MIDI và trộn trong một ứng dụng gốc có bộ máy âm thanh riêng, nhạc cụ và hiệu ứng tích hợp, plug-in CLAP và âm thanh vòm đến 9.1.6.
+onda	Arrange and edit	Phối khí và chỉnh sửa
+onda	Audio and MIDI tracks, a piano roll, automation and a score you can export to MusicXML.	Track âm thanh và MIDI, piano roll, tự động hóa và bản nhạc có thể xuất sang MusicXML.
+onda	Instruments and effects	Nhạc cụ và hiệu ứng
+onda	Synthesisers, a sampler, a drum kit and thirteen effects of its own, plus CLAP plug-ins.	Bộ tổng hợp, sampler, bộ trống và mười ba hiệu ứng riêng, cùng plug-in CLAP.
+onda	Mix and export	Trộn và xuất
+onda	Buses, sends and meters; export WAV, AIFF or FLAC, stems and loudness readings.	Bus, send và đồng hồ đo; xuất WAV, AIFF hoặc FLAC, từng track riêng và số đo độ to.
+	Arrangement	Phối khí
+	Mixer	Bàn trộn
