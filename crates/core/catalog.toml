@@ -682,6 +682,15 @@ dark = true
 [[apps.details.shots]]
 key = "encryption"
 caption = "Encryption"
+[[apps.details.shots]]
+key = "voice"
+caption = "Voice messages"
+[[apps.details.shots]]
+key = "profile"
+caption = "User profile"
+[[apps.details.shots]]
+key = "poll"
+caption = "Channel poll"
 
 [[apps]]
 id = "hito"
@@ -713,6 +722,12 @@ dark = true
 [[apps.details.shots]]
 key = "start"
 caption = "Start screen"
+[[apps.details.shots]]
+key = "timeline"
+caption = "Task and milestone timeline"
+[[apps.details.shots]]
+key = "insights"
+caption = "Project statistics"
 
 [[apps]]
 id = "vinilo"
